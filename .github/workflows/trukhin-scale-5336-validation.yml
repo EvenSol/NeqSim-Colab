@@ -1,0 +1,75 @@
+name: Validate the Trukhin oilfield-scale notebook
+on:
+  push:
+    branches: [validation/trukhin-scale-5336]
+    paths: ['.notebook-validation/trukhin-input.json']
+permissions:
+  contents: read
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare clean notebook environment
+        run: |
+          python -m pip install -q jupyter nbconvert ipykernel nbformat pandas matplotlib JPype1 playwright
+          python -m playwright install chromium
+      - name: Execute from a clean kernel and run integrity checks
+        run: |
+          python -m unittest discover -s scripts -p 'test_check_notebook.py'
+          cp .notebook-validation/trukhin-input.json /tmp/trukhin.ipynb
+          jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.timeout=1200 /tmp/trukhin.ipynb
+          python scripts/check_notebook.py /tmp/trukhin.ipynb --require-main-source
+          python scripts/check_notebook.py --all --quiet-warnings
+          jupyter nbconvert --to html --template lab /tmp/trukhin.ipynb
+      - name: Inspectable rendered cells and executed outputs
+        run: |
+          python - <<'PY'
+          from base64 import b64encode
+          from pathlib import Path
+          import json
+          from playwright.sync_api import sync_playwright
+          notebook = json.loads(Path('/tmp/trukhin.ipynb').read_text())
+          cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
+          for index, cell in enumerate(cells, 1):
+              assert cell['execution_count'] == index
+              for out in cell['outputs']:
+                  assert out['output_type'] != 'error', out
+                  assert out.get('name') != 'stderr', out
+              payload = json.dumps(cell['outputs'], ensure_ascii=True, separators=(',', ':'))
+              for start in range(0, len(payload), 2000):
+                  print(f'NBOUT-{index}-{start} ' + payload[start:start+2000])
+          with sync_playwright() as driver:
+              browser = driver.chromium.launch()
+              page = browser.new_page(viewport={'width': 1080, 'height': 850})
+              page.goto('file:///tmp/trukhin.html', wait_until='domcontentloaded')
+              page.locator('main').wait_for()
+              page.add_style_tag(content='.jp-InputArea {display:none} .jp-Cell-inputWrapper:has(.jp-RenderedHTMLCommon) {display:block}')
+              for index, cell in enumerate(page.locator('main .jp-Cell').all()):
+                  if not cell.is_visible() or cell.bounding_box()['height'] < 12:
+                      continue
+                  data = cell.screenshot(type='jpeg', quality=63)
+                  Path(f'/tmp/review-{index:02}.jpg').write_bytes(data)
+                  encoded = b64encode(data).decode('ascii')
+                  for start in range(0, len(encoded), 2000):
+                      print(f'NBIMG-{index}-{start} ' + encoded[start:start+2000])
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trukhin-scale-execution
+          path: |
+            /tmp/trukhin.ipynb
+            /tmp/trukhin.html
+            /tmp/review-*.jpg
+          retention-days: 7
