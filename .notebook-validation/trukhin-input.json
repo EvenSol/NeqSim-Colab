@@ -81,10 +81,9 @@
     "run_checked([\"git\", \"checkout\", \"-q\", \"--detach\", \"FETCH_HEAD\"], source)\n",
     "commit = run_checked([\"git\", \"rev-parse\", \"HEAD\"], source)\n",
     "assert commit == NEQSIM_SOURCE_REF\n",
-    "run_checked([\"bash\", \"mvnw\", \"-B\", \"-ntp\", \"-Dmaven.test.skip=true\", \"package\"], source)\n",
-    "jars = [p for p in (source / \"target\").glob(\"neqsim-*.jar\") if p.stat().st_size > 10**7]\n",
-    "assert len(jars) == 1, jars\n",
-    "jar = jars[0].resolve()\n",
+    "build = [\"bash\", \"mvnw\", \"-B\", \"-ntp\", \"-Dmaven.test.skip=true\", \"-Dmaven.javadoc.skip=true\"]\n",
+    "run_checked([*build, \"package\"], source)\n",
+    "jar = (source / \"target\" / \"neqsim-3.30.0.jar\").resolve(strict=True)\n",
     "print(\"NeqSim master revision\", commit)\n",
     "print(\"Source-built JAR\", jar.name)\n",
     "print(\"SHA-256\", hashlib.sha256(jar.read_bytes()).hexdigest())"
@@ -253,7 +252,21 @@
     "examples = envelope[envelope[\"injection %\"].isin([0, 50, 100])]\n",
     "display(examples.set_index([\"field\", \"injection %\"])[outputs].round(4))\n",
     "print(f\"Maximum free-ion balance residual: {envelope.balance.max():.2e} mol/L\")\n",
-    "print(f\"Maximum complementarity violation: {envelope.complementarity.max():.2e} SI\")"
+    "print(f\"Maximum complementarity violation: {envelope.complementarity.max():.2e} SI\")\n",
+    "\n",
+    "peaks = []\n",
+    "for field, data in envelope.groupby(\"field\", sort=False):\n",
+    "    for mineral in [\"calcite\", \"anhydrite\"]:\n",
+    "        si_peak = data.loc[data[mineral + \" SI\"].idxmax()]\n",
+    "        mass_peak = data.loc[data[mineral + \" mg/L\"].idxmax()]\n",
+    "        mass = mass_peak[mineral + \" mg/L\"]\n",
+    "        peaks.append({\n",
+    "            \"field\": field, \"mineral\": mineral, \"max SI\": si_peak[mineral + \" SI\"],\n",
+    "            \"injection % at max SI\": int(si_peak[\"injection %\"]),\n",
+    "            \"max mg/L\": mass, \"injection % at max mass\": mass_peak[\"injection %\"] if mass else None,\n",
+    "        })\n",
+    "print(\"Grid maxima; a blank fraction means no predicted solid anywhere on the grid.\")\n",
+    "display(pd.DataFrame(peaks).set_index([\"field\", \"mineral\"]).round(3))"
    ],
    "execution_count": null,
    "outputs": []
@@ -338,7 +351,9 @@
    "source": [
     "## 4. What did the platform deposits contain?\n",
     "\n",
-    "Figure 2 shows the measured composition of the inorganic part of several deposits from Piltun-Astokh. Two samples illustrate why knowing the water chemistry is only one part of diagnosis. The paper reports sulfates and carbonates as groups. It also distinguishes iron sulfide from the other corrosion products. The percentages below belong to those samples only. They have a different denominator, sampling site and history from the equilibrium screen above."
+    "Figure 2 shows the measured composition of the inorganic part of several deposits from Piltun-Astokh. Two samples illustrate why knowing the water chemistry is only one part of diagnosis. The paper reports sulfates and carbonates as groups. It also distinguishes iron sulfide from the other corrosion products. The percentages below belong to those samples only. They have a different denominator, sampling site and history from the equilibrium screen above.\n",
+    "\n",
+    "Figure 3 compares minerals identified on the platform with those predicted in earlier studies. Iron sulfides and chlorides appear among the observed materials. Reproducing that comparison would require site-specific gas and brine histories, exposure conditions and sources of corrosion products or entrained solids."
    ]
   },
   {
@@ -407,7 +422,7 @@
     "\n",
     "**Reading the results.** Use initial SI to locate supersaturation and mg/L to compare conditional precipitable inventory. Use the pH sensitivity to decide whether an in-situ pH or a coupled gas-flash/alkalinity calculation would change the conclusion. To judge an actual wall deposit, pair each fluid sample with a contemporaneous solids analysis, equipment location, exposure time and treatment history. Field uncertainty cannot be inferred from a small solver residual.\n",
     "\n",
-    "**Exercise.** Compare the injection fraction at maximum SI with the fraction at maximum solid mass for each calcium mineral. Record ties if a mineral never precipitates. Explain any difference using the limiting reactant."
+    "**Exercise.** Halve sulfate in the injected North Sea water as a treatment sensitivity. Adjust its counterion inventory to conserve charge, document the new chemistry, and compare the two minerals’ peak masses with the base screen."
    ]
   }
  ]
