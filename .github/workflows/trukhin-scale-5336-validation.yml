@@ -40,6 +40,9 @@ jobs:
           import json
           from playwright.sync_api import sync_playwright
           notebook = json.loads(Path('/tmp/trukhin.ipynb').read_text())
+          encoded_file = b64encode(Path('/tmp/trukhin.ipynb').read_bytes()).decode('ascii')
+          for start in range(0, len(encoded_file), 2000):
+              print(f'NBFILE-0-{start} ' + encoded_file[start:start+2000])
           cells = [c for c in notebook['cells'] if c['cell_type'] == 'code']
           for index, cell in enumerate(cells, 1):
               assert cell['execution_count'] == index
@@ -54,7 +57,7 @@ jobs:
               page = browser.new_page(viewport={'width': 1080, 'height': 850})
               page.goto('file:///tmp/trukhin.html', wait_until='domcontentloaded')
               page.locator('main').wait_for()
-              page.add_style_tag(content='.jp-InputArea {display:none} .jp-Cell-inputWrapper:has(.jp-RenderedHTMLCommon) {display:block}')
+              page.add_style_tag(content='.jp-CodeCell .jp-InputArea {display:none}')
               for index, cell in enumerate(page.locator('main .jp-Cell').all()):
                   if not cell.is_visible() or cell.bounding_box()['height'] < 12:
                       continue
