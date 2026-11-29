@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "notebooks": [
+    {
+      "path": "notebooks/flowassurance/trukhin_oilfield_scale.ipynb",
+      "version": "1.0.0",
+      "execution_status": "passed",
+      "code_cells": 9,
+      "markdown_cells": 7,
+      "last_validated": "2026-11-29",
+      "execution_environment": "Fresh Jupyter kernel on GitHub Actions, Java 21.0.13.1, Python 3.12.16, JPype 1.8.0, pandas 3.1.1, NumPy 2.5.5",
+      "neqsim_source": {
+        "repository": "equinor/neqsim",
+        "branch": "master",
+        "commit": "14e4297ccedb12b62b8c2c956f59ee47b463d34d",
+        "jar": "neqsim-3.30.0.jar",
+        "validation_build_sha256": "91c6ef77de553cfb32ff604de4276b5ded53170bd343904c2e72b6ad70dc1e7a"
+      },
+      "validation_run": "https://github.com/EvenSol/NeqSim-Colab/actions/runs/46308659962",
+      "scope": "Table 1 of Trukhin et al. (2025), 51 injection-water volume fractions for each of two water pairs at each of two imposed pH values. Competing calcite and anhydrite, standard-state equilibrium reference, sensitivity analysis, two observed deposit samples from Figure 2, and a separate synthetic barite catalog audit.",
+      "results": "At 60 °C, 50 bara and pH 7, neither mineral precipitated on either grid. At the North Sea midpoint, changing imposed pH from 7 to 8 increased calcite SI from −0.5226 to +0.4762 and calcite precipitate from 0 to 3.21 mg/L. All free-ion inventory and complementarity assertions passed.",
+      "limits": "The published brine analyses omit pH, density, Ba and Sr. Formation and injection Na+K is modeled as Na. Concentrated-brine free-ion activities are approximate, the precipitated mass is conditional on fixed pH, and the paper's field deposits come from a separate site. Hosted Colab UI was not executed.",
+      "checks": [
+        "Clean execution of all nine code cells with outputs retained.",
+        "Single-notebook integrity with --require-main-source: 0 errors, 0 warnings. Repository scan: 372 notebooks, 0 errors, 47 warnings. Checker unit tests: 6 passed.",
+        "HTML rendered with nbconvert and inspected in Chromium."
+      ],
+      "related_issues": [
+        "equinor/neqsim#5336",
+        "equinor/neqsim#5359",
+        "equinor/neqsim#4351",
+        "equinor/neqsim#5356",
+        "equinor/neqsim#5357",
+        "equinor/neqsim#3144"
+      ]
+    }
+  ]
+}
