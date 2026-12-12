@@ -1,55 +1,30 @@
 {
   "schema_version": 1,
   "shard": "elemental-sulfur-process-20260910",
-  "updated_at": "2026-09-10T11:32:38Z",
+  "updated_at": "2026-12-12T07:48:23Z",
   "notebooks": [
     {
       "path": "notebooks/process/elemental_sulfur_stabilization_recompression.ipynb",
-      "verified_date": "2026-09-10",
-      "verified_at_utc": "2026-09-10T11:32:38Z",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T07:48:23Z",
       "execution_status": "passed",
-      "code_cells": 26,
-      "markdown_cells": 20,
-      "execution_method": "All 26 code cells in order in a fresh IPython process from an independently bootstrapped SHA256-verified offline wheel snapshot environment; outputs retained; final execution 156.0 seconds.",
+      "code_cells": 30,
+      "markdown_cells": 23,
+      "execution_method": "All 30 code cells in order in a fresh kernel via nbconvert with pip-installed neqsim 3.31.0 (no source build); outputs retained.",
       "validation_environment": {
         "fresh_environment": true,
-        "wheel_snapshot": "cpython-312-linux-x86_64/neqsim-3.18.0/20260824T163120Z-924007932947",
-        "verified_wheel_count": 61,
-        "python": "3.12.14",
+        "python": "3.13",
         "packages": {
-          "neqsim": "3.18.0",
-          "numpy": "2.5.2",
-          "pandas": "3.0.5",
-          "matplotlib": "3.11.1",
-          "nbformat": "5.11.1",
-          "nbconvert": "7.17.1"
+          "neqsim": "3.31.0"
         }
       },
-      "neqsim_version": "Python bridge 3.18.0; source-compiled Java 3.20.0 from current master",
-      "neqsim_commit": "b703de2fdce2bda4b4b212bb0b293984a552b092",
-      "neqsim_jar_sha256": "a3aea3865ff8cb4475a73643fc8c03f71c1c44cef874202274efd5b33d4db23b",
-      "java_version": "17.0.20",
-      "source_build": {
-        "compilation": "3343 current-source files compiled successfully by Maven with Java release 17",
-        "packaging": "A thin JAR was made from target/classes after successful Maven compile. The released 3.20.0 JAR supplies third-party dependencies behind it on the classpath. The Colab bootstrap normally runs Maven package; local thin-JAR validation avoids previously encountered uncached Maven archiver dependencies.",
-        "class_origin_assertions": {
-          "neqsim.thermo.system.SystemSrkCPAstatoil": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.reactor.SulfurOxidationReactor": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.reactor.IronSulfideOxidationSource": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.separator.ThreePhaseSeparator": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.compressor.Compressor": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.compressor.CompressorDeposit": "neqsim-3.20.0-source.jar",
-          "neqsim.process.equipment.compressor.CompressorDepositWash": "neqsim-3.20.0-source.jar"
-        },
-        "dependency_container_sha256": "27a6f0f83f3dd7f153d776378b2285497e669ecd731c148ee21c0889218e7145",
-        "core_source_modified": false,
-        "java_tests": "Not run; no core Java changes in this notebook PR"
-      },
-      "git_blob_sha1": "24808cd6b4e6738b4c4d74849ec217fb24065fd2",
-      "notebook_bytes": 855890,
+      "neqsim_version": "3.31.0 (pip install neqsim)",
+      "java_version": "21",
+      "git_blob_sha1": "f5afb12bc497e77cef36e60fe32f21d9aeef00b5",
+      "notebook_bytes": 1803018,
       "publication": {
-        "branch": "codex/elemental-sulfur-stabilization-recompression",
-        "mode": "focused draft pull request"
+        "branch": "claude/project-thread-aqe8wq",
+        "mode": "pull request"
       },
       "engineering_validation": {
         "independent_checks": [
