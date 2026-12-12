@@ -1,44 +1,33 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-08-05T06:05:22Z",
+  "updated_at": "2026-12-12T10:30:00Z",
   "notebooks": [
     {
       "path": "notebooks/process/external_nonlinear_process_optimization.ipynb",
-      "verified_date": "2026-08-05",
-      "verified_at_utc": "2026-08-05T06:05:22Z",
-      "neqsim_version": "source commit 1ef241bcdd63c8db2b688c3b275bea1782493bfb (Python bridge 3.16.0)",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
-      "scipy_version": "1.18.0",
-      "casadi_version": "3.7.2",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T10:30:00Z",
+      "neqsim_version": "3.31.0 (pip)",
+      "python_version": "3.13.18",
+      "java_version": "openjdk version \"21.0.13.1\" 2026-11-17",
+      "scipy_version": "1.18.1",
+      "casadi_version": "3.8.2",
       "environment_resolution": {
-        "mode": "online-new-snapshot",
-        "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-external-opt-validation --neqsim-version 3.16.0 --extra-package casadi --extra-package scipy --extra-package nbconvert --refresh --download-attempts 2 --timeout-seconds 60",
-        "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260805T053643Z-a605275942db",
-        "verified_public_pypi_wheels": 63,
-        "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested SciPy/CasADi toolchain verification passed."
-      },
-      "neqsim_source": {
-        "repository": "equinor/neqsim",
-        "ref": "master",
-        "commit": "1ef241bcdd63c8db2b688c3b275bea1782493bfb",
-        "jar_sha256": "cb568d05857618d96ec953d3da6df1a1c95308a90bbe8211c323b629119f8bd9",
-        "runtime_guard": "The notebook builds current NeqSim master before JVM startup in Colab and asserts that ProcessSimulationEvaluator and EngineeringDesignLoop are loaded from the source JAR."
+        "mode": "pip",
+        "bootstrap": "pip install neqsim casadi scipy",
+        "integrity": "Released PyPI packages only; no source build or local JAR."
       },
       "execution_status": "passed",
-      "execution_method": "Executed all 25 code cells sequentially from an empty in-process IPython namespace in the fresh SHA-verified environment against the recorded NeqSim master JAR. The clean final execution completed in 59.8 seconds with sequential counts, stored tables and six PNG figures, zero error outputs, and zero stderr. Jupyter HTML conversion passed.",
-      "code_cells": 25,
-      "substantive_code_cells": 25,
-      "markdown_cells": 28,
+      "execution_method": "Executed all 31 code cells top to bottom with jupyter nbconvert --execute on pip neqsim 3.31.0; zero error outputs, JVM stderr stripped, 12 PNG figures stored.",
+      "code_cells": 31,
+      "substantive_code_cells": 31,
+      "markdown_cells": 39,
       "publication": {
-        "branch": "agent/external-nonlinear-process-optimization",
+        "branch": "claude/project-thread-d2l6nz",
         "mode": "feature branch and pull request",
         "commit": "the pull-request commit containing this ledger entry",
         "files": [
           "notebooks/process/external_nonlinear_process_optimization.ipynb",
-          "notebooks/examples_of_NeqSim_in_Colab.ipynb",
-          "notebooks/maintenance_ledger/external_nonlinear_process_optimization.json",
-          "notebooks/notebook_maintenance_ledger.json"
+          "notebooks/maintenance_ledger/external_nonlinear_process_optimization.json"
         ]
       },
       "neqsim_capabilities_demonstrated": [
@@ -50,12 +39,17 @@
         "infeasibility diagnosis and nearest-feasible restoration",
         "epsilon-constraint throughput-energy Pareto analysis",
         "IPOPT multiplier interpretation and finite-difference shadow-price verification",
-        "continuous optimization inside enumerated discrete brownfield upgrade packages"
+        "continuous optimization inside enumerated discrete brownfield upgrade packages",
+        "direct one-variable process sweeps (cooler temperature and feed rate) on a live ProcessSystem",
+        "1-D evaluator capacity sweep with per-constraint zero crossings",
+        "2-D feasible operating-window map from 651 evaluator calls with constraint boundaries",
+        "dimensionless constraint-Jacobian sensitivity heatmap",
+        "toJson and getProblemDefinition problem serialization"
       ],
       "engineering_validation": {
         "assertions_failed": 0,
         "checks": [
-          "source-built ProcessSimulationEvaluator loaded from the recorded NeqSim master JAR",
+          "pip-released ProcessSimulationEvaluator used (no source build)",
           "base-case total mass residual 1.455192e-16",
           "all three independent SciPy SLSQP starts converged",
           "CasADi/IPOPT returned Solve_Succeeded",
@@ -69,32 +63,39 @@
           "base_feed_kg_per_h": 100000.0,
           "base_export_gas_kg_per_h": 84040.72,
           "base_condensate_kg_per_h": 15959.28,
-          "base_compressor_power_kw": 1498.677,
-          "base_discharge_temperature_c": 58.02092,
-          "base_inlet_cooler_duty_kw": 1353.748,
+          "base_compressor_power_kw": 1498.686,
+          "base_discharge_temperature_c": 58.023,
+          "base_inlet_cooler_duty_kw": 1353.702,
           "base_separator_gas_load_m_per_s": 0.0175623,
           "nearest_feasible_requested_feed_kg_per_h": 158246.77701,
-          "optimal_feed_kg_per_h": 193108.124633,
-          "optimal_cooler_outlet_c": 13.387312,
-          "optimal_discharge_pressure_bara": 122.532712,
+          "optimal_feed_kg_per_h": 193108.76,
+          "optimal_cooler_outlet_c": 13.387,
+          "optimal_discharge_pressure_bara": 122.576,
           "cooler_capacity_shadow_gain_kg_per_h_per_kw": 5.476871,
           "separator_limit_shadow_gain_kg_per_h_per_m_per_s": 5271556.0,
-          "pareto_points": 9,
+          "pareto_points": 12,
           "illustrative_best_upgrade": "Integrated package",
-          "illustrative_best_upgrade_net_value_m_eur_per_y": 8.891541
+          "illustrative_best_upgrade_net_value_m_eur_per_y": 8.891541,
+          "one_d_sweep_capacity_kg_per_h_at_18C": 188000.0
         }
       },
       "figures": {
-        "count": 6,
+        "count": 12,
         "purposes": [
-          "synthetic brownfield gas-conditioning and export topology",
+          "process topology",
           "base-case pressure and temperature profiles",
-          "requested-point violation and nearest-feasible margin comparison",
-          "IPOPT dual versus finite-difference shadow-price verification",
-          "NeqSim-evaluated throughput-energy Pareto front and normalized knee",
-          "continuous capacity and illustrative annual value by discrete upgrade package"
+          "cooler-temperature and feed-rate physics sweeps",
+          "1-D capacity sweep of normalized margins",
+          "2-D feasible operating window coloured by energy demand",
+          "scaled constraint-sensitivity heatmap",
+          "requested-point violation and nearest-feasible margins",
+          "SLSQP search paths on the window and convergence per simulation",
+          "IPOPT dual versus finite-difference shadow prices",
+          "Pareto front with optimal set-point policy",
+          "discrete upgrade capacity and value",
+          "one-page results dashboard"
         ],
-        "visual_inspection": "Passed after the final clean execution. Titles, axes, labels, units, legends, colors, arrows, values, and scales are readable; no clipping, overlap, stale data, mixed-unit axes, or misleading scales remain."
+        "visual_inspection": "All 12 PNGs reviewed after the final execution: titles, units, legends and annotations readable, no clipping."
       },
       "equation_rendering": {
         "status": "passed",
@@ -105,13 +106,13 @@
       },
       "notebook_quality": {
         "valid_nbformat_json": true,
-        "total_cells": 53,
+        "total_cells": 70,
         "maximum_code_line_length": 85,
         "one_statement_per_line": true,
         "semicolon_chains": 0,
         "one_line_compound_bodies": 0,
         "colab_badge_valid": true,
-        "source_master_setup_cell": true,
+        "source_master_setup_cell": false,
         "hidden_local_dependencies": false,
         "stored_error_outputs": 0,
         "stored_stderr_outputs": 0,
@@ -119,9 +120,9 @@
         "catalog_target_occurrences": 1,
         "notebook_checker": "passed"
       },
-      "documentation_impact": "The detailed notebook, active-catalog entry, and dedicated maintenance-ledger shard are the documentation update. No NeqSim public API or separate Java documentation page required a change.",
+      "documentation_impact": "Notebook and its ledger shard only.",
       "neqsim_defect_found": false,
-      "summary": "Added a long, source-master NeqSim tutorial that turns ProcessSimulationEvaluator into a reproducible external nonlinear optimization interface. It covers scaled SciPy and CasADi/IPOPT adapters, native constraint semantics and sensitivities, infeasibility restoration, dual economics, Pareto trade-offs, brownfield discrete choices, validation, limitations, troubleshooting, and exercises."
+      "summary": "Moved from a Maven source build of NeqSim master to pip install neqsim (3.31.0). Added a simple-to-advanced path: physics sweeps, 1-D capacity sweep, 2-D feasible operating window, sensitivity heatmap, SLSQP paths and simulation-cost plot, Pareto set-point policy, and a results dashboard, with NeqSim API tables per section."
     }
   ]
 }
