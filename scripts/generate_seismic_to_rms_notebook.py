@@ -127,6 +127,7 @@ import os
 import platform
 import shutil
 import time
+import warnings
 import zipfile
 
 import lasio
@@ -143,6 +144,16 @@ from scipy.spatial import cKDTree
 import segyio
 import xtgeo
 from IPython.display import display
+
+# pandas 3.1 deprecates the ``inplace=`` keyword (PDEP-8). XTGeo still uses it
+# internally when it reads polygons and points, so newer pandas prints a
+# deprecation notice that says nothing about this workflow. Hide only that
+# notice, and only when XTGeo raises it; every other warning stays visible.
+warnings.filterwarnings(
+    "ignore",
+    message=r"The inplace keyword in DataFrame\.",
+    module=r"xtgeo(\.|$)",
+)
 
 plt.style.use("seaborn-v0_8-whitegrid")
 plt.rcParams.update(
