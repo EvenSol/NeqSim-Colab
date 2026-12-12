@@ -1018,11 +1018,11 @@
     },
     {
       "path": "notebooks/process/exergyanalysisofoilprocess.ipynb",
-      "verified_date": "2026-07-27",
-      "verified_at_utc": "2026-07-27T07:14:25.500Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T10:30:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
+      "java_version": "openjdk version 21.0.13.1 2026-11-17",
       "environment_resolution": {
         "mode": "online-new-snapshot",
         "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-exergy-oil-process-retry-20260727 --neqsim-version latest --refresh --extra-package nbclient --extra-package ipykernel",
@@ -1032,10 +1032,10 @@
         "integrity": "Complete public-PyPI inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before fresh-environment installation."
       },
       "execution_status": "passed",
-      "execution_method": "Executed all 21 code cells sequentially from an empty in-process IPython state with execution counts 1 through 21, zero error outputs, and zero stored stderr streams. The in-process executor was used because the automation sandbox previously blocked local TCP kernel startup.",
-      "code_cells": 21,
-      "substantive_code_cells": 21,
-      "markdown_cells": 34,
+      "execution_method": "jupyter nbconvert --execute in a clean kernel with pip install -U neqsim (3.31.0); all 33 code cells executed in order",
+      "code_cells": 33,
+      "substantive_code_cells": 33,
+      "markdown_cells": 49,
       "publication": {
         "branch": "master",
         "mode": "direct atomic connector-backed fast-forward commit",
@@ -1056,28 +1056,27 @@
         "repairs": "Preserved all ten original cells, four original workflows, and the embedded offshore process diagram. Replaced the obsolete neqsim==2.5.35 pin and inaccessible offshorePro.neqsim download with a public-PyPI setup and self-contained characterized fluid/process. Repaired current APIs, units, outputs, readability, equations, and validation without removing functionality."
       },
       "neqsim_capabilities_demonstrated": [
-        "Peng-Robinson fluid construction with named and petroleum pseudo-components",
-        "classic mixing rule, multiphase checking, TP flashes, and cloned dead states",
-        "Stream, Heater, ThrottlingValve, Separator, Compressor, Pump, and ProcessSystem composition",
-        "native process and equipment entropy-production, cooler-duty, heater-duty, and power APIs",
-        "composition-preserving stream physical-exergy calculation",
-        "total mass, component molar, and equipment energy balances",
-        "direct exergy balances and Gouy-Stodola cross-validation",
-        "five-case intermediate-separator-pressure sensitivity"
+        "Peng-Robinson fluid with TBP pseudo-components, TP flashes, cloned dead states, phaseToSystem",
+        "native availability function SystemInterface.getExergy(T0, unit)",
+        "physical-exergy maps and thermal/mechanical split for gas and oil",
+        "unit getEntropyProduction / getExergyDestruction for valve, compressor, heater, separator, pump",
+        "ProcessSystem.getExergyAnalysis report: entries, getTopDestructionHotspots, getDestructionByType",
+        "Carnot-weighted heater/cooler audit with Gouy-Stodola cross-check and cooling exergy loss",
+        "complete plant availability balance including separators and separation (chemical) exergy",
+        "exergetic efficiencies, MP-pressure sweep, MP x heater-temperature map with TVP limit, dead-state sensitivity",
+        "Expander improvement case and compressor-efficiency upgrade"
       ],
       "practical_application": "Runs a 12.23-MSm3/day synthetic reservoir fluid at 120 bara and 65 degC through conditioning, 51.21-bara HP separation, 15-bara MP and 1.8-bara LP stabilization, 20-bara oil export pumping, and 160-bara gas export compression/aftercooling. It ranks equipment irreversibility and screens 8-22 bara MP pressure against oil recovery, TVP, and throttling loss.",
       "engineering_validation": {
-        "assertions_passed": 22,
+        "assertions_passed": 21,
         "assertions_failed": 0,
         "checks": [
-          "legacy composition and normalized composition verified",
-          "dead-state and feed physical exergy verified",
-          "all product flows and export pressures verified",
-          "total mass and every component molar balance closed",
-          "equipment energy balances and thermodynamic directions verified",
-          "Gouy-Stodola and direct exergy-destruction estimates cross-validated",
-          "pressure sensitivity remained finite and physically ordered",
-          "notebook JSON, sequential execution, links, badge, readability, and outputs verified"
+          "native getExergy equals h - T0 s",
+          "native valve/compressor destruction equals availability balance",
+          "mass, component and unit energy balances close",
+          "exergy balance equals T0*Sgen for every unit",
+          "plant availability balance closes including separators",
+          "improved case destroys less exergy"
         ]
       },
       "figures": {
