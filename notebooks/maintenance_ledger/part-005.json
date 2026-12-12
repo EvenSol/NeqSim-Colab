@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 5,
-  "updated_at": "2026-08-05T02:13:00Z",
+  "updated_at": "2026-12-12T12:02:50Z",
   "notebooks": [
     {
       "path": "notebooks/thermodynamics/EquationsOfState.ipynb",
@@ -2781,12 +2781,12 @@
     },
     {
       "path": "notebooks/process/heat_exchanger_ml_external_unit.ipynb",
-      "verified_date": "2026-07-29",
-      "verified_at_utc": "2026-07-29T13:39:17Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
-      "scikit_learn_version": "1.9.0",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T12:02:50Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21.0.13",
+      "scikit_learn_version": "1.10.0",
       "environment_resolution": {
         "mode": "online-new-snapshot",
         "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-ml-heat-exchanger-final3-20260729-1503 --neqsim-version latest --extra-package scikit-learn --extra-package nbclient --extra-package ipykernel --refresh",
@@ -2796,10 +2796,10 @@
         "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested toolchain verification passed."
       },
       "execution_status": "passed",
-      "execution_method": "Executed all 18 code cells sequentially from an empty in-process Python namespace using the final fresh bootstrap environment. Stored tables and six PNG figures; zero error outputs and zero stderr. A normal Jupyter kernel was attempted but local TCP and IPC sockets are unavailable in the runner.",
-      "code_cells": 18,
-      "substantive_code_cells": 18,
-      "markdown_cells": 25,
+      "execution_method": "Executed all 26 code cells top to bottom with jupyter nbconvert --execute against pip neqsim 3.31.0; zero error outputs; JVM stderr banner stripped.",
+      "code_cells": 26,
+      "substantive_code_cells": 26,
+      "markdown_cells": 28,
       "publication": {
         "branch": "master",
         "mode": "atomic direct-to-default-branch fast-forward",
@@ -2860,19 +2860,23 @@
         }
       },
       "figures": {
-        "previous_figures_preserved": 0,
-        "previous_figures_numerically_refreshed": 0,
-        "new_figures": 6,
-        "total_retained_figures": 6,
+        "total_retained_figures": 14,
         "purposes": [
-          "hybrid rigorous-data-surrogate-process workflow overview",
-          "factorial and continuous design-space coverage",
-          "held-out parity for both temperatures and transferred duty",
-          "held-out residual distributions for all three targets",
-          "unit-specific rigorous-versus-hybrid validation comparison",
-          "UA, hot-temperature, and cooling-water scenario heatmaps"
-        ],
-        "visual_inspection": "Passed at original resolution after final execution. All six retained PNG figures have descriptive titles, readable labels, explicit units, legends or color scales, accessible colors, and no clipping, overlap, stale values, mixed-unit axes, or misleading scales. The workflow label positions and validation panels were corrected before the final run."
+          "workflow overview",
+          "fluid properties and phase envelope",
+          "T-Q diagram",
+          "effectiveness-NTU sweeps",
+          "DoE coverage",
+          "training data",
+          "black-box metrics",
+          "black-box parity",
+          "hybrid surface, errors, learning curves",
+          "flowsheet comparison",
+          "extrapolation slices",
+          "speed benchmark",
+          "minimum cooling water map",
+          "fouling digital twin dashboard"
+        ]
       },
       "equation_rendering": {
         "status": "passed",
@@ -2899,7 +2903,7 @@
         "notebook_checker": "passed",
         "original_cells_preserved": 34
       },
-      "summary": "Repaired the unexecuted machine-learning heat-exchanger notebook without removing any original cell or example. Added current public-PyPI setup, explicit theory and units, 96 continuous interpolation cases, energy-consistent PH reconciliation, current ProcessSystem integration, range guards, focused assertions, troubleshooting, limits, references, exercises, and six inspected engineering figures."
+      "summary": "Rebuilt as an 11-part tutorial (A-K): real-gas cp, IF97 vs cubic-EOS water cp, phase envelope; rigorous HeatExchanger with T-Q diagram and zone UA; effectiveness-NTU theory verified against NeqSim to 1e-16; factorial vs Latin-hypercube DoE with 650 rigorous runs; four black-box surrogates; physics-informed hybrid (NeqSim NTU/Cr/Qmax + ML effectiveness + PH flash) with 10x lower duty error and learning curves; MachineLearningHeatExchanger unitop in a compressor-cooler-scrubber ProcessSystem with envelope guard; extrapolation slices; speed benchmark; minimum cooling-water map with rigorous verification; Wilson-plot fouling-monitoring digital twin. Cooling water switched from SRK to SystemWaterIF97."
     },
     {
       "path": "notebooks/reservoir/reservoirandprocess.ipynb",
