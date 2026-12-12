@@ -1167,15 +1167,15 @@
     },
     {
       "path": "notebooks/process/hazop_workshop_with_neqsim.ipynb",
-      "verified_date": "2026-07-28",
-      "verified_at_utc": "2026-07-28T15:00:06.003Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T12:10:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
       "java_version": "OpenJDK 17.0.19",
       "execution_status": "passed",
-      "execution_method": "Executed all 20 code cells sequentially from an empty in-process Python namespace because the sandbox blocks ZeroMQ socket creation. Tables, diagnostics, and five PNG figures are retained; zero error outputs and zero stderr streams.",
-      "code_cells": 20,
-      "markdown_cells": 18,
+      "execution_method": "Executed all 27 code cells top to bottom with nbconvert on pip neqsim 3.31.0; 18 PNG figures retained; zero error outputs; JVM stderr stripped.",
+      "code_cells": 27,
+      "markdown_cells": 30,
       "publication": {
         "branch": "master",
         "mode": "atomic connector-backed fast-forward commit to the default branch",
@@ -1189,31 +1189,31 @@
         ]
       },
       "neqsim_capabilities_demonstrated": [
-        "SRK rich-gas and condensate process simulation",
-        "native HAZOP node discovery and worksheet objects",
-        "facilitator-reviewed guide-word deviations",
-        "blocked-outlet pressure-rise quantification",
-        "compressor temperature and power sensitivity",
-        "high-pressure gas blow-by screening"
+        "HazopConsequenceAutoPopulator catalogue, populate and quantify with HazopQuantificationLimits",
+        "HAZOPTemplate.fromProcessSystem, generateGrid, addDeviation and report",
+        "VesselFillingSimulator and BlockedOutletOverpressureAnalyzer (blocked outlet)",
+        "SettleOutPressureAnalyzer (compressor trip)",
+        "GasBlowbyAnalyzer with real-gas isentropic exponent",
+        "DepressurizationSimulator with wall heat and MDMTCalculator (UCS-66)",
+        "CPA hydrate formation temperature vs choke JT cooling",
+        "LOPAResult, SafetyInstrumentedFunction PFD formulas, FaultTreeAnalyzer",
+        "Api14cSafeChartBuilder safety analysis"
       ],
       "engineering_validation": {
-        "focused_checks_passed": 7,
+        "focused_checks_passed": 11,
         "focused_checks_failed": 0,
         "key_results": {
-          "feed_mass_flow_kg_per_h": 120000,
-          "separator_pressure_bara": 55,
-          "separator_temperature_c": 29.5417,
-          "compressor_power_mw": 1.6621,
-          "time_to_pshh_s": 26.3,
-          "response_time_after_pshh_s": 48.9,
-          "ten_percent_blowby_kg_per_s": 2.06,
-          "reviewed_deviations": 12,
-          "prioritized_actions": 8
+          "compressor_power_mw": 1.66,
+          "pshh_to_mawp_adiabatic_s": 19.1,
+          "settle_out_max_discharge_volume_m3": 17.2,
+          "blowby_lp_psv_limit_diameter_mm": 36,
+          "hydrate_temperature_55_bara_c": 17.5,
+          "blowdown_min_wall_c": 8.9
         }
       },
       "figures": {
-        "total_retained_figures": 5,
-        "visual_inspection": "Passed at original resolution. Risk matrix, process overview, pressure-response, compressor envelope, and blow-by results are readable with correct units, scales, labels, and no clipping or stale output."
+        "total_retained_figures": 18,
+        "visual_inspection": "All 18 PNGs reviewed for overlap, units, legends and limit lines."
       },
       "equation_rendering": {
         "status": "passed",
@@ -1223,18 +1223,18 @@
       },
       "notebook_quality": {
         "valid_nbformat_json": true,
-        "total_cells": 38,
+        "total_cells": 57,
         "stored_error_outputs": 0,
         "stored_stderr_outputs": 0,
         "catalog_target_occurrences": 1,
-        "sha256": "11985f362255f599ca07a7abf1a99ac3cdcee558a0fab596e73a5ced22d6d20d"
+        "sha256": "de282e853754b14825a96690e7d95bbc33c6ad6c3ca86c1b3f16590ef9683080"
       },
       "neqsim_improvements": {
         "issues_created": 1,
         "issue": "https://github.com/equinor/neqsim/issues/2652",
-        "status": "Reported equipment-unaware NO FLOW consequence auto-population; the tutorial keeps facilitator review explicit."
+        "status": "Issue #2652 is resolved in 3.31.0: NO FLOW on streams/valves/separators is flagged for facilitator confirmation. Remaining 3.31 quirks noted in the notebook: FaultTreeNode.withCCF is not applied by topEventProbability; GasBlowbyAnalyzer.setGas yields a wrong specific-heat ratio, so kappa is passed explicitly."
       },
-      "summary": "Facilitator-ready IEC 61882 HAZOP tutorial for an inlet-separation and export-compression process, with native node discovery, reviewed deviations, quantified consequences, risk ranking, and an owned action register."
+      "summary": "IEC 61882 HAZOP tutorial from guide words to calculated consequences: NeqSim consequence catalogue, auto-populated worksheet, limit screening, blocked outlet, settle-out, discharge temperature, gas blow-by, cold blowdown/MDMT, hydrates, LOPA/SIL/fault tree, API RP 14C and an evidence-based action register."
     },
     {
       "path": "notebooks/process/heat_exchanger_condition_monitoring.ipynb",
