@@ -9,6 +9,8 @@ Advanced notebooks use JPype directly or through the Python distribution. They c
 
 ## Featured notebooks
 
+* [CO₂ solubility in NaCl brines and flash performance](notebooks/thermodynamics/co2_nacl_flash_benchmark_5794.ipynb) — Compare two NeqSim models and the published eCPA solver with 36 measurements. Run time and iteration benchmarks for table initialization and the NeqSim CO₂/brine flash. Version 1.0.0.
+
 * [High-pressure subsea separation and dense-gas reinjection](notebooks/subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb) — HISEP-inspired open-literature study: synthetic CO₂-rich oil, native separation/compression/pumping, conserved components and energy, pressure/temperature and EOS sensitivity, and conditional facility throughput. Version 1.0.0; 11 executed code cells and six saved figures.
 
 * [Low-GOR oil pseudo-fraction analysis and PVT](notebooks/PVT/low_gor_oil_pseudofraction_paper_4528.ipynb) – Companion to NeqSim #4528: published Sadi composition, mass-audited splitting/lumping, CCE and differential liberation, LBC/PFCT viscosity, pressure-unit sensitivity and a bounded saturation-only fit. Version 1.0.0; 13 executed code cells, four saved figures and explicit upstream gaps.

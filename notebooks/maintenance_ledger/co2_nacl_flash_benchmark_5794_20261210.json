@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "shard": "co2_nacl_flash_benchmark_5794_20261210",
+  "updated_at": "2026-12-10",
+  "notebooks": [
+    {
+      "path": "notebooks/thermodynamics/co2_nacl_flash_benchmark_5794.ipynb",
+      "verified_date": "2026-12-10",
+      "verified_at_utc": "2026-12-10T07:13:59+00:00",
+      "version": "1.0.0",
+      "neqsim_version": "Java 3.30.0 from pinned master source",
+      "neqsim_java_commit": "7b7e7aaafeeea4e6d1785612c68f1eaf3d476f45",
+      "neqsim_jar_sha256": "a3138c46de18fdabc253c50f2ad135b44218866e6541dfdb5b4af5728645973f",
+      "python_version": "3.12.16",
+      "java_version": "17.0.21+9",
+      "package_versions": {
+        "JPype1": "1.8.1",
+        "ecpa-flash": "1.1.0"
+      },
+      "git_blob_sha1": "6fc076ffd2a31cb34669c3d53d16540c92715668",
+      "notebook_bytes": 230297,
+      "execution_status": "passed",
+      "code_cells": 10,
+      "markdown_cells": 7,
+      "execution_method": "Repository in-process IPython runner, fresh JVM, verified loaded classes from a clean Maven build. All cells executed in sequence with results retained.",
+      "rendered_visual_validation": "Jupyter nbconvert lab HTML with WeasyPrint inspection of all 17 Markdown/result blocks, including the nine-panel figure, tables and provenance.",
+      "experimental_data": {
+        "doi": "10.1021/acs.jced.6b00505",
+        "nacl_cases": 36,
+        "paper_doi": "10.1021/acs.iecr.6c02626",
+        "paper_archive_commit": "47b78ecece5bf420e5cde22c541d92b23385343f",
+        "measurement_basis": "mol dissolved CO2 per kg final aqueous water, 95% expanded uncertainty from NIST ThermoML"
+      },
+      "aare_percent": {
+        "NeqSim eCPA": 43.82,
+        "NeqSim Furst": 48.19,
+        "Paper eCPA": 6.12
+      },
+      "validation": "Both NeqSim models passed molecular fugacity, component balance, final aqueous salinity and ion confinement checks at every state. Timed paths verified against one another within each pair.",
+      "related_issues": [
+        "https://github.com/equinor/neqsim/issues/5794",
+        "https://github.com/equinor/neqsim/issues/3144"
+      ]
+    }
+  ]
+}
