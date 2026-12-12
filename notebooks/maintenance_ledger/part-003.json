@@ -1018,11 +1018,11 @@
     },
     {
       "path": "notebooks/process/exergyanalysisofoilprocess.ipynb",
-      "verified_date": "2026-07-27",
-      "verified_at_utc": "2026-07-27T07:14:25.500Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T10:30:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
+      "java_version": "openjdk version 21.0.13.1 2026-11-17",
       "environment_resolution": {
         "mode": "online-new-snapshot",
         "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-exergy-oil-process-retry-20260727 --neqsim-version latest --refresh --extra-package nbclient --extra-package ipykernel",
@@ -1032,10 +1032,10 @@
         "integrity": "Complete public-PyPI inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before fresh-environment installation."
       },
       "execution_status": "passed",
-      "execution_method": "Executed all 21 code cells sequentially from an empty in-process IPython state with execution counts 1 through 21, zero error outputs, and zero stored stderr streams. The in-process executor was used because the automation sandbox previously blocked local TCP kernel startup.",
-      "code_cells": 21,
-      "substantive_code_cells": 21,
-      "markdown_cells": 34,
+      "execution_method": "jupyter nbconvert --execute in a clean kernel with pip install -U neqsim (3.31.0); all 33 code cells executed in order",
+      "code_cells": 33,
+      "substantive_code_cells": 33,
+      "markdown_cells": 49,
       "publication": {
         "branch": "master",
         "mode": "direct atomic connector-backed fast-forward commit",
@@ -1056,28 +1056,27 @@
         "repairs": "Preserved all ten original cells, four original workflows, and the embedded offshore process diagram. Replaced the obsolete neqsim==2.5.35 pin and inaccessible offshorePro.neqsim download with a public-PyPI setup and self-contained characterized fluid/process. Repaired current APIs, units, outputs, readability, equations, and validation without removing functionality."
       },
       "neqsim_capabilities_demonstrated": [
-        "Peng-Robinson fluid construction with named and petroleum pseudo-components",
-        "classic mixing rule, multiphase checking, TP flashes, and cloned dead states",
-        "Stream, Heater, ThrottlingValve, Separator, Compressor, Pump, and ProcessSystem composition",
-        "native process and equipment entropy-production, cooler-duty, heater-duty, and power APIs",
-        "composition-preserving stream physical-exergy calculation",
-        "total mass, component molar, and equipment energy balances",
-        "direct exergy balances and Gouy-Stodola cross-validation",
-        "five-case intermediate-separator-pressure sensitivity"
+        "Peng-Robinson fluid with TBP pseudo-components, TP flashes, cloned dead states, phaseToSystem",
+        "native availability function SystemInterface.getExergy(T0, unit)",
+        "physical-exergy maps and thermal/mechanical split for gas and oil",
+        "unit getEntropyProduction / getExergyDestruction for valve, compressor, heater, separator, pump",
+        "ProcessSystem.getExergyAnalysis report: entries, getTopDestructionHotspots, getDestructionByType",
+        "Carnot-weighted heater/cooler audit with Gouy-Stodola cross-check and cooling exergy loss",
+        "complete plant availability balance including separators and separation (chemical) exergy",
+        "exergetic efficiencies, MP-pressure sweep, MP x heater-temperature map with TVP limit, dead-state sensitivity",
+        "Expander improvement case and compressor-efficiency upgrade"
       ],
       "practical_application": "Runs a 12.23-MSm3/day synthetic reservoir fluid at 120 bara and 65 degC through conditioning, 51.21-bara HP separation, 15-bara MP and 1.8-bara LP stabilization, 20-bara oil export pumping, and 160-bara gas export compression/aftercooling. It ranks equipment irreversibility and screens 8-22 bara MP pressure against oil recovery, TVP, and throttling loss.",
       "engineering_validation": {
-        "assertions_passed": 22,
+        "assertions_passed": 21,
         "assertions_failed": 0,
         "checks": [
-          "legacy composition and normalized composition verified",
-          "dead-state and feed physical exergy verified",
-          "all product flows and export pressures verified",
-          "total mass and every component molar balance closed",
-          "equipment energy balances and thermodynamic directions verified",
-          "Gouy-Stodola and direct exergy-destruction estimates cross-validated",
-          "pressure sensitivity remained finite and physically ordered",
-          "notebook JSON, sequential execution, links, badge, readability, and outputs verified"
+          "native getExergy equals h - T0 s",
+          "native valve/compressor destruction equals availability balance",
+          "mass, component and unit energy balances close",
+          "exergy balance equals T0*Sgen for every unit",
+          "plant availability balance closes including separators",
+          "improved case destroys less exergy"
         ]
       },
       "figures": {
@@ -1108,38 +1107,29 @@
     },
     {
       "path": "notebooks/process/fluidsandneqsim.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T11:29:03Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T11:00:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
+      "java_version": "openjdk 21.0.13",
       "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim and fluids releases installed with python -m pip install --upgrade --no-cache-dir --target /tmp/neqsim-fittings-clean-20260722 neqsim fluids; all 16 code cells executed in one shared Python namespace after the attempted standard Jupyter TCP/ZMQ kernel connection was blocked by the automation sandbox",
-      "code_cells": 16,
-      "markdown_cells": 15,
+      "execution_method": "clean top-to-bottom jupyter nbconvert --execute against the latest public PyPI neqsim 3.31.0 and fluids 1.3.1",
+      "code_cells": 22,
+      "markdown_cells": 29,
       "publication": {
         "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "ledger_commit": "this ledger update commit"
+        "mode": "pull request",
+        "ledger_commit": "same pull request"
       },
       "key_checks": [
-        "the catalog-linked six-cell NeqSim 2.5.35 notebook was rebuilt while retaining exactly one fluidsandneqsim target link",
-        "valid nbformat 4 JSON with sequential execution counts, complete HTML tables, three retained figures, and no hidden state",
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 30 focused composition, phase, property, valve, unit-conversion, balance, hydraulic, orifice, and trend checks passed",
-        "the synthetic SRK gas at 50 bara and 25 degrees Celsius had density 42.013965 kg/m3, viscosity 1.241179e-05 Pa s, and compressibility factor 0.892417",
-        "the IEC 60534 NeqSim valve sized to Kv 49.142665 m3/h and Cv 56.808921 with a 35 bara outlet and 17.353317 degrees Celsius outlet temperature",
-        "the valve molar-enthalpy residual was 8.944e-09 J/mol and mass flow closed within 1e-9 kg/s",
-        "the independent fluids IEC 60534 implementation returned Kv 47.581827 m3/h, differing by 3.176136 percent and agreeing on non-choked flow",
-        "the 0.20 m, 30 m piping system produced 0.052581 bar straight-plus-minor loss at Reynolds number 4.656e6",
-        "the ISO 5167 0.12 m orifice in a 0.20 m pipe produced 0.182373 bar differential pressure at beta 0.60",
-        "valve outlet-pressure, pipe-diameter, and orifice-bore sensitivities produced finite values and the expected engineering trends",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 91 characters",
-        "seven display equations and 32 inline expressions passed balanced single-backslash Colab syntax; all 39 expressions rendered through MathJax and passed visual inspection",
-        "all three retained, unit-labelled engineering figures were extracted from the final execution and visually inspected",
-        "the Colab badge, single catalog target, current NeqSim source guides, rendered documentation pages, and fluids implementation references were checked"
+        "all 22 code cells executed in order with no errors; JVM proxy stderr stripped",
+        "all 27 engineering checks passed (isenthalpic valve, Cv=1.156Kv, kappa=rho c^2/P, fluids cross-checks, ISO 5167 meter reading, exergy balance)",
+        "real-gas isentropic exponent 1.339 vs Cp/Cv 1.488 at 50 bara/25 C; NeqSim IEC 60534 uses getGamma2 1.220",
+        "NeqSim IEC 60534 Kv 49.14 m3/h, Cv 56.81, Y 0.836, not choked; fluids with same kappa within 0.23 %",
+        "NeqSim orifice sized to 112.1 mm (beta 0.560) for 250 mbar flange taps; fluids dP within 0.03 %",
+        "10 km line: segmented PipeBeggsAndBrills dP 7.73 bar, isothermal compressible equation +0.6 %, constant-property Darcy -8.3 %"
       ],
-      "summary": "Replaced the obsolete NeqSim 2.5.35 installation sketch, shell magics, incorrect valve units, missing Kv_to_Cv import, and unverified calculation with a self-contained gas-flow tutorial. Added SRK property generation, NeqSim IEC 60534 valve sizing, independent fluids reconstruction, Darcy and minor losses, ISO 5167 orifice screening, three sensitivity studies, balance checks, three figures, limitations, troubleshooting, and exercises."
+      "summary": "Rebuilt as a nine-part simple-to-advanced tutorial: real-gas property maps and the three isentropic exponents, phase envelope with isenthalpic letdown paths, IEC 60534 valve sizing with kappa sensitivity, choked-flow capacity curves, valve characteristics/operating window/installed curves, NeqSim pipes with Fittings and erosional velocity, long-line segmentation study, ISO 5167 OrificeFlowMeter/Orifice sizing and behaviour maps, integrated ProcessSystem hydraulic grade line with exergy destruction. fluids is used only as an independent cross-check."
     },
     {
       "path": "notebooks/process/gas_oil_separation.ipynb",
