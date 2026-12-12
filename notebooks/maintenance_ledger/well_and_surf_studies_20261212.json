@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "shard": "well-and-surf-studies-20261212",
+  "updated_at": "2026-12-12T12:23:12Z",
+  "notebooks": [
+    {
+      "path": "notebooks/well/oil_well_performance_nodal_analysis_and_gas_lift.ipynb",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T12:23:12Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --execute; all cells executed in order with pip-installed neqsim; outputs retained.",
+      "execution_seconds": 157,
+      "code_cells": 19,
+      "markdown_cells": 22,
+      "neqsim_version": "3.31.0 (pip install neqsim)",
+      "runtime_versions": {
+        "neqsim": "3.31.0"
+      },
+      "capabilities_demonstrated": [
+        "SRK live-oil characterisation with TBP fractions: bubble point, GOR, Bo, phase envelope and CCE",
+        "InflowPerformance: linear PI, Vogel, composite, radial and Joshi horizontal productivity, skin sensitivity",
+        "PipeBeggsAndBrills, PipeHagedornBrown and PipeMukherjeeAndBrill tubing traverses with heat loss, holdup and flow regime",
+        "Nodal analysis (IPR x VLP) with wellhead-pressure, tubing-size and reservoir-pressure x water-cut sensitivities",
+        "Gas lift with Mixer injection at the valve, gas-lift performance curve and valve-depth study",
+        "GasLiftPerformanceCurve fitting and GasLiftNetworkOptimizer equal-slope allocation vs heuristics"
+      ],
+      "summary": "2026-12-12 new notebook: oil-well performance from fluid to field-wide lift-gas allocation.",
+      "limitations": [
+        "Synthetic fluid and reservoir data; single-layer IPR models.",
+        "Tubing modelled as straight vertical segments; no casing-heading or transient effects."
+      ]
+    },
+    {
+      "path": "notebooks/subseaequipment/subsea_tieback_flowline_design_study.ipynb",
+      "verified_date": "2026-12-12",
+      "verified_at_utc": "2026-12-12T12:23:12Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --execute; all cells executed in order with pip-installed neqsim; outputs retained.",
+      "execution_seconds": 130,
+      "code_cells": 15,
+      "markdown_cells": 20,
+      "neqsim_version": "3.31.0 (pip install neqsim)",
+      "runtime_versions": {
+        "neqsim": "3.31.0"
+      },
+      "capabilities_demonstrated": [
+        "SRK gas-condensate characterisation and CPA hydrate curve",
+        "SubseaWell shut-in wellhead pressure and ShutInPressureEstimator API 6A rating",
+        "RouteProfile seabed route with riser; FlowlineSizeSelector API RP 14E erosional screen",
+        "PipeBeggsAndBrills inlet-pressure mode for line sizing and heat-transfer sweeps vs hydrate margin",
+        "DNV-ST-F101 wall-thickness screening (fully rated vs HIPPS) and water-depth sensitivity",
+        "SurfCooldownAnalyzer and TiebackThermalDesign insulation for no-touch time",
+        "DNV-RP-F109 on-bottom stability with concrete weight coating"
+      ],
+      "summary": "2026-12-12 new notebook: 20 km gas-condensate tie-back flowline design chain from SITHP to on-bottom stability.",
+      "limitations": [
+        "Synthetic field data and simplified metocean/soil inputs; screening-level design only.",
+        "Steady-state hydraulics; no transient slugging or rampup analysis."
+      ]
+    }
+  ]
+}
