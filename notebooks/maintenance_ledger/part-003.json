@@ -1496,38 +1496,25 @@
     },
     {
       "path": "notebooks/process/manifoldsandpipes.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T11:25:41Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T19:00:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
       "java_version": "openjdk 17.0.19",
       "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 14,
-      "markdown_cells": 16,
+      "execution_method": "pip install neqsim 3.31.0; executed top to bottom with jupyter nbconvert --execute (about 75 s)",
+      "code_cells": 27,
+      "markdown_cells": 17,
       "publication": {
         "branch": "master",
         "mode": "atomic direct-to-default-branch commit"
       },
       "key_checks": [
-        "all 14 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 25 focused engineering validation items passed",
-        "three normalized synthetic well streams mixed to 32000.000000 kg/h at 62.021680 degC and the documented minimum inlet pressure of 82.000000 bara",
-        "the manifold mass residual was below displayed precision, the maximum component residual was below 1e-8 mol, and an explicit PH flash closed the summed inlet-enthalpy target to 0.000038 J",
-        "the natural parallel flow split was 18270.917532 kg/h through branch A and 13729.082468 kg/h through branch B",
-        "both branches converged as single-phase flow to the same 81.625453 bara outlet pressure with a common 0.374547 bar pressure drop",
-        "both pressure profiles decreased monotonically and all retained profile values were finite",
-        "branch B flow share increased monotonically as its diameter increased from 0.16 to 0.22 m",
-        "the common pressure drop increased monotonically from 0.137017 to 0.729856 bar as total rate increased from 60% to 140% of base",
-        "both one-branch availability scenarios remained above the illustrative 75 bara delivery requirement",
-        "independent turbulent Haaland and Darcy-Weisbach reconstructions agreed with the NeqSim branch drops within 0.167%",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one corrected Colab badge, and the single preserved catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 94 characters",
-        "seven display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, summations, Greek symbols, and units were rendered and visually inspected",
-        "three retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current mixer, PipeBeggsAndBrills, and pipeline-network documentation sources, catalog path, Colab badge target, and public PyPI 3.16.0 release were verified on 2026-07-21"
+        "all 27 code cells executed with no errors; stderr (sandbox JVM notice) stripped",
+        "22 acceptance checks passed: envelopes, CPA hydrate curve, JT choke cooling, manifold mass/component/enthalpy closure vs PH flash, header velocity trend, ASME B31.3 wall vs hand calc (12.5 % mill tolerance), monotonic route pressure, insulation trend, equal-dP parallel split, ring main Hardy Cross = Newton, outage case, gathering-network continuity, separator and choke sweeps",
+        "12 figures visually reviewed after the final run"
       ],
-      "summary": "Rebuilt the empty three-cell manifolds-and-pipes placeholder as a complete production-manifold and parallel-pipeline tutorial. Corrected the badge that pointed to emptytemplate.ipynb and replaced the empty code cell with current SRK, Stream, Mixer, ThermodynamicOperations, and PipeBeggsAndBrills APIs. Added three public synthetic wells, explicit material, component, and enthalpy closure, equal-outlet-pressure flow splitting, segmented profiles, diameter and throughput sensitivities, one-branch availability screening, an independent Darcy-Weisbach reconstruction, limitations, references, exercises, three plots, and focused assertions."
+      "summary": "Rebuilt as an 11-part tutorial on manifolds, flowlines and pipe networks: three gas-condensate wells with phase envelopes and CPA hydrate curve, ThrottlingValve JT cooling, Mixer enthalpy closure, Manifold velocity/erosion/FIV sizing and ManifoldMechanicalDesignCalculator wall thickness, Beggs & Brill route profiles with hydrate margin, insulation vs turndown, parallel flowlines natural split vs Splitter, NORSOK P-002 and DNV-RP-O501 sand erosion, LoopedPipeNetwork ring main (Hardy Cross vs Newton, outage) and an IPR-tubing-choke-flowline gathering network with separator and choke sweeps."
     },
     {
       "path": "notebooks/process/masstransferMeOH.ipynb",
