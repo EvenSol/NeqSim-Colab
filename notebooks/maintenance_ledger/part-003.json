@@ -1518,36 +1518,25 @@
     },
     {
       "path": "notebooks/process/masstransferMeOH.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T15:38:29Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T19:00:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all 17 code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 17,
-      "markdown_cells": 15,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 21 code cells executed top to bottom with nbconvert, zero errors, about 75 seconds",
+      "code_cells": 21,
+      "markdown_cells": 24,
       "key_checks": [
-        "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 25 focused engineering validation items passed",
-        "the normalized public synthetic wet-gas case used SRK-CPA with mixing rule 10 and a NeqSim process saturator at 52.21 bara and 15.2 degC",
-        "the equilibrium endpoint contained gas and aqueous liquid phases; methanol transferred toward the gas while water transferred toward the liquid",
-        "the finite-contact model used NeqSim gas density, viscosity, and binary diffusivities with the documented turbulent Sherwood correlation and NTU effectiveness",
-        "the 10 m base case reached 9.335099 percent of the methanol equilibrium approach and reduced hydrate temperature from 15.271145 to 8.966190 degC",
-        "the base hydrate margin was 6.233810 degC and the interpolated contact length for a 3 degC margin was 5.707422 m",
-        "component and mass residuals were both 0.000e+00 at displayed precision",
-        "hydrate margin increased monotonically with contact length and methanol injection rate across the documented sensitivity studies",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and the single pre-existing examples-page link were verified",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 85 characters",
-        "seven display equations and 15 inline expressions passed balanced single-backslash Colab math checks; representative fractions, subscripts, superscripts, Greek symbols, exponentials, and units were rendered through MathJax and visually inspected",
-        "two retained, unit-labelled engineering figures were visually inspected after the final clean execution",
-        "all introduced NeqSim documentation, catalog, badge, Colab, and public PyPI references were checked on 2026-07-21"
+        "CPA water content of the wellhead gas (1384 ppm, ~1056 kg/MSm3 at 90 bara, 45 degC) consistent with GPSA charts",
+        "CPA hydrate suppression vs Hammerschmidt: agree below 20 wt %, CPA lower at 30-40 wt %",
+        "methanol vapour-loss ratio ~14 kg/MSm3 per wt % at 4 degC, 90 bara (~0.9 lb/MMscf per wt %, GPSA order)",
+        "hydrateInhibitorConcentration design rate gives a mixture hydrate T within 0.15 K of target; 3 K margin held along the PipeBeggsAndBrills flowline",
+        "methanol split at arrival (gas + aqueous) closes to the injected amount",
+        "TwoPhasePipeFlowSystem gas-composition profiles bounded by the CPA equilibrium; stratified film slowest, annular and droplet reach 90 % within 6-8 m",
+        "12 consistency checks pass; all figures visually reviewed"
       ],
-      "summary": "Rebuilt the legacy multi-example NeqSim 2.5.35 notebook as a focused methanol mass-transfer and hydrate-inhibition tutorial. Replaced obsolete Colab magics, a pinned install, wildcard imports, semicolon-compressed code, a large embedded GIF, inconsistent methanol flow units, unrelated TEG, ethane, and stirred-cell fragments, and mostly unexecuted calculations. Added a public synthetic water-saturated SRK-CPA gas, a NeqSim equilibrium endpoint, current transport properties, the documented Sherwood and finite-contact NTU model, hydrate-temperature calculations, contact-length and injection-rate sensitivities, conservation, interpretation, limitations, references, exercises, two plots, and focused assertions."
+      "summary": "Rebuilt from a single hand film-model screen into an 11-part methanol hydrate-inhibition tutorial: wet-gas water content and drop-out, CPA hydrate curves 0-40 wt % vs Hammerschmidt and ThermodynamicHydrateInhibitorPerformance, methanol K-values and GPSA-style vapour losses, Stream/StreamSaturatorUtil/StaticMixer/PipeBeggsAndBrills/ThreePhaseSeparator flowline with hydrateInhibitorConcentration injection-rate design and margin/seabed sensitivities, equilibrium hydrate-margin profile, NeqSim gas diffusivities and Schmidt numbers, film theory with stratified/annular/droplet NTU and a droplet-size map, NeqSim non-equilibrium TwoPhasePipeFlowSystem (builder, non-equilibrium inlet, solveWithMassTransfer) for three flow patterns, short-contact hydrate risk, dashboard. Removed java -version stderr leak."
     },
     {
       "path": "notebooks/process/model_predictive_controller_examples.ipynb",
