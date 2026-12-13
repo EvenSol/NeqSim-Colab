@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "shard": "van_laar_acid_tp",
+  "updated_at": "2026-12-13T12:32:05.703863+00:00",
+  "notebooks": [
+    {
+      "path": "notebooks/thermodynamics/van_laar_acid_tp.ipynb",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T12:32:05.703863+00:00",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.12.16",
+      "java_version": "17.0.21",
+      "environment_resolution": {
+        "mode": "online-new-snapshot",
+        "verified_public_pypi_wheels": 48,
+        "manifest_created_at_utc": "2026-12-13T12:30:29Z"
+      },
+      "execution_status": "passed",
+      "execution_method": "Fresh public PyPI environment via bootstrap_neqsim_validation_env.py --neqsim-version latest --require-online-resolution. Ordered execution with execute_notebook_inprocess.py and HTML review. Removed pip log containing runtime paths.",
+      "execution_seconds": 9.1,
+      "code_cells": 4,
+      "markdown_cells": 3,
+      "git_blob_sha1": "aed21fe88a9c6534bfb6588912f42c370859691a"
+    }
+  ]
+}
