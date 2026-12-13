@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 3,
-  "updated_at": "2026-12-13T07:33:36Z",
+  "updated_at": "2026-12-13T18:03:33Z",
   "notebooks": [
     {
       "path": "notebooks/process/cemicalsconsumption.ipynb",
@@ -1540,40 +1540,23 @@
     },
     {
       "path": "notebooks/process/model_predictive_controller_examples.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T23:26:07.277Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T18:03:33Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "fresh isolated target environment installed with python -m pip install --upgrade --no-cache-dir neqsim; all code cells executed sequentially in one isolated Python process after final formatting because the sandbox blocks local Jupyter kernel sockets",
-      "code_cells": 18,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 21 code cells executed top to bottom with nbconvert in about 30 s, zero errors, stderr stripped",
+      "code_cells": 21,
+      "markdown_cells": 29,
       "key_checks": [
-        "replaced the 10-cell Python-only surrogate with a 37-cell NeqSim MPC tutorial",
-        "all 18 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 15 focused engineering assertions passed",
-        "valid nbformat 4 JSON, 37 unique cell IDs, sequential execution counts, and no hidden state",
-        "teaching-readability gate passed: one statement per line, conventional indentation, no semicolon-chained statements or inline compound bodies, descriptive names, and code lines at most 82 characters",
-        "the complete notebook was re-executed from a clean state after final formatting",
-        "Colab equation gate passed: seven balanced display equations, standalone dollar delimiters, single-backslash LaTeX commands, no obsolete delimiters, successful nbconvert MathJax HTML generation, and visually inspected equation render",
-        "two embedded engineering plots were visually inspected with readable SI-labelled axes and physically smooth heater-duty and closed-loop trends",
-        "native NeqSim ModelPredictiveController and TemperatureTransmitter APIs were exercised through Python",
-        "SRK feed remained a single gas phase and heater duty was positive",
-        "maximum local heater-duty linearization residual was 0.138191 percent of full scale",
-        "baseline MPC converged to 39.907564 C with a 74.537820 percent heater command for the 40 C target",
-        "moving-horizon estimation recovered gain 0.200017 C/percent, time constant 45.003735 s, and bias 24.999204 C",
-        "five horizon and move-weight tuning cases produced finite results",
-        "the infeasible 48 C target correctly saturated at 100 percent and approached the 45 C modeled limit",
-        "Colab badge, current NeqSim documentation links, PyPI release link, and exactly-once catalog path were validated",
-        "the Windows-style catalog backslash was replaced by one portable relative path"
+        "19 engineering assertions pass (gain trends, FOPDT recovery, tracking, move limit, saturation at NeqSim maximum, offset-free control, allocation constraints and benefit, state-space export)",
+        "fixed earlier setWeights misuse: the second argument is the absolute-control (energy) weight, not the move weight",
+        "SciPy FOPDT fit recovers K and tau of the NeqSim Hammerstein plant; autoTune first-order ARX absorbs dead time into tau",
+        "allocation MPC on the NeqSim separator flowsheet rides gas and oil capacity limits within 0.5 % and gives about 21 m3/h more separator liquid than fixed-margin manual operation",
+        "all 15 figures visually reviewed"
       ],
-      "summary": "Modernized the model-predictive-control notebook from an unexecuted, Python-only controller surrogate into a self-contained tutorial using NeqSim 3.16.0 SRK thermodynamics, a real stream and heater, the native Java ModelPredictiveController and TemperatureTransmitter, a first-order dynamic plant, prediction-horizon inspection, moving-horizon estimation, tuning sensitivity, actuator saturation, command-to-duty interpretation, plots, limitations, troubleshooting, references, exercises, and executable checks. Also repaired its broken catalog path."
+      "summary": "Rebuilt as Parts A-I: control hierarchy and squeeze-and-shift; SRK gas heater with NeqSim duty map, gain vs flow and cp(T,P); Hammerstein plant (PH flash + lag + dead time), step test with FOPDT fit and ModelPredictiveController.autoTune; native MPC start-up with receding-horizon prediction fans; horizon x move-weight tuning maps and Pareto front; move limits and infeasible set point; feed-forward and bias-feedback offset-free MPC vs NeqSim SIMC PI; turndown with fixed, NeqSim gain-scheduled and MHE models; 2x2 well-allocation MPC with ProcessLinkedMPC (linearisation, RGA, operating window, StepResponse horizon solver, DV forecast, control-horizon study, HorizonPlan, StateSpaceExporter)."
     },
     {
       "path": "notebooks/process/neqsim_compressor_capacity_bottleneck_optimization.ipynb",
