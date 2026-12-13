@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 4,
-  "updated_at": "2026-08-04T14:04:16Z",
+  "updated_at": "2026-12-13T20:54:57Z",
   "notebooks": [
     {
       "path": "notebooks/process/simulationTEG.ipynb",
@@ -601,36 +601,40 @@
     },
     {
       "path": "notebooks/production/production_technology.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T13:02:31.035Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T20:54:40Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim release; all code cells executed in one isolated Python namespace because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 17,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "direct",
-        "notebook_commit": "b8f9beda6d1dc57e92b46effbff71f7231f8fc13",
-        "catalog_commit": "125e7212e467fc3050dfba7ec0723ea6586e745e",
-        "ledger_commit": "this ledger update commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 15 code cells executed top to bottom with nbconvert in about 42 s, zero errors, stderr stripped",
+      "code_cells": 15,
+      "markdown_cells": 20,
       "key_checks": [
-        "valid nbformat 4.5 JSON with deterministic cell IDs and no error outputs",
-        "all 17 code cells executed in order with stored fresh outputs",
-        "all 11 focused engineering assertions passed",
-        "overall production-system mass balance closed within 1e-8 relative error",
-        "production choke conserved specific enthalpy within 1e-6 relative tolerance",
-        "gas and liquid densities were positive and physically ordered",
-        "methane enriched in separator gas and nC10 enriched in separator liquid",
-        "EOS-based compressor power agreed with the independent ideal-gas screening estimate within 35 percent",
-        "specific compressor power was rate-invariant within 0.1 percent over the throughput sweep",
-        "pressure, cooling-temperature, and throughput sensitivities produced finite, physically interpretable results",
-        "catalog relative link, Colab badge target, equations, units, references, and the deterministic sensitivity plot were validated"
+        "Composition sums to 100 mol %",
+        "Reservoir is undersaturated single-phase oil",
+        "Bo and GOR are in the normal range for a light oil",
+        "Productivity index falls as skin increases",
+        "IPR is linear above the bubble point",
+        "Vogel bends the IPR below the bubble point",
+        "Tubing march from the VLP bottom-hole pressure returns the wellhead pressure",
+        "Pressure falls monotonically up the tubing",
+        "Operating point lies on the IPR",
+        "Higher wellhead pressure reduces the rate",
+        "Higher skin reduces the rate",
+        "Gas lift increases production of the depleted well",
+        "Staged separation beats a single flash",
+        "Recompression power has a minimum at an intermediate MP pressure",
+        "Separation train mass balance closes",
+        "The production choke cools the well stream",
+        "Natural-flow rate falls with reservoir pressure",
+        "Gas lift never produces less than natural flow",
+        "all figures visually reviewed"
       ],
-      "summary": "Implemented the previously unlinked foundational Production technology topic as a self-contained PR-EOS surface-production tutorial covering a multiphase well fluid, PH-flash choke, primary separator, gas cooler, compressor scrubber, export compressor, material and enthalpy balances, component routing, compressor screening, operating sensitivities, separator sizing, validity limits, troubleshooting, exercises, and machine-readable results."
+      "summary": "Rebuilt as Parts A-I: light-oil PVT (bubble point, GOR, Bo, API, kg per Sm3); InflowPerformance radial PI with skin and composite linear/Vogel IPR; TubingPerformance VLP by shooting on BHP with pressure/temperature/holdup profiles; nodal analysis with stable-branch operating point; tubing size, wellhead pressure and skin sensitivities; gas lift VLP family and performance curve on a depleted reservoir; choke plus three-stage separation with MP-pressure optimum for stock-tank oil and recompression power; depletion with and without gas lift; dashboard and quality gates.",
+      "neqsim_findings": [
+        "TubingPerformance.generateVLPCurve: convertFlowRate does not handle 'kg/hr' (treated as Sm3/day) and the rate is applied with setTotalFlowRate(..., 'Sm3/sec') on the whole fluid, so oil-well VLP curves are wrong; notebook builds the VLP with run() and a root finder."
+      ]
     },
     {
       "path": "notebooks/production/well_chemistry_and_water_management.ipynb",
@@ -2633,35 +2637,39 @@
     },
     {
       "path": "notebooks/subseaequipment/subsea_process_simulation.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T15:04:09.454Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T20:54:40Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim release; all code cells executed in one isolated Python namespace because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 17,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 13 code cells executed top to bottom with nbconvert in about 160 s, zero errors, stderr stripped",
+      "code_cells": 13,
+      "markdown_cells": 18,
       "key_checks": [
-        "valid nbformat 4.5 JSON with deterministic unique cell IDs, 17 freshly executed code cells, and zero error outputs",
-        "all 17 focused engineering assertions passed",
-        "overall host-separator mass balance closed and both choke specific-enthalpy balances closed within 1e-6 relative tolerance",
-        "flowline pressure profile agreed with the reported pressure drop and decreased monotonically over the uphill case",
-        "temperature and liquid-holdup profiles remained within physical bounds",
-        "isolated horizontal friction decreased with diameter and increased with throughput",
-        "total pressure drop increased monotonically with uphill elevation",
-        "methane enriched in separator gas and n-octane enriched in separator liquid",
-        "EOS compressor power agreed with an independent ideal-gas screen within 35 percent",
-        "mixture velocity remained below the API RP 14E erosional-velocity screening value",
-        "catalog target was changed from one plain entry to exactly one relative notebook link",
-        "four deterministic engineering plots were rendered and visually inspected"
+        "Well-stream composition sums to 100 mol %",
+        "The well stream flows as gas, oil and water",
+        "Flowline mass balance closes",
+        "Pressure decreases monotonically along the route",
+        "Arrival temperature lies between seawater and wellhead temperature",
+        "Hydrate temperature rises with pressure",
+        "More MEG lowers the hydrate temperature at every pressure",
+        "Better insulation gives a larger hydrate margin",
+        "MEG concentration meets the shutdown hydrate target",
+        "Natural-flow operating point meets the host inlet pressure",
+        "More boost gives more production",
+        "Pump power rises with differential pressure",
+        "Subsea separation station mass balance closes",
+        "Station removes the specified fraction of free water",
+        "Water separation cuts the MEG demand by more than 80 %",
+        "Natural-flow rate falls with depletion",
+        "Boosting never produces less than natural flow",
+        "all figures visually reviewed"
       ],
-      "summary": "Implemented the previously unlinked Simulation of subsea processes topic as a self-contained PR-EOS tutorial integrating a multiphase wellstream, subsea and host chokes, non-isothermal Beggs-Brill flowline, host separator, export compressor and cooler; added balances, hydraulic and thermal profiles, diameter, throughput, elevation and insulation sensitivities, phase routing, compressor and velocity screens, validity limits, troubleshooting, exercises, references and machine-readable results."
+      "summary": "Rebuilt as Parts A-H: three-phase gas-condensate well stream and back-pressure deliverability curve; 20 km 8-inch tie-back with riser on a seabed route (PipeBeggsAndBrills profiles); CPA hydrate curves with MEG, insulation sweep of hydrate margin and shutdown MEG demand; coupled well-flowline-host system deliverability; subsea multiphase boosting (Compressor on the multiphase stream vs SubseaBooster hydraulic estimate); SubseaSeparationStation water removal and reinjection; late-life comparison of natural flow, 30 bar pump and water separation; dashboard and quality gates.",
+      "neqsim_findings": [
+        "SubseaBooster in multiphase-pump mode sets the outlet pressure and an estimated temperature rise without a flash, and its power is the hydraulic power of the inlet volume flow; notebook uses Compressor (PS flash) for the rigorous numbers."
+      ]
     },
     {
       "path": "notebooks/subseaequipment/subseaequipment.ipynb",
