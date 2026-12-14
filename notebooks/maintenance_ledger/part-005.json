@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 5,
-  "updated_at": "2026-12-13T20:54:57Z",
+  "updated_at": "2026-12-14T13:23:51Z",
   "notebooks": [
     {
       "path": "notebooks/thermodynamics/EquationsOfState.ipynb",
@@ -1005,27 +1005,23 @@
     },
     {
       "path": "notebooks/thermodynamics/ViscosityOfFluids.ipynb",
-      "verified_date": "2026-07-19",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-14",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.12.16",
+      "java_version": "Temurin 17.0.21",
       "execution_status": "passed",
-      "execution_method": "clean virtual environment with latest public PyPI neqsim; every code cell re-executed sequentially in notebook order in an isolated Python process after readability formatting",
-      "code_cells": 15,
-      "markdown_cells": 15,
+      "execution_method": "Fresh Python virtual environment linked to local installed distributions. Ran scripts/execute_notebook_inprocess.py in order with the pinned PyPI JAR and verified the loaded class location and SHA-256.",
+      "code_cells": 17,
+      "markdown_cells": 16,
       "key_checks": [
-        "all 15 code cells executed in order with zero unexpected exceptions after correcting the aqueous-property validation input",
-        "friction-theory, LBC, PFCT, Chung, heavy-oil, polynomial, Muzny, MethaneModel, and CO2Model results were finite and positive",
-        "natural-gas density increased smoothly with pressure and gas viscosity increased smoothly with temperature over the stated single-phase ranges",
-        "n-heptane viscosity decreased smoothly from 0 to 90 degrees Celsius",
-        "the CPA water-MEG case remained one aqueous phase with finite positive density and viscosity",
-        "Reynolds-number and Darcy friction-loss scenarios were finite, turbulent, and physically consistent",
-        "all 10 focused notebook validation assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, documentation links, retained catalog link, outputs, and four deterministic plots were validated",
-        "readability audit passed: one statement per line, zero semicolon tokens, no inline compound bodies, clearly grouped imports, conventional indentation, and non-literal code lines at most 100 characters"
+        "17 cells executed with retained results, no exceptions or stderr. All 15 summary checks passed.",
+        "Checked requested and active Java classes on both phases. Both unsupported Chung names retained LBC and were excluded from calculations.",
+        "Compared LBC, PFCT and friction theory for four gas states and three liquid states. Checked cP versus Pa·s conversion and two numerical reference points.",
+        "Retained the pipeline, pure-fluid and aqueous examples and validated single phases, positive values, trends and turbulent flow.",
+        "Reviewed all Markdown and outputs using nbconvert HTML, MathJax 3.2.2 SVG and WeasyPrint. Checked 21 math expressions, 13 tables and four figures for readability and units."
       ],
-      "summary": "Replaced obsolete Colab form cells and loosely scoped examples with a current, phase-specific viscosity workflow; corrected units, compositions, headings, and model guidance; added gas, liquid, aqueous, and specialized-fluid calculations, sensitivity studies, engineering propagation, plots, interpretation, limitations, references, exercises, and executable validation checks. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results.",
-      "verified_at_utc": "2026-07-19T16:56:52.974Z"
+      "summary": "Colab #318. Corrected the gas temperature plot to use verified PFCT and compared three active models for synthetic export gas and light oil. The observed spread does not establish experimental accuracy.",
+      "verified_at_utc": "2026-12-14T13:23:51Z"
     },
     {
       "path": "notebooks/thermodynamics/c1_co2_h2s_flash_test.ipynb",
