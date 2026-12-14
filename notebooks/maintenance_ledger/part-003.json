@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 3,
-  "updated_at": "2026-12-14T07:19:34Z",
+  "updated_at": "2026-12-14T08:18:24Z",
   "notebooks": [
     {
       "path": "notebooks/process/cemicalsconsumption.ipynb",
@@ -1707,37 +1707,27 @@
     },
     {
       "path": "notebooks/process/oilrefineries.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T18:49:50Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T06:24:53.034404Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
       "execution_status": "passed",
-      "execution_method": "clean Python 3.12 virtual environment with the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir neqsim; all 20 code cells executed sequentially in one shared Python namespace with complete retained outputs",
-      "code_cells": 20,
-      "markdown_cells": 24,
+      "execution_method": "Saved execution from PR #324. The notebook records sequential code cell counts, timings, the package version and passing engineering checks. This ledger update inspected stored results without rerunning the process.",
+      "code_cells": 33,
+      "markdown_cells": 34,
       "publication": {
         "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "ledger_commit": "this ledger update commit"
+        "mode": "pull request #324",
+        "commit": "387b04669094de1ad0998e5c0da00701ce3838f0"
+      },
+      "retained_figures": {
+        "count": 16
       },
       "key_checks": [
-        "the two-cell catalog placeholder was rebuilt as a focused crude-oil preflash and atmospheric flash-zone tutorial while retaining exactly one catalog target",
-        "valid nbformat 4 JSON with sequential execution counts 1-20, complete tables, three retained figures, and no hidden state",
-        "all 20 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 20 focused finite-state, total and component balance, cut-accounting, energy, enrichment, trend, and model-sensitivity checks passed",
-        "the 100000 kg/h synthetic crude split into 1776.477901 kg/h preflash vapor, 38966.657455 kg/h atmospheric vapor, and 59256.864645 kg/h atmospheric residue",
-        "mass residual was 2.321e-08 kg/h and the maximum component residual was 8.097e-12 mol/s",
-        "preheater and furnace duties were 9.456718 MW and 14.931989 MW with numerical enthalpy closure",
-        "flash vapor fraction increased monotonically from 280 to 380 degC and decreased monotonically from 1.5 to 5.0 bara",
-        "at 350 degC and 2 bara the PR vapor fraction was 0.646788 and the SRK value was 0.744888, an absolute model spread of 0.098101",
-        "atmospheric residue was enriched in the heavy cut and preflash vapor was enriched in light ends relative to the feed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 84 characters",
-        "eight display equations and seven inline expressions passed balanced single-backslash Colab syntax; all 15 expressions rendered through MathJax and passed visual inspection",
-        "all three retained, unit-labelled engineering figures were extracted from the final execution and visually inspected",
-        "the Colab badge, current NeqSim getting-started, process, and thermodynamics references, PyPI package link, and single relative catalog target were checked"
+        "33 consecutive code-cell counts with no stored errors",
+        "25 engineering checks passed."
       ],
-      "summary": "Replaced the one-badge/one-setup-cell placeholder and obsolete Colab magic with a self-contained refinery front-end tutorial. Added a synthetic TBP assay, Peng-Robinson pseudo-component characterization, broad boiling-range yields, composable preheater, preflash, furnace, and atmospheric flash-zone calculations, total and component closure, heater energy checks, cut-flow reporting, temperature, pressure, and EOS sensitivities, heat-recovery screening, validation assertions, troubleshooting, limitations, exercises, and authoritative references."
+      "summary": "Refinery simulation with phase envelope, distillation curves and column checks."
     },
     {
       "path": "notebooks/process/onlineprocesssimulation_instrumented.ipynb",
@@ -1884,243 +1874,178 @@
       "summary": "Rebuilt tutorial operating a wet-gas dew-point control and export compression plant only through the NeqSim ProcessAutomation facade: discovery, units, topology, safe/validated/transactional writes, evaluate and batch trials, product quality, compressor map, capacity and max throughput, operating window economics, AgenticProcessOptimizer and multi-area ProcessModel."
     },
     {
-      "path": "notebooks/process/process_control_with_neqsim_v2.ipynb",
-      "verified_date": "2026-07-25",
-      "verified_at_utc": "2026-07-25T13:18:33Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "path": "notebooks/process/process_control_with_neqsim.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T08:10:41Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "All 24 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment after python -m pip install --upgrade --no-cache-dir neqsim resolved public PyPI NeqSim 3.16.0. The clean in-process executor retained sequential execution counts, tables, diagnostics, and eight compact PNG figures and failed on any exception or stored stderr.",
-      "code_cells": 24,
-      "markdown_cells": 22,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic connector-backed fast-forward commit to the default branch",
-        "commit": "the commit containing this ledger entry",
-        "colab_validation_commit": "56764fb885c6d7433baa7ccc3d7e12843358b830"
-      },
-      "pre_existing_examples_preserved": 8,
-      "preservation_note": "All eight substantive learning elements remain represented: two introductory control videos, native separator pressure and level control, two-stage separation with flash-gas recompression, cascade pressure-to-flow control, ratio control, PI step-response tuning, and measurement-noise filtering. They are integrated into one progression from feedback fundamentals to the end-to-end process application.",
-      "repairs_made": [
-        "used the current getControllerSetPoint API in the cascade workflow",
-        "provided physically valid valve pressure drops and bounded updates in the ratio-control case",
-        "removed the nonexistent valve setCalculate call from the tuning example",
-        "paired each two-stage level controller with its downstream liquid valve and applied throughput disturbances through the inlet-valve opening",
-        "used a current conditional PyPI setup and explicit supported NeqSim imports"
-      ],
-      "pre_existing_figures_preserved": 5,
-      "pre_existing_visuals_preserved": 5,
-      "figure_preservation_note": "The combined separator response, two separator-level trends, compressor-speed trend, and transmitter-noise plot were recomputed with the final supported model. A workflow diagram, cascade-and-ratio comparison, and PI-tuning comparison were added.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSrkEos fluid construction and named stream connections",
-        "ThrottlingValve, Separator, Compressor, Mixer, and generated CompressorChart equipment",
-        "LevelTransmitter, PressureTransmitter, and VolumeFlowTransmitter measurement devices",
-        "ControllerDeviceBaseClass setpoints, parameters, action, and actuator limits",
-        "ProcessSystem steady initialization and runTransient dynamic integration",
-        "native pressure and level feedback loops",
-        "supervisory cascade and ratio control",
-        "PI tuning comparison and transmitter-noise filtering"
-      ],
-      "practical_application": "A two-stage oil-and-gas separation train connects dynamic separator inventories, interstage and product liquid valves, flash-gas recompression, pressure measurement, compressor-speed control, and export-gas mixing. Inlet-valve disturbances produce verified feed steps from 200 to 140 and 260 kg/h while both liquid levels remain physical and the recompressor operates near 3011-3014 rpm.",
-      "retained_figures": {
-        "count": 8,
-        "previous_count": 5,
-        "new_count": 3,
-        "numerically_refreshed_previous_count": 5,
-        "purposes": [
-          "closed-loop NeqSim control workflow",
-          "separator level and pressure setpoint and disturbance response",
-          "stage-one separator level response",
-          "stage-two separator level response",
-          "flash-gas recompressor speed response",
-          "cascade pressure-to-flow and ratio-control performance",
-          "PI tuning response and integrated-absolute-error comparison",
-          "pressure-transmitter noise and moving-average filtering"
-        ],
-        "visual_inspection": "Passed after final clean execution. All eight PNG figures were extracted and inspected at full resolution for descriptive titles, readable labels, explicit units, accessible colors, legends, clipping, overlap, appropriate scales, physical trends, and consistency with the tables and narrative."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_equations": 6,
-        "unique_inline_expressions": 16,
-        "rendered_math_objects_in_colab": 22,
-        "colab_verified_commit": "56764fb885c6d7433baa7ccc3d7e12843358b830",
-        "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines without blank lines inside the block; all LaTeX commands use one backslash.",
-        "visual_inspection": "The exact staged revision was opened in Google Colab. All six display equations and 22 total MathJax objects rendered without raw delimiters or MathJax errors. Fractions, integrals, Greek symbols, subscripts, superscripts, absolute values, and operator text were visually confirmed."
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 10 code cells executed top to bottom with nbconvert in about 50 s, zero errors, stderr stripped",
+      "code_cells": 10,
+      "markdown_cells": 15,
       "key_checks": [
-        "valid nbformat 4 JSON with 24 executed code cells and 22 substantive Markdown cells",
-        "execution counts are sequential from 1 through 24",
-        "zero exceptions, zero error outputs, and zero stored stderr",
-        "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0",
-        "all 14 focused engineering assertions passed",
-        "separator level and pressure remained finite, positive, physical, and bounded",
-        "liquid and gas valve openings remained within configured limits",
-        "both two-stage separator levels remained physical and compressor speed remained positive",
-        "the inlet valve delivered the intended 140 and 260 kg/h throughput disturbances",
-        "cascade pressure approached its target with a bounded inner flow setpoint",
-        "ratio control recovered the requested 0.5 flow ratio after disturbance",
-        "responsive PI tuning reduced integrated absolute error relative to conservative tuning",
-        "the filtered transmitter signal had lower standard deviation than the raw signal",
-        "maximum Python code-line length was 77 characters with no semicolon chains or compressed compound bodies",
-        "six display equations and 22 total math objects rendered without errors in Google Colab",
-        "eight figures passed visual and numerical-context inspection",
-        "the Colab badge and active catalog target the notebook exactly once"
+        "The initial state is a steady state (no drift with fixed valves)",
+        "Opening the gas valve lowers the pressure (negative process gain)",
+        "The FOPDT model fits the open-loop response within 0.5 % of span",
+        "The pressure response is dominated by the time constant, not dead time",
+        "Gains rank Ziegler–Nichols > SIMC > Lambda",
+        "Ziegler–Nichols: pressure reaches the new set point",
+        "Ziegler–Nichols: integral action removes the offset after the feed disturbance",
+        "SIMC: pressure reaches the new set point",
+        "SIMC: integral action removes the offset after the feed disturbance",
+        "Lambda (λ = τ): pressure reaches the new set point",
+        "Lambda (λ = τ): integral action removes the offset after the feed disturbance",
+        "Lambda tuning is slower than SIMC",
+        "With almost no dead time, Ziegler–Nichols rejects the disturbance best",
+        "Lambda tuning moves the valve less than half as much as SIMC",
+        "The SIMC gain gives the smallest set-point IAE in the gain sweep",
+        "The gas valve never reaches its 95 % limit in the gain sweep",
+        "Above the SIMC gain NeqSim's first valve move shrinks, far below the PI-law move (reported observation)",
+        "Lower level gain lets the level deviate more",
+        "Lower level gain changes the outflow more slowly",
+        "all 5 figures visually reviewed"
       ],
-      "summary": "A standalone dynamic process-control tutorial covering native NeqSim feedback loops, two-stage separation and flash-gas recompression, cascade and ratio control, PI tuning, transmitter noise and filtering, 14 engineering checks, six rendered equations, and eight inspected figures."
+      "summary": "Rebuilt as Parts A-G on NeqSim's transient simulator: dynamic separator (6 t/h, 5 bara) with inlet, gas and liquid valves, pressure and level transmitters and native ControllerDeviceBaseClass PI loops; verified steady initial state; open-loop gas-valve step and FOPDT fit (K=-0.59 %/% of span, tau=26 s, theta~0); Ziegler-Nichols, SIMC and Lambda tunings compared on a set-point step and a feed disturbance (IAE, overshoot, settling, valve travel); controller-gain sweep; tight vs averaging level control after an inflow step; dashboard and acceptance checks.",
+      "neqsim_findings": [
+        "NeqSim's PI controller (ControllerDeviceBaseClass on a dynamic ThrottlingValve) works in % of transmitter span (u = u0 + Kc*e%); its output does not scale with gain above ~2x the SIMC gain: at 16x the first valve move is smaller than at 1x and far below the PI-law move, although the valve is not saturated and has no travel model (filed as an issue)."
+      ]
+    },
+    {
+      "path": "notebooks/process/process_control_with_neqsim_v2.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T08:10:41Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
+      "execution_status": "passed",
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 8 code cells executed top to bottom with nbconvert in about 34 s, zero errors, stderr stripped",
+      "code_cells": 8,
+      "markdown_cells": 12,
+      "key_checks": [
+        "Python PI reaches the new set point",
+        "Native PI reaches the new set point",
+        "Python and native PI give set-point IAEs within a factor 2.5",
+        "More feed needs a wider gas valve (positive feedforward gain)",
+        "Feedforward cuts the peak pressure deviation by more than 25 %",
+        "Feedforward more than halves the IAE",
+        "Static feedforward costs extra valve travel",
+        "feedback only: pressure returns to its set point",
+        "feedback + feedforward: pressure returns to its set point",
+        "Cascade halves the level deviation after a downstream pressure step",
+        "Cascade restores the liquid outflow faster",
+        "A 10 s filter more than halves the valve travel",
+        "Valve noise falls with filter time constant",
+        "A slow filter increases the peak deviation",
+        "all 5 figures visually reviewed"
+      ],
+      "summary": "Rebuilt as Parts A-E: Python velocity-form PI controller with anti-windup and measurement filter acting on a NeqSim dynamic separator between runTransient() steps, cross-checked against the native controller; static feedforward from feed flow with K_ff identified from two model steady states (IAE /5, peak -1/3, extra valve travel); cascade level->flow->valve against a downstream pressure step (level deviation /20); Gaussian measurement noise vs filter time constant trade-off (valve travel vs peak deviation); dashboard and acceptance checks. Replaces the failing v2 notebook (inlet-valve throughput assertion broke on 3.31).",
+      "neqsim_findings": [
+        "In dynamic mode the feed rate is set by the inlet valve Cv and pressure drop; Stream.setFlowRate() on the feed has no effect during runTransient(), so disturbances must be applied through the valve."
+      ]
     },
     {
       "path": "notebooks/process/process_flow_diagram.ipynb",
-      "verified_date": "2026-07-26",
-      "verified_at_utc": "2026-07-26T21:14:21Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
-      "environment_resolution": {
-        "mode": "online-new-snapshot",
-        "bootstrap": "scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-process-flow-diagram-release2-20260726 --neqsim-version latest --refresh --extra-package pyflowsheet --extra-package pathfinding==0.0.4 --extra-package nbclient --extra-package ipykernel",
-        "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260726T211318Z-ed33ad111df2",
-        "verified_public_pypi_wheels": 60,
-        "manifest_created_at_utc": "2026-07-26T21:13:18Z",
-        "integrity": "Complete public-PyPI wheel inventory, sizes, SHA-256 hashes, runtime/platform compatibility, and requested-toolchain verification passed before installation into a fresh environment."
-      },
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T08:10:41Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "Executed all 22 code cells sequentially from an empty in-process IPython state with execution counts 1 through 22, zero error outputs, and zero stored stderr. The local Jupyter TCP kernel was unavailable, so the same fresh-environment Python executed cells directly while retaining stdout, SVG, PNG, and table outputs.",
-      "code_cells": 22,
-      "substantive_code_cells": 22,
-      "markdown_cells": 27,
-      "publication": {
-        "branch": "master",
-        "mode": "direct atomic connector-backed fast-forward commit",
-        "commit": "the commit containing this ledger entry",
-        "files": [
-          "notebooks/process/process_flow_diagram.ipynb",
-          "notebooks/examples_of_NeqSim_in_Colab.ipynb",
-          "notebooks/notebook_maintenance_ledger.json"
-        ]
-      },
-      "preservation": {
-        "pre_existing_cells": 6,
-        "preserved_cells": 6,
-        "pre_existing_substantive_examples": 5,
-        "preserved_substantive_examples": 5,
-        "pre_existing_figures": 1,
-        "preserved_figures": 1,
-        "repairs": "Preserved the Colab badge, 24-component wellstream with C7-C20 pseudo-components, stream conditions and execution, separator/compressor/valve topology, five named stream connections, and the original SVG with both embedded tables. Repaired installation, the NeqSim link, compressed imports and code, rounded composition closure, stale outputs, pandas-3 table rendering, invalid SVG stream identifiers, transparent-background inspection, and overlapping labels. No original example, connection, table, figure, or engineering intent was removed."
-      },
-      "neqsim_capabilities_demonstrated": [
-        "fluid_df construction with named components and characterized petroleum pseudo-components",
-        "ThermodynamicOperations TPflash and two-phase feed verification",
-        "Stream, Separator, Compressor, ThrottlingValve, and ProcessSystem connectivity",
-        "stream_table and equipment_table result retrieval",
-        "separator phase split, fixed-efficiency compression, and isenthalpic liquid letdown",
-        "mass-balance closure and pressure-direction assertions",
-        "five-case gas-export pressure sensitivity",
-        "reusable process-to-diagram engineering handoff"
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 11 code cells executed top to bottom with nbconvert in about 9 s, zero errors, stderr stripped",
+      "code_cells": 11,
+      "markdown_cells": 13,
+      "key_checks": [
+        "Plant mass balance closes",
+        "Every unit operation is a graph node",
+        "The graph detects the liquid recycle loop",
+        "The LP separator and the recycle unit lie in the loop",
+        "Topological order follows the process",
+        "More detail gives a larger diagram",
+        "Diagram stream labels carry the current export pressure",
+        "draw.io files are written",
+        "draw.io diagrams contain the equipment and streams",
+        "Adding a unit adds exactly one node",
+        "The regenerated diagram shows the new unit",
+        "Higher export pressure needs more compressor power",
+        "all 4 figures visually reviewed"
       ],
-      "practical_application": "Runs a 15.63-MSm3/day synthetic rich wellstream at 120 bara and 40 degC through inlet separation, 160-bara gas export compression, and 20-bara liquid letdown. The calculated streams populate the preserved pyflowsheet PFD and its tables, while a reusable scenario loop screens 125-200 bara gas export pressure.",
-      "engineering_validation": {
-        "assertions_passed": 15,
-        "assertions_failed": 0,
-        "checks": [
-          "24-component composition normalizes exactly to 100 percent",
-          "feed is two phase at separator conditions",
-          "gas and liquid product flows are positive",
-          "base-case normalized mass residual is below 1e-8",
-          "gas and liquid export pressures match specifications",
-          "compressor power is positive",
-          "all five original topology connections are retained",
-          "all five export-pressure scenarios converge",
-          "scenario mass residuals remain below 1e-5 kg/h",
-          "compressor power and discharge temperature increase monotonically with pressure",
-          "the calculated SVG renders with both refreshed tables"
-        ],
-        "key_results": {
-          "feed_mass_flow_kg_h": 891771.139071,
-          "gas_product_mass_flow_kg_h": 434444.764975,
-          "liquid_product_mass_flow_kg_h": 457326.374096,
-          "normalized_mass_residual": -4.5690380473485e-16,
-          "base_compressor_power_mw": 4.84011321889729,
-          "gas_export_temperature_deg_c": 63.300448,
-          "liquid_export_temperature_deg_c": 29.360235,
-          "pressure_scenario_range_bara": [
-            125,
-            200
-          ],
-          "compressor_power_range_mw": [
-            0.6529995757305287,
-            9.026157854024852
-          ]
-        }
-      },
-      "figures": {
-        "previous_figures": 1,
-        "previous_figures_refreshed": 1,
-        "new_figures": 3,
-        "total_retained_figures": 4,
-        "purposes": [
-          "normalized 24-component wellstream composition on a logarithmic scale",
-          "preserved process flow diagram with refreshed composition and NeqSim stream tables",
-          "base-case pressure and temperature profile across gas and liquid branches",
-          "gas-export pressure sensitivity of compressor power and discharge temperature"
-        ],
-        "visual_inspection": "Passed after final execution: all four figures have readable titles, explicit units, accessible colors, legends where needed, correct scales, and nearby interpretation. The SVG background, stream labels, equipment symbols, topology, and both embedded tables were checked with no clipping, overlap, stale values, or misleading axes.",
-        "numerical_refresh": "The original SVG's composition and property tables were recalculated with NeqSim 3.16.0 and pandas 3.0.5. Three additional figures were generated from the same validated execution."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_equations": 5,
-        "unique_inline_expressions": 15,
-        "renderer": "Jupyter/Colab-compatible MathJax SVG path",
-        "visual_inspection": "Mass-balance and specific-work fractions, dotted rates, subscripts, Greek symbols, EOS terms, superscripts, and units rendered correctly with balanced delimiters and single-backslash commands."
-      },
-      "notebook_quality": {
-        "valid_nbformat_json": true,
-        "maximum_code_line_length": 74,
-        "one_statement_per_line": true,
-        "semicolon_chains": 0,
-        "one_line_compound_bodies": 0,
-        "colab_badge_valid": true,
-        "public_pypi_setup_cell": true,
-        "hidden_local_dependencies": false,
-        "external_links_checked": true
-      },
-      "summary": "Expanded the six-cell process-flow-diagram example into a self-contained, executed tutorial that preserves every original workflow and visual while connecting the diagram to real NeqSim separation, compression, throttling, balances, scenario analysis, validation, troubleshooting, limitations, exercises, and references."
+      "summary": "Rebuilt as Parts A-G: three-stage separation plant with recompression, export compression and liquid recycle; ProcessSystem.buildGraph() nodes/edges, topological order, recycle loop and adjacency matrix in calculation order; Graphviz PFDs from createDiagramExporter() at CONCEPTUAL/ENGINEERING/DEBUG levels with stream values and recycle highlighting (rendered SVG); stream table consistent with diagram labels; editable draw.io PFDs from DrawioPfdExporter (PROCESS/CONTROL, A3, stream tables, layout self-check); model change (180 bara, extra trim cooler) regenerates graph and diagram. Replaces the pyflowsheet hand-drawn diagram.",
+      "neqsim_findings": [
+        "ProcessDiagramExporter detail levels differ only in stream annotations: all three levels draw every unit (no block aggregation), and CONCEPTUAL and ENGINEERING give identical DOT text when stream values are off."
+      ]
+    },
+    {
+      "path": "notebooks/process/processdynamicsimul.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T08:10:41Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
+      "execution_status": "passed",
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 10 code cells executed top to bottom with nbconvert in about 187 s, zero errors, stderr stripped",
+      "code_cells": 10,
+      "markdown_cells": 15,
+      "key_checks": [
+        "Steady-state plant closes its mass balance",
+        "Scrubber inlet is at 91 bara and 10 °C",
+        "The dew-point scrubber separates condensate",
+        "The cut-out section starts at steady state",
+        "Section inflow matches the plant flow",
+        "Blocked gas outlet reaches PAHH",
+        "Pressure settles at the source pressure",
+        "Inflow falls as the pressure approaches the source",
+        "The normal-inflow hand estimate is an upper bound on the pressure-rise rate",
+        "A blocked gas outlet reaches PAHH within seconds",
+        "Time to LAHH agrees with the hand calculation within 15 %",
+        "The liquid upset is far slower than the gas upset",
+        "At a 0.5 s step the pressure settles at the source pressure",
+        "The numerical overshoot grows with the time step",
+        "A 10 s step overshoots the source pressure by more than 2 bar (numerical artefact)",
+        "Large time steps report the trip late",
+        "A taller vessel buys time in both upsets",
+        "all 4 figures visually reviewed"
+      ],
+      "summary": "Rebuilt as Parts A-G: steady-state Andreasen (2020) three-stage separation plant with recompression, dew-point scrubber 25-VG-01 at 91 bara/10 C and liquid recycle; dew-point scrubber cut out as a dynamic section (constant-pressure source behind an inlet restriction, PC and LC loops), verified steady start; blocked gas outlet (PAHH within ~2 s, settle-out at source pressure, normal-inflow hand estimate as upper bound); blocked liquid outlet (time to LAHH 12.3 min vs 12.8 min hand calculation); time-step convergence (sub-second steps needed, 10 s overshoots by >5 bar); vessel size vs time to trips. Replaces the failing notebook (download of an external Eclipse file and pydantic model).",
+      "neqsim_findings": [
+        "A transient separator that overfills raises a clear IllegalStateException ('no gas cap left ... liquid-full'); runs must stop at the level trip.",
+        "Large transient time steps (10 s) overshoot the settle-out pressure of a blocked-outlet scenario by several bar (numerical, not physical)."
+      ]
     },
     {
       "path": "notebooks/process/processreportsandunits.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T13:26:04Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T08:10:41Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 16,
-      "markdown_cells": 18,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 10 code cells executed top to bottom with nbconvert in about 12 s, zero errors, stderr stripped",
+      "code_cells": 10,
+      "markdown_cells": 16,
       "key_checks": [
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 29 focused engineering validation items passed",
-        "the normalized public synthetic rich gas flashed at 25 bara into 14673.605698 kg/h gas and 5326.394302 kg/h hydrocarbon liquid",
-        "separator mass closure was -1.182e-11 kg/h and the maximum component residual was 5.640e-14 on the common NeqSim amount basis",
-        "the valve enthalpy residual was 0.001699 J, compressor stream enthalpy rise matched 640937.525378 W power, and cooler stream enthalpy change matched -759768.523775 W duty",
-        "the JSON report contained all five process units, the equipment key sets matched across default, field, and SI unit profiles, and all numeric report values were finite",
-        "the canonical 20640-character default JSON round trip was identical and report generation did not alter any process state",
-        "independent Celsius-to-Fahrenheit, Celsius-to-kelvin, bar-to-psi, bar-to-pascal, kilogram-to-pound, and watt-to-BTU-per-hour conversions agreed with the unit-labelled report values",
-        "NeqSim's default temperature unit was restored after the global unit profile changes",
-        "compressor power and cooling load increased monotonically from 50 to 150 percent throughput while gas recovery remained rate independent and every scenario closed mass balance",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one corrected Colab badge, and the single preserved catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 85 characters",
-        "seven display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, symbols, and units were rendered and visually inspected",
-        "three retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current process-package, process JSON export, thermodynamic-model, catalog, badge, and public PyPI 3.16.0 references were verified on 2026-07-21"
+        "Plant mass balance closes",
+        "Every explicit-unit getter agrees with textbook conversions",
+        "The JSON report carries values with units for every stream",
+        "Report agrees with independent calculations for the single-phase export gas",
+        "Two-phase stream: report 'density' agrees",
+        "Two-phase stream: report 'molar mass' agrees",
+        "Two-phase stream: report 'standard flow rate' agrees",
+        "Two-phase stream: report gas-phase GCV is too high (reported observation)",
+        "Report 'gas flow' is too high by exactly total/gas moles",
+        "Explicit-unit getters ignore the global unit system",
+        "Field-unit report converts back to the default-unit value",
+        "Run status reports a completed, converged run",
+        "Stream summary matches the getters for T, P, mass flow and molar mass",
+        "Stream summary molar flow is in mol/h, not kmol/h (reported observation)",
+        "The model rebuilds and runs from its own JSON",
+        "all 1 figures visually reviewed"
       ],
-      "summary": "Rebuilt the twelve-cell process-reporting sketch as a complete unit-safe process reporting tutorial. Replaced shell installation, semicolon-compressed Java calls, duplicate local JSON writes, unguarded global unit mutations, minimal outputs, and bare headings. Added a composable SRK valve-separator-compressor-aftercooler process, conservation and energy checks, current Report JSON generation, equipment-schema discovery, guarded default/field/SI reporting with guaranteed unit restoration, independent conversions, canonical JSON round-trip and finite-value checks, throughput sensitivity, interpretation, limitations, references, exercises, three plots, and focused assertions."
+      "summary": "Rebuilt as Parts A-H: small gas-condensate plant; explicit-unit getters checked against textbook conversions; getReport_json() flattened to a tidy table; report gas-phase entries cross-checked against independent gas-phase calculations and ISO 6976 for a single-phase and a two-phase stream (with figure); global unit systems (default/metric/field) and conversion back; getStreamSummaryJson(), getRunStatusJson() and getMassBalanceReport() checked against getters; model serialised with toJson() and rebuilt with ProcessSystem.fromJsonAndRun() (streams reproduced to 1e-12).",
+      "neqsim_findings": [
+        "getReport_json(): for a two-phase stream the gas-phase 'GCV (15/15)', 'WI (15/15)', 'relative density' and 'gas flow' are computed from the whole fluid, not the gas phase (gas flow too high by exactly total/gas moles; GCV/RD 37-40 % too high in the example); correct for single-phase gas (filed as an issue).",
+        "getStreamSummaryJson() reports molarFlow_kmole_hr in mol/h (1000x the kmol/h value) (filed as an issue)."
+      ]
     },
     {
       "path": "notebooks/process/producedwatertreatment.ipynb",
