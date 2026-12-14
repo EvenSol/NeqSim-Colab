@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 3,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-14T08:18:24Z",
   "notebooks": [
     {
       "path": "notebooks/process/cemicalsconsumption.ipynb",
@@ -1707,37 +1707,27 @@
     },
     {
       "path": "notebooks/process/oilrefineries.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T18:49:50Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T06:24:53.034404Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
       "execution_status": "passed",
-      "execution_method": "clean Python 3.12 virtual environment with the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir neqsim; all 20 code cells executed sequentially in one shared Python namespace with complete retained outputs",
-      "code_cells": 20,
-      "markdown_cells": 24,
+      "execution_method": "Saved execution from PR #324. The notebook records sequential code cell counts, timings, the package version and passing engineering checks. This ledger update inspected stored results without rerunning the process.",
+      "code_cells": 33,
+      "markdown_cells": 34,
       "publication": {
         "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "ledger_commit": "this ledger update commit"
+        "mode": "pull request #324",
+        "commit": "387b04669094de1ad0998e5c0da00701ce3838f0"
+      },
+      "retained_figures": {
+        "count": 16
       },
       "key_checks": [
-        "the two-cell catalog placeholder was rebuilt as a focused crude-oil preflash and atmospheric flash-zone tutorial while retaining exactly one catalog target",
-        "valid nbformat 4 JSON with sequential execution counts 1-20, complete tables, three retained figures, and no hidden state",
-        "all 20 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 20 focused finite-state, total and component balance, cut-accounting, energy, enrichment, trend, and model-sensitivity checks passed",
-        "the 100000 kg/h synthetic crude split into 1776.477901 kg/h preflash vapor, 38966.657455 kg/h atmospheric vapor, and 59256.864645 kg/h atmospheric residue",
-        "mass residual was 2.321e-08 kg/h and the maximum component residual was 8.097e-12 mol/s",
-        "preheater and furnace duties were 9.456718 MW and 14.931989 MW with numerical enthalpy closure",
-        "flash vapor fraction increased monotonically from 280 to 380 degC and decreased monotonically from 1.5 to 5.0 bara",
-        "at 350 degC and 2 bara the PR vapor fraction was 0.646788 and the SRK value was 0.744888, an absolute model spread of 0.098101",
-        "atmospheric residue was enriched in the heavy cut and preflash vapor was enriched in light ends relative to the feed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 84 characters",
-        "eight display equations and seven inline expressions passed balanced single-backslash Colab syntax; all 15 expressions rendered through MathJax and passed visual inspection",
-        "all three retained, unit-labelled engineering figures were extracted from the final execution and visually inspected",
-        "the Colab badge, current NeqSim getting-started, process, and thermodynamics references, PyPI package link, and single relative catalog target were checked"
+        "33 consecutive code-cell counts with no stored errors",
+        "25 engineering checks passed."
       ],
-      "summary": "Replaced the one-badge/one-setup-cell placeholder and obsolete Colab magic with a self-contained refinery front-end tutorial. Added a synthetic TBP assay, Peng-Robinson pseudo-component characterization, broad boiling-range yields, composable preheater, preflash, furnace, and atmospheric flash-zone calculations, total and component closure, heater energy checks, cut-flow reporting, temperature, pressure, and EOS sensitivities, heat-recovery screening, validation assertions, troubleshooting, limitations, exercises, and authoritative references."
+      "summary": "Refinery simulation with phase envelope, distillation curves and column checks."
     },
     {
       "path": "notebooks/process/onlineprocesssimulation_instrumented.ipynb",
