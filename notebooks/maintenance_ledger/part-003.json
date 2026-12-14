@@ -1912,7 +1912,7 @@
       "summary": "Replaced the one-badge/one-setup-cell placeholder and obsolete Colab magic with a self-contained refinery front-end tutorial. Added a synthetic TBP assay, Peng-Robinson pseudo-component characterization, broad boiling-range yields, composable preheater, preflash, furnace, and atmospheric flash-zone calculations, total and component closure, heater energy checks, cut-flow reporting, temperature, pressure, and EOS sensitivities, heat-recovery screening, validation assertions, troubleshooting, limitations, exercises, and authoritative references."
     },
     {
-      "path": "notebooks/process/onlineprocesssimulation.ipynb",
+      "path": "notebooks/process/onlineprocesssimulation_instrumented.ipynb",
       "verified_date": "2026-12-14",
       "verified_at_utc": "2026-12-14T08:30:00Z",
       "neqsim_version": "3.31.0",
