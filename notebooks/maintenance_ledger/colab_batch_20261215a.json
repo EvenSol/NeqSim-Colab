@@ -140,6 +140,7 @@
         "Cargo assay and the three grade assays sum to one",
         "Cargo is a medium-light crude: ρ15 between 800 and 900 kg/m³, API between 25 and 40",
         "API gravity from the hand formula matches ASTM D4052 within 0.05 °API",
+        "D4052 reference density is the 60 °F value; the 15.00 °C density is 0.02 % higher (issue #374)",
         "Ideal-mixing density Σw/ρ is within 3 % of the NeqSim density",
         "Cut yields sum to one; VGO/residue exceeds light ends",
         "Cargo RVP is positive, below its TVP and below the 0.69 bara limit",
@@ -161,8 +162,10 @@
         "Gross product worth falls from the light to the heavy grade",
         "all 8 figures visually reviewed"
       ],
-      "summary": "The previous version (2026-08-05) built NeqSim from the Java master source and outside Colab required NEQSIM_SOURCE_JAR; it failed in a plain environment. Rebuilt on the PyPI package in Parts A-H, keeping the record and lifecycle tables, data-tools table, synthetic TBP assay with ASTM D4052 density/API and D6377 RVP, broad cut yields, quantity determination, QP pricing and invoice, logistics and demurrage, buyer GPW screen, producer netback and the closed cash ledger: hand API and ideal-mixing density checks; pseudo-TBP curve; new stabilisation part (TVP curves, single-stage stabiliser sweep meeting RVP 0.69 bara at about 57 C); C_TL comparison linear vs API 11.1-type vs NeqSim PR (PR underestimates thermal expansion); QP-window sensitivity; demurrage sensitivity; new final application comparing light, cargo and heavy NeqSim grades (GPW vs API); dashboard and 23 acceptance checks.",
-      "neqsim_findings": []
+      "summary": "The previous version (2026-08-05) built NeqSim from the Java master source and outside Colab required NEQSIM_SOURCE_JAR; it failed in a plain environment. Rebuilt on the PyPI package in Parts A-H, keeping the record and lifecycle tables, data-tools table, synthetic TBP assay with ASTM D4052 density/API and D6377 RVP, broad cut yields, quantity determination, QP pricing and invoice, logistics and demurrage, buyer GPW screen, producer netback and the closed cash ledger: hand API and ideal-mixing density checks; pseudo-TBP curve; new stabilisation part (TVP curves, single-stage stabiliser sweep meeting RVP 0.69 bara at about 57 C); C_TL comparison linear vs API 11.1-type vs NeqSim PR (PR underestimates thermal expansion); QP-window sensitivity; demurrage sensitivity; new final application comparing light, cargo and heavy NeqSim grades (GPW vs API); dashboard and 24 acceptance checks.",
+      "neqsim_findings": [
+        "EvenSol/NeqSim-Colab#374: Standard_ASTM_D4052 'density15C' is evaluated at 60 F (15.556 C) by default, not 15 C (0.02 % here); the notebook labels it as the 60 F reference density and shows the 15.00 C flash beside it"
+      ]
     },
     {
       "path": "notebooks/valuechain/complete_oil_and_gas_value_chain_with_neqsim.ipynb",
