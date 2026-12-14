@@ -748,40 +748,6 @@
       "summary": "Replaced obsolete Colab magics, wildcard imports, embedded video, stale outputs, compressed code, inconsistent water/MEG content, unnormalized legacy feed data, ambiguous internal column setters, and an unstable unvalidated downstream column. Added a normalized synthetic NGL feed, current partial-condenser and reboiler APIs, composable feed conditioning, material and component closure, recovery and stage-profile tables, Fenske screening, pressure and temperature flash sensitivities, validation assertions, plots, troubleshooting, limitations, exercises, and authoritative references."
     },
     {
-      "path": "notebooks/process/dynamic_compressor_discharge_volume_control.ipynb",
-      "verified_date": "2026-07-23",
-      "verified_at_utc": "2026-07-23T02:33:57.639Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "fresh Python 3.12 virtual environment with the latest public PyPI NeqSim 3.16.0 previously installed using python -m pip install --upgrade --no-cache-dir neqsim; all 18 code cells re-executed sequentially in one isolated shared namespace after the final Markdown and readability correction",
-      "code_cells": 18,
-      "markdown_cells": 29,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "corrected all 10 display-equation blocks by removing blank lines inside the standalone dollar delimiters while retaining blank lines around each block for Google Colab Markdown",
-        "kept every LaTeX command single-backslashed, retained balanced inline delimiters, and confirmed absence of obsolete delimiters, double escaping, code-span equations, and HTML-table equations",
-        "all 33 expressions rendered through the Jupyter-compatible MathJax path after the final source correction and passed visual inspection for fractions, subscripts, superscripts, integrals, symbols, and units",
-        "explicitly identified this notebook as a new standalone transient example that complements rather than replaces the existing compressor, compressor-map, turboexpander, and gas-compression-train notebooks",
-        "verified the catalog still contains unique links to GasCompressors.ipynb, TurboExpanderCompressor_Example.ipynb, compressor_curves_and_compressor_calculations.ipynb, and GasCompressorTrain.ipynb",
-        "valid nbformat 4.5 JSON with execution counts 1 through 18, meaningful outputs, four embedded PNG figures, and zero exceptions, error outputs, or stderr",
-        "all 22 focused engineering assertions passed after the Markdown change",
-        "current SRK fluid, Stream, Compressor, Heater, and ProcessSystem APIs executed against normalized synthetic natural gas",
-        "base compressor power was 381.590877 kW, discharge temperature was 65.137081 degC, and compressor and aftercooler energy residuals were zero within stored precision",
-        "after the valve closure, PI peak pressure was 55.478663 bara, final pressure was 55.347182 bara, and minimum illustrative surge margin was 32.209605 percent",
-        "EOS-versus-integrated final inventory residual was 2.818557 kg, or 6.38e-4 relative",
-        "readability audit passed with one statement per line, no semicolon chains, wildcard imports, magics, compressed compound bodies, or code lines over 81 characters",
-        "all four stored, unit-labelled engineering figures were extracted from the final execution and passed visual inspection",
-        "the Colab badge, unique catalog target, current NeqSim documentation, Compressor source, CompressorChart source, source repository, and API Standard 617 reference were validated"
-      ],
-      "summary": "Retained the validated current real-gas compressor, aftercooler, lumped discharge-volume, and PI flow-control tutorial under a dedicated path so the historical five-scenario dynamic-compressor workbook could be restored without deleting either example."
-    },
-    {
       "path": "notebooks/process/dynamic_external_unit_operation.ipynb",
       "verified_date": "2026-07-20",
       "verified_at_utc": "2026-07-20T11:21:12.957Z",
