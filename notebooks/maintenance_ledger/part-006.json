@@ -1,145 +1,36 @@
 {
   "schema_version": 1,
   "shard": 6,
-  "updated_at": "2026-12-13T23:55:20Z",
+  "updated_at": "2026-12-14T07:17:13Z",
   "notebooks": [
     {
       "path": "notebooks/process/online_process_simulation_demo1.ipynb",
-      "verified_date": "2026-07-29",
-      "verified_at_utc": "2026-07-29T18:20:11Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "OpenJDK 17.0.19",
-      "pydantic_version": "2.12.5",
-      "environment_resolution": {
-        "mode": "online-new-snapshot",
-        "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-online-process-finalshort-20260729t2010 --neqsim-version latest --extra-package pydantic --extra-package nbconvert --extra-package ipykernel --refresh",
-        "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260729T181021Z-1ad7a3ef76bd",
-        "verified_public_pypi_wheels": 70,
-        "manifest_created_at_utc": "2026-07-29T18:10:21Z",
-        "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested toolchain verification passed."
-      },
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T06:38:43.922486Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
       "execution_status": "passed",
-      "execution_method": "Executed all 26 code cells sequentially from an empty in-process IPython namespace in the final fresh bootstrap environment. Stored tables and seven PNG figures; zero error outputs and zero stderr. Jupyter HTML conversion passed; local TCP and IPC kernel sockets are unavailable in the runner.",
-      "code_cells": 26,
-      "substantive_code_cells": 26,
-      "markdown_cells": 25,
+      "execution_method": "Saved execution from PR #325. The notebook records sequential execution counts 1 through 43, cell timings, NeqSim 3.31.0 and 17 passing checks. This ledger update inspected stored results without rerunning the process.",
+      "code_cells": 43,
+      "markdown_cells": 36,
       "publication": {
         "branch": "master",
-        "mode": "atomic direct-to-default-branch fast-forward",
-        "commit": "the direct master commit containing this ledger entry",
-        "files": [
-          "notebooks/process/online_process_simulation_demo1.ipynb",
-          "notebooks/examples_of_NeqSim_in_Colab.ipynb",
-          "notebooks/notebook_maintenance_ledger.json"
-        ]
-      },
-      "existing_content_preservation": {
-        "pre_existing_cells": 26,
-        "pre_existing_code_cells": 17,
-        "pre_existing_markdown_cells": 9,
-        "pre_existing_examples": 8,
-        "pre_existing_figures": 3,
-        "preserved_examples": [
-          "optional Eclipse E300 deck presence and fluid-source selection",
-          "four-stage oil stabilization, flash-gas recompression, dew-point cooling, liquid recycle, and export process",
-          "validated base-case process update and calculation",
-          "30-point HP-feed increase and decrease profile",
-          "independent cold-start full-convergence simulation strategy",
-          "warm reused-process full-convergence simulation strategy",
-          "single-step reused-process simulation strategy",
-          "structured export-gas composition, properties, conditions, and export-oil property access"
-        ],
-        "repairs": "Preserved and mapped all 26 original cells, eight example purposes, and all three original figures. Replaced the obsolete NeqSim 2.5.35 and jNeqSim/processSimulation paths, inaccessible fluid1.e300 dependency, cached pseudo-cold builder, stale nested JSON decoding, incomplete water-excluding mass balance, heater-based oil pressure increase, semicolon-compressed code, ambiguous units, and missing validation. Added a deterministic public synthetic PR fluid, current APIs, an export-oil pump, produced-water export, output-only memoization for identical validated steady conditions, and explicit provisional-result quality gates."
+        "mode": "pull request #325",
+        "commit": "c97aa74df683cb0fa50d389faa6c45ba02cd1abd"
       },
       "neqsim_capabilities_demonstrated": [
-        "Peng-Robinson multiphase fluid construction with classic mixing rule and TP flash",
-        "unit-aware Stream, ThreePhaseSeparator, Separator, Heater, Cooler, Compressor, Mixer, Recycle, Pump, and ThrottlingValve configuration",
-        "four-stage oil stabilization and three-stage flash-gas recompression",
-        "dew-point cooling and scrubber-liquid recycle",
-        "gas, stabilized-oil, and produced-water product reporting",
-        "ProcessSystem full-convergence and run-in-steps execution modes",
-        "named-unit updates for online measurements and equipment specifications",
-        "structured ProcessSystem JSON reporting and reusable quality classification"
+        "Online process simulation",
+        "Phase envelope",
+        "Pseudo-steady-state digital twin"
       ],
-      "practical_application": "Builds one reusable NeqSim oil-and-gas process, replays a 30-point HP-feed disturbance, independently solves 11 distinct cold-start conditions, solves the same 11 conditions with warm state reuse, performs all 30 sequential single-step updates, retrieves product reports, compares runtime and conservation, and classifies provisional points for acceptance or full recalculation.",
-      "engineering_validation": {
-        "named_assertions_passed": 21,
-        "assertions_failed": 0,
-        "checks": [
-          "finite positive gas, oil, water, and compressor-power outputs",
-          "specified 126.5 bara gas-export and 20.8 bara oil-export pressures",
-          "base relative total mass residual 9.04e-7 including produced water",
-          "all 30 cold and 30 warm reported cases below 1e-4 relative mass residual",
-          "maximum cold-warm converged export-gas deviation 1.454126e-7",
-          "export-gas flow and compressor power increase with the HP-feed ramp",
-          "all 30 sequential single-step outputs finite and within elapsed-time budget",
-          "maximum single-step export-gas deviation from warm reference 2.219175e-3",
-          "maximum single-step relative mass residual approximately 2.42e-3 and therefore screened as provisional",
-          "all three product streams present in the structured report",
-          "six step points accepted and 24 directed to full recalculation by the tutorial quality gate"
-        ],
-        "key_results": {
-          "base_export_gas_msm3_per_day": 5.762308,
-          "base_export_gas_kg_per_hour": 231642.655361,
-          "base_export_oil_kg_per_hour": 1059989.088935,
-          "base_produced_water_kg_per_hour": 8367.080946,
-          "base_total_compressor_power_mw": 18.543733,
-          "base_relative_mass_residual": 9.04e-07,
-          "maximum_cold_relative_mass_residual": 9.75e-07,
-          "maximum_warm_relative_mass_residual": 9.75e-07,
-          "maximum_cold_warm_gas_deviation": 1.454126e-07,
-          "maximum_step_warm_gas_deviation": 0.002219175,
-          "maximum_step_relative_mass_residual": 0.00242,
-          "cold_distinct_condition_runtime_s": 180.016581,
-          "warm_distinct_condition_runtime_s": 108.079579,
-          "sequential_step_runtime_s": 23.259034,
-          "provisional_points_accepted": 6,
-          "provisional_points_recalculate": 24
-        }
+      "retained_figures": {
+        "count": 17
       },
-      "figures": {
-        "previous_figures_preserved": 3,
-        "previous_figures_numerically_refreshed": 3,
-        "new_figures": 4,
-        "total_retained_figures": 7,
-        "purposes": [
-          "NeqSim process topology and material-flow workflow",
-          "30-point HP and LP feed replay inputs",
-          "refreshed independent cold-start export-gas response",
-          "refreshed warm full-convergence export-gas response",
-          "refreshed converged-versus-single-step export-gas comparison",
-          "HP-feed, export-gas, and compressor-power process response",
-          "cold, warm, and step runtime and worst mass-residual comparison"
-        ],
-        "visual_inspection": "Passed at original resolution after the final fresh execution. Titles, axes, labels, units, legends, accessible colors, process arrows, values, and scales are readable; no clipping, label overlap, stale data, mixed-unit axes, or misleading scales remain. The workflow arrow geometry was corrected and the complete notebook was rerun."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_expressions_verified": 3,
-        "inline_expressions_verified": 4,
-        "renderer": "Jupyter nbconvert HTML plus single-backslash Matplotlib MathText rendering in the final fresh environment",
-        "visual_inspection": "Mass-flow over-dots, subscripts, fractions, absolute values, maximum operator, delta, epsilon, and superscripts rendered correctly. All delimiters are balanced, display delimiters are standalone with surrounding blank lines, and no doubled or obsolete commands remain."
-      },
-      "notebook_quality": {
-        "valid_nbformat_json": true,
-        "total_cells": 51,
-        "maximum_code_line_length": 87,
-        "one_statement_per_line": true,
-        "semicolon_chains": 0,
-        "one_line_compound_bodies": 0,
-        "colab_badge_valid": true,
-        "public_pypi_setup_cell": true,
-        "hidden_local_dependencies": false,
-        "stored_error_outputs": 0,
-        "stored_stderr_outputs": 0,
-        "sequential_execution_counts": true,
-        "catalog_target_occurrences": 1,
-        "notebook_checker": "passed",
-        "original_cells_preserved": 26
-      },
-      "documentation_impact": "The notebook and catalog description are the documentation update. No NeqSim public API, default, or separate documentation page required a change.",
-      "summary": "Modernized the effective online-process simulation tutorial on current NeqSim while preserving every original cell, example purpose, and figure. Added a self-contained fluid, current process APIs, correct pressure equipment and product accounting, cold/warm/step strategy validation, structured reports, operational acceptance logic, theory, assumptions, troubleshooting, exercises, equations, and seven inspected engineering figures."
+      "key_checks": [
+        "43 consecutive code-cell counts with no stored errors",
+        "Passed 17 engineering checks."
+      ],
+      "summary": "Online process simulation with data validation, model updates and advisory use."
     },
     {
       "path": "notebooks/process/Machine_learning_and_process_simulation.ipynb",
