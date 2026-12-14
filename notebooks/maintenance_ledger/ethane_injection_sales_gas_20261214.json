@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "notebooks": [
+    {
+      "path": "notebooks/fluidflow/ethane_injection_sales_gas.ipynb",
+      "version": "1.0.0",
+      "status": "validated",
+      "execution_status": "passed",
+      "code_cells": 11,
+      "markdown_cells": 10,
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T16:25:28.424181Z",
+      "validation_date": "2026-12-14",
+      "notebook_sha256": "c72e08551d1cc0e642b141d1da9aa3de5d75765685e229e19ee0b8bfb894baca",
+      "notebook_git_blob_sha1": "dc55d467e807e52077c4fffcd5c1b6840d556b26",
+      "source_commit": "a693641196a803f6812c5595ff88076753bd70fe",
+      "source_jar_sha256": "96ae47562b097ab586ba1043c650665f4c68936f2fc1b5a725cb9a5c28ee6e47",
+      "execution": {
+        "method": "Fresh isolated Python environment with local distributions and repository in-process IPython runner",
+        "python": "3.12.16",
+        "java": "17.0.21",
+        "jpype": "1.8.1",
+        "all_code_cells_executed_in_order": true,
+        "stored_error_count": 0,
+        "stored_stderr_count": 0,
+        "colab_bootstrap_tested": false,
+        "runtime": "Pinned master. Maven generated S8 compatibility sources and resources. All Java sources compiled with javac in batches using bootstrap class archives. Local JAR and Maven dependencies only at runtime. Verified Java class origins and SHA-256.",
+        "scope": "Local runProcess implementation and independent JSON replay, no network MCP transport or measured droplet data."
+      },
+      "visual_validation": {
+        "renderer": "nbconvert HTML, MathJax 3.2.2 SVG, WeasyPrint",
+        "markdown_cells_inspected": 10,
+        "code_cells_inspected": 11,
+        "figures_inspected": 2,
+        "tables_inspected": 5,
+        "display_equations_inspected": 3,
+        "math_expressions_rendered": 9
+      },
+      "checks": [
+        "Component and enthalpy balances",
+        "Pressure and holdup agreement",
+        "Dew and bubble envelopes and extrema",
+        "20 to 160 sections",
+        "Three injection rates",
+        "Diameter squared scaling"
+      ]
+    }
+  ]
+}
