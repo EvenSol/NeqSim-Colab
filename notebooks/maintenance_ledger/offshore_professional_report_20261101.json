@@ -4,21 +4,18 @@
     {
       "path": "notebooks/process/offshore_process_professional_report.ipynb",
       "execution_status": "passed",
-      "code_cells": 27,
-      "last_validated": "2026-11-01",
-      "notebook_sha256": "1aad3a6f37f55ac3bf1ffbbe02227b84c1a769355068c14971f858c6c7a85add",
+      "code_cells": 31,
+      "last_validated": "2026-12-14",
+      "notebook_sha256": "507cb0c316f74274ac19fc6cc9dcf79dbfd00ab7d0f5ac95077a63aac714f270",
       "source_provenance": {
-        "source_commit": "0ed75c2f10d9030ec8d9270c51e4ade28f5603f8",
-        "jar_sha256": "cf841ef2adac9e7ad2ef369b345f472f5a3019afb42700ed1a6ced40e407932d",
-        "class_origin": "file:/workspace/scratch/173328b47b0e/source/target/neqsim-master-0ed75c2.jar",
-        "build_method": "All current Java source compiled with Eclipse ECJ 3.40.0, Java 8 target; current resources overlaid; released shaded JAR supplies third-party dependencies",
-        "python": "3.12.14",
-        "java": "17.0.20"
+        "neqsim": "3.31.0 (PyPI)",
+        "report_toolkit_commit": "0ed75c2f10d9030ec8d9270c51e4ade28f5603f8",
+        "python": "3.12.16",
+        "java": "21.0.13.1"
       },
       "execution": {
-        "method": "27/27 code cells in 44.0 s; fresh isolated Python environment and fresh process; OS socket block verified in parent/child; no exceptions or stderr",
-        "source_build": "All current Java source compiled with Eclipse ECJ 3.40.0, Java 8 target; current resources overlaid; released shaded JAR supplies third-party dependencies",
-        "result": "27 code cells executed in order; all user-relevant outputs retained",
+        "method": "Fresh IPython process with inline backend, verified Python report module cache",
+        "result": "31/31 cells in order, 19 inline figures. Separate offline test completed with core results only.",
         "cases": 2,
         "areas": 7,
         "equipment": 41,
@@ -26,7 +23,7 @@
         "components": 8
       },
       "validation": {
-        "validated": "2026-11-01",
+        "validated": "2026-12-14",
         "report_checks": {
           "PASS": 36,
           "WARN": 3
@@ -36,13 +33,9 @@
           "NOTE": 6
         },
         "energy_reconciliation": {
-          "A": {
-            "isothermal_dryer_heat_kw": -13.966024182910132,
-            "corrected_whole_facility_energy_residual_kw": 0.008376048169793648
-          },
-          "B": {
-            "isothermal_dryer_heat_kw": -16.75923880057553,
-            "corrected_whole_facility_energy_residual_kw": -0.003279333783666516
+          "corrected_residual_kw": {
+            "A": 0.008563,
+            "B": -0.003296
           }
         },
         "overview_validation": "PASS",
@@ -54,30 +47,19 @@
         ],
         "report_drawing_review": "BFD plus 11 detailed A3 PFD sheets: PASS",
         "overview_detail_review": "BFD plus six collapsed-area A3 detail sheets: PASS",
-        "catalog_links": 332,
+        "catalog_links": 376,
         "catalog_missing_targets": [],
-        "repository_focused_check": "PASS; strict execution and master-source provenance",
+        "repository_focused_check": "PASS: strict execution, PyPI runtime",
         "repository_checker_unit_tests": "6 passed",
         "repository_wide_integrity": "Not run against the partial local checkout; draft PR CI tracked separately",
-        "static_checks": "AST valid, code lines <=100 except URLs, safe math delimiters, complete ordered execution counts, no stored errors/stderr",
-        "mathjax": {
-          "display": 3,
-          "inline": 8
-        }
+        "static_checks": "Ordered execution counts, valid nbformat, no stored errors or stderr"
       },
       "visual_review": {
-        "renderer": "nbconvert classic HTML; MathJax 3 SVG; WeasyPrint 70; PyMuPDF raster review",
-        "pages": {
-          "notebook_review.pdf": 54,
-          "catalog_review.pdf": 18
-        },
-        "coverage": "Every notebook/catalog cell and result output, all issued diagram sheets, equation and dense-label close-ups",
-        "result": "PASS; optional supporting detail slides excluded due to upstream clipping defect"
+        "renderer": "nbconvert classic HTML",
+        "coverage": "Four charts, report drawing sheets and overview previews"
       },
       "documentation_impact": [
-        "New executed main offshore processing tutorial demonstrates the native professional report and PFD skills.",
-        "README topic, examples catalog entry and dedicated maintenance-ledger shard added.",
-        "No NeqSim Java/core API behavior or existing notebook content changed."
+        "Updated the existing offshore tutorial in place. The catalog entry remains valid."
       ],
       "issues": [
         "https://github.com/equinor/neqsim/issues/4793",
