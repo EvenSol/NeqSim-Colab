@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 3,
-  "updated_at": "2026-12-13T23:55:20Z",
+  "updated_at": "2026-12-14T05:22:48Z",
   "notebooks": [
     {
       "path": "notebooks/process/cemicalsconsumption.ipynb",
@@ -1631,49 +1631,26 @@
     },
     {
       "path": "notebooks/process/norwegian_ncs_gas_network_optimization.ipynb",
-      "verified_date": "2026-07-29",
-      "verified_at_utc": "2026-07-29T05:16:28Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "not recorded in source validation entry",
-      "environment_resolution": {
-        "mode": "In-process IPython execution with the pinned NeqSim 3.16.0 environment.",
-        "integrity": "All cells were rerun after correcting the Polarled O1/P2 dew-point basis."
-      },
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T05:22:48Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "All 35 code cells executed in order with stored outputs, zero unexecuted cells, and zero error outputs.",
-      "code_cells": 35,
-      "publication": {
-        "branch": "master",
-        "commit": "b423aa32b24d46a0b8656d3cc1287ea8c9cd683b"
-      },
-      "engineering_validation": {
-        "checks": [
-          "representative feed compositions close to unity",
-          "Aasta-Hansteen-like gas contains 15.15 mol% C2+",
-          "Aasta-Hansteen-like upper HCDP crossing is 106.29 barg at 0 C, below the 110 barg Polarled limit",
-          "modeled dry-gas outlets satisfy selected normal Area D limits",
-          "standalone rich-gas Beggs-Brill cases converged",
-          "Kårstø product-capacity assumptions are respected",
-          "looped network converged with nodal mass balance",
-          "whole-chain optimization satisfies planning constraints",
-          "optimized blended gas passes the Area D quality screen",
-          "reported-rate benchmark is reproduced"
-        ],
-        "issues": [
-          "https://github.com/equinor/neqsim/issues/2656",
-          "https://github.com/equinor/neqsim/issues/2657"
-        ]
-      },
-      "figures": {
-        "total_retained_figures": 10,
-        "visual_inspection": "Passed across 54 rendered A3 landscape pages using nbconvert, WeasyPrint, and Poppler; no table or figure clipping."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_equations": 8
-      },
-      "summary": "Public-data Norwegian NCS gas-network study with a richer synthetic Aasta-Hansteen-like composition and the Polarled O1/P2 upper HCDP pressure criterion at 0 C; assumptions are not operator chromatograph data."
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 51 code cells executed top to bottom with nbconvert in about 50 s, zero errors, stderr stripped",
+      "code_cells": 51,
+      "markdown_cells": 25,
+      "key_checks": [
+        "20 engineering assertions pass (closure, SRK vs GERG-2008 density, Polarled 0 C HCDP, hexane sensitivity, dew-point unit, Area D quality, Karsto product caps, rich-gas BB convergence, turndown drop-out, GERG capacity, compressor power, network convergence/mass balance/flow reversal, LP success, blend quality, reported-rate match)",
+        "removed neqsim 3.16.0 pin; LoopedPipeNetwork now uses addPipe + setPipeModelType(BEGGS_BRILL) with roughness in metres (issues 2656/2657 behave fixed in 3.31; network edge within 1.5 bar of standalone BB)",
+        "Aasta-like upper HCDP at 0 C 106.2 barg (3.8 bar margin); SRK density 4.4 % below GERG-2008 at 170 bara, GERG capacities 1-2 % higher",
+        "all 21 figures visually reviewed"
+      ],
+      "issues": [
+        "https://github.com/equinor/neqsim/issues/2656",
+        "https://github.com/equinor/neqsim/issues/2657"
+      ],
+      "summary": "Rebuilt as Parts A-I tutorial: geographic system map, contract-limit charts, composition richness; EoS comparison (SRK/PR/Peneloux/UMR-PRU vs GERG-2008) and Z map; phase envelopes with Polarled zoom and C6 sensitivity; compliance margins; NeqSim Cooler+Separator dew-point unit sweep; plant balance and Karsto loading; GCV-Wobbe window and water dew point; non-isothermal BB rich-gas lines with P-T paths on envelopes and turndown drop-out; export capacity curves, GERG-2008 capacity and Europipe II linepack; coupled pipeline + polytropic Compressor power; LoopedPipeNetwork with demand-split flow reversal; LP with shadow prices, Nyhamna derate, CO2 blend envelope and parametric value curve. Synthetic compositions and economics."
     },
     {
       "path": "notebooks/process/oil_and_gas_Process_with_ngl_stabilizer_and_tex_process.ipynb",
