@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 2,
-  "updated_at": "2026-08-04T08:45:00Z",
+  "updated_at": "2026-12-13T20:54:57Z",
   "notebooks": [
     {
       "path": "notebooks/gasvaluechain/energystatistics.ipynb",
@@ -2096,90 +2096,6 @@
       "summary": "Rebuilt the oil-stabilization catalog page as an executable three-stage flash study for a synthetic reservoir fluid. Added Peng-Robinson and flash theory, explicit SI units and absolute pressures, TBP characterization, reusable process construction, stream and composition audits, total/component/energy closure, oil recovery and TVP interpretation, HP separator capacity screening, three operating sensitivities, limitations, troubleshooting, references, and exercises."
     },
     {
-      "path": "notebooks/process/TEGdehydration.ipynb",
-      "verified_date": "2026-08-04",
-      "verified_at_utc": "2026-08-04T08:45:00Z",
-      "neqsim_version": "3.16.0 Python bridge; Java runtime built from current master",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "Clean sequential in-process execution (81.9 seconds) in a newly created Python 3.12.13 environment from a SHA-256-verified public-PyPI wheel snapshot. The released neqsim 3.16.0 distribution supplied only the JPype bridge; Java calculations used the JAR built from current equinor/neqsim master at 13a6f31ee4ce3d5394291edc2179ffb6993eb130. All cells ran in order with zero errors and zero stored stderr.",
-      "code_cells": 28,
-      "markdown_cells": 32,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "pre_existing_examples_preserved": 5,
-      "preservation_note": "Preserved and integrated all five substantive legacy examples: the public Kimray introductory TEG-dehydration video; the exact 13-component water-rich gas at 70 bara and 40 degrees Celsius; the methane-water-98.7 wt% TEG equilibrium case; Campbell Example 18.3 for a 1 MSm3/day gas, 117 kg/MSm3 target, and 1.5 theoretical stages; and the 1 bara, 204 degrees Celsius regeneration-water-activity case. Obsolete magics, wildcard imports, ambiguous dew-point labeling, dense expressions, and the SciPy-only scalar solve were repaired without removing useful content.",
-      "pre_existing_figures_preserved": 0,
-      "figure_preservation_note": "The legacy notebook had no reproducible technical plots. Its externally hosted Kimray video was preserved with its YouTube identifier and 23 July 2026 access date. Seven new technical figures were added; no prior figure was removed or replaced.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSrkCPAstatoil water-TEG-hydrocarbon fluids with CPA mixing rule 10, multiphase TP flashes, phase extraction, physical-property initialization, water dew-point flashes, hydrate-equilibrium calculations, and water activity coefficients",
-        "named Stream, SimpleTEGAbsorber, and ProcessSystem objects assembled into a reusable dehydration contactor workflow",
-        "current SimpleTEGAbsorber stage count and efficiency, NTU, dry-gas and rich-TEG product retrieval, Fs-factor capacity, minimum-diameter, utilization, and design-validation APIs",
-        "independent NeqSim cases for lean-TEG purity, circulation, regeneration temperature, pressure, and contactor-diameter sensitivities",
-        "total mass, per-component mass, enthalpy-rate, physical-trend, capacity, preservation, and deterministic JSON-snapshot validation"
-      ],
-      "practical_application": "A reusable end-to-end TEG contactor application builds compatible wet-gas and lean-TEG streams, configures six actual stages at 0.25 efficiency and a 1.2 m diameter, executes the ProcessSystem, retrieves dry gas and rich TEG, validates capacity and balances, varies seven circulation rates and eleven diameters with fresh objects, and exports a governed JSON result snapshot.",
-      "retained_figures": {
-        "count": 7,
-        "previous_count": 0,
-        "new_count": 7,
-        "numerically_refreshed_previous_count": 0,
-        "purposes": [
-          "NeqSim TEG-dehydration object and validation workflow",
-          "SRK-CPA lean-TEG purity sensitivity for equilibrium gas water and aqueous water activity",
-          "Campbell theoretical-stage and target-water circulation screening",
-          "SRK-CPA regeneration-temperature sensitivity for activity coefficient and aqueous density",
-          "SimpleTEGAbsorber circulation sensitivity for dry-gas water loading and dew point",
-          "contactor-diameter Fs-factor utilization and minimum-diameter capacity screen",
-          "wet-feed versus dry-product water loading, water dew point, and hydrate-equilibrium comparison"
-        ],
-        "visual_inspection": "Passed after the 2026-08-04 main-source clean execution. All 7 technical PNG figures were extracted at original resolution and reviewed for titles, units, labels, legends, clipping, overlap, numerical scale, and consistency with nearby results."
-      },
-      "external_visuals": {
-        "count": 1,
-        "preserved_count": 1,
-        "provenance": "Public Kimray introductory TEG-dehydration video embedded from YouTube identifier HDBUS_ebFHQ; accessed 23 July 2026 and explicitly distinguished from NeqSim-calculated results."
-      },
-      "key_checks": [
-        "current NeqSim master resolved to 13a6f31ee4ce3d5394291edc2179ffb6993eb130; source JAR SHA-256 ee992a648f93835feca4bfb4a2b6cb0f356afe4f89282259b3b4048f32310da3",
-        "valid nbformat 4 JSON with 28 code cells and 32 Markdown cells",
-        "all 28 code cells executed sequentially with execution counts 1 through 28, meaningful stored outputs, zero exceptions, zero error outputs, and zero stderr",
-        "all 31 composition, phase, trend, preserved-result, contactor, mass, component, enthalpy-rate, capacity, and reporting assertions passed",
-        "all five substantive pre-existing examples and the one externally sourced video were preserved, repaired, documented, and integrated; no previous technical plots existed",
-        "wet-gas water loading was 986.201322 kg/MSm3, water dew point was 39.974593 degrees Celsius, and hydrate equilibrium was 19.542195 degrees Celsius",
-        "98.7 wt% lean-TEG equilibrium gave 81.341780 micromol/mol water, 61.975280 kg/MSm3 water loading, and a 0.659176 aqueous water activity coefficient",
-        "the refreshed Campbell screen gave absorption factor 7.312899, 1683.619192 kg/h TEG solution, and 36.701479 L/kg water using the exact current gas constant",
-        "the preserved regeneration case gave a 0.774557 water activity coefficient at 1 bara and 204 degrees Celsius",
-        "the base SimpleTEGAbsorber produced 106.385380 kg/MSm3 dry-gas water, 1.505038 degrees Celsius water dew point, 4.779692 degrees Celsius hydrate equilibrium, 3.249766 NTU, 36.189458 percent Fs utilization, and a 0.721892 m minimum diameter",
-        "base total mass residual was -0.194392 kg/h, relative mass residual was -5.286732e-6, maximum component residual was 0.223077 kg/h, and relative enthalpy-rate residual was -0.005293",
-        "readability passed with one statement per line, conventional indentation, no semicolons, wildcard imports, compressed compound bodies, shell magics, or code lines over 83 characters",
-        "five display equations and 15 inline expressions use Colab-safe delimiters and single-backslash LaTeX",
-        "all five display equations rendered through a Jupyter-compatible MathJax path and passed visual inspection",
-        "all seven stored technical figures passed visual and numerical inspection after the workflow diagram was widened to remove text clipping",
-        "the Colab badge, current official NeqSim TEG, absorber, process, thermodynamic-model, and PyPI references were checked",
-        "the existing catalog path notebooks/process/TEGdehydration.ipynb remained linked exactly once"
-      ],
-      "summary": "Modernized the legacy TEG-dehydration notebook without deleting examples or visuals. Replaced obsolete setup, wildcard helpers, ambiguous hydrate/dew-point terminology, a SciPy-only root solve, and sparse validation with current SRK-CPA thermodynamics, composable process equipment, preserved Campbell and regeneration studies, capacity screening, balances, sensitivities, rendered equations, seven inspected figures, limitations, troubleshooting, references, and exercises.",
-      "neqsim_python_bridge_version": "3.16.0",
-      "neqsim_source": {
-        "repository": "https://github.com/equinor/neqsim",
-        "requested_ref": "master",
-        "resolved_commit": "13a6f31ee4ce3d5394291edc2179ffb6993eb130",
-        "runtime_jar": "neqsim-3.16.0.jar",
-        "runtime_jar_sha256": "ee992a648f93835feca4bfb4a2b6cb0f356afe4f89282259b3b4048f32310da3",
-        "classpath_assertion": "EngineeringDesignLoop loaded from the source-built runtime JAR before simulation imports"
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "renderer": "MathJax 3.2.2 TeX-to-SVG with AllPackages, followed by visual inspection",
-        "verified_date": "2026-08-04"
-      }
-    },
-    {
       "path": "notebooks/process/TVP_RVP_Study.ipynb",
       "verified_date": "2026-07-20",
       "verified_at_utc": "2026-07-20T11:04:37.235Z",
@@ -2324,39 +2240,40 @@
     },
     {
       "path": "notebooks/process/air_and_water_cooling.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T17:31:57.563Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T20:54:40Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim release; all code cells executed in one isolated Python namespace because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 18,
-      "markdown_cells": 18,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 16 code cells executed top to bottom with nbconvert in about 10 s, zero errors, stderr stripped",
+      "code_cells": 16,
+      "markdown_cells": 20,
       "key_checks": [
-        "valid nbformat 4.5 JSON with deterministic unique cell IDs, 18 freshly executed code cells, zero error outputs, and zero stderr outputs",
-        "all 21 focused engineering assertions passed",
-        "every code cell passed the teaching-readability gate: one statement per line, conventional indentation, no semicolons or inline compound bodies, and no lines over 100 characters",
-        "the complete notebook was re-executed after formatting and the NeqSim skill check_notebook.py gate passed",
-        "synthetic gas composition closed exactly; inlet and outlet remained single phase over the documented sensitivity range",
-        "the process cooler removed 1.96187 MW and the independent enthalpy-rate balance matched within 1e-12 relative error",
-        "cooler inlet and outlet mass rates agreed within 1e-8 kg/h and the specified 0.5 bar process pressure loss was met",
-        "NeqSim air heat capacity was physically plausible and air density agreed with the ideal-gas screen within 2 percent",
-        "CPA liquid-water density remained within 980-1010 kg/m3; the documented 4.18 kJ/(kg K) engineering heat capacity was used for the water utility balance",
-        "air and water terminal differences, LMTD, UA, utility flows, indicative areas, fan power, and pump power were positive",
-        "warmer gas targets reduced duty; hotter ambient air increased required UA; larger utility temperature rises reduced flow",
-        "pressure-drop scenarios reproduced their specified outlet pressures and the repeated base calculation was deterministic",
-        "four deterministic plots were rendered and visually inspected with SI-labelled axes and smooth physical trends",
-        "current PyPI version, NeqSim documentation, Colab badge syntax, equations, assumptions, limitations, and references were checked",
-        "catalog target changed from one plain entry to exactly one relative notebook link",
-        "all Markdown equations use Colab-compatible $...$ inline math and standalone $$ display blocks; delimiters are balanced, LaTeX commands use single backslashes, and an nbconvert MathJax HTML preview passed"
+        "Cooler duty equals the enthalpy balance",
+        "Duty increases monotonically as the outlet temperature falls",
+        "Water condensation adds latent duty",
+        "IF97 water heat capacity is 4.18 kJ/kg·K",
+        "Air density matches the ideal gas within 0.5 %",
+        "Air flow matches Q/(cp·ΔT)",
+        "Air-cooler LMTD equals F times the counter-current hand calculation",
+        "Required area fits in the selected number of bays",
+        "Hotter design ambient needs a larger cooler",
+        "Installed cooler gives a warmer outlet on warmer days",
+        "Rating at design ambient reproduces the design outlet",
+        "Bundle pressure drop scales with air flow close to the square law",
+        "Variable-speed fans save energy over the year",
+        "NeqSim exchanger follows counter-flow ε–NTU within 0.06",
+        "Gas/water exchanger energy balance closes",
+        "Cooling-water loop flow matches Q/(cp·ΔT)",
+        "all figures visually reviewed"
       ],
-      "summary": "Implemented the previously unlinked Air and water cooling topic as a self-contained SRK-EOS and NeqSim cooler tutorial covering compositional gas properties, named streams, rigorous enthalpy duty, air and cooling-water utility balances, LMTD, UA, indicative area, fan and pump power, and outlet-temperature, ambient, utility-rise and pressure-drop sensitivities, with explicit assumptions, validity limits, troubleshooting, exercises, references, plots, machine-readable results, and teaching-quality Python. Replaced fragile LaTeX delimiters in seven Markdown cells with Colab-compatible equation delimiters and revalidated the complete notebook."
+      "summary": "Rebuilt as Parts A-I: wet compressor-discharge gas cooling curve with water condensation (CPA Cooler); utility properties (SRK air, IF97 water, TEOS-10 seawater vs CPA water cp); AirCooler design with hand checks of air flow and F*LMTD; design-ambient and constant-UA rating of the installed cooler; fan laws, bundle dP and monthly VSD fan energy; two-stream HeatExchanger UA sweep vs counter-flow eps-NTU, water flow vs return-temperature trade-off; CoolingWaterSystem loop; air vs seawater concept comparison; dashboard and quality gates.",
+      "neqsim_findings": [
+        "AirCooler.run() always calls estimateProcessSideHTC(), overwriting any value from setProcessSideHTC() (120 W/m2K all-gas outlet, 500 W/m2K with liquid); the setter has no effect despite its javadoc.",
+        "AirCooler fan power uses max(airSidePressureDrop, 100 Pa) without a fan curve, so reported fan power is proportional to air flow; documented in the notebook.",
+        "CPA (SystemSrkCPAstatoil) gives cp of pure liquid water 3.62 kJ/kgK (IF97 4.18); notebook uses SystemWaterIF97/SystemSeawater for utility water."
+      ]
     },
     {
       "path": "notebooks/process/allocationoilandgas2.ipynb",

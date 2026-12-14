@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": "european-gas-oil-market-refinery-20260805",
-  "updated_at": "2026-08-05T16:15:30Z",
+  "updated_at": "2026-12-13T23:55:20Z",
   "shared_environment": {
     "python_version": "3.12.13",
     "java_version": "OpenJDK 17.0.19",
@@ -132,56 +132,39 @@
     },
     {
       "path": "notebooks/process/neqsim_oil_refinery_simulation_foundation.ipynb",
-      "verified_date": "2026-08-05",
-      "verified_at_utc": "2026-08-05T16:15:30Z",
+      "verified_date": "2026-12-13",
+      "verified_at_utc": "2026-12-13T23:55:20Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "Executed all 14 code cells sequentially from an empty in-process IPython namespace; retained four PNG figures and complete balances with zero error outputs. Repository notebook checker and Jupyter HTML conversion passed.",
+      "execution_method": "latest PyPI neqsim (pip install neqsim); all 14 code cells executed top to bottom with nbconvert in about 7 s, zero errors, stderr stripped",
       "code_cells": 14,
-      "substantive_code_cells": 14,
-      "markdown_cells": 16,
-      "git_blob_sha1": "f03c8b08c18225064a258f9eb0764441aadf6437",
-      "neqsim_capabilities_demonstrated": [
-        "source-built Peng-Robinson crude characterization with TBP fractions",
-        "Stream, Heater, Separator, and ProcessSystem refinery front-end flowsheet",
-        "preflash and atmospheric flash-zone equilibrium recovery",
-        "NeqSim heater duties and direct temperature-sensitivity cases"
+      "markdown_cells": 21,
+      "key_checks": [
+        "Assay mole fractions sum to one",
+        "Pseudo-component boiling points increase with molar mass",
+        "Watson K of every TBP fraction is in the petroleum range",
+        "Stabilised crude is a medium crude (API 25–40)",
+        "All three products have flow",
+        "Total mass balance closes",
+        "Every component balance closes",
+        "Every cut recovery sums to 100 %",
+        "Light ends go overhead, heavy ends stay in the residue",
+        "Heater duties close against enthalpy changes",
+        "Both heater duties are positive",
+        "Heat recovery reduces fuel CO₂",
+        "Higher furnace temperature lifts more vapour and needs more duty",
+        "Lower flash pressure lifts more residue",
+        "Vacuum at 0.05 bara lifts over 3× more than 1 bara",
+        "Crude-slate LP solved at full CDU capacity",
+        "The LP optimum sits on a unit constraint",
+        "all 7 figures visually reviewed"
       ],
-      "integrated_workflow": [
-        "component, mass, energy, and boiling-range recovery reconciliation",
-        "heat recovery, fuel, direct CO2, and intensity scenarios",
-        "gross-product-worth and variable-refining-margin screen",
-        "SciPy constrained two-crude planning illustration and links to oil sales and existing refinery notebooks"
-      ],
-      "engineering_validation": {
-        "named_assertions_passed": 17,
-        "assertions_failed": 0,
-        "key_results": {
-          "feed_kg_h": 100000.0,
-          "preflash_vapour_kg_h": 1776.4779,
-          "flash_zone_vapour_kg_h": 38966.6575,
-          "atmospheric_residue_kg_h": 59256.8646,
-          "mass_residual_kg_h": 2.321e-8,
-          "maximum_component_residual_mol_s": 8.097e-12,
-          "preheater_duty_mw": 9.456718,
-          "atmospheric_furnace_duty_mw": 14.931989,
-          "purchased_heat_at_60_percent_recovery_mw": 18.715,
-          "direct_co2_at_60_percent_recovery_t_h": 4.295,
-          "base_screening_margin_usd_bbl": -5.94,
-          "optimized_variable_margin_kusd_day": -501.39
-        }
-      },
-      "figures": {
-        "count": 4,
-        "visual_inspection": "Passed after final execution. Feed cut yield, cut-recovery heat map, paired heat/emissions scenarios, and temperature-duty sensitivity have readable labels, units, annotations, colour contrast, and scales."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_expressions_verified": 0,
-        "renderer": "Jupyter nbconvert HTML",
-        "visual_inspection": "Markdown, tables, inline technical notation, and units render cleanly; this notebook intentionally expresses balances in auditable tables rather than display equations."
-      },
-      "model_boundary": "Equilibrium front-end screening only. Rigorous CDU fractionation, hydraulics, heat-exchanger-network design, product blending, reaction kinetics, catalyst ageing, sulfur recovery, fouling, safety studies, and licensed refinery planning remain outside scope.",
-      "data_policy": "All assay, operating, price, product-value, utility, emission-factor, and planning inputs are synthetic teaching assumptions."
+      "summary": "Rebuilt for public PyPI neqsim (no Java master source build) as Parts A-J: TBP pseudo-component assay with Tb/Tc/Pc/acentric/SG/Watson K and TBP curve; stock-tank API gravity and bubble point; preheat-preflash-furnace-flash-zone ProcessSystem; component and mass closure; equilibrium cut-recovery matrix; heater duty vs enthalpy closure, heat recovery, fuel and CO2; furnace-temperature sensitivity with cracking limit; new vacuum-flash part showing residue lift vs pressure at 390 C; gross product worth and crude-slate LP with binding-constraint plot; dashboard and quality gates.",
+      "neqsim_findings": [
+        "Component.getNormalLiquidDensity() returns g/cm3 (not kg/m3); SG must not be divided by 999 (documented in code)."
+      ]
     }
   ]
 }

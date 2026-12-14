@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "shard": "production-technology-sand-gas-lift-20261214",
+  "updated_at": "2026-12-14T04:57:42Z",
+  "notebooks": [
+    {
+      "path": "notebooks/production/sand_production_and_erosion_management.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T04:57:42Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, nbclient; all cells executed in order with pip-installed neqsim; outputs retained.",
+      "execution_seconds": 18,
+      "code_cells": 21,
+      "markdown_cells": 23,
+      "neqsim_version": "3.31.0 (pip install neqsim)",
+      "runtime_versions": {
+        "neqsim": "3.31.0"
+      },
+      "capabilities_demonstrated": [
+        "SandScreenRetention.passingRates: surface sand rate and size from a formation size distribution, with screen bypass",
+        "DnvO501ErosionModel on SRK-flashed mixture properties: straight pipe, weld, bend, blinded tee, reducer and choke gallery; reproduces the DNV-RP-O501 Sec. 4.7 bend example",
+        "Velocity, pressure, particle-size, erosive-agent and material sensitivities",
+        "Acceptable sand rate envelope and sand-limited production rate, compared with the API RP 14E erosional velocity",
+        "SandTransportCalculator: settling, Oroskar-Turian critical velocity and bed mobilisation in a produced-water line",
+        "Erosion-probe inversion and AcousticSandDetector calibration, detection limit and sand-burst quantification"
+      ],
+      "summary": "2026-12-14 new notebook: sand production and erosion management from the sand screen to surface monitoring.",
+      "limitations": [
+        "Synthetic well, sand-size, retention and detector data.",
+        "DNV-RP-O501 screening accuracy is about a factor of three; one mass-median particle size represents the sand load; liquid-line transport screen is single-phase and horizontal."
+      ]
+    },
+    {
+      "path": "notebooks/well/gas_lift_nodal_analysis_and_allocation.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T04:57:42Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, nbclient; all cells executed in order with pip-installed neqsim; outputs retained.",
+      "execution_seconds": 71,
+      "code_cells": 17,
+      "markdown_cells": 17,
+      "neqsim_version": "3.31.0 (pip install neqsim)",
+      "runtime_versions": {
+        "neqsim": "3.31.0"
+      },
+      "capabilities_demonstrated": [
+        "InflowPerformance.composite for three wells with different productivity, pressure, water cut and tubing size",
+        "Two PipeBeggsAndBrills tubing sections with lift gas mixed in at the valve depth on an SRK fluid; pressure traverses",
+        "Wellhead nodal analysis and gas-lift performance curves including dead wells with a kick-off gas rate",
+        "GasLiftOptimizer equal-slope allocation compared with an equal split and an exhaustive grid search, from scarce to abundant gas",
+        "Allocation under gas- and water-handling limits",
+        "Static gas-column injection pressure and two-stage Compressor power; marginal energy per cubic metre of oil"
+      ],
+      "summary": "2026-12-14 new notebook: gas-lift nodal analysis, performance curves and lift-gas allocation under supply and facility limits.",
+      "limitations": [
+        "Synthetic fluid and well data; steady state, vertical wells, one injection point, adiabatic tubing, one flow correlation.",
+        "GasLiftOptimizer equal-slope allocation falls short of the exhaustive search when lift gas is scarce and wells have a kick-off rate; the notebook shows this and uses the search as reference there."
+      ]
+    }
+  ]
+}
