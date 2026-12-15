@@ -99,43 +99,6 @@
       "summary": "Removed the obsolete neqsim 2.5.35 pin, stale embedded video output, hidden Colab form cells, misspellings, and incorrect adsorption units; rebuilt the tutorial around current DRA and explicit isotherm APIs with a reproducible gas, model and material comparisons, pressure and temperature studies, equilibrium selectivity, PSA working capacity, engineering interpretation, limitations, references, exercises, plots, and executable validation. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results."
     },
     {
-      "path": "notebooks/thermodynamics/LawsOfThermodynamics.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T00:06:00.016Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "fresh isolated target environment installed with python -m pip install --upgrade --no-cache-dir neqsim; all code cells executed sequentially in one isolated Python process after final formatting because the sandbox blocks local Jupyter kernel sockets",
-      "code_cells": 19,
-      "markdown_cells": 20,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "replaced the 11-cell placeholder with a 39-cell self-contained laws-of-thermodynamics tutorial",
-        "all 19 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 18 focused thermodynamic assertions passed",
-        "valid nbformat 4 JSON, 39 unique cell IDs, sequential execution counts, and no hidden state",
-        "teaching-readability gate passed: one statement per line, conventional indentation, no semicolon-chained statements or inline compound bodies, descriptive names, and code lines at most 90 characters",
-        "the complete notebook was re-executed from a clean state after final formatting and link correction",
-        "Colab equation gate passed: seven balanced display equations, standalone dollar delimiters, single-backslash LaTeX commands, no obsolete delimiters, successful nbconvert MathJax HTML generation, and visually inspected equation render",
-        "two embedded engineering plots were visually inspected with readable SI-labelled axes and physically smooth process-state and compressor-efficiency trends",
-        "SRK feed composition normalized to unity and remained a single gas phase at the baseline state",
-        "enthalpy-state-function path residual was exactly zero within reported precision",
-        "rigid-vessel VU-flash energy residual was -0.00420891 J and relative volume residual was 5.27e-7",
-        "heater-compressor-cooler overall energy-balance residual was -2.842e-14 kW",
-        "heater, compressor, and cooler entropy-generation rates were positive",
-        "PS-flash isentropic entropy residual was -6.821e-12 J/K and recovered compressor efficiency was 0.78000000034",
-        "physical exergy remained non-negative, efficiency sensitivity was monotonic, and the unit-pressure-ratio compressor limit produced zero enthalpy and temperature changes",
-        "Colab badge and three current authoritative NeqSim documentation links were validated",
-        "the Thermodynamics catalog contains exactly one relative link to the notebook"
-      ],
-      "summary": "Modernized the laws-of-thermodynamics placeholder into a self-contained NeqSim 3.16.0 tutorial covering the zeroth law, SRK fluid representation, equilibrium flashes, enthalpy and internal energy, state-function path independence, closed rigid-vessel and steady-flow first-law balances, entropy generation, reversible and irreversible compression, physical exergy, efficiency and boundary-temperature sensitivities, limiting cases, troubleshooting, limitations, references, exercises, plots, and executable verification."
-    },
-    {
       "path": "notebooks/thermodynamics/MEG_injection_and_evaporation.ipynb",
       "verified_date": "2026-07-23",
       "verified_at_utc": "2026-07-23T12:10:45Z",
@@ -354,41 +317,6 @@
       "summary": "Rebuilt the eight-cell legacy CO2 phase-behaviour sketch as an executed engineering tutorial. Removed obsolete Colab magics, shell installation, wildcard imports, semicolon-compressed calls, an embedded video, misspelled prose, broad exception handling, suppressed failures, ambiguous units, and unsupported azeotrope claims. Added current Peng-Robinson APIs, pure-CO2 saturation and property trends, NIST critical and triple-point validation, an independent Clapeyron check, CO2-ethane bubble and dew curves, a diagnostic azeotrope screen, two-phase component, mass, lever-rule, and fugacity closure, a pressure path, SRK sensitivity, a supercritical density map, model limitations, references, exercises, five plots, and focused assertions."
     },
     {
-      "path": "notebooks/thermodynamics/PhaseEquilibrium.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T20:20:53.543Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "fresh virtual environment with python -m pip install --upgrade --no-cache-dir neqsim; all code cells executed sequentially in one isolated Python process after final formatting",
-      "code_cells": 15,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "all 15 code cells executed in order with zero exceptions and zero error outputs",
-        "all 15 focused phase-equilibrium engineering assertions passed",
-        "teaching-readability gate passed: one statement per line, conventional indentation, no semicolons or inline compound bodies, descriptive names, and code lines at most 82 characters",
-        "the complete notebook was re-executed after final formatting",
-        "Colab equation gate passed: balanced dollar delimiters, standalone display blocks, single-backslash LaTeX commands, no obsolete delimiters or control characters, and a successful nbconvert MathJax HTML preview",
-        "base SRK TP flash produced stable gas and oil phases with finite positive densities and phase fractions summing to unity",
-        "all gas and liquid phase compositions summed to unity within 1e-12",
-        "maximum component material-balance residual was 3.331e-16 mole fraction",
-        "maximum normalized component fugacity residual was 8.346e-15",
-        "independent Rachford-Rice residual was -4.372e-16",
-        "1000 kmol/h separator product accounting closed each component within 1e-8 kmol/h",
-        "pressure, temperature, component-volatility, and heavy-end trends were finite, monotonic, and physically consistent",
-        "SRK-PR vapour-fraction spread was 0.00385 at the base condition",
-        "one deterministic four-panel engineering figure was rendered and visually inspected with readable unit-labelled axes",
-        "notebook JSON, nbformat, Colab badge, three current NeqSim documentation links, and the exactly-once front-page catalog link were validated"
-      ],
-      "summary": "Replaced the sparse phase-equilibrium notes, stale Colab magics, wildcard import, unsupported external links, malformed headings, ambiguous equations, and single fragile TP-flash example with a current educational VLE tutorial. Added SRK and PR model construction, phase compositions, K-values, material and fugacity closure, an independent Rachford-Rice check, pressure and temperature studies, separator product accounting, heavy-end sensitivity, deterministic plots, limitations, references, exercises, and executable validation."
-    },
-    {
       "path": "notebooks/thermodynamics/Phase_envelopes_of_oil_and_gas.ipynb",
       "verified_date": "2026-12-13",
       "verified_at_utc": "2026-12-13T20:54:40Z",
@@ -499,63 +427,6 @@
         "the pre-existing advanced model-predictive-controller path containing a backslash remains outside this exactly-one-entry run"
       ],
       "summary": "Created a self-contained CPA-based physical-properties tutorial covering property families, density, Cp, Cv, viscosity, conductivity, speed of sound, thermal expansion, compressibility, thermodynamic identity checks, temperature and pressure sweeps, methanol-water mixtures, Reynolds and Prandtl numbers, Darcy pressure loss, Dittus-Boelter heat-transfer screening, a composable NeqSim stream and heater, limitations, troubleshooting, exercises, references, plots, and executable verification."
-    },
-    {
-      "path": "notebooks/thermodynamics/RachRice.ipynb",
-      "verified_date": "2026-07-23",
-      "verified_at_utc": "2026-07-23T20:24:00Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "all 23 code cells executed sequentially in one shared namespace with counts 1 through 23 in an isolated Python 3.12 environment installed earlier the same day from the public PyPI NeqSim release using python -m pip install --upgrade --no-cache-dir neqsim; a fresh duplicate download attempt encountered a transient proxy timeout, and no local checkout, editable install, unpublished wheel, or injected JAR was used",
-      "code_cells": 23,
-      "markdown_cells": 26,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "pre_existing_examples_preserved": 15,
-      "preservation_note": "Preserved all 15 original executable examples and all 17 original Markdown cells in order: bounded Rachford-Rice solving, synthetic phase reconstruction, NeqSim TP flash, converged K-value extraction, independent comparison, Wilson estimates, initial-guess robustness, pressure classification, PH and PS flashes, flow accounting, the four-panel numerical figure, and 19 original acceptance checks. The material is integrated with a new stream-separator application rather than replaced or shortened.",
-      "pre_existing_figures_preserved": 1,
-      "figure_preservation_note": "Preserved and numerically refreshed the original four-panel figure covering the physical root, solver convergence, Wilson-versus-EOS K values, and pressure-driven condensation. Added four separate figures; none replaces the original visual.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSrkEos fluid construction, classic mixing rule, multiphase checking, and physical-property initialization",
-        "ThermodynamicOperations TP, PH, and PS flashes with phase, enthalpy, and entropy result retrieval",
-        "converged equilibrium-ratio extraction and independent Rachford-Rice phase-fraction and composition verification",
-        "Stream flow assignment, Separator product streams, and ProcessSystem ordered execution",
-        "fresh-case pressure sensitivity with total and component conservation audits"
-      ],
-      "practical_application": "A reusable function creates a fresh SRK gas-condensate fluid, assigns a 10000 kg/h feed with Stream, executes a two-product Separator in ProcessSystem, retrieves product rates and compositions, calculates component recoveries, and independently evaluates five pressure cases from 20 to 60 bara with conservation checks and reusable result tables.",
-      "retained_figures": {
-        "count": 5,
-        "previous_count": 1,
-        "new_count": 4,
-        "numerically_refreshed_previous_count": 1,
-        "purposes": [
-          "preserved four-panel Rachford-Rice root, convergence, K-value, and pressure-sensitivity comparison",
-          "NeqSim fluid-stream-separator solver workflow overview",
-          "component recovery into gas and liquid products",
-          "separator-pressure effect on product flow and liquid fraction",
-          "total-mass and maximum-component residuals across independent pressure cases"
-        ],
-        "visual_inspection": "passed after final execution; all five stored PNG figures were extracted and inspected at original resolution for titles, readable labels, explicit units, legends, accessible colors, clipping, overlap, correct scales, and agreement with tables and nearby engineering interpretation"
-      },
-      "key_checks": [
-        "valid nbformat 4 JSON with 23 code cells and 26 Markdown cells",
-        "all 23 code cells executed in order with counts 1 through 23, zero exceptions, zero error outputs, and zero stderr",
-        "all 32 original cells and the original four-panel figure were preserved in order and recomputed",
-        "all 19 original flash checks and all eight new stream-separator checks passed",
-        "base separator products were 4564.617440 kg/h gas and 5435.382560 kg/h liquid from a 10000 kg/h feed",
-        "maximum five-scenario mass residual was 7.508e-08 kg/h and maximum component residual was 3.763e-10 mol/s",
-        "liquid flow increased and gas flow decreased monotonically from 20 to 60 bara at 260 K",
-        "maximum code-line length was 82 characters with no semicolons or inline compound bodies",
-        "all eight display equations use Colab-safe standalone delimiters and single-backslash LaTeX; each rendered through the Jupyter-compatible MathJax tex2svg path and passed visual inspection",
-        "all five stored figures passed visual and numerical inspection",
-        "the Colab badge, current NeqSim documentation links, and unique catalog target were checked"
-      ],
-      "summary": "Modernized the foundational Rachford-Rice notebook without deleting any existing example, explanation, check, or figure. Retained the transparent solver and rigorous NeqSim TP/PH/PS benchmarks, then added a full Stream-Separator-ProcessSystem application, component recovery, fresh pressure scenarios, four new inspected figures, balance audits, troubleshooting, reuse guidance, and rendered equations."
     },
     {
       "path": "notebooks/thermodynamics/ThermalConductivityOfFluids.ipynb",
@@ -1491,92 +1362,6 @@
         "the Colab badge, current authoritative external references, unique catalog target, and changed catalog path were checked"
       ],
       "summary": "Rebuilt the obsolete hydrogen-production notebook as a current, self-contained SMR and syngas-process tutorial. Preserved every original example intention, removed the runtime-restarting dependency, added explicit current NeqSim equilibrium configuration, atom and mass audits, temperature and steam sensitivities, an end-to-end practical process, seven inspected figures, troubleshooting, limitations, and exercises."
-    },
-    {
-      "path": "notebooks/thermodynamics/saft_vr_mie_association_from_fundamental_models.ipynb",
-      "verified_date": "2026-07-26",
-      "verified_at_utc": "2026-07-26T08:21:30Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "environment_resolution": {
-        "mode": "clean-online-pypi-install",
-        "requested_versions": {
-          "neqsim": "3.16.0",
-          "teqp": "0.23.2",
-          "pyscf": "2.14.0"
-        },
-        "note": "An isolated Python environment used exact public-PyPI releases. Imports and Java startup passed before the clean notebook execution."
-      },
-      "execution_status": "passed",
-      "execution_method": "All 20 code cells were executed sequentially from an empty shared namespace. The in-process executor was used after the automation sandbox blocked the standard Jupyter TCP/ZMQ kernel. It retained execution counts, stdout, HTML tables, and seven PNG figures and failed on any exception, error output, or stored stderr.",
-      "code_cells": 20,
-      "markdown_cells": 20,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic default-branch fast-forward",
-        "commit": "this publication commit"
-      },
-      "pre_existing_cells_preserved": 0,
-      "pre_existing_examples_preserved": 0,
-      "preservation_note": "This is a new notebook at a previously absent target path; no earlier notebook cells or examples existed to preserve.",
-      "pre_existing_figures_preserved": 0,
-      "pre_existing_visuals_preserved": 0,
-      "figure_preservation_note": "No previous visual existed at the target path. Seven reproducible technical figures were generated by the clean execution.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSAFTVRMie pure-water construction",
-        "SAFT-VR Mie-specific association-energy and association-volume read-back and phase-wide overrides",
-        "4C donor-acceptor site topology and site-fraction retrieval",
-        "mandatory init(0), TP flash, physical-property initialization, phase type, density, and Z calculations",
-        "Dufal reference-fluid integral and compatible-site association-strength retrieval",
-        "analytical 4C mass-action and association Helmholtz identity validation",
-        "association-on, mapped, packaged, and association-off thermodynamic comparisons",
-        "native Stream and Heater engineering propagation"
-      ],
-      "practical_application": "A native NeqSim Stream and Heater heat 1 mol/s of water from 300 K to 450 K at 10 bara. The live molecular association map predicts 4134.94762 W versus 4026.59498 W for packaged NeqSim water, a 108.35264 W or 2.69092% difference under identical nonpolar parameters and boundary conditions.",
-      "retained_figures": {
-        "count": 7,
-        "previous_count": 0,
-        "new_count": 7,
-        "numerically_refreshed_previous_count": 0,
-        "purposes": [
-          "fixed water-dimer geometry and donor-acceptor direction",
-          "counterpoise MP2 radial/angular scans and CCSD(T) well-depth calibration",
-          "bonding-cone and NeqSim kernel-volume definition sensitivity",
-          "independent teqp/Dufal non-bonded site-fraction behavior",
-          "NeqSim association-state and density consequences at four state points",
-          "energy-volume sensitivity maps for site fraction and density",
-          "association-parameter impact on native NeqSim heater duty"
-        ],
-        "visual_inspection": "Passed after the final clean execution. All seven PNG figures were extracted and inspected at original resolution for descriptive titles, explicit units, readable labels, legends, accessible colors, correct trends and scales, clipping, overlap, and consistency with stored tables and nearby interpretation."
-      },
-      "equation_rendering": {
-        "status": "passed",
-        "display_equations": 7,
-        "unique_inline_expressions": 17,
-        "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with blank separation and single-backslash LaTeX commands.",
-        "visual_inspection": "All seven display and 17 unique inline expressions were rendered through MathJax using a Jupyter/Colab-compatible TeX input and SVG output path. Site fractions, sums, association strength, exponentials, fractions, subscripts, superscripts, limits, the counterpoise equation, and the bonding-volume expression were inspected with no raw delimiters, clipping, malformed output, or rendering errors."
-      },
-      "key_checks": [
-        "repository-specific check_notebook.py returned PASS",
-        "valid nbformat 4 JSON with 20 executed code cells and 20 substantive Markdown cells",
-        "zero exceptions, zero error outputs, and zero stored stderr",
-        "seven PNG figures and all result tables retained",
-        "maximum Python code-line length was 69 characters with no hidden state or compressed compound bodies",
-        "all 13 executable multiscale verification checks passed",
-        "the live 15-point MP2/aug-cc-pVDZ counterpoise radial and angular surface completed in 29.9 seconds",
-        "the counterpoise CCSD(T)/aug-cc-pVDZ calibration completed in 71.6 seconds and gave -1837.11757 K at 3.10 A",
-        "the live map gave epsilon_HB 15274.64537 J/mol, a 1.322436 A3 molecular bonding volume, and a NeqSim kernel volume of 5.939445e-29 m3",
-        "teqp reproduced the Dufal non-bonded site fraction 0.08922902098124982 to below 1e-12 absolute difference",
-        "NeqSim pure-4C mass action closed within 5.3e-7 in X_A and the association Helmholtz identity closed exactly",
-        "mapped and packaged association both produced liquid-like water above 900 kg/m3 at 300 K and 1 bar, while removing association produced a gas-like state below 10 kg/m3",
-        "stronger association energy and larger kernel volume each lowered the non-bonded site fraction monotonically",
-        "both native heater duties were finite and positive",
-        "all seven figures passed visual and numerical-context inspection",
-        "seven display equations and 17 unique inline expressions passed strict source checks and MathJax visual rendering",
-        "the Colab badge and active catalog reference the notebook exactly once"
-      ],
-      "summary": "A self-contained associating-fluid companion that calculates a counterpoise-corrected water-dimer radial/angular surface with PySCF, calibrates it at CCSD(T), maps 4C site topology, hydrogen-bond energy, and bonding geometry to NeqSim's SAFT-VR Mie Dufal kernel, reproduces a published Dufal site-fraction benchmark with teqp, verifies NeqSim's 4C mass action and association Helmholtz identity, compares mapped, packaged, and association-off water behavior, quantifies coarse-graining and parameter sensitivities, and propagates the association map to a native heater duty."
     },
     {
       "path": "notebooks/thermodynamics/saft_vr_mie_from_fundamental_models.ipynb",
