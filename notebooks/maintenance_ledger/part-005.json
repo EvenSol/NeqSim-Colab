@@ -4,39 +4,6 @@
   "updated_at": "2026-12-15T09:16:35Z",
   "notebooks": [
     {
-      "path": "notebooks/thermodynamics/ExergyAnalysis.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T14:38:45.757Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment with the latest public PyPI neqsim 3.16.0; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 18,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic direct-master commit"
-      },
-      "key_checks": [
-        "all 18 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 24 engineering assertions passed",
-        "legacy valve calculation corrected: PHflash now receives feed enthalpy rather than exergy; specific-enthalpy residual was 3.877e-06 J/kg",
-        "dead-state physical exergy was zero and the NeqSim exergy-reference difference residual was 5.821e-11 J/kg",
-        "valve, reversible expander, and 82 percent-efficient expander results obeyed energy, entropy, and Gouy-Stodola consistency",
-        "compressor energy residual was -2.274e-13 kW and heater exergy destruction was positive",
-        "complete compressor-aftercooler-valve train closed energy to -1.156e-08 kW and exergy to 0.000e+00 kW",
-        "compressor-efficiency and heat-source-temperature sensitivities followed expected physical trends",
-        "notebook JSON and nbformat, sequential execution counts, retained outputs, and exactly one catalog link were validated",
-        "code readability passed with a maximum line length of 91 characters",
-        "four display-equation blocks rendered with Colab-compatible MathJax and were visually inspected",
-        "three SI-labelled engineering plots rendered and were visually inspected",
-        "all four introduced official NeqSim documentation links resolved on 2026-07-20"
-      ],
-      "summary": "Replaced the seven-cell legacy sketch with a 37-cell executed exergy tutorial. Removed obsolete Colab magic, shell installation, wildcard imports, an external video, a 253-character compressed cell, weak equations, and stale outputs. Added a synthetic SRK lean-gas case, physical-flow exergy relative to an explicit dead state, current Stream/Valve/Expander/Compressor/Heater/Cooler APIs, component and plant exergy balances, Gouy-Stodola checks, sensitivities, limitations, troubleshooting, references, and exercises."
-    },
-    {
       "path": "notebooks/thermodynamics/MEG_injection_and_evaporation.ipynb",
       "verified_date": "2026-07-23",
       "verified_at_utc": "2026-07-23T12:10:45Z",
@@ -333,42 +300,6 @@
         "the pre-existing advanced model-predictive-controller path containing a backslash remains outside this exactly-one-entry run"
       ],
       "summary": "Created a self-contained CPA-based physical-properties tutorial covering property families, density, Cp, Cv, viscosity, conductivity, speed of sound, thermal expansion, compressibility, thermodynamic identity checks, temperature and pressure sweeps, methanol-water mixtures, Reynolds and Prandtl numbers, Darcy pressure loss, Dittus-Boelter heat-transfer screening, a composable NeqSim stream and heater, limitations, troubleshooting, exercises, references, plots, and executable verification."
-    },
-    {
-      "path": "notebooks/thermodynamics/ThermodynamicCycles.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T00:36:24.666Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "fresh isolated target environment installed with python -m pip install --upgrade --no-cache-dir neqsim; all code cells executed sequentially in one isolated Python process after final formatting because the sandbox blocks local Jupyter kernel sockets",
-      "code_cells": 16,
-      "markdown_cells": 16,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "replaced the stale 16-cell notebook with a 32-cell self-contained thermodynamic-cycles tutorial",
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 24 focused thermodynamic and process assertions passed",
-        "valid nbformat 4 JSON, 32 unique cell IDs, sequential execution counts, and no hidden state",
-        "teaching-readability gate passed: one statement per line, conventional indentation, no wildcard imports, semicolon-chained statements, or inline compound bodies, descriptive names, and code lines at most 90 characters",
-        "the complete notebook was re-executed from a clean state after final formatting",
-        "Colab equation gate passed: six balanced display equations, standalone dollar delimiters, single-backslash LaTeX commands, no obsolete delimiters, successful nbconvert MathJax HTML generation, and visually inspected equation render",
-        "the embedded four-panel engineering figure was visually inspected with readable labelled axes and physically interpretable cycle and sensitivity trends",
-        "Brayton direct flashes and the connected stream-compressor-heater-expander-cooler flowsheet agreed within 3.41e-13 C",
-        "Brayton closed-cycle process energy residual was -9.095e-13 kW and specific balance residual was 5.684e-14 kJ/kg",
-        "Brayton efficiency was 33.0298 percent and maximum net work occurred at pressure ratio 12.0 in the stated grid",
-        "Rankine efficiency was 31.5041 percent, balance residual was zero within reported precision, and turbine exhaust quality was 0.89466",
-        "propane refrigeration COP was 3.96699, below the 6.57875 Carnot bound, with energy residual 1.421e-14 kJ/kg",
-        "propane COP and saturation suction pressure increased monotonically with evaporating temperature",
-        "Carnot limits, positive net work, phase behaviour, entropy increase, energy conservation, model agreement, and nearby operating trends were verified",
-        "Colab badge, three current authoritative NeqSim documentation links, and the exactly-once front-page catalog link were validated"
-      ],
-      "summary": "Modernized the thermodynamic-cycles notebook by replacing Colab magics, wildcard imports, compressed statements, incorrect efficiency formulas, fragile phase handling, unreacted combustion approximations, stale multimedia, and an unfinished process flowsheet. The new NeqSim 3.16.0 tutorial covers Carnot limits, an SRK Brayton cycle by direct flashes and connected unit operations, pressure-ratio sensitivity, an SRK-CPA Rankine cycle with phase-aware turbine expansion, propane vapour-compression refrigeration, COP sensitivity, conservation checks, limitations, troubleshooting, references, exercises, and embedded results."
     },
     {
       "path": "notebooks/thermodynamics/ThermodynamicandphysicalpropertiesofCO2.ipynb",
