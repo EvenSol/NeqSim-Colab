@@ -9,7 +9,7 @@ Advanced notebooks use JPype directly or through the Python distribution. They c
 
 ## Featured notebooks
 
-* [Solving volume roots in cubic equations of state](notebooks/thermodynamics/CubicEOSVolumeRoots.ipynb) – Version 1.0.0. Explore liquid and vapour branches, test analytical and iterative solvers against high-precision references and replay a NeqSim root-count regression. The notebook uses a pinned source build with JDK 17 or later. For offline validation, set `NEQSIM_SOURCE_ROOT`, `NEQSIM_SOURCE_JAR` and `NEQSIM_PR_PHASE_SOURCE` to the recorded checkout, its built runtime JAR and the hash-checked PhaseEos.java from PR #5944.
+* [Solving volume roots in cubic equations of state](notebooks/thermodynamics/CubicEOSVolumeRoots.ipynb) – Version 1.1.0. Follow liquid and vapour roots from the pressure equation to NeqSim’s reduced-density iteration, analytical fallback and TP flash. Includes PR and SRK spinodals, low-pressure precision and an interactive propane isotherm. The notebook builds one pinned NeqSim revision with Git and JDK 17 or later. For offline use set `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR` to the matching clean checkout and its built runtime JAR.
 
 * [DOE Big Hill atmospheric-to-vacuum sensitivity](notebooks/process/doe_big_hill_connected_vacuum_sensitivity.ipynb) – Carry one public DOE SPR Big Hill Sweet assay through a source-pinned fired heater, rigorous atmospheric column, and three-point connected vacuum reboiler-temperature screen. Retains conservation, MESH residual, product-ordering, stream-immutability, provenance, and rendered sensitivity evidence while explicitly avoiding plant-envelope or ASTM claims. Version 1.0.0.
 
