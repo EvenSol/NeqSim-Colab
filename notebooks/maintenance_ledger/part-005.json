@@ -68,38 +68,6 @@
       "summary": "Repaired and expanded the legacy MEG injection notebook without deleting examples or figures. The tutorial now teaches real SRK-CPA water/MEG equilibrium, evaporation, hydrate inhibition, current wrapper and direct process APIs, balance closure, sensitivities, a reusable separator application, troubleshooting, limitations, exercises, and deterministic reporting while preserving and refreshing the detailed legacy gas, saturator/injection case, and 400-case contour."
     },
     {
-      "path": "notebooks/thermodynamics/Nonequilibriumthermodynamics.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T20:35:15.718Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 16,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 24 focused engineering validation items passed",
-        "Fourier heat transfer generated positive entropy and followed the expected thickness trend",
-        "CO2-methane diffusion followed the chemical-potential force and generated positive entropy",
-        "the illustrative Onsager matrix was reciprocal and positive definite",
-        "the coupling sweep exposed the positive-semidefinite boundary",
-        "the turbulent Darcy screen produced a finite positive pressure loss and entropy-generation rate",
-        "all valve PH flashes closed enthalpy within 4.1e-5 J/kg and showed increasing destruction with pressure drop",
-        "the compressor PS reference closed entropy within 1e-8 J/(kg K)",
-        "higher compressor efficiency monotonically reduced work and exergy destruction",
-        "notebook JSON, nbformat, Colab badge, catalog path, references, and four stored figures passed",
-        "all ten display equations rendered with fractions, subscripts, superscripts, symbols, and units",
-        "readability audit passed with no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 100 characters"
-      ],
-      "summary": "Replaced the seven-cell NeqSim 2.5.35 shell, hidden Colab setup, wildcard import, misspelled literature heading, and embedded video with an executed tutorial covering local equilibrium, entropy generation, Gouy-Stodola lost work, Fourier heat conduction, diffusion and chemical-potential forces, Onsager reciprocity and admissibility, viscous dissipation, isenthalpic throttling, adiabatic compression, sensitivities, limitations, references, exercises, plots, and focused second-law validation."
-    },
-    {
       "path": "notebooks/thermodynamics/PVTtableGeneration.ipynb",
       "verified_date": "2026-07-26",
       "verified_at_utc": "2026-07-26T03:03:18Z",
@@ -650,39 +618,40 @@
       "verified_at_utc": "2026-12-14T13:23:51Z"
     },
     {
-      "path": "notebooks/thermodynamics/massTransfer.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T04:20:11Z",
+      "path": "notebooks/thermodynamics/heatTransfer.ipynb",
+      "verified_date": "2026-07-20",
+      "verified_at_utc": "2026-07-20T08:35:26Z",
       "neqsim_version": "3.16.0",
       "python_version": "3.12.13",
       "java_version": "openjdk 17.0.19",
       "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
+      "execution_method": "clean isolated environment containing the latest public PyPI neqsim 3.16.0; all code cells executed sequentially in one shared Python process because the automation environment did not provide an ipykernel",
       "code_cells": 17,
       "markdown_cells": 18,
       "publication": {
         "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
+        "mode": "atomic direct-to-default-branch commit",
+        "commit": "this atomic commit"
       },
       "key_checks": [
+        "replaced the four-cell NeqSim 2.5.35 placeholder with a 35-cell heat-transfer engineering tutorial",
         "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 23 focused engineering validation items passed",
-        "the normalized methane-ethane-CO2-nitrogen gas remained one phase at 298.15 K and 1.01325 bara with density 0.796423 kg/m3 and viscosity 1.1679e-5 Pa s",
-        "four current gas correlations predicted positive CO2-methane binary diffusivities between 1.67e-5 and 1.87e-5 m2/s",
-        "the Fuller-Schettler-Giddings CO2-methane binary diffusivity was 1.776294e-5 m2/s and the multicomponent effective CO2 value was 1.681752e-5 m2/s",
-        "the effective multicomponent CO2 diffusivity reconstructed from the binary matrix with zero relative residual at reported precision",
-        "gas diffusivity increased monotonically from 275 to 350 K and decreased monotonically from 1.01325 to 10 bara",
-        "the 0.5 mm stagnant-film screen produced a 0.033635 m/s coefficient, 0.055111 mol/(m2 s) CO2 flux, and exact equimolar counterflux closure",
-        "the turbulent-tube screen produced Reynolds 54554.620624, Schmidt 0.871960, Sherwood 187.785406, and a 0.031581 m/s convective coefficient",
-        "four supported liquid correlations produced finite hydrocarbon and aqueous diffusivities between 1.327e-9 and 6.442e-9 m2/s, over three orders below the gas value",
-        "the area screen reproduced the 1000 mol/h target at every film thickness and increased monotonically from 1.008057 to 20.161149 m2",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and exactly one catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 100 characters",
-        "five display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, symbols, and units were rendered and visually inspected",
-        "four retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current NeqSim diffusivity-model source documentation, fluid-mechanics guidance, thermodynamic-model guide, catalog path, and public PyPI 3.16.0 release were verified on 2026-07-21"
+        "all 16 finite-state, phase, mass, energy, temperature-approach, effectiveness, entropy, analytical-agreement, trend, transport-property, and fouling assertions passed",
+        "base two-stream exchanger duty was 579.935857 kW with hot and cold outlet temperatures of 37.114851 and 89.997135 degrees Celsius",
+        "overall energy residual was 8.858e-05 W and both stream mass residuals were zero at reported precision",
+        "both exchanger outlets remained single-phase gas and both counter-current terminal approaches remained positive",
+        "NeqSim effectiveness was 0.826599 versus the independent counter-current effectiveness-NTU result 0.826931",
+        "UA-LMTD duty agreed with the NeqSim duty within 1.027 percent",
+        "resistance screening gave clean and fouled U values of 132.964 and 114.668 W/(m2 K), and a base screening area of 218.021 m2",
+        "duty rose monotonically and hot-outlet temperature fell monotonically across the 5 to 40 kW/K UA study",
+        "duty rose monotonically across the 6000 to 18000 kg/h cold-side flow study",
+        "temperature-dependent density, heat capacity, viscosity, and conductivity were finite and physically plausible from 20 to 120 degrees Celsius at 60 bara",
+        "additional fouling reduced UA and duty and raised the hot-outlet temperature at fixed installed area",
+        "readability gate passed with one statement per line, no semicolons or inline compound bodies, conventional indentation, descriptive names, and code lines at most 100 characters",
+        "valid notebook JSON, nbformat 4 structure, sequential execution counts, Colab badge, current official references, and exactly-once catalog link were validated",
+        "Colab equation gate passed with balanced standalone dollar delimiters, single-backslash LaTeX, no obsolete delimiters, successful nbconvert MathJax HTML generation, and visually inspected fractions, subscripts, superscripts, symbols, units, and three SI-labelled plots"
       ],
-      "summary": "Rebuilt the four-cell NeqSim 2.5.35 video placeholder as an executed molecular-diffusion and mass-transfer screening tutorial. Removed Colab magics, shell installation syntax, wildcard imports, the embedded video, and the absence of calculations, units, and validation. Added normalized public gas and liquid examples, current gas and liquid diffusivity correlations, a binary diffusion matrix, independent effective-diffusivity reconstruction, temperature and pressure sweeps, Fick-film flux and equimolar closure, Reynolds-Schmidt-Sherwood scaling, velocity and film-thickness sensitivities, an interfacial-area screen, assumptions, limitations, references, exercises, four plots, and focused assertions."
+      "summary": "Removed the obsolete NeqSim 2.5.35 pin, Colab magics, wildcard imports, embedded video, stale outputs, and minimal unverified calculation. The rebuilt tutorial uses current SRK and HeatExchanger APIs for real-gas properties, a composable two-stream exchanger, independent balances, effectiveness-NTU and LMTD checks, thermal resistance and area screening, UA and flow sensitivities, property trends, fouling scenarios, limitations, troubleshooting, exercises, references, assertions, tables, and plots."
     },
     {
       "path": "notebooks/thermodynamics/phaseenvelopesofCO2richmixtures.ipynb",
