@@ -1,41 +1,33 @@
 {
   "schema_version": 1,
   "shard": 4,
-  "updated_at": "2026-12-13T20:54:57Z",
+  "updated_at": "2026-12-15T07:40:00Z",
   "notebooks": [
     {
       "path": "notebooks/process/simulationTEG.ipynb",
-      "verified_date": "2026-07-23",
-      "verified_at_utc": "2026-07-23T00:37:52.536Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-15",
+      "verified_at_utc": "2026-12-15T07:40:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "fresh Python 3.12 virtual environment with the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir neqsim; all 20 code cells executed sequentially in one isolated shared namespace after final readability formatting",
-      "code_cells": 20,
-      "markdown_cells": 29,
+      "execution_method": "jupyter nbconvert --execute with latest PyPI neqsim (pip install -U neqsim); all 24 code cells executed top to bottom, ~6 min",
+      "code_cells": 24,
+      "markdown_cells": 19,
       "publication": {
         "branch": "master",
         "mode": "atomic direct-to-default-branch commit",
         "commit": "this atomic commit"
       },
       "key_checks": [
-        "replaced the eight-code/nine-Markdown NeqSim 2.5.12 legacy notebook, obsolete Colab magic, wildcard imports, Java-style semicolons, embedded process image, stale outputs, monolithic flow construction, ambiguous pressure units, and missing validation",
-        "valid nbformat 4.5 JSON with execution counts 1 through 20, complete meaningful outputs, three embedded PNG figures, and zero exceptions, error outputs, or stderr",
-        "all 20 focused engineering assertions passed",
-        "current CPA-SRK fluid, Stream, Heater, ThrottlingValve, Separator, Pump, ProcessSystem, and Java-backed SimpleTEGAbsorber APIs executed against normalized synthetic wet gas and lean TEG",
-        "base dry-gas water content was 20.877137 kg/MSm3 and 27.400981 ppm mol, giving 97.193919 percent water removal",
-        "the absorber removed 30.160351 kg/h water at 19.893668 kg lean TEG per kg water removed",
-        "overall mass residual was -3.187e-9 kg/h and maximum component residual was 7.788e-12 mol/s",
-        "valve, reboiler, regeneration flash, cooler, and pump energy residuals were below 1e-3 W; the absorber approximation residual was explicitly quantified and bounded below five percent of reboiler duty",
-        "TEG-circulation, effective-stage, and regeneration-temperature sensitivities were finite, monotonic, and physically interpretable",
-        "readability audit passed with one statement per line, no semicolon chains, wildcard imports, magics, compressed compound bodies, or code lines over 79 characters",
-        "six display equations and 14 inline expressions passed Colab-safe source validation; all 20 expressions rendered through MathJax and passed visual inspection",
-        "all three stored, unit-labelled engineering figures were extracted from the final execution and passed visual inspection",
-        "the Colab badge, single catalog target, current NeqSim documentation, absorber documentation, source repository, and PyPI release page were validated",
-        "the neqsim.process.simpleTEGAbsorber name-only wrapper defect was reproduced; the notebook uses the supported Java-backed class directly and documents the workaround pending the separate library fix"
+        "rebuilt as Parts A-I full-plant tutorial: CPA water-content map, hydrate vs water-dew-point curves, TEG equilibrium dew-point chart, TEG-water bubble-point curves, SimpleTEGAbsorber purity x rate map and tray study",
+        "closed-loop Equinor reference TEG plant (flash drum, two rich/lean HeatExchangers, reflux coil on condenser energy stream, DistillationColumn regenerator, WaterStripperColumn with stripping-gas Recycle, pumps, makeup Calculator, lean TEG Recycle) converged in ~45 s",
+        "base case: 758 -> 22.9 kg/MSm3, dry-gas water dew point -20.6 C at 69 bara, lean TEG 99.71 wt%, reboiler 970 kW, makeup 0.22 kg/h",
+        "PFD drawn from live stream values, glycol loop T/P/purity profile, PHflash T-Q curves, energy balance, high-UA what-if (reboiler 970 -> 584 kW)",
+        "regenerator sub-flowsheet sweep of reboiler T x stripping gas with resulting dew point; flash-drum pressure sweep and BTEX/methane inventory",
+        "removed java -version call (leaked proxy settings); no stderr stored"
       ],
-      "summary": "Rebuilt the TEG-dehydration notebook as an auditable open-loop gas-drying and glycol-regeneration study. Added CPA-SRK wet-gas and aqueous-glycol fluids, current process equipment, explicit SI units and standard-volume basis, water-removal and glycol-purity calculations, total/component/energy audits, circulation-stage-temperature sensitivities, solver interpretation, limitations, troubleshooting, references, and exercises."
+      "summary": "Rebuilt simulationTEG as a complete closed-loop TEG dehydration plant tutorial on neqsim 3.31.0 with thermodynamic background, contactor maps, full plant PFD, heat integration, regeneration and emissions studies."
     },
     {
       "path": "notebooks/process/singlecomponent.ipynb",
