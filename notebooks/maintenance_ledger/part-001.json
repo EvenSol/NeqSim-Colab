@@ -1830,42 +1830,6 @@
       "summary": "Modernized the legacy CO2 pipeline notebook without deleting examples or figures. Removed the NeqSim 2.5.35 pin, duplicate installation, wildcard imports, obsolete global process helpers, compressed code, stale near-zero-loss outputs, and weak plot labeling. Added current PR/SRK comparison, composable pipeline APIs, CO2-specific diagnostics, non-isothermal profiles, independent hydraulic and thermal validation, sensitivities, a practical design study, troubleshooting, limitations, references, exercises, and deterministic reporting."
     },
     {
-      "path": "notebooks/fluidflow/FIVcalc.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T21:30:52Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 17,
-      "markdown_cells": 12,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 29 focused engineering validation items passed",
-        "the synthetic composition closed at 1.000000000000 mol/mol and formed gas, oil, and aqueous phases",
-        "the pipe mass residual was zero within reported precision and the three inlet phase mass flows summed to 80000 kg/h",
-        "the 1 km line pressure drop was 0.497332 bar and the outlet temperature was 31.093855 degrees C",
-        "the outlet stiff-support screening results were LOF 0.014879 and FRMS 78.570383",
-        "independent reconstructions of the implemented LOF and FRMS equations agreed within 1e-12 relative error",
-        "LOF increased from Stiff through Medium stiff and Medium to Flexible support categories",
-        "LOF decreased monotonically from 0.019436 to 0.012200 as wall thickness increased from 10 to 18 mm",
-        "axial LOF and FRMS profiles were finite and reached their maxima at the 1000 m outlet",
-        "both screening indices increased monotonically with mass flow from 50000 to 110000 kg/h",
-        "both screening indices decreased monotonically as internal diameter increased from 0.250 to 0.350 m",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and exactly one catalog link passed",
-        "readability checks passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolons, inline compound bodies, or code lines over 100 characters",
-        "six display equations and all inline symbols passed balanced single-backslash Colab math checks and rendered correctly",
-        "four retained SI-labelled engineering figures were visually inspected after the final execution",
-        "the current NeqSim implementation, executable FIV tests, Beggs-Brill guide, fluid-mechanics guide, and PyPI 3.16.0 release were verified on 2026-07-20"
-      ],
-      "summary": "Rebuilt the legacy FIV notebook as an executed engineering tutorial. Removed the Colab magic and shell install, wildcard imports, inaccessible E300 file, unnormalized 2.2-mol example, compressed code, malformed equations, and unverified outputs. Corrected the obsolete FRMS constant and phase weighting, and clarified that support distance is not used by the current correlations. Added a public synthetic SRK-CPA gas-condensate-water case, Beggs-Brill profiles, LOF and FRMS derivations, exact independent reconstructions, support, thickness, axial, rate, and diameter sensitivities, conservation and trend checks, limitations, references, exercises, tables, and four plots."
-    },
-    {
       "path": "notebooks/fluidflow/flixiblepipes.ipynb",
       "verified_date": "2026-08-04",
       "verified_at_utc": "2026-08-04T08:45:00Z",
@@ -2096,40 +2060,6 @@
         "the Colab badge and active catalog target the notebook exactly once"
       ],
       "summary": "A self-contained two-fluid minimum-flow workbook for a long oil–gas–water flowline, covering three-phase fluid definition, undulating terrain, steady rate screening, sag accumulation diagnostics, multi-criterion boundary selection, operating margin, low-flow hold, restart recovery, mesh sensitivity, limitations, exercises, 24 engineering checks, six rendered equations, and six inspected figures."
-    },
-    {
-      "path": "notebooks/fluidflow/multiphaseflow.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T15:32:48.823Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 18,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic direct-master commit"
-      },
-      "key_checks": [
-        "all 18 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 20 engineering assertions passed",
-        "SRK-CPA feed formed gas, oil, and aqueous phases and overall composition closed to 1.000000000000 mol/mol",
-        "base pressure drop was 1.523903 bar, outlet temperature was 21.259907 degrees C, outlet liquid holdup was 0.287577 m3/m3, and the outlet regime was TRANSITION",
-        "total mass and maximum component molar-rate residuals were zero within reported precision",
-        "independent homogeneous Darcy-Haaland pressure screen was 1.225112 times the NeqSim Beggs-Brill result",
-        "20-to-40 increment pressure-drop difference was 0.013577 percent",
-        "pressure drop increased with mass flow, decreased with diameter, and increased with inclination and water fraction",
-        "water loading increased outlet holdup and the 0.300 m case changed to the INTERMITTENT regime",
-        "notebook JSON and nbformat, sequential execution counts, retained outputs, Colab badge, and exactly one catalog link were validated",
-        "code readability passed with a maximum line length of 85 characters",
-        "six display-equation blocks rendered with Colab-compatible math and were visually inspected",
-        "two retained SI-labelled engineering figures rendered and were visually inspected",
-        "all four introduced official NeqSim documentation links resolved on 2026-07-20"
-      ],
-      "summary": "Replaced the three-code-cell NeqSim 2.5.35 placeholder with a 37-cell executed multiphase-pipeline tutorial. Removed Colab magics, wildcard imports, an external video, and unverified output. Added a synthetic gas-condensate-water SRK-CPA fluid, current Stream and PipeBeggsAndBrills APIs, phase diagnostics, pressure-temperature-holdup profiles, conservation and independent pressure checks, grid convergence, rate/diameter/inclination/water sensitivities, limitations, troubleshooting, references, and exercises."
     },
     {
       "path": "notebooks/fluidflow/natural_gas_pipeline_linepack.ipynb",
@@ -2563,37 +2493,6 @@
       },
       "limitations": "The CFD model is a single-gas-phase hydraulic screen above a fixed symmetry-plane liquid interface. It does not predict droplets, waves, entrainment, carryover, carryunder, or separator qualification.",
       "summary": "Replaced the short unexecuted placeholder with a detailed, executed, self-contained P&ID and datasheet-to-CAD-to-CFD digital-thread tutorial. It preserves reviewed tags, calculates a three-phase CPA inlet with NeqSim, creates exact CadQuery geometry, meshes named physical groups with Gmsh, solves and renders OpenFOAM gas-space fields, validates 28 engineering checks, and packages all reusable artifacts."
-    },
-    {
-      "path": "notebooks/fluidflow/pipeline_evaporation_and_gas_dissolution.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-19T22:52:12.758Z",
-      "neqsim_version": "feature commit 55e3d6ccc011 over NeqSim 3.16.0 runtime JAR",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "sequential shared Python process using the exact PR #2519 feature classes compiled against NeqSim 3.16.0; all code cells were executed top to bottom after final formatting. The clean Colab source-build fallback was statically reviewed but not separately executed.",
-      "code_cells": 13,
-      "markdown_cells": 11,
-      "publication": {
-        "branch": "agent/pipeline-phase-transfer-colab",
-        "mode": "review branch commit and draft pull request",
-        "commit": "pull request head"
-      },
-      "related_neqsim_feature_pr": "https://github.com/equinor/neqsim/pull/2519",
-      "key_checks": [
-        "all 13 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 9 focused engineering assertions passed",
-        "the 1 percent tracked-mass criterion was reached at 0.0398042 m for droplets and 0.3873504 m for wall film",
-        "methane bubbles reached the 1 percent dissolution criterion at 0.0773678 m with terminal slip and 0.00150001 m with specified actual phase velocities",
-        "the short SRK-CPA CO2-water case correctly remained incomplete with 0.9999098 tracked gas remaining, a NaN completion distance, a warning, and preserved AQUEOUS type",
-        "maximum component residual was 7.38e-14 mol/s and maximum relative energy residual was 5.93e-8",
-        "the adaptive droplet calculation gave identical completion distance for 0.005, 0.010, and 0.020 m step ceilings",
-        "valid nbformat 4.5 JSON, 24 unique cell IDs, Colab-safe equations, no semicolon-compressed Python, and readable non-URL code lines at most 100 characters",
-        "three deterministic two-panel figures were rendered and visually inspected with readable SI-labelled axes, legends, and physically interpretable profiles",
-        "the Fluid mechanics catalog contains exactly one relative link to the notebook"
-      ],
-      "summary": "Created a self-contained finite-rate pipeline phase-transfer tutorial covering hydrocarbon droplet and wall-film evaporation, methane-bubble dissolution into oil, CO2-bubble dissolution into water, MaxwellâStefan component fluxes, coupled heat transfer, specified and SchillerâNaumann terminal slip, tracked-inventory completion distance, explicit incomplete results, conservation, step sensitivity, model limits, independent comparison paths, references, plots, and machine-readable results."
     },
     {
       "path": "notebooks/fluidflow/two_fluid_transient_slug_flow.ipynb",
