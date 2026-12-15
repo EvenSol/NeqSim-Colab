@@ -1,27 +1,21 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:54:58Z",
+  "updated_at": "2026-12-15T16:04:18Z",
   "notebooks": [
     {
       "path": "notebooks/thermodynamics/CubicEOSVolumeRoots.ipynb",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "verified_date": "2026-12-15",
-      "verified_at_utc": "2026-12-15T14:54:58Z",
+      "verified_at_utc": "2026-12-15T16:04:18Z",
       "neqsim_version": "3.31.0 (source build)",
       "python_version": "3.12.16",
       "java_version": "OpenJDK 21.0.13.1",
       "neqsim_source": {
         "repository": "equinor/neqsim",
-        "ref": "master",
-        "commit": "a64e3225872b266263a33153714f020e13d8da81",
-        "jar_sha256": "181589270a702d2dd9d30312f8295fbe7761d30afa09b0332b4e9d2f853f46ad",
-        "runtime_guard": "Verified PhaseEos and CubicPureSaturation class origins and invoked the snapshot-specific solveMonicCubic method."
-      },
-      "comparison": {
-        "pull_request": "https://github.com/equinor/neqsim/pull/5944",
-        "commit": "474c1ca2487ed1739841e5459789afb449a8fb8f",
-        "source_sha256": "98a0063936b31c898886b22f2d56685633c4a8619452afc8c27a882e87f011ff",
-        "scope": "Compiled only the proposed PhaseEos.java against the recorded master JAR. Separate JVM, identical represented coefficients."
+        "ref": "394a04af79a76e97d4062803e96e2b722ea9944f",
+        "commit": "394a04af79a76e97d4062803e96e2b722ea9944f",
+        "jar_sha256": "f137d88e9d5e6804befa690633a998bcf8abe05fff6d915e7a9e6862f764b5ca",
+        "runtime_guard": "Checked the clean checkout, JAR location, loaded PhaseEos and CubicPureSaturation classes, then called solveMonicCubic and selectCubicZ."
       },
       "dependencies": {
         "numpy": "2.5.5",
@@ -33,13 +27,13 @@
         "nbformat": "5.11.1"
       },
       "execution_status": "passed",
-      "execution_method": "Hash-checked wheel snapshot and fresh virtual environment. The repository in-process IPython runner executed every cell in order using the verified local source checkout, JAR and PR class. No stored errors or stderr. Repeated all 25 cells with the default Git fetch, Maven wrapper build and verified source download in 97.5 seconds. Both executions produced identical notebook bytes.",
-      "code_cells": 25,
-      "markdown_cells": 21,
-      "saved_figures": 7,
-      "rendering": "Jupyter nbconvert HTML and MathJax 3.2.2 SVG in Chromium. Inspected all 137 math expressions, 7 figures, 6 tables and cell outputs. No equation errors or horizontal overflow.",
+      "execution_method": "Reused a SHA-256 verified public PyPI wheel snapshot in a fresh offline virtual environment. Ran all cells in order with the in-process IPython runner and the matching source-built NeqSim runtime JAR. No stored errors or stderr.",
+      "code_cells": 28,
+      "markdown_cells": 25,
+      "saved_figures": 9,
+      "rendering": "Jupyter nbconvert HTML and MathJax 3.2.2 SVG in Chromium. Inspected all 213 expressions, 9 figures, 9 tables and outputs. No math errors or horizontal overflow.",
       "publication": {
-        "branch": "cubic-eos-volume-roots",
+        "branch": "teach-cubic-eos-volume-branches",
         "mode": "feature branch and draft pull request",
         "catalog": "notebooks/examples_of_NeqSim_in_Colab.ipynb, section 2.1"
       },
@@ -47,15 +41,13 @@
         "PR propane, Monroy-Loperena (2026), Appendix C, DOI 10.1016/j.nxcen.2026.100054. Max absolute difference in Z from printed results 4.72e-6.",
         "PR76 equal-fugacity pressure 8.978223 bara at 295.864 K. Signed Maxwell area imbalance 2.27e-13 J/mol.",
         "All 81 low-pressure triplets recovered by the Java solver. Maximum relative liquid-root error 4.44e-16 against a reference bisected at 80 decimal digits and rounded to binary64.",
-        "Exact rational discriminants on 511 adjacent attractions around a positive-root PR transition at B=1/128. One count error in the master polynomial routine and zero in the isolated proposed class. This does not measure flash bias.",
+        "Liquid and vapour requests matched the admissible outer roots over 601 PR attractions. Verified a positive root below the covolume is excluded.",
+        "On 511 adjacent PR attractions, all counts matched exact rational signs and both requests selected the correct endpoints. Maximum scaled residual 9.12e-17.",
+        "Both physical limits for PR and SRK at 9 reduced covolumes per model. Checked 2,340 states against exact rational counts, distinctness, pressure and coefficient reconstruction. Maximum scaled residual 1.64e-15.",
         "Ten live PR and SRK pure-fluid states with forced branch, pressure, slope, fugacity and equilibrium checks. Saturation pressures 8.97579206 and 9.07187748 bara.",
         "Equimolar methane and propane at 250 K and 20 bara. Max component imbalance 3.77e-15 mol/mol. Max absolute log fugacity ratio 1.26e-12."
       ],
-      "related_issues": [
-        "https://github.com/equinor/neqsim/issues/2937",
-        "https://github.com/equinor/neqsim/issues/4579"
-      ],
-      "summary": "Worked cubic EOS volume-root examples, a pressure slider, high-precision numerical diagnostics, direct Java replay, linked literature and exercises. No change to production solvers."
+      "summary": "Volume-root selection from the pressure law and reduced density through guarded analytical calculations, fugacity, saturation and a mixture flash. Includes a propane pressure control, Java endpoint experiments and worked exercises."
     }
   ]
 }
