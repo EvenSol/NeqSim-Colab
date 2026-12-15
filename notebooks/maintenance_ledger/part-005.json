@@ -595,83 +595,6 @@
       "summary": "Modernized the foundational Rachford-Rice notebook without deleting any existing example, explanation, check, or figure. Retained the transparent solver and rigorous NeqSim TP/PH/PS benchmarks, then added a full Stream-Separator-ProcessSystem application, component recovery, fresh pressure scenarios, four new inspected figures, balance audits, troubleshooting, reuse guidance, and rendered equations."
     },
     {
-      "path": "notebooks/thermodynamics/ThermalConductivityOfFluids.ipynb",
-      "verified_date": "2026-07-19",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "in-process sequential executor because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 14,
-      "markdown_cells": 15,
-      "key_checks": [
-        "all 14 code cells executed in order with zero unexpected exceptions",
-        "PFCT, Chung-dense, and friction-theory conductivity predictions were finite and physically plausible",
-        "PFCT pressure and temperature sweeps were smooth and monotonic over the stated single-phase range",
-        "methane-gas and n-heptane-liquid reference deviations were below 20 percent",
-        "thermal diffusivity, Prandtl, Reynolds, Nusselt, and heat-transfer calculations were finite and positive",
-        "all 12 notebook validation assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, and introduced documentation links were validated"
-      ],
-      "summary": "Removed the obsolete neqsim 2.5.35 pin; corrected conductivity terminology; documented current API initialization and supported model choices; added reproducible gas, pure-component, pressure, temperature, composition, and heat-transfer studies; added deterministic plots, engineering interpretation, limitations, exercises, and executable validation checks."
-    },
-    {
-      "path": "notebooks/thermodynamics/ThermoPropertyCharts.ipynb",
-      "verified_date": "2026-07-24",
-      "verified_at_utc": "2026-07-24T04:03:08Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "All 21 code cells were executed sequentially in one clean shared namespace with execution counts 1 through 21 in an isolated Python 3.12 environment containing the latest public PyPI NeqSim 3.16.0 installed with python -m pip install --upgrade --no-cache-dir neqsim. Package metadata confirmed a normal non-editable PyPI installation with no local checkout, unpublished wheel, or manually injected JAR.",
-      "code_cells": 21,
-      "markdown_cells": 23,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "pre_existing_examples_preserved": 10,
-      "preservation_note": "Preserved and integrated all ten original engineering example groups: reproducible base state; temperature isobars; pressure isotherms; finite-difference heat-capacity identity; hydrocarbon phase envelope; phase-aware property grid; ideal PS compression and cooling path; PH throttle path; interpolated dew-temperature margin; and the four-panel property/process chart with its original acceptance checks. Setup and helper functions were retained while the narrative was expanded around the existing calculation order.",
-      "pre_existing_figures_preserved": 1,
-      "figure_preservation_note": "The original four-panel figure was retained with its recognizable isobaric-enthalpy, real-gas Z, phase-aware P-T, and P-h process panels. All underlying values were recomputed with NeqSim 3.16.0. Three new technical figures were added; no previous visual was deleted, merged, hidden, or left numerically stale.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSrkEos construction, classic mixing rule, multiphase checking, property initialization, and SI-unit retrieval",
-        "TP, PS, and PH flashes; phase-envelope calculation; density, enthalpy, entropy, heat capacity, compressibility, and phase fraction retrieval",
-        "Stream, Compressor, Cooler, ThrottlingValve, Separator, and ProcessSystem composition and steady-state execution",
-        "fresh-object aftercooler sensitivity and total mass, component, compressor-energy, cooler-energy, and valve-enthalpy audits"
-      ],
-      "practical_application": "A reusable rich-gas workflow builds the documented SRK fluid at 100 degC, 20 bara, and 10000 kg/h; compresses it to 100 bara at 78% isentropic efficiency; cools it; throttles it to 40 bara; separates gas and liquid; maps every equipment outlet on P-h and T-s charts; and reruns six independent aftercooler scenarios.",
-      "retained_figures": {
-        "count": 4,
-        "previous_count": 1,
-        "new_count": 3,
-        "numerically_refreshed_previous_count": 1,
-        "purposes": [
-          "new fluid-to-flash-to-connected-equipment-to-validation workflow overview",
-          "preserved and numerically refreshed four-panel isobar, isotherm, phase-aware P-T, and P-h property chart",
-          "new connected compressor-cooler-valve process path on P-h and T-s coordinates",
-          "new aftercooler-temperature sensitivity for liquid recovery and cooling magnitude"
-        ],
-        "visual_inspection": "Passed after the final full execution. All four stored PNG figures were extracted and inspected at original resolution for descriptive titles, readable labels, explicit units, legends or color scale, accessible colors, correct values and scales, clipping, overlap, and agreement with stored tables and nearby interpretation. The compressor-outlet annotation was moved inside the T-s plot before the final rerun."
-      },
-      "key_checks": [
-        "valid nbformat 4 JSON with 21 executed code cells and 23 Markdown cells",
-        "all cells executed in order with counts 1 through 21, zero exceptions, zero error outputs, and zero stderr",
-        "all ten original engineering examples and the original four-panel figure were preserved and numerically refreshed",
-        "all 23 preserved property-chart assertions and 14 new integrated-process assertions passed",
-        "base compressor power was 933.053692 kW, aftercooler duty was -1847.546546 kW, separator gas was 7730.999004 kg/h, and separator liquid was 2269.000996 kg/h",
-        "base total-mass residual was 1.364e-12 kg/h and maximum component residual was 8.438e-15 mol/s",
-        "compressor energy relative residual was -1.248e-16, cooler energy residual was zero, and valve specific-enthalpy residual was 3.604e-05 J/kg",
-        "all six independent aftercooler scenarios closed mass below 1e-3 kg/h and liquid production decreased monotonically as aftercooler temperature increased",
-        "maximum code-line length was 83 characters with no magics, wildcard imports, semicolons, one-line compound bodies, or compressed teaching code",
-        "all nine display equations and representative inline expressions used Colab-safe delimiters and single-backslash LaTeX; fractions, derivatives, subscripts, overdots, and units rendered through MathJax and passed visual inspection",
-        "all four stored figures passed visual and numerical inspection after the final rerun",
-        "the Colab badge, all authoritative NeqSim references, the changed catalog label, and the unique catalog target were verified on 2026-07-24"
-      ],
-      "summary": "Completed the unverified property-chart tutorial without removing any original example or visual. Added current composable NeqSim process functionality, a realistic compression-cooling-throttling-separation application, fresh-case sensitivity, conservation and energy audits, three additional inspected figures, rendered equations, troubleshooting, limitations, references, and exercises."
-    },
-    {
       "path": "notebooks/thermodynamics/ThermodynamicCycles.ipynb",
       "verified_date": "2026-07-20",
       "verified_at_utc": "2026-07-20T00:36:24.666Z",
@@ -1024,40 +947,6 @@
       "verified_at_utc": "2026-12-14T13:23:51Z"
     },
     {
-      "path": "notebooks/thermodynamics/c1_co2_h2s_flash_test.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T03:33:20Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 15,
-      "markdown_cells": 18,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 15 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 18 focused engineering assertions passed",
-        "the normalized 49.88/9.87/40.22 methane-CO2-H2S assay closed to exactly 1.000000000000 mol/mol",
-        "the -68 degree C and 50 bara base case formed three phases with mole fractions 0.164864, 0.302429, and 0.532707",
-        "the base light, intermediate, and dense phase densities were 102.735922, 407.868302, and 788.390159 kg/m3",
-        "the component balance closed within 1.688e-14 mol/mol and the independent molecular-weight mass balance closed within 1.212e-14 relative",
-        "the maximum relative component fugacity span across the three phases was 3.875e-12",
-        "the 20 by 20 focused map found one-, two-, and three-phase states, including six three-phase grid points and a maximum density spread of 779.010174 kg/m3",
-        "the 0 degree C pressure sweep reproduced one-to-two-phase condensation, strictly increasing light-phase density, and decreasing light-phase fraction after condensation",
-        "perturbing the database methane-CO2 interaction parameter from 0.0673 to 0.1273 changed the base state between two and three phases",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and exactly one catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolons, inline compound bodies, or code lines over 83 characters",
-        "four display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, symbols, and units were rendered and visually inspected",
-        "three retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current thermodynamic-model, mixing-rule, flash-calculation, and thermodynamic-operations documentation links and public PyPI 3.16.0 release were verified on 2026-07-21"
-      ],
-      "summary": "Rebuilt the legacy methane-CO2-H2S sketch as an executed sour-gas phase-behaviour tutorial. Removed Colab magics and shell syntax, malformed equations, semicolon-compressed and monolithic map cells, stale source links, mutable shared state, broad exception handling, ambiguous field units, five-point placeholder grids, and unverified critical-point claims. Added exact composition normalization, current Peng-Robinson multiphase flashes, database interaction-parameter reporting, a reproducible three-phase state, phase and composition tables, independent component, mass, and fugacity closure, focused phase and density maps, a bounded phase-similarity screen, an isothermal trend check, interaction-parameter sensitivity, H2S safety context, limitations, references, exercises, three plots, and focused assertions."
-    },
-    {
       "path": "notebooks/thermodynamics/density_of_gas.ipynb",
       "verified_date": "2026-07-19",
       "verified_at_utc": "2026-07-19T16:56:52.974Z",
@@ -1282,32 +1171,6 @@
       "summary": "Removed the obsolete NeqSim 2.5.35 pin, Colab magics, wildcard imports, embedded video, stale outputs, and minimal unverified calculation. The rebuilt tutorial uses current SRK and HeatExchanger APIs for real-gas properties, a composable two-stream exchanger, independent balances, effectiveness-NTU and LMTD checks, thermal resistance and area screening, UA and flow sensitivities, property trends, fouling scenarios, limitations, troubleshooting, exercises, references, assertions, tables, and plots."
     },
     {
-      "path": "notebooks/thermodynamics/interfacialtension.ipynb",
-      "verified_date": "2026-07-19",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean virtual environment with latest public PyPI neqsim; every code cell re-executed sequentially in notebook order in an isolated Python process after readability formatting",
-      "code_cells": 16,
-      "markdown_cells": 16,
-      "key_checks": [
-        "all 16 code cells executed in order with zero unexpected exceptions",
-        "gas-oil TP flash produced identified gas and oil phases with phase fractions summing to unity",
-        "maximum component material-closure error was below 1e-9",
-        "Parachor, simple-gradient-theory, and linear-gradient-theory IFT values were finite, positive, plausible, and within 20 percent relative spread",
-        "gas-oil IFT decreased smoothly with pressure from 5 to 80 bara while gas density increased",
-        "gas-oil IFT decreased smoothly with temperature from 0 to 90 degrees Celsius at 25 bara",
-        "CPA case produced gas, oil, and aqueous phases with three finite positive pairwise IFT values",
-        "Young-Laplace pressure and Bond-number calculations were finite and followed expected diameter trends",
-        "all 14 focused engineering assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, retained catalog link, five introduced web links, outputs, and four deterministic plots were validated",
-        "readability audit passed: one statement per line, zero semicolon tokens, no inline compound bodies, clearly grouped imports, conventional indentation, and non-literal code lines at most 100 characters"
-      ],
-      "summary": "Removed the obsolete neqsim 2.5.35 pin, hidden Colab form cells, stale embedded video output, weak prose, spelling errors, and index assumptions; rebuilt the tutorial around current interphase-property APIs, explicit phase identification and units, model comparison, pressure and temperature sensitivities, a three-phase CPA case, capillary engineering calculations, interpretation, limitations, references, exercises, and executable validation. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results.",
-      "verified_at_utc": "2026-07-19T16:56:52.974Z"
-    },
-    {
       "path": "notebooks/thermodynamics/massTransfer.ipynb",
       "verified_date": "2026-07-21",
       "verified_at_utc": "2026-07-21T04:20:11Z",
@@ -1459,41 +1322,6 @@
         "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with no blank line inside the display block; LaTeX commands use one backslash.",
         "visual_inspection": "Passed through a Jupyter-compatible MathJax renderer. Fractions, subscripts, superscripts, fugacity symbols, phase fractions, overdots, Greek beta, phi, gamma, and mu, chemical-potential labels, and engineering units displayed correctly."
       }
-    },
-    {
-      "path": "notebooks/thermodynamics/physiclaPropertyChart.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T10:29:52Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 17,
-      "markdown_cells": 18,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 33 focused engineering validation items passed",
-        "the normalized nine-component synthetic gas closed to 1.000000000000 mole fraction and used Peng-Robinson with the classic mixing rule",
-        "the 20 degC and 70 bara base state was a single gas with density 65.459431 kg/m3, viscosity 0.013134780 cP, conductivity 0.039760983 W/(m K), heat capacity 2713.961609 J/(kg K), and sound speed 380.406023 m/s",
-        "independent kinematic-viscosity and thermal-diffusivity reconstruction gave a Prandtl number of 0.896539445 with residual -1.110e-16",
-        "all 72 states over 0 to 80 degC and 10 to 150 bara were finite, positive, and single gas; density increased monotonically with pressure and decreased monotonically with temperature",
-        "the mapped ranges were 6.497958 to 182.870498 kg/m3 density, 0.010557 to 0.019825 cP viscosity, 0.030277 to 0.055522 W/(m K) conductivity, and 2067.668707 to 3835.769908 J/(kg K) heat capacity",
-        "the calculated cricondenbar was 84.421325 bara at -33.645115 degC and the cricondentherm was -8.782325 degC at 39.747995 bara, confirming the full property-map temperature range was outside the two-phase envelope",
-        "PFCT, friction-theory, and LBC gas viscosities were finite and within 6.85% ratio spread; PFCT, Chung, and Chung-dense conductivities were finite and within 28.19% ratio spread",
-        "increasing CO2 from 0 to 5 mol% increased density from 63.228025 to 68.866001 kg/m3 and viscosity from 0.012955 to 0.013400 cP while conductivity decreased from 0.040346 to 0.038936 W/(m K)",
-        "the three pipeline cases were strongly turbulent and produced positive Dittus-Boelter screening coefficients from 343.716044 to 2244.377641 W/(m2 K)",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and the single preserved catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 88 characters",
-        "five display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, Greek symbols, and units were rendered and visually inspected",
-        "five retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current physical-property, viscosity-model, conductivity-model, and phase-envelope documentation, catalog path, Colab badge target, and public PyPI 3.16.0 release were verified on 2026-07-21"
-      ],
-      "summary": "Rebuilt the five-cell physical-property plotting sketch as a complete natural-gas mapping and engineering tutorial. Removed Colab magics, shell installation, wildcard imports, semicolon-compressed code, duplicated and incorrectly labelled cells, duplicate and misassigned components, ambiguous units, mutable shared-state mapping, and unverified phase assumptions. Added a normalized public synthetic gas, current Peng-Robinson APIs, phase-guarded density, viscosity, conductivity, heat-capacity, speed-of-sound, diffusivity, and Prandtl maps, analytical identity checks, a PT phase envelope, worked operating points, documented transport-correlation sensitivity, CO2 sensitivity, pipeline Reynolds and heat-transfer screening, limitations, references, exercises, five plots, and focused assertions."
     },
     {
       "path": "notebooks/thermodynamics/productionOfHydrogen.ipynb",
