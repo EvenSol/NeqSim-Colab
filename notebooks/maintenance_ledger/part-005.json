@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 5,
-  "updated_at": "2026-12-14T13:23:51Z",
+  "updated_at": "2026-12-15T09:16:35Z",
   "notebooks": [
     {
       "path": "notebooks/thermodynamics/ExergyAnalysis.ipynb",
@@ -35,32 +35,6 @@
         "all four introduced official NeqSim documentation links resolved on 2026-07-20"
       ],
       "summary": "Replaced the seven-cell legacy sketch with a 37-cell executed exergy tutorial. Removed obsolete Colab magic, shell installation, wildcard imports, an external video, a 253-character compressed cell, weak equations, and stale outputs. Added a synthetic SRK lean-gas case, physical-flow exergy relative to an explicit dead state, current Stream/Valve/Expander/Compressor/Heater/Cooler APIs, component and plant exergy balances, Gouy-Stodola checks, sensitivities, limitations, troubleshooting, references, and exercises."
-    },
-    {
-      "path": "notebooks/thermodynamics/Interfacialadsorption.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T16:56:52.974Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean virtual environment with latest public PyPI neqsim; every code cell re-executed sequentially in notebook order in an isolated Python process after readability formatting",
-      "code_cells": 16,
-      "markdown_cells": 16,
-      "key_checks": [
-        "all 16 code cells executed in order with zero unexpected exceptions",
-        "SRK bulk-gas TP flash produced one gas phase with normalized composition and a physically plausible density of 7.07 kg/m3 at 20 degrees Celsius and 10 bara",
-        "high-level DRA and explicit Extended Langmuir, Freundlich, Sips, BET, and DRA calculations returned finite non-negative equilibrium loadings",
-        "reported model totals matched the sum of component loadings within numerical tolerance",
-        "Extended Langmuir loadings increased monotonically from 1 to 80 bara with diminishing CO2 increments toward saturation",
-        "CO2 and total loading decreased over the 0 to 100 degrees Celsius thermal-regeneration study",
-        "five adsorbent materials returned finite positive loadings and finite positive CO2-to-methane equilibrium selectivities",
-        "Zeolite 13X CO2 PSA working capacity was positive at 10-to-1 bara and the captured-mass calculation closed exactly",
-        "all 14 focused engineering assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, retained catalog link, five web links, stored outputs, and four deterministic plots were validated and visually inspected",
-        "readability audit passed: one statement per line, zero semicolon tokens, no inline compound bodies, clearly grouped imports, conventional indentation, and non-literal code lines at most 100 characters"
-      ],
-      "summary": "Removed the obsolete neqsim 2.5.35 pin, stale embedded video output, hidden Colab form cells, misspellings, and incorrect adsorption units; rebuilt the tutorial around current DRA and explicit isotherm APIs with a reproducible gas, model and material comparisons, pressure and temperature studies, equilibrium selectivity, PSA working capacity, engineering interpretation, limitations, references, exercises, plots, and executable validation. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results."
     },
     {
       "path": "notebooks/thermodynamics/MEG_injection_and_evaporation.ipynb",
@@ -743,59 +717,6 @@
       ],
       "summary": "Colab #318. Corrected the gas temperature plot to use verified PFCT and compared three active models for synthetic export gas and light oil. The observed spread does not establish experimental accuracy.",
       "verified_at_utc": "2026-12-14T13:23:51Z"
-    },
-    {
-      "path": "notebooks/thermodynamics/density_of_gas.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T16:56:52.974Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean virtual environment with latest public PyPI neqsim; every code cell re-executed sequentially in notebook order in an isolated Python process after readability formatting",
-      "code_cells": 16,
-      "markdown_cells": 16,
-      "key_checks": [
-        "all 16 code cells executed in order with zero unexpected exceptions",
-        "synthetic natural-gas composition closed exactly and all operating studies remained in the intended gas phase",
-        "SRK and PR methane densities approached the ideal-gas result within 2 percent at 1 bara and increased monotonically through 250 bara",
-        "SRK and PR natural-gas densities were finite and compared successfully with GERG-2008; PR differed by 0.18 percent at 15 degrees Celsius and 100 bara",
-        "sales-gas density decreased smoothly from 20 to 80 degrees Celsius at 100 bara",
-        "density increased smoothly as CO2 replaced methane from 0 to 10 mol percent",
-        "nitrogen compression volume decreased monotonically and 100-km pipeline linepack increased monotonically with pressure",
-        "SRK and PR methane bubble-point temperatures and LNG densities were finite and physically plausible",
-        "mass-flow-to-actual-volume and pipe-velocity calculations were finite and practical",
-        "all 14 focused engineering assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, retained catalog link, five web links, stored outputs, and four deterministic plots were validated and visually inspected",
-        "readability audit passed: one statement per line, zero semicolon tokens, no inline compound bodies, clearly grouped imports, conventional indentation, and non-literal code lines at most 100 characters"
-      ],
-      "summary": "Removed hidden Colab form cells, stale embedded video output, fragile wildcard imports and phase assumptions, inaccurate gas-constant units, spelling errors, and weak validation; rebuilt the tutorial around current SRK, PR, and GERG density APIs with explicit units and phases, pure methane and natural-gas studies, pressure, temperature, and CO2 sensitivities, compression volume, linepack, LNG density, pipe velocity, model deviation, interpretation, limitations, references, exercises, plots, and executable validation. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results."
-    },
-    {
-      "path": "notebooks/thermodynamics/diffusioncoefficients.ipynb",
-      "verified_date": "2026-07-19",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean virtual environment with latest public PyPI neqsim; every code cell re-executed sequentially in notebook order in an isolated Python process after readability formatting",
-      "code_cells": 16,
-      "markdown_cells": 16,
-      "key_checks": [
-        "all 16 code cells executed in order with zero unexpected exceptions",
-        "Chapman-Enskog, Wilke-Lee, Fuller-Schettler-Giddings, and CSP gas coefficients were finite, positive, plausible, and agreed within a factor of two",
-        "Fuller gas diffusivity followed inverse-pressure scaling from 1 to 20 bara with fitted log slope -1.000",
-        "Fuller temperature sweep reproduced the documented exponent 1.75",
-        "five organic-liquid model results were finite and positive; Wilke-Chang diffusivity rose as viscosity fell from 0 to 80 degrees Celsius",
-        "four aqueous CO2-water model results were finite and plausible; Wilke-Chang was within 20 percent of the cited room-temperature reference",
-        "ternary-gas binary matrix was symmetric and effective coefficients were finite and positive",
-        "Fick-film flux and diffusion-time calculations followed expected thickness trends",
-        "all 15 focused engineering assertions passed",
-        "notebook JSON, nbformat, equations, Colab badge, retained catalog link, five web links, outputs, and five deterministic plots were validated and visually inspected",
-        "readability audit passed: one statement per line, zero semicolon tokens, no inline compound bodies, clearly grouped imports, conventional indentation, and non-literal code lines at most 100 characters"
-      ],
-      "summary": "Removed the obsolete neqsim 2.5.35 pin, stale embedded video output, hidden form cells, mislabeled models that were never selected, exception-swallowing flash code, spelling errors, and zero-result initialization mistakes; rebuilt the tutorial around current gas, organic-liquid, aqueous, binary, and effective-diffusivity APIs with explicit units, model comparison, pressure and temperature scaling, multicomponent transport, Fick-film engineering calculations, interpretation, limitations, references, exercises, plots, and executable validation. Reformatted every code cell for teaching readability without changing the engineering workflow, stored outputs, or results.",
-      "verified_at_utc": "2026-07-19T16:56:52.974Z"
     },
     {
       "path": "notebooks/thermodynamics/heatTransfer.ipynb",
