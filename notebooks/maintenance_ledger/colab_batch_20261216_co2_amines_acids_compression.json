@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-co2-amines-acids-compression",
- "updated_at": "2026-12-16T22:50:35Z",
+ "updated_at": "2026-12-16T22:52:49Z",
  "notebooks": [
   {
    "path": "notebooks/process/CO2_compression.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "verified_at_utc": "2026-12-16T22:52:49Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -27,7 +27,7 @@
     "base case: every compressor inlet is vapour (positive dew-point margin)",
     "pump inlet is a single dense phase (746 kg/m³ > 500 kg/m³)",
     "injection stream reaches 200 bara and 30 °C",
-    "every compressor, cooler and pump closes its energy balance to 1 mW",
+    "every compressor, cooler and pump closes its energy balance to 1e-5 W",
     "mass flow conserved from feed to injection",
     "Z-corrected ideal-gas head equation reproduces NeqSim stage power within 5 % for all stages",
     "incompressible v·ΔP/η overestimates NeqSim pump power by less than 10 % (fluid densifies in the pump)",
@@ -60,7 +60,7 @@
   {
    "path": "notebooks/thermodynamics/CO2richandwater.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "verified_at_utc": "2026-12-16T22:52:49Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -89,8 +89,8 @@
     "in the gas region (10-30 bara) colder CO2 holds less water: 5 °C < 25 °C < 40 °C",
     "the minimum water content falls with temperature (450 ppm at 5 °C)",
     "wet CO2-rich feed is single phase at 100 bara and 55 °C",
-    "separator closes the total and all four component balances to 1e-6 kg/h in every case",
-    "cooler duty equals the enthalpy change (1 mW)",
+    "separator closes the total and all four component balances to 1e-8 kg/h in every case",
+    "cooler duty equals the enthalpy change (1e-6 W)",
     "colder aftercooling recovers more water and needs more cooling duty",
     "even at 10 °C the gas leaving the knockout holds more than 500 ppm water: dehydration is still needed",
     "at least 15 engineering acceptance checks recorded",
@@ -113,7 +113,7 @@
   {
    "path": "notebooks/thermodynamics/CO2reactions.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "verified_at_utc": "2026-12-16T22:52:49Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -164,7 +164,7 @@
   {
    "path": "notebooks/thermodynamics/CO2alkonolamines.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "verified_at_utc": "2026-12-16T22:52:49Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -212,7 +212,7 @@
   {
    "path": "notebooks/process/CO2_Amine_Absorption.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "verified_at_utc": "2026-12-16T22:52:49Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
