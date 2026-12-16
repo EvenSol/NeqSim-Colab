@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "shard": 4,
-  "updated_at": "2026-12-15T07:40:00Z",
+  "updated_at": "2026-12-16T08:30:00Z",
   "notebooks": [
     {
       "path": "notebooks/process/simulationTEG.ipynb",
@@ -31,38 +31,30 @@
     },
     {
       "path": "notebooks/process/singlecomponent.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T23:23:45.398Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
+      "verified_date": "2026-12-16",
+      "verified_at_utc": "2026-12-16T08:30:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.11",
+      "java_version": "openjdk 21",
       "execution_status": "passed",
-      "execution_method": "clean Python 3.12 virtual environment with the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir neqsim; all 17 code cells executed sequentially in one isolated shared namespace after final readability formatting",
-      "code_cells": 17,
-      "markdown_cells": 24,
+      "execution_method": "jupyter nbconvert --execute with latest PyPI neqsim (pip install -U neqsim); all 23 code cells executed top to bottom, ~15 s",
+      "code_cells": 23,
+      "markdown_cells": 25,
       "publication": {
         "branch": "master",
         "mode": "atomic direct-to-default-branch commit",
         "commit": "this atomic commit"
       },
       "key_checks": [
-        "replaced the fully unexecuted 12-code/eight-Markdown legacy notebook, duplicated pip magics, Java-style semicolons, reused mutable states, unrelated hydrogen fragment, stale outputs, and missing validation",
-        "valid nbformat 4.5 JSON with execution counts 1 through 17, complete stored outputs, two embedded PNG figures, and zero exceptions, error outputs, or stderr",
-        "all 19 focused engineering checks passed",
-        "current SRK, TPflash, bubp, bubt, Stream, ThrottlingValve, Separator, Compressor, and ProcessSystem APIs executed against pure propane",
-        "NeqSim calculated the 1.01325 bara normal boiling point as -41.881786 degC, 0.228214 degC above the NIST reference",
-        "the property-based Clapeyron slope and finite-difference saturation slope differed by only -0.000310 percent",
-        "the 10-to-3 bara isenthalpic flash cooled propane from 5.000000 to -14.177747 degC and produced vapour fraction 0.122354",
-        "separator outlets were 122.353769 and 877.646231 kg/h with zero displayed mass residual",
-        "valve enthalpy residual was 7.276e-12 J/mol and compressor power residual was -4.441e-16 kW",
-        "the vapour compressor raised pressure from 3 to 8 bara, reached 31.424076 degC, and consumed 2.082476 kW",
-        "saturation pressure, flash-pressure, and feed-temperature sensitivities were finite, monotonic, and physically interpretable",
-        "readability audit passed with one statement per line, no semicolon chains, wildcard imports, magics, compressed compound bodies, or code lines over 98 characters",
-        "six display equations and seven inline expressions passed Colab-safe source validation; all 13 expressions rendered through MathJax and passed visual inspection",
-        "both stored, unit-labelled figures were extracted from the final execution and passed visual inspection",
-        "the Colab badge, single catalog target, PyPI page, NeqSim documentation, source repository, and NIST propane reference were validated"
+        "rebuilt as Parts A-I tutorial on pure propane: vapour-pressure curve SRK/PR vs Lemmon 2009 reference, T-rho dome, latent heat, liquid-density error and Peneloux-type volume shift, Clapeyron check (-0.0003 %)",
+        "p-h and T-s charts drawn from NeqSim TP/PS/saturation flashes; heating-curve plateaus from PH flash; PH flash at 30 bara fails for pure propane mid-dome, converges with 100 ppm N2",
+        "found neqsim 3.31.0 bubt/bubblePointTemperatureFlash returns 53.1 C at 30 bara (ref 77.7 C); notebook uses Newton on bubblePointPressureFlash instead; srk-peneloux system gives ~28 % low P_sat for propane (not used)",
+        "valve -> separator -> compressor flowsheet with live-value diagram and p-h path; 14x14 flash-pressure x feed-temperature maps; hand energy balance matches process flash fraction 0.1224",
+        "closed propane refrigeration cycle (Heater/Cooler/polytropic Compressor/JT valve): COP 2.26 vs Carnot 4.22 at -20/40 C, COP map with discharge-T lines, sensitivity tornado",
+        "refrigeration compressor map (CompressorChart.setCurves, setSolveSpeed) with surge, surge-control line, stonewall, efficiency islands, operating points vs evaporating/condensing T and turndown, anti-surge recycle power penalty",
+        "21 verification gates pass; removed java -version call (leaked proxy settings); no stderr stored"
       ],
-      "summary": "Rebuilt the pure-component operations notebook around an auditable propane case. Added SRK fluid construction, a saturation curve, NIST normal-boiling comparison, Clapeyron consistency check, isenthalpic valve flash, equilibrium separator, vapour compressor and energy audit, independent scenario builders, pressure and temperature sensitivities, engineering assertions, limitations, troubleshooting, references, and exercises."
+      "summary": "Rebuilt singlecomponent as a pure-propane tutorial from vapour pressure and property charts to a refrigeration cycle on a compressor map, on neqsim 3.31.0."
     },
     {
       "path": "notebooks/process/singlecomponent_dyn.ipynb",
