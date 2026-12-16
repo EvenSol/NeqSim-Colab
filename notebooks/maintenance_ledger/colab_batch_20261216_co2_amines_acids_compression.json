@@ -268,8 +268,8 @@
    "change": "start-page lines of the five notebooks updated (descriptions rewritten with check counts)"
   },
   {
-   "path": "notebooks/maintenance_ledger/part-002.json and notebooks/notebook_maintenance_ledger.json",
-   "change": "separate first commit (cherry-pick of 76ccc6d from PR #478): master failed check_notebook.py --all (stale duplicate combined_cycle_power_plant entry in part-002 after PR #475, active_notebook_count 368 for 369 unique entries); duplicate removed and the count set to 369. This batch then adds the previously unledgered CO2_Amine_Absorption.ipynb, so active_notebook_count becomes 370"
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "master failed check_notebook.py --all when this branch was made (stale duplicate combined_cycle_power_plant entry and active_notebook_count 368); the same bookkeeping fix was cherry-picked from PR #478 and dropped again on rebase after #478 merged. This batch adds the previously unledgered CO2_Amine_Absorption.ipynb, so active_notebook_count is 370 (recomputed from unique loaded entries)"
   }
  ],
  "issues_filed": [
