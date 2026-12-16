@@ -153,41 +153,6 @@
       "summary": "Implemented the foundational ammonia-power catalog entry as an educational direct-fired Brayton-cycle tutorial. It derives ammonia LHV from standard formation enthalpies, uses SRK fluids with TP, PS, and PH flashes, solves atom and energy balances for oxygen-rich complete combustion, connects NeqSim streams, compressor, fuel stream, atom-balanced combustor outlet, and expander, closes shaft and electric-power balances, and adds pressure-ratio, firing-temperature, generator-efficiency, limiting-case, and exhaust-heat sensitivities with explicit emissions and safety limitations."
     },
     {
-      "path": "notebooks/power/combined_cycle_power_plant.ipynb",
-      "verified_date": "2026-07-23",
-      "verified_at_utc": "2026-07-23T04:53:00.619Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution in the isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 22 code cells executed in order after final readability and Markdown formatting",
-      "code_cells": 22,
-      "markdown_cells": 36,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "implemented the previously unlinked Combined cycle process catalog entry as a new notebook without changing or deleting the existing gas-fired, ammonia, compressor, or expander examples",
-        "valid nbformat 4 JSON with execution counts 1 through 22, meaningful stored outputs, two PNG figures, and zero exceptions, error outputs, or stderr",
-        "all 19 focused engineering assertions passed against the public PyPI NeqSim 3.16.0 release",
-        "current SRK gas systems, SRK-CPA water system, ISO 6976, TP/PS/PH flashes, Stream, Compressor, Expander, and ProcessSystem APIs executed for a normalized synthetic natural gas",
-        "fuel LHV was 46.051771 MJ/kg and the atom-balanced combustor used 2.595056 kg/s fuel for 100 kg/s dry air",
-        "gas-cycle, steam-cycle, and combined net electric powers were 40.714009, 17.487620, and 58.201629 MW",
-        "combined-cycle efficiency was 48.701469 percent LHV and direct carbon intensity was 420.203 kg CO2/MWh",
-        "the HRSG generated 16.364011 kg/s steam at 100 bara and 723.15 K; steam-turbine exhaust quality was 0.821697",
-        "gas mass, carbon, combustor energy, HRSG energy, Rankine energy, phase-fraction, and manual-versus-process-object checks closed within their documented tolerances",
-        "steam-pressure sensitivity explicitly flagged the 140 bara case below the illustrative 0.80 exhaust-quality screen instead of hiding the moisture limitation",
-        "gas-compressor pressure-ratio sensitivity remained finite and all selected cases retained more than the 30 K minimum hot-end temperature approach",
-        "readability passed with one statement per line, no semicolon chains, wildcard imports, magics, compressed compound bodies, or code lines over 85 characters",
-        "seven display equations and eight inline expressions used Colab-safe delimiters, rendered through MathJax, and passed visual inspection",
-        "both stored, unit-labelled engineering figures were extracted from the final execution and passed visual inspection",
-        "the Colab badge, unique catalog target, current NeqSim documentation, PyPI package, source repository, ISO 6976, and thermodynamics references were validated"
-      ],
-      "summary": "Added a self-contained combined-cycle power-plant screen that couples an atom-balanced SRK Brayton gas turbine to a single-pressure HRSG and an SRK-CPA Rankine water/steam cycle. Added explicit governing equations, SI units, process-equipment cross-checks, conservation audits, steam-quality and temperature-approach limits, two operating sensitivities, plots, limitations, troubleshooting, references, and exercises while preserving all existing functional examples."
-    },
-    {
       "path": "notebooks/power/ncs_wind_battery_gas_electrification.ipynb",
       "verified_date": "2026-07-26",
       "verified_at_utc": "2026-07-26T15:41:45Z",
@@ -270,39 +235,6 @@
         "Colab badge, catalog target, and ledger path each occur exactly once"
       ],
       "summary": "Created a source-pinned, executable NCS electrification screening notebook that connects a NeqSim oil-and-gas process load to chronological wind, balancing gas turbines, and native battery storage; distinguishes energy displacement from firm-capacity replacement; quantifies direct CO2, curtailment, storage, ramps, and reserve; and documents transparent public inputs, synthetic-data boundaries, limitations, and next-study extensions."
-    },
-    {
-      "path": "notebooks/power/neqsim_ecalc_integrated_energy_emissions.ipynb",
-      "verified_date": "2026-07-27",
-      "verified_at_utc": "2026-07-27T16:35:47.723Z",
-      "neqsim_version": "3.16.0",
-      "libecalc_version": "13.9.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "Clean Python 3.12 virtual environment with pinned public PyPI NeqSim and libecalc; all code cells executed sequentially from an empty namespace because the automation sandbox blocks local Jupyter TCP kernel connections. Outputs and optimized PNG figures were retained in the notebook.",
-      "code_cells": 41,
-      "markdown_cells": 29,
-      "retained_figures": 10,
-      "rendered_equations": 11,
-      "publication": {
-        "branch": "agent/neqsim-ecalc-field-life",
-        "mode": "connector-backed branch and draft pull request",
-        "commit": "the commit containing this ledger entry"
-      },
-      "key_checks": [
-        "all 41 code cells executed in order with sequential execution counts, no error outputs, and no stored stderr",
-        "all three compressor maps contain seven speed lines and five points per speed line, with explicit surge and stonewall boundaries",
-        "field-life cases cover two inlet-pressure strategies over 2027–2037 and quantify 0.8421 Mt cumulative incremental synthetic wellstream",
-        "the pressure-reduction case gives 34.6153 percent late-life production uplift while identifying a 2030 export-compressor discharge-head constraint and a 2032 map-envelope constraint",
-        "eCalc 13.9.0 ran successfully for the annual process model and the 336-hour hybrid dispatch model",
-        "eCalc marks the export compressor valid for 3 of 10 annual intervals, making the retrofit boundary explicit",
-        "NeqSim native wind and 40 MWh battery dispatch reduces direct study-period CO2 by 74.3136 percent versus gas-only generation with zero unmet load",
-        "all 38 engineering assertions passed, including balances, map completeness, field-life uplift, eCalc handoffs, battery state, and hourly dispatch",
-        "notebook JSON and nbformat validation, the NeqSim notebook checker, 100-character code-line audit, semicolon and inline-suite audit, and Colab badge check passed",
-        "MathJax rendered all 11 expressions with zero errors and all equation and figure renderings were visually inspected"
-      ],
-      "summary": "Created a standalone Colab study linking NeqSim multiphase separation, flash-gas recompression, generated compressor maps, field depletion and inlet-pressure reduction, native offshore wind and battery dispatch, TITAN 250 fuel curves, and eCalc component-level fuel, CO2, capacity, recirculation, and intensity accounting. The notebook retains all evaluations and explicitly separates valid annual results from post-constraint retrofit screening."
     },
     {
       "path": "notebooks/power/process_coupled_offshore_electrification_study.ipynb",

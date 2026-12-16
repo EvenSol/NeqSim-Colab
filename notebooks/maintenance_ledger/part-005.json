@@ -4,40 +4,6 @@
   "updated_at": "2026-12-15T09:16:35Z",
   "notebooks": [
     {
-      "path": "notebooks/thermodynamics/PhaseBEhaviourCO2.ipynb",
-      "verified_date": "2026-07-21",
-      "verified_at_utc": "2026-07-21T09:27:49Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 17,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 35 focused engineering validation items passed",
-        "the Peng-Robinson pure-CO2 saturation curve increased monotonically from 6.724824 to 64.428871 bara over -50 to 25 degC while gas and liquid densities approached one another",
-        "NeqSim critical and triple-point properties agreed with NIST reference values within a maximum relative deviation of 0.020325%",
-        "the independently reconstructed Clapeyron slope agreed with the saturation-curve finite difference within 0.232411% at interior points",
-        "the CO2-ethane isothermal screen located a diagnostic near-azeotropic point at xCO2 = yCO2 = 0.675000 and 23.344769 bara with a 0.001026 bar bubble-dew gap",
-        "the 50/50 CO2-ethane base flash at -20 degC and 22.3 bara produced a vapor fraction of 0.707772802 with liquid and vapor CO2 fractions of 0.426956836 and 0.530158264",
-        "the independently reconstructed maximum component, relative mass, CO2 lever-rule, and fugacity-equilibrium residuals were 0.000e+00 mol, 0.000e+00, 0.000e+00, and 9.137e-16",
-        "the pressure path transitioned from vapor through two phases to liquid, and the SRK versus Peng-Robinson bubble-pressure difference at -20 degC was 0.254427%",
-        "the supercritical density map was finite and positive, increased monotonically with pressure, and decreased monotonically with temperature",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and the single preserved catalog link passed",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 88 characters",
-        "five display equations and all inline symbols passed balanced single-backslash Colab math checks; fractions, subscripts, superscripts, Greek symbols, and units were rendered and visually inspected",
-        "five retained SI-labelled engineering figures were visually inspected after the final clean execution",
-        "the current phase-envelope guide, thermodynamic-model guide, catalog path, Colab badge target, NIST carbon-dioxide reference, and public PyPI 3.16.0 release were verified on 2026-07-21"
-      ],
-      "summary": "Rebuilt the eight-cell legacy CO2 phase-behaviour sketch as an executed engineering tutorial. Removed obsolete Colab magics, shell installation, wildcard imports, semicolon-compressed calls, an embedded video, misspelled prose, broad exception handling, suppressed failures, ambiguous units, and unsupported azeotrope claims. Added current Peng-Robinson APIs, pure-CO2 saturation and property trends, NIST critical and triple-point validation, an independent Clapeyron check, CO2-ethane bubble and dew curves, a diagnostic azeotrope screen, two-phase component, mass, lever-rule, and fugacity closure, a pressure path, SRK sensitivity, a supercritical density map, model limitations, references, exercises, five plots, and focused assertions."
-    },
-    {
       "path": "notebooks/thermodynamics/Phase_envelopes_of_oil_and_gas.ipynb",
       "verified_date": "2026-12-13",
       "verified_at_utc": "2026-12-13T20:54:40Z",
@@ -148,72 +114,6 @@
         "the pre-existing advanced model-predictive-controller path containing a backslash remains outside this exactly-one-entry run"
       ],
       "summary": "Created a self-contained CPA-based physical-properties tutorial covering property families, density, Cp, Cv, viscosity, conductivity, speed of sound, thermal expansion, compressibility, thermodynamic identity checks, temperature and pressure sweeps, methanol-water mixtures, Reynolds and Prandtl numbers, Darcy pressure loss, Dittus-Boelter heat-transfer screening, a composable NeqSim stream and heater, limitations, troubleshooting, exercises, references, plots, and executable verification."
-    },
-    {
-      "path": "notebooks/thermodynamics/ThermodynamicandphysicalpropertiesofCO2.ipynb",
-      "verified_date": "2026-07-24",
-      "verified_at_utc": "2026-07-24T03:15:00Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "All 24 code cells were executed sequentially in one clean shared namespace with execution counts 1 through 24 in an isolated Python 3.12 environment containing the latest public PyPI NeqSim 3.16.0 installed with python -m pip install --upgrade --no-cache-dir neqsim. Package metadata confirmed a normal non-editable PyPI installation with no local checkout, unpublished wheel, or manually injected JAR.",
-      "code_cells": 24,
-      "markdown_cells": 31,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "pre_existing_examples_preserved": 6,
-      "preservation_note": "Preserved and integrated the original setup intent, introductory CO2 video, pure-CO2 density calculation, PFCT viscosity calculation, impurity-mixture phase envelope and property case, and depressurization with solid-phase awareness. Replaced the obsolete 2.5.35 pin, duplicate setup, wildcard imports, stale outputs, compressed code, and physically unsafe depressurization endpoint while retaining every substantive teaching objective.",
-      "pre_existing_figures_preserved": 1,
-      "figure_preservation_note": "The original impurity-mixture phase-envelope figure was numerically recomputed with NeqSim 3.16.0, retained with recognizable dew and bubble branches, and improved with units, a critical-point marker, accessible colors, and interpretation. Six additional technical figures were generated and retained; the original video output was also preserved.",
-      "neqsim_capabilities_demonstrated": [
-        "SystemSrkEos, SystemPrEos, SystemEOSCGEos, and SystemSpanWagnerEos model selection",
-        "TPflash, property initialization, density, viscosity, heat capacity, speed of sound, and compressibility retrieval",
-        "ThermodynamicOperations phase-envelope calculation and critical-point extraction",
-        "PFCT viscosity and EOS-CG low-pressure reference verification",
-        "PHflash and TPsolidflash for energy-conserving depressurization and dry-ice screening",
-        "Stream, Cooler, ThrottlingValve, Separator, and ProcessSystem composition and execution",
-        "Independent fresh-case sensitivity evaluation with mass, component, and energy audits"
-      ],
-      "practical_application": "A reusable end-to-end CO2 export-conditioning workflow builds an EOS-CG impurity fluid at 150 bara, 80 °C, and 100000 kg/h; connects Stream, Cooler, ThrottlingValve, Separator, and ProcessSystem objects; cools to 50 °C; throttles to 100 bara; retrieves product state and density; closes total mass, component, cooler-energy, and valve-enthalpy balances; and reruns four independent cooler-target scenarios.",
-      "retained_figures": {
-        "count": 7,
-        "previous_count": 1,
-        "new_count": 6,
-        "numerically_refreshed_previous_count": 1,
-        "purposes": [
-          "NeqSim CO2 model-and-process workflow overview",
-          "density versus pressure for SRK, PR, and EOS-CG",
-          "heat-capacity and speed-of-sound comparison",
-          "preserved and refreshed impurity-mixture phase envelope",
-          "energy-conserving depressurization path with triple-pressure boundary",
-          "end-to-end export-conditioning flowsheet",
-          "cooler-target sensitivity for valve outlet temperature and product density"
-        ],
-        "visual_inspection": "Passed at original resolution: all seven retained figures have descriptive titles, readable labels, explicit units, legends where needed, accessible colors, correct scales and values, nearby engineering interpretation, and no clipping, overlap, or stale numerical content."
-      },
-      "key_checks": [
-        "valid nbformat notebook JSON",
-        "24 of 24 code cells executed in order with execution counts 1 through 24",
-        "zero exception outputs, error outputs, or stderr",
-        "all six original example intentions and the original video preserved and integrated",
-        "all 20 engineering assertions passed",
-        "original pure-CO2 density 64.202212 kg/m3 and PFCT viscosity 0.01656880 cP",
-        "EOS-CG low-pressure reference deviation 0.8054%",
-        "mixture critical point 29.648871 degC and 75.748319 bara",
-        "depressurization enthalpy residual below 6e-12 J and dry-ice phase detected",
-        "process mass residual 2e-25 kg/h and maximum component residual 6.247876e-28 mol/s",
-        "cooler energy residual 0 W and valve enthalpy residual 2.628863e-4 W",
-        "four independent cooler-target scenarios passed expected density and duty trends",
-        "maximum Python code line length 79 characters; no compressed teaching-code patterns",
-        "five display equations and representative inline expressions rendered and visually verified with MathJax",
-        "seven stored figures visually and numerically inspected",
-        "Colab badge, current PyPI release, authoritative NeqSim documentation, reference DOI, preserved video, and unique catalog target verified"
-      ],
-      "summary": "Modernized the incomplete CO2-properties notebook into a current NeqSim 3.16.0 engineering tutorial. Added rigorous model-selection guidance, pure and impurity-fluid properties, a refreshed phase envelope, energy-conserving depressurization and dry-ice screening, a complete export-conditioning ProcessSystem, independent sensitivity cases, 20 checks, seven inspected figures, troubleshooting, limitations, references, and exercises without removing any original example."
     },
     {
       "path": "notebooks/thermodynamics/ThermodynamicsOfAmmonia.ipynb",
@@ -380,88 +280,6 @@
       ],
       "summary": "Colab #318. Corrected the gas temperature plot to use verified PFCT and compared three active models for synthetic export gas and light oil. The observed spread does not establish experimental accuracy.",
       "verified_at_utc": "2026-12-14T13:23:51Z"
-    },
-    {
-      "path": "notebooks/thermodynamics/phaseenvelopesofCO2richmixtures.ipynb",
-      "verified_date": "2026-07-24",
-      "verified_at_utc": "2026-07-24T12:52:28Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "All 24 code cells were executed sequentially from a clean notebook state in one isolated Python 3.12 environment containing the latest public PyPI-installed NeqSim 3.16.0 package, with execution counts 1 through 24. The in-process executor preserved stdout, HTML tables, execution results, and inline PNG outputs, and failed on cell exceptions.",
-      "code_cells": 24,
-      "markdown_cells": 28,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "pre_existing_examples_preserved": 6,
-      "preservation_note": "All six substantive original examples were preserved and integrated: pure-CO2 triple/critical points and vapor-pressure curve; a 95 mol% CO2 and 5 mol% methane envelope; a 90 mol% CO2, 5 mol% methane, and 5 mol% H2S envelope; density, enthalpy, entropy, and gas-fraction contour maps; a solid-CO2 boundary; and a 600 ppm-mol water hydrate boundary. The stale unexecuted calculations were rebuilt with current supported APIs, explicit units, independent states, and validation.",
-      "pre_existing_figures_preserved": 6,
-      "figure_preservation_note": "All six original calculated visual purposes were preserved in recognizable form and numerically refreshed with NeqSim 3.16.0: pure-CO2 vapor pressure, binary and ternary phase envelopes, the four-panel property map, the solid-CO2 boundary, and the hydrate boundary. Four new technical figures were added.",
-      "neqsim_capabilities_demonstrated": [
-        "pr-umr fluid construction and HV/UNIFAC_UMRPRU mixing rule",
-        "ThermodynamicOperations TPflash and PT phase-envelope calculations",
-        "critical-point, cricondenbar, and cricondentherm retrieval",
-        "density, enthalpy, entropy, and equilibrium gas-fraction mapping",
-        "supported SRK TPsolidflash screening for the solid-CO2 boundary",
-        "CPA hydrate-equilibrium screening for water-bearing CO2-rich fluid",
-        "Stream, Compressor, Cooler, ThrottlingValve, Separator, and ProcessSystem composition",
-        "mass, component-state, energy, isoenthalpic, range, and trend auditing",
-        "independent aftercooler-temperature sensitivity analysis"
-      ],
-      "practical_application": "A reusable end-to-end CO2-rich conditioning workflow builds a synthetic 90/5/5 mol% CO2/CH4/H2S feed at 100000 kg/h, 35 bara, and 30 degC; compresses it to 110 bara at 78% isentropic efficiency; cools it to 25 degC; throttles it to 50 bara; and separates gas and liquid. The workflow retrieves equipment and product results, closes the total mass balance to 1.94e-14 relative error, audits cooler energy and valve enthalpy, overlays the process path on the phase map, and repeats four independent aftercooler scenarios.",
-      "retained_figures": {
-        "count": 10,
-        "previous_count": 6,
-        "new_count": 4,
-        "numerically_refreshed_previous_count": 6,
-        "historical_previous_count": 0,
-        "purposes": [
-          "new CO2-rich thermodynamics-to-engineering workflow overview",
-          "preserved and refreshed pure-CO2 liquid-vapor coexistence curve",
-          "preserved and refreshed 95/5 mol% CO2/methane phase envelope",
-          "preserved and refreshed 90/5/5 mol% CO2/methane/H2S phase envelope",
-          "preserved and refreshed density, enthalpy, entropy, and gas-fraction property map",
-          "preserved and refreshed solid-CO2 screening boundary",
-          "preserved and refreshed 600 ppm-mol water hydrate boundary",
-          "new connected conditioning-process flow diagram",
-          "new aftercooler sensitivity and cooling-load comparison",
-          "new baseline process path over the ternary phase map"
-        ],
-        "visual_inspection": "Passed after the final clean execution. All ten stored PNG figures were extracted and inspected at original resolution and in a contact sheet for descriptive titles, readable labels, explicit units, legends or color scales, accessible colors, correct scales, clipping, overlap, and agreement with stored tables and nearby engineering interpretation."
-      },
-      "key_checks": [
-        "valid nbformat 4.5 JSON with 24 executed code cells and 28 Markdown cells",
-        "all cells executed in order with counts 1 through 24, zero exceptions, zero error outputs, and zero stored stderr",
-        "all six original examples and all six original figure purposes preserved and numerically refreshed",
-        "648 of 648 independent CO2-rich equilibrium property-grid flashes converged",
-        "pure-CO2 triple and critical points were -56.57 degC at 5.185 bara and 31.04 degC at 73.815 bara",
-        "binary critical point was 27.213193 degC at 76.667066 bara",
-        "ternary critical point was 28.530354 degC at 77.078044 bara",
-        "solid-CO2 screening boundary changed from -59.1127 degC at 5 bara to -60.6517 degC at 140 bara",
-        "hydrate boundary changed monotonically from -8.3556 degC at 5 bara to 11.2459 degC at 30 bara",
-        "baseline compressor power was 2257.583286 kW and cooler duty was -7.959004 MW",
-        "separator products were 20611.376700 kg/h gas and 79388.623300 kg/h liquid",
-        "relative process mass residual was 1.935405e-14 and cooler-energy residual was zero at stored precision",
-        "valve specific-enthalpy residual was 0.2294%, within the documented 0.5% numerical tolerance",
-        "four independent aftercooler scenarios were finite and followed the expected product-split and cooling-load trends",
-        "all 28 final engineering assertions passed",
-        "maximum Python code line length was 71 characters with no semicolons or compressed one-line compound teaching code",
-        "eight display equations and 14 inline expressions used Colab-safe standalone delimiters and single-backslash LaTeX; all 22 rendered through MathJax and were visually inspected",
-        "ten retained figures passed final visual and numerical-context review",
-        "the Colab badge, unique catalog link, notebook JSON, catalog JSON, ledger JSON, and introduced documentation references were checked on 2026-07-24"
-      ],
-      "summary": "Modernized the CO2-rich phase-behavior notebook for public PyPI NeqSim 3.16.0 while preserving all six original calculation and visualization purposes. Replaced the NeqSim 2.5.35 pin, removed fluid('umr') alias and obsolete imports, cleared stale unexecuted outputs, isolated thermodynamic states, and added current PR-UMR/UMR-PRU, solid and hydrate screening, a complete conditioning ProcessSystem, balances, scenario analysis, ten inspected figures, rendered equations, troubleshooting, limitations, references, and exercises.",
-      "equation_rendering": {
-        "status": "passed",
-        "display_equations": 8,
-        "inline_expressions": 14,
-        "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with no blank line inside the display block; LaTeX commands use one backslash.",
-        "visual_inspection": "Passed through a Jupyter-compatible MathJax renderer. Fractions, subscripts, superscripts, fugacity symbols, phase fractions, overdots, Greek beta, phi, gamma, and mu, chemical-potential labels, and engineering units displayed correctly."
-      }
     },
     {
       "path": "notebooks/thermodynamics/productionOfHydrogen.ipynb",
