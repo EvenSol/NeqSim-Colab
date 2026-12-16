@@ -1,0 +1,400 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-reservoir",
+ "updated_at": "2026-12-16T04:20:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/reservoir/simplereservoir.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T04:20:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 22 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times",
+   "code_cells": 22,
+   "markdown_cells": 21,
+   "figures": 8,
+   "acceptance_checks": 30,
+   "key_checks": [
+    "Composition closes to 100 mol % and NeqSim normalises it to Σz = 1",
+    "The initial state at 90 °C and 180 bara has gas, oil and aqueous phases",
+    "Phase densities are ordered gas < oil < water",
+    "NeqSim overall molar mass equals the hand sum Σ z_i·M_i",
+    "Bisection, bubblePointPressureFlash (within 0.05 bar) and phase envelope (within 1 bar) give the same saturation pressure",
+    "The reservoir is below its saturation pressure and below the critical temperature: an oil with a gas cap",
+    "SimpleReservoir places the input phase volumes on the uncorrected EOS volume (getVolume) to 1e-9",
+    "getOOIP and getOGIP agree within 1 % with a single standard-condition flash of the tank inventory (EOS volumes)",
+    "The apparent oil formation volume factor is that of a volatile oil (1.5–3.5 rm³/Sm³)",
+    "Component balance closes every step (relative residual < 1e-12)",
+    "Without injection the pressure falls every step and stays above the 60 bara limit",
+    "The tank volume (EOS basis) stays constant to 1e-8 during depletion",
+    "Below the saturation pressure the gas cap grows and the oil shrinks every step (solution gas released)",
+    "getOilProductionTotal books no oil for the first step and equals the hand sum over steps 2..k (issue, see text)",
+    "Component balance closes every step in all four VRR scenarios",
+    "Final pressure increases monotonically with VRR",
+    "VRR = 1 on the tank's own (EOS) volume basis holds the pressure within 0.01 bar for three years",
+    "VRR = 1.1 re-pressurises the tank every step",
+    "VRR = 1 on the corrected-volume basis does NOT hold the pressure (drift > 1 bar): the bases differ",
+    "Hand prediction Δp = −q_void·Δt/(V·c_t) matches NeqSim's monthly pressure drop within 2 % at every step",
+    "The two-phase total compressibility lies between the oil- and gas-phase compressibilities, above the oil's",
+    "The final-pressure error decreases monotonically as the time step is refined",
+    "Monthly steps are converged: final pressure within 0.05 bar of the 72-step result",
+    "Every separator-train run closes the mass balance within 1e-6",
+    "All scenarios start from the same producing GOR (same initial reservoir)",
+    "On depletion the oil shrinks less at the surface (lower Bo): stock-tank oil rate rises and producing GOR falls",
+    "Producing GOR after 3 years increases with VRR (higher pressure keeps more gas in solution)",
+    "The stock-tank liquid is very light (45–80 °API), as expected for a volatile oil with an n-paraffin heavy end",
+    "All scenario and surface results are finite",
+    "Oil recovery after three years is between 0 and 100 % in every scenario",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on latest PyPI neqsim 3.31.0 in a fresh throwaway venv: the pressure-trend assertion of section 6 fails because the fixed 2500-7500 m3/day water-injection cases are 2-6x the voidage and re-pressurise the closed tank (to 4638 bara for 7500 m3/day); in addition only 2 figures, no Parts A-H, no schematic or dashboard",
+   "summary": "Rebuilt in Parts A-H on the same synthetic volatile oil with gas cap and connate water (PR, 90 C, 180 bara, 600 m3/d oil and 0.1 MSm3/d gas for 3 years): A saturation pressure by TP-flash bisection, bubblePointPressureFlash and phase envelope, phase table and envelope figure; B tank initialisation showing SimpleReservoir's EOS-volume basis vs m/rho, STOIIP/GIIP cross-checked by a standard-condition flash, tank schematic; C natural depletion with the step-by-step component balance kept from the old version plus own standard-condition production booking; D water injection redesigned on a voidage-replacement basis (VRR 0, 0.5, 1, 1.1) and the EOS vs corrected volume-basis lesson; E new hand check of the monthly pressure drop from the two-phase total compressibility (within 0.1 %); F time-step convergence extended to 3-72 steps with order plot; G the produced streams through a two-stage separator train (kept and extended from the old single separator) giving producing GOR and stock-tank oil over time; H dashboard, limitations, troubleshooting folded into limitations, exercises, references.",
+   "dropped": [
+    "Fixed water-injection scenarios of 2500, 5000 and 7500 m3/day (replaced by VRR 0/0.5/1/1.1; the fixed rates exceed voidage 2-6x and drive a closed tank without rock compressibility to thousands of bar on 3.31.0)",
+    "Single-stage 50 bara / 40 C separator demonstration (replaced by the two-stage train of Part G)",
+    "Separate 'Troubleshooting' section (its points are in the limitations and exercises)",
+    "Java runtime printout in the setup cell",
+    "Recovery factors from getOilProductionTotal/getOOIP (replaced by own corrected-volume booking because of issue #420)"
+   ],
+   "neqsim_findings": [
+    "Filed EvenSol/NeqSim-Colab#420: SimpleReservoir books the first runTransient step's stock-tank oil as gas because the oil-producer stream fluid flashes to a single gas phase at standard conditions before the first step; getOilProductionTotal is short by one step (1/3 with yearly steps).",
+    "Filed EvenSol/NeqSim-Colab#421: SimpleReservoir holds the tank on uncorrected getVolume() while getDensity() and stream m3/day are Peneloux-corrected (water 13 %); VRR = 1 from stream m3/day rates re-pressurises the tank by 2.6 bar in 3 years."
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/reservoirsimulation.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T04:20:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 20 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times",
+   "code_cells": 20,
+   "markdown_cells": 14,
+   "figures": 8,
+   "acceptance_checks": 22,
+   "key_checks": [
+    "Gas composition closes to 1 mol/mol",
+    "Reservoir temperature is above the cricondentherm and TP flashes from 1 to 250 bara at 100 °C are single phase: a dry gas",
+    "NeqSim PR Z factor agrees with Hall–Yarborough within 3 % from 5 to 300 bara",
+    "Z passes through a minimum below 0.95 at intermediate pressure (attraction first, repulsion at high pressure)",
+    "Moles in place equal p·V/(Z·R·T) within 1e-6",
+    "NeqSim gas in place agrees with the volumetric GIIP within 1 %",
+    "The 0.3 % difference is the standard-volume convention: the tank books real-gas Sm³ (GIIP_hand × Z_sc within 1e-5)",
+    "Moles in the tank follow n0 − (ṅ_prod − ṅ_inj)·t within 1e-9 at every step",
+    "GIIP = gas in place + cumulative net withdrawal within 1e-6 at every step",
+    "Pressure falls every quarter and the reservoir gas stays single phase",
+    "NeqSim p/z follows the material-balance straight line within 0.1 %",
+    "Extrapolating two years of p/z data recovers GIIP within 1 %",
+    "Fitting p instead of p/z mis-estimates GIIP by more than 3 % (Z matters)",
+    "All rates recover the same gas at abandonment, equal to the p/z hand value within 1 %",
+    "Time to abandonment equals G_p,a / q within 1 % for every rate (inversely proportional to rate)",
+    "Final pressure rises with the reinjection fraction",
+    "Mole and standard-volume balances close with an injector present",
+    "With reinjection, p/Z follows the same material-balance line in net withdrawal within 0.2 %",
+    "Once needed, compressor power rises every quarter as the reservoir depletes",
+    "NeqSim compressor power agrees with the polytropic hand formula within 5 %",
+    "All scenario results are finite",
+    "Base-case recovery after 8 years is positive and below the recoverable fraction to abandonment",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "ran cleanly on latest PyPI neqsim 3.31.0 in a fresh throwaway venv but clearly below the bar: 12 checks, 2 figures, no Parts A-H, no schematic or dashboard",
+   "summary": "Rebuilt in Parts A-H on the same dry gas and tank (PR, 100 C, 250 bara, 20e6 m3, 0.8 MSm3/d): A phase envelope proving a dry gas, Z factor PR/SRK vs Hall-Yarborough with Kay's rule; B volumetric GIIP by hand and the ideal- vs real-gas standard-volume convention (Z_sc), schematic; C quarterly depletion with mole and standard-volume conservation (kept from the old version); D p/Z line kept and extended with GIIP extrapolation from two years of data and the error of ignoring Z; E rate sensitivity (same 0.5/0.8/1.1 MSm3/d) run to abandonment with hand time and recoverable gas; F reinjection 0-60 % (old 40 % case kept) with the net-withdrawal p/Z line; G new export-compression study with NeqSim Compressor vs polytropic formula; H dashboard, limitations, exercises, references.",
+   "dropped": [
+    "Java runtime printout and the random UUID argument to runTransient (plain runTransient(dt) is used)",
+    "The separate initial-inventory and final-summary tables (now in Part B and the dashboard)"
+   ],
+   "neqsim_findings": [
+    "No new defect. Documented: stream rates in MSm3/day are ideal-gas standard volumes while getGasInPlace/getGasProductionTotal book real-gas standard volumes (ratio Z_sc = 0.99672, checked to 1e-5)."
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/PVTtableGeneration.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T04:20:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 20 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except measured run times, generation timestamps and timestamp-dependent file hashes",
+   "code_cells": 20,
+   "markdown_cells": 23,
+   "figures": 5,
+   "acceptance_checks": 19,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (19 assertions, 5 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs except measured generation times; learning objectives, governing equations, a workflow schematic, three NeqSim table-generation cases (wet gas with water, fluid_df-characterised gas condensate, embedded Eclipse-300 well fluid) plus a TP-flash state-grid audit and a grid-resolution convergence study, 5 labelled figures, 19 checks (grid dimensions, finite properties, phase and flow closure, interpolation error), limitations, exercises and references. Gaps left: numbered sections instead of Parts A-H, checks mostly structural rather than physical, phase volume fractions mix uncorrected volume and corrected density, generation-time bar chart has little teaching value. Stored outputs left unchanged."
+  },
+  {
+   "path": "notebooks/PVT/pvt_workflow_from_lab_to_simulator.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T04:20:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 27 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except measured run times, generation timestamps and timestamp-dependent file hashes",
+   "code_cells": 27,
+   "markdown_cells": 28,
+   "figures": 3,
+   "acceptance_checks": 29,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (29 assertions, 3 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs except generation timestamps and the file hashes that depend on them; learning outcomes, 16 sections from assay through characterisation, saturation pressure, CCE, DL, separator test, bounded viscosity regression, separator optimisation, PVT report, CSV, Eclipse black-oil include and E300 round trip, 3 labelled figures (5 panels), 29 physics and export checks, limitations, extensions and references. Gaps left: 3 figures and no schematic/dashboard figure, no Parts A-H labels, the 'deterministic hashes' of section 14 change between runs because the reports embed a timestamp. Stored outputs left unchanged."
+  },
+  {
+   "path": "notebooks/reservoir/compositiongrad.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T04:20:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 15 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except measured run times, generation timestamps and timestamp-dependent file hashes",
+   "code_cells": 15,
+   "markdown_cells": 19,
+   "figures": 4,
+   "acceptance_checks": 27,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (27 assertions, 4 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs; engineering context, equilibrium theory, 14 sections with TPgradientFlash depth profiles, an analytical fugacity-potential check (residual 1.5e-8) and a density-integrated hydrostatic check (0.6 %), geothermal, reference-pressure and lean/rich sensitivities, 4 labelled figures (7 panels), 27 physics checks, limitations. Gaps left: no Parts A-H labels, no schematic/dashboard, no exercises list. Stored outputs left unchanged."
+  }
+ ],
+ "issues_filed": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/420",
+  "https://github.com/EvenSol/NeqSim-Colab/issues/421"
+ ],
+ "issues_referenced": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/286",
+  "https://github.com/EvenSol/NeqSim-Colab/issues/369",
+  "https://github.com/EvenSol/NeqSim-Colab/issues/414"
+ ],
+ "skipped": [
+  {
+   "path": "notebooks/PVT/low_gor_oil_pseudofraction_paper_4528.ipynb",
+   "reason": "needs a NeqSim master source build with Maven (repo.maven.apache.org blocked in the sandbox); triage run fails in the first setup cell"
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/PVT/pvt_workflow_from_lab_to_simulator.ipynb",
+   "verified_date": "2026-07-22",
+   "verified_at_utc": "2026-07-22T18:55:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean Python 3.12 virtual environment with neqsim 3.16.0; all 27 code cells executed sequentially in one shared Python namespace with complete retained outputs after the standard Jupyter TCP/ZMQ kernel path was blocked by the automation sandbox",
+   "code_cells": 27,
+   "markdown_cells": 28,
+   "publication": {
+    "branch": "agent/complete-pvt-workflow-notebook",
+    "mode": "pull request",
+    "notebook_commit": "4ac078b744b7d02397fc1e68f17a1276b412a5d0",
+    "catalog_commit": "b29f80ac9eff8a8d9d0df6bf0429d6fffa5135e9",
+    "ledger_commit": "this ledger update commit"
+   },
+   "key_checks": [
+    "valid nbformat 4.5 JSON with 55 unique cells, sequential execution counts 1-27, complete HTML tables, Markdown report output, three retained figures, and no hidden state",
+    "all 27 code cells executed top to bottom with zero exceptions, error outputs, or stderr",
+    "all 29 focused assay, characterization, phase-behaviour, experiment, regression, separator, reporting, export, and round-trip checks passed",
+    "the 100 mol synthetic assay characterized to 22 SRK components and closed to unity within 1e-12",
+    "the calculated bubble pressure was 193.240934 bara and the synthetic CCE comparison AARD was 0.124950 percent",
+    "the bounded PFCT viscosity regression recovered a hidden factor of 1.30 as 1.300275 and reduced independent viscosity AARD to 0.274892 percent",
+    "the three-stage separator gave total GOR 137.789521 Sm3/Sm3 and Bo 1.429012 rm3/Sm3",
+    "the built-in separator optimizer matched an independently reconstructed grid optimum at 40 bara and 30 degrees Celsius",
+    "the DLE-derived Eclipse black-oil include contained DENSITY, PVTO, PVTG, and PVTW with no NaN or infinity tokens",
+    "the E300 export and import retained all 22 components with maximum composition difference 9.778e-11",
+    "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or non-URL code lines over 100 characters",
+    "six display equations and seven inline expressions passed balanced single-backslash Colab syntax; all 13 expressions rendered through MathJax 3 SVG and passed visual inspection",
+    "all three retained, unit-labelled figures were extracted from the final execution and visually inspected at original resolution",
+    "the notebook Colab badge and exactly one active catalog entry point to the new notebook path"
+   ],
+   "summary": "Added an output-complete PVT workbook following the NeqSim lab-to-model workflow. It covers sample and assay QC, Pedersen heavy-end characterization, saturation pressure, CCE, DLE, multi-experiment regression packaging, a bounded identifiable viscosity fit, staged separator testing and optimization, auditable Markdown and CSV reporting, a validated DLE-derived black-oil include, E300 export and round trip, hashes, limitations, exercises, and machine-readable results."
+  },
+  {
+   "path": "notebooks/reservoir/compositiongrad.ipynb",
+   "verified_date": "2026-07-22",
+   "verified_at_utc": "2026-07-21T23:30:32Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean isolated target environment created with python -m pip install --upgrade --no-cache-dir; all 15 code cells executed sequentially in one shared Python namespace using the documented in-process fallback because the automation sandbox blocks local Jupyter TCP/ZMQ kernel connections",
+   "code_cells": 15,
+   "markdown_cells": 19,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit"
+   },
+   "key_checks": [
+    "all 15 code cells executed in order with zero exceptions, error outputs, or stderr",
+    "all 27 focused numerical, thermodynamic, and engineering assertions passed",
+    "the isothermal 1500 m column pressure rose from 120.000000 to 135.357529 bara",
+    "the density-integrated hydrostatic pressure rise was 15.451947 bar, within 0.614801 percent of the NeqSim result",
+    "the maximum isothermal fugacity-potential residual was 1.460e-08",
+    "the maximum composition-normalization residual was 2.220e-16 mol/mol",
+    "all base, geothermal, reference-pressure, and lean-versus-rich scenario states remained single phase",
+    "methane decreased while ethane, propane, and CO2 increased monotonically with depth in the base case",
+    "reference-pressure, geothermal-gradient, and richer-gas sensitivity trends were finite and physically plausible",
+    "repeat bottom-state pressure and methane composition matched within 1e-10 and the reference fluid remained unchanged",
+    "valid JSON and nbformat, sequential execution counts, retained tables, four PNG figures, one Colab badge, and the single pre-existing examples-page link were verified",
+    "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 93 characters",
+    "five display equations and 12 inline expressions passed balanced single-backslash Colab syntax; all 17 expressions were rendered through MathJax and visually inspected",
+    "all four unit-labelled profile and sensitivity figures were extracted from the final executed notebook and visually inspected",
+    "the current NeqSim flash guide, thermodynamic-model guide, PyPI package page, API source, Colab target syntax, and catalog target were checked on 2026-07-22"
+   ],
+   "summary": "Rebuilt the unexecuted composition-gradient video shell as a complete reservoir engineering tutorial. Removed the GitHub-source package installation, obsolete Colab magics, wildcard imports, embedded video, Python 3.7 metadata, malformed equation delimiters, and commit-pinned source reference. Added a public synthetic gas, current SRK TPgradientFlash workflow, isothermal fugacity-potential and hydrostatic validation, phase and composition checks, geothermal and pressure sensitivities, lean-versus-rich scenarios, deterministic outputs, limitations, current references, exercises, tables, and four retained figures."
+  },
+  {
+   "path": "notebooks/reservoir/reservoirsimulation.ipynb",
+   "verified_date": "2026-07-22",
+   "verified_at_utc": "2026-07-22T07:44:42Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean isolated target environment created with python -m pip install --upgrade --no-cache-dir --target .venv-reservoir-site neqsim; all 16 code cells executed sequentially in one shared Python namespace using the documented in-process fallback because the automation sandbox blocked the attempted standard Jupyter TCP/ZMQ kernel connection",
+   "code_cells": 16,
+   "markdown_cells": 18,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "ledger_commit": "this ledger update commit"
+   },
+   "key_checks": [
+    "the catalog-linked four-cell reservoir placeholder was replaced and its existing catalog link remained exactly once",
+    "valid nbformat 4 JSON with sequential execution counts and 16 complete user-facing outputs",
+    "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
+    "all 12 focused thermodynamic, conservation, numerical, phase, and scenario-trend assertions passed",
+    "the normalized synthetic Peng-Robinson gas remained a single gas phase throughout every depletion scenario",
+    "initial gas in place was 4.156515 GSm3; base pressure declined from 250.000000 to 108.304741 bara over eight years",
+    "base eight-year recovery was 0.5605502 and 40 percent gas reinjection supported final pressure to 161.4693 bara",
+    "the maximum standard-volume residual was 4.065609 Sm3 and the maximum base relative mole residual was 9.705193e-10",
+    "the independent dry-gas p/z reconstruction agreed within 2.227252e-9 relative difference",
+    "0.5, 0.8, and 1.1 MSm3/day rate cases were finite and gave the expected ordered pressure response",
+    "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 88 characters",
+    "six display equations and 32 inline expressions passed balanced single-backslash Colab syntax; all 38 expressions rendered through MathJax and passed visual inspection",
+    "both retained, unit-labelled two-panel engineering figures were extracted from the final execution and visually inspected",
+    "the Colab badge, existing catalog target, current dynamic simulation, model, flash-operation, quickstart, source, and PyPI references were validated"
+   ],
+   "summary": "Replaced the obsolete four-cell video shell with a current, executed SimpleReservoir tutorial. Added a normalized dry gas, Peng-Robinson model, explicit fixed-volume transient stepping, named producer and injector streams, initial inventory diagnostics, annual depletion tables, independent p/z validation, standard-volume and mole closure, production-rate and reinjection sensitivities, two retained figures, limitations, troubleshooting, exercises, and executable acceptance checks."
+  },
+  {
+   "path": "notebooks/reservoir/simplereservoir.ipynb",
+   "verified_date": "2026-07-20",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "in-process sequential executor because the automation sandbox blocks local Jupyter TCP kernel connections",
+   "code_cells": 18,
+   "markdown_cells": 18,
+   "key_checks": [
+    "all 18 code cells executed in order with zero unexpected exceptions or stderr",
+    "all 18 engineering assertions passed",
+    "maximum normalized component-balance residual was 2.073e-16",
+    "pressure declined smoothly in every three-year scenario and increased monotonically with water-injection rate",
+    "gas, oil, and aqueous phases remained present with finite positive properties",
+    "surface-separator mass residual was -2.856e-10 kg/h",
+    "18-step versus 36-step final-pressure difference was 0.001401 percent",
+    "notebook JSON, nbformat, code readability, Colab badge, equations, outputs, links, and plots were validated",
+    "three equations and two engineering plots were rendered and visually inspected"
+   ],
+   "summary": "Replaced the seven-cell legacy sketch, obsolete magics, wildcard imports, weak tank-model prose, and unverified annual stepping with an executed compositional Peng-Robinson tank-reservoir tutorial covering named producer/injector streams, monthly depletion, water-support sensitivity, component conservation, recovery metrics, phase-volume evolution, time-step refinement, and a reusable surface-separator handoff."
+  },
+  {
+   "path": "notebooks/thermodynamics/PVTtableGeneration.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T03:03:18Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 20 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment. The environment was installed with --no-index and --no-cache-dir from 49 SHA-256-verified wheels previously resolved from public PyPI. A forced proxy outage independently confirmed verified-snapshot fallback; execution retained sequential counts, tables, diagnostics, and five PNG figures and failed on any exception or stored stderr.",
+   "code_cells": 20,
+   "markdown_cells": 23,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry"
+   },
+   "preservation_note": "All three original workflows remain integrated: component-defined wet-gas table generation, characterized gas-condensate table generation, and Eclipse-described well-fluid table generation.",
+   "repairs_made": [
+    "replaced legacy unexecuted snippets with current Python NeqSim APIs and explicit units",
+    "made NeqSim version discovery compatible with the installed Python package metadata",
+    "updated OLGA-table auditing for the named pressure and temperature vectors emitted by NeqSim 3.16.0",
+    "hardened the embedded Eclipse deck with section boundaries required by the current reader",
+    "added independent state-grid diagnostics, convergence analysis, retained figures, and engineering assertions"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "component-defined SRK wet-gas construction and OLGA-style property-table generation",
+    "gas-condensate heavy-fraction characterization with fluid_df",
+    "Eclipse-300 fluid-description import and connected well-stream rates",
+    "TP-flash phase, liquid-fraction, and bulk-density grids",
+    "off-grid interpolation convergence and exported-file structural audit"
+   ],
+   "practical_application": "Three simulator-ready property-table cases cover a 20 by 20 wet-gas grid, a 10 by 10 characterized-condensate grid, and a 10 by 10 Eclipse well-fluid grid. The notebook audits all 600 declared table points, compares phase and density behavior, and quantifies local interpolation error before downstream simulator import.",
+   "retained_figures": {
+    "count": 5,
+    "previous_count": 0,
+    "new_count": 5,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "end-to-end property-table workflow",
+     "wet-gas liquid-fraction and bulk-density maps",
+     "gas-condensate phase-count and total-liquid maps",
+     "wet-gas density interpolation convergence",
+     "measured table-generation runtime comparison"
+    ],
+    "visual_inspection": "Passed after final clean execution. All five PNG figures were extracted and inspected at full resolution; titles, axes, units, legends, color scales, and annotations are readable with no clipping, stale output, or misleading scale."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 4,
+    "inline_expression_occurrences": 17,
+    "unique_inline_expressions": 15,
+    "rendered_math_objects": 19,
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with single-backslash LaTeX commands.",
+    "visual_inspection": "All four display equations and 15 unique inline expressions were rendered through MathJax to SVG and PNG and visually inspected. No raw delimiters, malformed symbols, clipping, or unsupported syntax was found."
+   },
+   "validation_environment": {
+    "resolution_mode_proof": [
+     "online-new-snapshot",
+     "verified-snapshot-fallback under forced proxy failure"
+    ],
+    "wheel_count": 49,
+    "artifact_origin": "https://pypi.org/simple",
+    "install_network_required": false,
+    "pip_cache_disabled": true,
+    "wheel_hashes_verified": true
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 20 executed code cells and 23 Markdown cells",
+    "execution counts are sequential from 1 through 20",
+    "zero exceptions, error outputs, or stored stderr",
+    "fresh environment installed NeqSim 3.16.0 from 49 hash-verified public-PyPI wheels",
+    "the same clean installation passed with the package proxy deliberately unreachable",
+    "all 19 engineering assertions passed",
+    "all three pressure and temperature grids match their declared dimensions",
+    "all 600 exported PVTTABLE points match the declared grids",
+    "all exported numeric tokens are finite and every file is substantive",
+    "wet-gas and condensate grid properties are finite and phase fractions are bounded",
+    "condensate and Eclipse well-fluid volume fractions close",
+    "well-fluid mass flow closes at 1100 kg/h",
+    "finest tested off-grid density interpolation error is below five percent",
+    "maximum Python code-line length is 78 characters",
+    "four display and 15 unique inline equations passed MathJax visual inspection",
+    "five technical figures passed full-resolution visual inspection",
+    "Colab badge, active catalog link, and ledger path each occur exactly once",
+    "repository notebook checker passed all gates"
+   ],
+   "summary": "Completed a self-contained NeqSim property-table tutorial for wet gas, characterized gas condensate, and an Eclipse-described well fluid. It generates OLGA-style tables, audits dimensions and all 600 table points, visualizes phase and density behavior, qualifies grid resolution, and retains 19 engineering checks. No NeqSim library defect was detected."
+  }
+ ]
+}

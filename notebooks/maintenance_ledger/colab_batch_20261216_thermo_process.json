@@ -1,0 +1,642 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-thermo-process",
+ "updated_at": "2026-12-16T08:41:49Z",
+ "notebooks": [
+  {
+   "path": "notebooks/thermodynamics/thermodynamicsOfWax.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 13 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (apart from the YouTube object memory address in the wax notebook and one stdout chunk boundary with the same text in unitOps)",
+   "code_cells": 13,
+   "markdown_cells": 19,
+   "figures": 8,
+   "acceptance_checks": 27,
+   "key_checks": [
+    "characterised fluid mole fractions sum to 1",
+    "pseudo-component split preserves the C11+ molar mass within 2 %",
+    "each pseudo-component has a wax-forming share between 0 and 1",
+    "melting temperature and heat of fusion of the wax formers rise with molar mass",
+    "the original 10.112 C / 10 bara flash gives gas, oil and wax",
+    "phase mole and mass fractions each sum to 1",
+    "oil and wax fugacities of every wax former agree (max relative difference 3.5e-08)",
+    "solid-liquid K rises with molar mass; the heaviest wax former is > 100x enriched in the wax",
+    "WAT() shortcut and calcWAT give the same WAT",
+    "Brent flash search and WaxCurveCalculator agree with calcWAT (within 1 K and the 1 K grid)",
+    "ideal solid-solution hand calculation (28.3 C) is within 4 K of NeqSim (27.0 C)",
+    "the incipient wax is dominated by the heaviest wax formers",
+    "wax curve is zero above the WAT and grows monotonically on cooling",
+    "WAT falls with pressure up to 80 bara as gas dissolves in the oil",
+    "methane content of the oil at the WAT rises with pressure",
+    "WAT has a minimum at about 160 bara and rises again at higher pressure",
+    "a heavier C11+ raises both the WAT and the wax amount",
+    "WAT is very sensitive to the C11+ molar mass (0.65 K per g/mol)",
+    "tuned parameters rebuilt into the fluid reproduce the tunewaxmodel results",
+    "tuning reduces the squared error by more than half (4.28e-04 -> 2.94e-05)",
+    "tuning to the larger measured wax amounts raises the WAT moderately (27.0 -> 30.6 C)",
+    "segmented process conserves the mass flow",
+    "sum of segment duties equals the stream enthalpy change within 2 %",
+    "the base case crosses its local WAT inside the line (at 9.1 km)",
+    "improved insulation moves the WAT crossing at least 3 km downstream",
+    "improved insulation reduces the maximum equilibrium wax potential",
+    "local WAT along the line matches the Part E WAT line within 1 K",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on PyPI neqsim 3.31.0 in a fresh throwaway venv: the final check asserts NEQSIM_VERSION == '3.16.0'; otherwise it ran, but fell short of the bar: 12 checks (several only 'finite'), 5 figures, numbered sections instead of Parts A-H, no cross-check of the WAT against an independent method, tuning results never fed back into the model",
+   "summary": "Rebuilt in Parts A-H on the original gas condensate (C11+ 2.95 mol/s, 217 g/mol, 833.1 kg/m3, SRK, mixing rule 2): A WAT/cloud/pour point definitions, SLE theory with the ideal solid-solution condition, video (kept), concept schematic; B C11+ characterisation with wax-forming shares, melting temperatures and heats of fusion of the wax formers; C original 10.112 C / 10 bara gas-oil-wax flash (5.42 wt% wax in the liquid), oil-wax fugacity equality (3.5e-8) and solid-liquid K values; D WAT at 10 bara by WAT(), calcWAT, WaxCurveCalculator and a Brent flash search (27.0 C) cross-checked by an ideal solid-solution hand calculation (28.3 C), precipitation curve on total and liquid basis; E WAT line 1-200 bara with a minimum near 160 bara explained by methane dissolution, C11+ molar-mass sensitivity (0.65 K per g/mol); F original tunewaxmodel example with parameters fed back through setWaxParameters before addTBPWax (SSE 4.3e-4 -> 2.9e-5, WAT 27.0 -> 30.6 C); G original segmented cooler flowline, now with pressure-dependent local WAT, crossing 9.1 km (base) vs 16.7 km (insulated), cooler-duty energy balance; H dashboard, limitations, troubleshooting (kept), exercises (kept), references (kept).",
+   "dropped": [
+    "The check NEQSIM_VERSION == '3.16.0' (version pin)",
+    "The separate 'visual model inventory' scatter (replaced by the Part B characterisation bar chart with melting temperatures)",
+    "The separate decision table (its numbers are in the Part H summary)",
+    "The constant 40.112 C start temperature of the original WAT call (WAT is now computed from a 40 C start in a helper)"
+   ],
+   "neqsim_findings": [
+    "Documented: wax-model parameters set with getWaxModel().setWaxParameters() after addTBPWax() have no effect; they must be set before addTBPWax(). WaxCurveCalculator reports the WAT on its temperature grid (27.99 C vs calcWAT 27.00 C)."
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/Asphaltene_Modeling_Tutorial.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 12 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (apart from the YouTube object memory address in the wax notebook and one stdout chunk boundary with the same text in unitOps)",
+   "code_cells": 12,
+   "markdown_cells": 16,
+   "figures": 7,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "NeqSim CII and R/A equal the hand calculation for all three samples",
+    "the aromatic-rich oil is the most and the saturate-rich light oil the least stable by CII",
+    "De Boer undersaturation equals p_res - p_b",
+    "the light, strongly undersaturated Field C screens severe and the denser Field B screens no problem",
+    "critical temperature exceeds the normal boiling point for every molar mass",
+    "Tc rises and Pc falls with asphaltene molar mass",
+    "tuning multipliers change Tc, Pc and omega by exactly +5, -5 and +2 %",
+    "the undersaturated live oil is a single stable phase at 500 bara and 100 C",
+    "at 200 bara a dense asphaltene-rich liquid (> 200 kg/m3 denser than the oil) separates",
+    "asphaltene fugacity is equal in oil and asphaltene-rich liquid; every component balance closes",
+    "asphaltene content of the stock-tank liquid is in the 1-15 wt% range of asphaltenic oils",
+    "De Boer saturation pressure matches a separate bubble-point flash within 1 bar",
+    "the light, 290-bar undersaturated live oil screens as a severe De Boer problem",
+    "upper onset (455) > bubble point (208) > lower onset (108 bara)",
+    "onset flash and Brent flash search agree within 10 bar for both onsets",
+    "precipitation peaks within 40 bar of the bubble point (210 vs 208 bara)",
+    "no asphaltene-rich phase above the upper or below the lower onset",
+    "no gas above the bubble point; gas fraction > 0.4 at 20 bara",
+    "the upper onset pressure falls with temperature (asphaltene more soluble when hot)",
+    "at every temperature with both onsets, the bubble-point line lies inside the envelope",
+    "each +0.0025 step in kij raises the upper onset by more than 50 bar",
+    "asphaltene solubility parameter decreases with temperature",
+    "lean gas injection raises both the upper onset and the bubble point",
+    "methane injection raises both the upper onset and the bubble point",
+    "10 mol% methane raises the onset more (154 bar) than 10 mol% lean gas (134 bar)",
+    "CPA and SRK upper onsets differ by less than 15 % (424 vs 455 bara)",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on PyPI neqsim 3.31.0 in a fresh throwaway venv: check 'NeqSim package version recorded' asserts version == '3.16.0'; otherwise ran with 6 figures, but sections were out of order (section 10 before section 3), the illustrative pressure-density score was home-made, and the depletion scan of the unfitted fluid showed the asphaltene-rich phase appearing and disappearing between neighbouring pressures",
+   "summary": "Rebuilt in Parts A-H: A SARA samples (kept) with hand CII/R-A equal to AsphalteneStabilityAnalyzer; B original three fields on the published De Boer chart with DeBoerAsphalteneScreening boundaries and risk classes, plus the live oil from its NeqSim fluid; C Pedersen Tc/Pc/omega/Tb vs molar mass and tuning multipliers (kept); D original complete TBP oil with 0.4 mol% asphaltene and kij 0.06 (synthetic calibration), phase-aware flash at 500 and 200 bara, asphaltene fugacity equality and component closure, 7.5 wt% asphaltene in the stock-tank liquid; E depletion at 100 C with upper onset 455 bara, bubble point 208 bara, lower onset 108 bara by AsphalteneOnsetPressureFlash and a Brent flash search (agree within 4 bar), peak precipitation at the bubble point; F precipitation envelope 85-150 C with the bubble line, kij sensitivity (0.0575-0.0625 moves the onset by 193 bar), solubility parameter screen (kept); G methane and lean-gas injection raise the onset (10 mol% methane +154 bar), SRK vs CPA (kept); H dashboard, limitations, troubleshooting, exercises, references.",
+   "dropped": [
+    "The version check NEQSIM_VERSION == '3.16.0'",
+    "The home-made 'illustrative' pressure-density score (replaced by NeqSim's De Boer boundaries and risk classes)",
+    "The simplified methane/n-C5/n-C7/n-C10/n-C20 fluid with 10 mol% asphaltene and kij 0 used for the old depletion and CPA scans (its phase topology flipped between neighbouring pressures); the depletion, kij and CPA studies now use the original complete TBP oil",
+    "The original complete oil's 2 mol% asphaltene (about a fifth of the oil mass) and kij 0, replaced by 0.4 mol% and kij 0.06 as a stated synthetic calibration",
+    "The 'Detected' column and the phase-count plot (replaced by the precipitated-asphaltene fraction and gas fraction)"
+   ],
+   "neqsim_findings": [
+    "Filed #432: AsphalteneOnsetPressureFlash with default settings fails ('pressure search exhausted') from a start pressure far above the onset (1000 bara) although the fluid is single-phase there; setPressureStep(10) or a closer start works. DeBoerAsphalteneScreening.getAPIGravity() uses the in-situ density. The CII thresholds are quoted from memory and marked."
+   ]
+  },
+  {
+   "path": "notebooks/process/topoflinecondensation.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 12 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (apart from the YouTube object memory address in the wax notebook and one stdout chunk boundary with the same text in unitOps)",
+   "code_cells": 12,
+   "markdown_cells": 16,
+   "figures": 7,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "the reference system splits into a gas and an aqueous phase",
+    "gas + aqueous flows add up to the 105 kg/h feed",
+    "water, MEG and nitrogen fugacities are equal in gas and aqueous phases",
+    "NeqSim water content agrees with modified Raoult's law + Antoine within 2 %",
+    "MEG in the gas is less than 1 % of the water in the gas (MEG is far less volatile)",
+    "cold-surface flash closes the mass balance",
+    "the 20 C condensate is > 98 wt% water and holds less than 1/20 of the bulk MEG strength",
+    "condensate amount agrees with the ideal pure-water hand calculation within 5 %",
+    "no condensate at the 50 C saturation temperature; condensate grows monotonically as the wall cools",
+    "stronger MEG dries the gas but raises the MEG vapour in it",
+    "at 70 bara the water-content ratio equals the water activity of the MEG solution within 0.05",
+    "water content over pure water at 35 C, 70 bara is 1000-2000 mol ppm",
+    "every station flash closes the mass balance",
+    "condensate potential increases in every segment of the cooling line",
+    "cumulative condensate never exceeds the water + MEG carried by the gas",
+    "MEG in the condensate falls along the line and is below a quarter of the bulk strength from 20 km on",
+    "stronger bulk MEG reduces the cold-end condensate",
+    "stronger bulk MEG raises the MEG content of the warm-end condensate",
+    "even with 70 wt% bulk MEG the cold-end condensate holds < 10 wt% MEG",
+    "the bulk 60 wt% MEG liquid keeps more than 5 K hydrate margin along the whole line",
+    "the top-of-line film enters the hydrate region (from 50 km)",
+    "the film's hydrate temperature is more than 15 K above that of the bulk liquid",
+    "the condensate holds 0.46-0.61 x the bulk CO2 per kg water, rising as the wall cools beyond 20 km",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "Ran on PyPI neqsim 3.31.0 in a fresh throwaway venv, but clearly short of the bar: 9 engineering checks plus loose asserts, 3 figures, numbered sections instead of Parts A-H, no hand cross-check and no consequence (hydrate/corrosion) analysis",
+   "summary": "Rebuilt in Parts A-H keeping all original examples: A pipe cross-section schematic, original N2 + 60 wt% MEG saturation at 50 C / 1 atm with mass closure; B fugacity equality (kept), activity coefficients (kept) and a modified Raoult + Antoine cross-check (8.17 vs 8.17 mol% water); C original 20 C cold-surface flash (98.5 wt% water) checked against an ideal pure-water hand calculation (1 %), wall-temperature sweep 50-5 C; D natural gas saturated at 35 C / 70 bara over 0-80 wt% MEG with the water-content ratio equal to the water activity; E original wall profile (kept) with cumulative and segment condensate; F original MEG-strength sensitivity (kept) with a pure-water reference; G hydrate temperature of the top-of-line film vs the bulk 60 wt% MEG liquid with hydrateFormationTemperatureWithDiagnostics (film inside the hydrate region from about 46 km, bulk margin > 20 K) and CO2 in the condensate; H dashboard, limitations, troubleshooting, exercises, references.",
+   "dropped": [
+    "printFrame dumps of the two flashes (replaced by compact phase tables)",
+    "The loose assert statements in the example cells (now named check() calls)",
+    "The separate 'engineering checks' table (now the printed check list)"
+   ],
+   "neqsim_findings": [
+    "No new NeqSim issues. The hydrate part uses the all-structure diagnostics method (the gas forms sII here) rather than hydt() (#429)."
+   ]
+  },
+  {
+   "path": "notebooks/process/unitOps.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 12 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (apart from the YouTube object memory address in the wax notebook and one stdout chunk boundary with the same text in unitOps)",
+   "code_cells": 12,
+   "markdown_cells": 15,
+   "figures": 7,
+   "acceptance_checks": 32,
+   "key_checks": [
+    "lever rule gives the NeqSim gas fraction for both components",
+    "the gas is > 99 mol% methane and the oil > 80 mol% n-decane",
+    "separator outlets add up to the 1000 kg/h feed",
+    "the oil is more than 20 times denser than the gas",
+    "valve outlet enthalpy equals inlet enthalpy at every pressure (isenthalpic)",
+    "integrating mu_JT reproduces the valve outlet temperature within 1 K for methane and nitrogen",
+    "hydrogen warms on throttling (negative mu_JT); methane cools by more than 30 K",
+    "the 100 % efficient expander conserves entropy",
+    "expander power equals the enthalpy drop of the gas (first law)",
+    "80 % efficiency gives 80 % of the isentropic power (within 2 %)",
+    "outlet temperature: isentropic < 80 % expander < valve - 50 K",
+    "the irreversible (80 %) expander generates entropy",
+    "nitrogen 1 -> 3 bara: NeqSim isentropic T and power match the ideal-gas formulas (1.5 K, 1 %)",
+    "75 % isentropic efficiency raises the power by exactly 1/0.75",
+    "a 75 % polytropic compressor needs more power than an isentropic one",
+    "original example: discharge T and power rise with pressure ratio",
+    "more stages with intercooling lower both the power and the discharge temperature",
+    "cooler duty equals the enthalpy change of the stream",
+    "no liquid at 40 C; more than 1 t/h condenses at -20 C",
+    "with condensation the cooler duty exceeds the sensible (constant-cp) estimate by > 10 %",
+    "heat exchanger: hot-side duty equals cold-side duty",
+    "NeqSim duty agrees with the constant-cp eps-NTU estimate within 8 % (1583 vs 1611 kW)",
+    "CPA pump power is within 2 % of V*dp/eta",
+    "SRK over-predicts liquid-water pump power by more than 15 % (use CPA for water)",
+    "adiabatic mixer conserves mass and enthalpy",
+    "mixed temperature is within 3 K of the flow-weighted average (similar cp)",
+    "splitter divides 70/30 at the mixed temperature",
+    "both plants close the overall mass balance (feed = export gas + NGL)",
+    "both plants close the overall energy balance: product enthalpy - feed = W_comp + Q_coolers - W_exp",
+    "the expander makes the LTS more than 10 K colder than the JT valve",
+    "the expander plant recovers at least 1.5 times more NGL",
+    "expander work lowers the net shaft power of the plant",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on PyPI neqsim 3.31.0 in a fresh throwaway venv: stream() now requires a name (TypeError in the first example). Placeholder: 4 short examples, 3 bare figures without titles, no checks, wrong Colab badge path",
+   "summary": "Rebuilt from a placeholder into Parts A-H keeping the four original examples: A unit-operation schematic, original methane/nC10 flash and a separator with the lever rule and mass balance; B original JT valve (Colab form fields kept) for methane, nitrogen, hydrogen and CO2, isenthalpic check and an independent midpoint integration of mu_JT (within 0.01 K); C original expander at 100 % and 80 % with entropy and first-law checks, compared with the valve; D original compressor sweep, nitrogen 1-3 bara against ideal-gas formulas (0.2 %), isentropic vs polytropic, 1-4 intercooled stages; E cooler duty with condensation vs a sensible estimate, gas/gas heat exchanger with UA against eps-NTU (2 %); F water pump SRK vs CPA against V*dp/eta (CPA 1.3 %, SRK +33 %), mixer and splitter balances; G JT-valve vs turbo-expander dew-point plant in a ProcessSystem with closed mass and energy balances (expander: LTS -18.8 C, 2.3x NGL, net power 513 vs 1336 kW); H dashboard, limitations, exercises, references.",
+   "dropped": [
+    "The `%%capture` / `!pip install` cell (replaced by the standard setup)",
+    "The duplicated #@title lines and repeated per-cell imports",
+    "The original 2-panel compressor plot (power and temperature are now in one labelled figure)"
+   ],
+   "neqsim_findings": [
+    "Documented: SRK over-predicts liquid-water pump power by about 33 % because of its liquid-water enthalpy; CPA agrees with V*dp/eta within 1.3 %. The neqsim.process stream() wrapper now requires a name as first argument."
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/ThermodynamicsOfMineralScale.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in three fresh Python 3.13 virtual environments (triage venv plus two clean venvs; all 23 code cells, zero errors); text outputs identical between the runs except the sandbox JVM banner printed by its java -version cell",
+   "code_cells": 23,
+   "markdown_cells": 31,
+   "figures": 7,
+   "acceptance_checks": 27,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (27 checks, 7 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 in three fresh Python 3.13 venvs; learning objectives, governing scale metrics, object map and workflow schematic, Electrolyte-CPA reference fluid with phase inspection, aqueous speciation and activity coefficients, checkScalePotential saturation indices, fast water-analysis screening, pH and sulphate sensitivity, incompatible-water mixing with the worst mixing point, a 20 km flowline scale profile, phosphonate inhibitor dose screen, and a coupled Beggs-Brill flowline/deposition closed loop; 7 labelled figures, 27 named engineering checks, troubleshooting, limitations, summary, exercises, references. Gaps left: numbered sections instead of Parts A-H, no summary dashboard, a few checks only test finiteness or counts, and its runtime cell prints `java -version` (in this sandbox the JVM banner line, so that one line differs between runs)."
+  }
+ ],
+ "issues_filed": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/432"
+ ],
+ "issues_commented": [],
+ "skipped": [
+  {
+   "path": "notebooks/flowassurance/wellstream_shutdown_cooldown_to_openfoam_deadleg.ipynb",
+   "reason": "setup builds NeqSim from source with the Maven wrapper (mvnw package) and couples to OpenFOAM (blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/flowassurance/hot_oil_commissioning_neqsim_ml.ipynb",
+   "reason": "setup clones equinor/neqsim and builds it with the Maven wrapper (blocked in the sandbox)"
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/process/topoflinecondensation.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T15:15:27Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py",
+    "requested_neqsim_version": "latest",
+    "verified_public_pypi_wheels": 51,
+    "snapshot_manifest_created_at_utc": "2026-07-26T14:16:45Z",
+    "note": "Four bounded public-PyPI refresh attempts encountered the transient proxy blocker. The fresh validation environment was then installed from the compatible immutable snapshot after inventory, size, platform, and SHA-256 verification of all 51 public-PyPI wheels, with pip caching disabled."
+   },
+   "execution_status": "passed",
+   "execution_method": "All 19 code cells were executed sequentially from an empty namespace with the fresh bootstrap-created Python. The in-process executor retained execution counts, stdout, seven HTML tables, and three PNG figures and failed on any exception, error output, or stored stderr.",
+   "code_cells": 19,
+   "markdown_cells": 22,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry"
+   },
+   "pre_existing_cells_preserved": 14,
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "All 14 original cells remain in the notebook. The low-pressure CPA gas saturation, gas/aqueous activity analysis, and 20 degC cold-wall condensation examples preserve their original engineering intent. They were repaired with a current public-PyPI setup, descriptive names, named phase access, phase guards, tables, and validation.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "The original notebook contained no figure-producing cells or stored figures, so no prior visual was available to refresh. Three new reproducible PNG figures were added and retained.",
+   "new_figures_added": 3,
+   "figures": [
+    {
+     "purpose": "NeqSim CPA saturation, gas extraction, and cold-wall flash workflow overview",
+     "inspection": "passed: titles, labels, flow basis, arrows, colors, and text were legible without clipping or overlap"
+    },
+    {
+     "purpose": "flowline temperature-pressure boundary profile and cumulative plus segment condensate potential",
+     "inspection": "passed: both axes use explicit units, legends are distinct, scales are non-misleading, and all data are visible"
+    },
+    {
+     "purpose": "bulk-MEG sensitivity for condensate flow and condensate MEG strength",
+     "inspection": "passed: accessible colors, markers, legends, units, inverted temperature direction, and trends are clear"
+    }
+   ],
+   "capabilities_demonstrated": [
+    "CPA fluid construction for gas, water, and monoethylene glycol",
+    "mixing rule 10 and current TPflash phase-equilibrium workflow",
+    "named gas and aqueous phase access with hasPhaseType guards",
+    "phaseToSystem gas extraction and clone-based independent wall flashes",
+    "component fugacity and activity-coefficient retrieval",
+    "low-pressure cold-surface condensation and flash mass closure",
+    "pressurized synthetic-natural-gas saturation and flowline screening",
+    "MEG-strength sensitivity and reusable station-profile functions"
+   ],
+   "practical_application": "A 1000 kmol/h synthetic natural gas is saturated against 10,000 kg/h of 60 wt% MEG solution at 35 degC and 70 bara. The 17,802.184 kg/h saturated gas is flashed along a 30-to-5 degC and 70-to-60 bara flowline profile. Cumulative equilibrium condensate reaches 8.766 kg/h at the cold end. Increasing bulk MEG from 30 to 70 wt% reduces cold-end condensate from 12.575 to 7.022 kg/h.",
+   "key_checks": [
+    "valid notebook JSON and nbformat with sequential counts for 19 cells",
+    "zero unexpected exceptions, error outputs, or stored stderr",
+    "all 14 original cells and all three original examples preserved",
+    "water and MEG fugacity equality within 1e-8 relative difference",
+    "low-pressure and profile flash mass residuals below acceptance limits",
+    "finite positive condensate and monotonic equilibrium potential",
+    "expected reduction in cold-end condensate with increasing bulk MEG",
+    "maximum code line length 84 with no compressed compound statements",
+    "four display and nine unique inline equations rendered by MathJax",
+    "three retained figures visually inspected for values, units, labels, scales, clipping, overlap, and narrative consistency",
+    "Colab badge and catalog path validated exactly once"
+   ],
+   "visual_validation": {
+    "result": "passed",
+    "stored_figures": 3,
+    "previous_figures_preserved": 0,
+    "numerically_refreshed_previous_figures": 0,
+    "mathjax_display_equations": 4,
+    "mathjax_unique_inline_expressions": 9
+   },
+   "summary": "Replaced the obsolete unconditional installation cell, corrected notation and terminology, removed hard-coded phase assumptions, added fugacity and balance checks, and expanded the short example into a self-contained CPA top-of-line-condensation tutorial with a realistic flowline application, sensitivity study, interpretation, limitations, troubleshooting, exercises, tables, and graphics."
+  },
+  {
+   "path": "notebooks/thermodynamics/Asphaltene_Modeling_Tutorial.ipynb",
+   "verified_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T17:11:55.049Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-asphaltene-20260728t1854 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260728T165737Z-27ffb0a3a8af",
+    "verified_public_pypi_wheels": 49,
+    "manifest_created_at_utc": "2026-07-28T16:57:37Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 18 code cells sequentially from an empty in-process Python namespace using the fresh bootstrap environment. Stored tables and seven PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 18,
+   "markdown_cells": 22,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit",
+    "files": [
+     "notebooks/thermodynamics/Asphaltene_Modeling_Tutorial.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_repair_cells": 23,
+    "cells_preserved": 23,
+    "pre_repair_code_cells": 13,
+    "code_cells_preserved": 13,
+    "pre_repair_markdown_cells": 10,
+    "markdown_cells_preserved": 10,
+    "substantive_examples_preserved": 6,
+    "examples": [
+     "SARA and colloidal-instability screening",
+     "pressure-density risk screening",
+     "Pedersen SRK pseudo-component characterization",
+     "pressure depletion and parameter tuning",
+     "CPA model-form comparison",
+     "complete TBP oil characterization"
+    ],
+    "integration": "All original examples remain in their original order and now share phase-aware helpers, explicit assumptions, validation, and interpretation."
+   },
+   "repairs_made": [
+    "replaced the unavailable neqsim.__version__ attribute with importlib.metadata package-version retrieval",
+    "corrected malformed display equations and used standalone Colab-safe delimiters with single backslashes",
+    "replaced fixed phase-index property retrieval that reported a zero-density gas phase as liquid",
+    "removed bare exception swallowing from CPA pressure scanning and rebuilt every sensitivity case independently",
+    "relabelled the unsupported numerical De Boer boundaries as a transparent qualitative teaching screen",
+    "made the CPA section a controlled model-form comparison using the same Pedersen pseudo-component and composition",
+    "added component closure, physical-property, phase-identity, and sensitivity validation"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos and SystemSrkCPAstatoil fluid construction",
+    "PedersenAsphalteneCharacterization molecular-weight and density characterization",
+    "addAsphalteneToSystem and applyAsphalteneKij with the classic mixing rule",
+    "multiphase TP flash and automatic asphaltene-rich liquid-phase marking",
+    "phase-aware density, beta, type, and composition retrieval",
+    "TBP pseudo-component oil construction",
+    "solubility-parameter calculation and native stability assessment",
+    "SRK/CPA, pressure, temperature, molecular-weight, and kij studies"
+   ],
+   "practical_application": "Builds a synthetic live oil at 50 degC and 150 bar, adds a 750 g/mol Pedersen asphaltene pseudo-component, applies the mixing rule and interaction parameters, detects and marks an asphaltene-rich liquid, proves phase and component closure, then evaluates pressure depletion, CPA model form, oil solvency, temperature, and interaction-parameter sensitivities.",
+   "engineering_validation": {
+    "assertions_passed": 13,
+    "assertions_failed": 0,
+    "key_results": {
+     "base_temperature_degC": 50,
+     "base_pressure_bar": 150,
+     "asphaltene_molecular_weight_g_per_mol": 750,
+     "asphaltene_critical_temperature_K": 996.121998,
+     "asphaltene_critical_pressure_bar": 16.263452,
+     "asphaltene_acentric_factor": 2.5,
+     "base_asphaltene_rich_phase_beta": 0.1128944232,
+     "phase_fraction_sum": 1,
+     "maximum_component_residual": 2.531e-14
+    },
+    "checks": [
+     "package version and finite SARA indicators",
+     "bounded transparent pressure-density scores",
+     "finite and ordered Pedersen pseudo-properties",
+     "significant heavy phase in the base flash",
+     "phase fractions and all six components close",
+     "positive physical TBP-oil phase densities",
+     "finite cold-case pressure scan",
+     "complete SRK and CPA comparison grids",
+     "finite interaction-parameter and temperature sensitivities"
+    ]
+   },
+   "figures": {
+    "previous_figures": 3,
+    "previous_figures_preserved": 3,
+    "numerically_refreshed_previous_figures": 3,
+    "new_figures": 4,
+    "total_retained_figures": 7,
+    "purposes": [
+     "screening-to-validation workflow",
+     "qualitative pressure-density screening map",
+     "pressure-depletion phase count and phase fractions",
+     "Pedersen pseudo-property molecular-weight sensitivity",
+     "SRK versus CPA phase-behaviour comparison",
+     "temperature and oil-solvency screening",
+     "interaction-parameter and temperature sensitivity"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All seven figures have readable titles, labels, units, legends, accessible colors, and no clipping or material overlap."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 10,
+    "inline_expressions": 23,
+    "expressions_verified": 33,
+    "renderer": "Google Colab-safe standalone display blocks and single-backslash LaTeX rendered through Matplotlib MathText in the fresh validation environment",
+    "visual_inspection": "All 33 expressions rendered correctly, including fractions, radicals, summations, Greek symbols, subscripts, superscripts, arrows, and units."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 40,
+    "maximum_code_line_length": 83,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "catalog_target_occurrences": 1,
+    "notebook_sha256": "c523171e7c62c68dc4ca25c2060a849106951e5ebd1a3ba087d85ea933f86ff2",
+    "notebook_bytes": 687892
+   },
+   "limitations": "Synthetic data and untuned pseudo-component properties are for training only. Equilibrium phase split does not predict aggregation, transport, surface deposition, or production impact. Nearby phase topology must be validated against laboratory data.",
+   "neqsim_library_issue_detected": false,
+   "summary": "Repaired the unexecuted asphaltene tutorial into a phase-aware Pedersen SRK/CPA workflow with preserved screening, depletion, tuning, and TBP examples; complete closure checks; seven inspected figures; and 33 rendered equations."
+  },
+  {
+   "path": "notebooks/thermodynamics/ThermodynamicsOfMineralScale.ipynb",
+   "verified_date": "2026-07-25",
+   "verified_at_utc": "2026-07-25T12:15:35Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 23 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment after python -m pip install --upgrade --no-cache-dir neqsim resolved public PyPI NeqSim 3.16.0. The clean in-process executor retained sequential execution counts, tables, diagnostics, and seven compact PNG figures and failed on any exception or stored stderr.",
+   "code_cells": 23,
+   "markdown_cells": 31,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry",
+    "colab_validation_commit": "39f1b9b12bc1be3c8f7168376f81619a7b0c62e7"
+   },
+   "pre_existing_examples_preserved": 1,
+   "preservation_note": "The existing Electrolyte-CPA gas-water-ion TP-flash, aqueous-ion-composition, pH, and scale-potential example remains fully represented and is integrated as the rigorous reference calculation. The optional mineral-scale primer and carbonate, barite, and celestite learning objectives are also retained in the teaching sequence.",
+   "repairs_made": [
+    "replaced the NeqSim 2.5.35 pin and wildcard imports with a current conditional PyPI setup and explicit supported imports",
+    "made temperature, pressure, flow, concentration, and phase-property units explicit",
+    "used the current log-space saturation-ratio implementation and documented its SR and SI meaning",
+    "corrected generated LaTeX escaping and compacted stored PNG outputs without reducing figure content"
+   ],
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 0,
+   "figure_preservation_note": "The source notebook contained no substantive plot, diagram, image, animation, or other visual output. Seven reproducible technical figures were generated from the final execution.",
+   "neqsim_capabilities_demonstrated": [
+    "Electrolyte-CPA gas-aqueous fluid construction, chemical-reaction initialization, TP flash, phase-property initialization, aqueous ion composition, pH, and mineral scale-potential retrieval",
+    "ScalePredictionCalculator saturation-ratio and saturation-index screening for carbonate and sulphate minerals",
+    "pH and sulphate concentration sensitivity sweeps",
+    "BrineMixingScaleEvaluator screening over 21 formation-water and injection-water mixing ratios",
+    "FlowlineScaleProfile temperature, pressure, and mineral-SI trajectories",
+    "ScaleInhibitorPerformance dose, efficiency, MIC, recommended-dose, and adequacy screening",
+    "Stream and PipeBeggsAndBrills process connection with ScaleDepositionAccumulator and ClosedLoopDepositionSolver hydraulic feedback"
+   ],
+   "practical_application": "A 25 kg/s CPA production stream is connected to a 10 km, 250 mm Beggs-Brill flowline cooling from 60 degC toward a 5 degC environment. The workflow calculates an 8.764 bar pressure drop, 16.563 degC outlet temperature, a one-year 14.452 kg carbonate-deposition scenario, 0.006291 mm maximum thickness, and closed-loop diameter convergence in three iterations.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 0,
+    "new_count": 7,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "mineral-scale assessment workflow from water analyses to operating decision",
+     "Electrolyte-CPA aqueous speciation and mineral-equilibrium state",
+     "carbonate pH and barite sulphate sensitivity",
+     "formation-water and injection-water mixing saturation indices",
+     "20 km temperature, pressure, barite, and celestite scale profile",
+     "phosphonate dose and predicted inhibition-efficiency screen",
+     "coupled 10 km hydraulic, thermal, deposition, and convergence application"
+    ],
+    "visual_inspection": "Passed after final clean execution. All seven PNG figures were extracted and inspected at full resolution for descriptive titles, readable labels, explicit units, accessible colors, legends, clipping, overlap, appropriate scales, physical trends, and consistency with the retained tables and narrative."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 6,
+    "unique_inline_expressions": 17,
+    "rendered_inline_objects_in_colab": 22,
+    "colab_verified_commit": "39f1b9b12bc1be3c8f7168376f81619a7b0c62e7",
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines without blank lines inside the block; all LaTeX commands use one backslash.",
+    "visual_inspection": "The exact staged revision was opened in Google Colab. All six display equations and 22 inline MathJax objects rendered with products, fractions, logarithms, Greek symbols, subscripts, superscripts, and mixing and thickness expressions. No raw delimiters or MathJax errors were present."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 23 executed code cells and 31 substantive Markdown cells",
+    "execution counts are sequential from 1 through 23",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0",
+    "all 27 focused engineering assertions passed",
+    "the rigorous reference fluid produced gas and aqueous phases with finite pH and positive densities",
+    "all reported saturation ratios were finite and positive",
+    "carbonate SI increased with pH and barite SI increased with sulphate concentration",
+    "the incompatible-water sweep evaluated 21 points and found internal worst mixing at formation-water fraction 0.85",
+    "BaSO4 was the worst mixed-water mineral with SI 4.909",
+    "the 20 km profile cooled and depressurized monotonically while SrSO4 crossed SI zero",
+    "predicted inhibitor efficiency increased with dose and the highest screened dose was adequate",
+    "the connected process flowline cooled and depressurized and its closed-loop deposition solver converged",
+    "maximum Python code-line length was 84 characters with no semicolon chains or compressed compound bodies",
+    "six display equations and 22 inline objects rendered without errors in Google Colab",
+    "seven figures passed visual and numerical-context inspection",
+    "the Colab badge and active catalog target the notebook exactly once"
+   ],
+   "summary": "A standalone mineral-scale engineering tutorial covering rigorous Electrolyte-CPA aqueous speciation, SR and SI interpretation, water-chemistry sensitivities, incompatible-brine mixing, flowline risk profiles, inhibitor screening, connected multiphase hydraulics, deposition feedback, 27 engineering checks, six rendered equations, and seven inspected figures."
+  },
+  {
+   "path": "notebooks/thermodynamics/thermodynamicsOfWax.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T09:15:47Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py",
+    "requested_version": "latest",
+    "verified_public_pypi_wheels": 79,
+    "snapshot_manifest_created_at_utc": "2026-07-26T08:48:11Z",
+    "note": "A new isolated environment was created from a compatible immutable public-PyPI wheel snapshot after the bounded online refresh could not resolve NeqSim. Manifest inventory, sizes, and SHA-256 hashes passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "All 19 code cells were executed sequentially from an empty namespace with the fresh bootstrap-created Python. Execution counts, rich HTML tables, the retained video embed, stdout, and six PNG figures were stored; any exception, error output, or stderr failed the run.",
+   "code_cells": 19,
+   "markdown_cells": 20,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "this atomic publication commit"
+   },
+   "pre_existing_cells_preserved": 11,
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "All 11 original cells remain represented in their original learning sequence. The external introductory video, SRK C11+ characterization, wax-phase/WAT calculation, three-point wax-model tuning example, and gelling discussion were retained. The NeqSim 2.5.35 pin, imports, API names, output handling, units, and code formatting were modernized.",
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 1,
+   "figure_preservation_note": "The original notebook contained no reproducible plot. Its externally hosted YouTube teaching visual (video ID 9vne-gWFQBw) was preserved and documented as sourced content. Six new reproducible technical figures were generated from the final clean execution.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK live-fluid construction and C11+ plus-fraction characterization",
+    "wax pseudo-component generation and complex solid-wax phase activation",
+    "multiphase TPflash, phase retrieval, WAT, and mass-basis wax conversion",
+    "tunewaxmodel calibration against the retained synthetic measurements",
+    "temperature and pressure sensitivity with independent fluid clones",
+    "native Stream, ProcessSystem, and Cooler segment composition",
+    "local flowline WAT, wax-margin, and equilibrium-wax diagnostics",
+    "base and improved-insulation scenario comparison"
+   ],
+   "practical_application": "A 10000 kg/h synthetic live fluid traverses a native NeqSim feed Stream and six Cooler segments over 30 km, with pressure declining from 80 to 25 bara. The base case first crosses below local WAT at 10 km and reaches 1.488 mass% equilibrium wax potential; the improved-insulation case delays the crossing to 20 km and limits the maximum to 1.035 mass%.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "characterized heavy-end and wax pseudo-component inventory",
+     "equilibrium wax content versus temperature with WAT and tuning points",
+     "pressure sensitivity of wax appearance temperature",
+     "reusable NeqSim stream-to-operability workflow overview",
+     "base flowline temperature and local WAT boundary",
+     "insulation scenario comparison of WAT margin and wax potential"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six PNG figures were extracted and inspected for titles, explicit units, readable labels, legends, accessible colors, correct trends and scales, clipping, overlap, and consistency with stored tables and nearby interpretation."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 4,
+    "unique_inline_expressions": 7,
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with blank separation and single-backslash LaTeX.",
+    "visual_inspection": "All four display and seven unique inline expressions were rendered through MathJax using a Jupyter/Colab-compatible TeX-to-SVG path. Fugacity, WAT onset, mass-fraction summation, subscripts, superscripts, Greek symbols, and wax-temperature margin were clear."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 19 executed code and 20 Markdown cells",
+    "all 11 original cells, three substantive examples, and one sourced visual preserved",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "maximum Python code-line length 84 with no semicolon chains or compressed bodies",
+    "all 12 engineering assertions passed",
+    "10 bara WAT refreshed to 27.000 degC with NeqSim 3.16.0",
+    "wax content was zero above WAT and increased with cooling",
+    "pressure-dependent WAT values were finite from 10 to 80 bara",
+    "segmented-process mass-flow closure was exact within 1e-10",
+    "improved insulation delayed the first negative WAT margin from 10 to 20 km",
+    "improved insulation reduced maximum wax potential from 1.488 to 1.035 mass%",
+    "six figures passed visual and numerical-context inspection",
+    "four display and seven inline expressions passed source and MathJax checks",
+    "all introduced documentation links resolved and catalog target occurs once"
+   ],
+   "summary": "Repaired and expanded the original wax notebook into a self-contained NeqSim tutorial covering heavy-end characterization, solid-wax phase equilibrium, WAT, wax content, model tuning, composable process equipment, flowline operability screening, insulation sensitivity, verification, limitations, troubleshooting, exercises, and references."
+  }
+ ]
+}
