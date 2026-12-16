@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "shard": "pipeline-evaporation-and-gas-dissolution",
+ "updated_at": "2026-12-16T02:25:05Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fluidflow/pipeline_evaporation_and_gas_dissolution.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T02:25:05Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.12.16",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "Ran all 21 cells in order in fresh IPython processes with Python 3.12.16 and Java 21. Stored outputs use PyPI neqsim 3.31.0. Replayed separately with the same bridge and Java classes matching equinor/neqsim#5978 at 99b8bcff2e90334a848681544296746252e52597. Both passed 26 checks. Reviewed all eight figures, tables and 21 rendered math expressions in nbconvert HTML with Chromium and MathJax.",
+   "code_cells": 21,
+   "markdown_cells": 15,
+   "figures": 8,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "Methane solubility in decane rises with pressure and is 0.3–0.55 mole fraction at 120 bara",
+    "CO2 solubility in water at 50 bara/22 °C is 1.5–3 mol % (SRK-CPA screening range)",
+    "The hot 1.5 bara gas can hold all injected heptane and decane: equilibrium end state is a single gas phase",
+    "Both the droplet and the film case reach the 1 % evaporation criterion inside the pipe",
+    "The film needs much longer than the droplets (less interfacial area per volume of liquid)",
+    "Heptane and decane fluxes are negative (liquid → gas) along the droplet evaporation path",
+    "Droplets heat up by more than 5 K while the gas gives up heat (gas outlet below 127 °C)",
+    "Evaporation length grows with droplet size as d0^n with 1.4 ≤ n ≤ 2.2 (d²-law with convective correction)",
+    "Wall heat transfer changes the droplet evaporation length by less than 5 % (the gas supplies the heat)",
+    "Methane bubbles reach the 1 % dissolution criterion within 10 m with both slip closures",
+    "In the original 0.10 m pipe less than 20 % of the methane dissolves – the residence time (0.2 s) is far too short",
+    "Methane flux is positive (gas → oil) at every step",
+    "NeqSim's inlet methane flux agrees with the Ranz–Marshall hand estimate within a factor of 2",
+    "Bubble size history agrees with the flux mass balance ḋ = −2N/c_g within 3 % of d0",
+    "Constant-flux hand estimate of the dissolution length is within a factor of 3 of NeqSim",
+    "Dissolution length grows with bubble size as d0^n with 1.2 ≤ n ≤ 2.2",
+    "The short aqueous pipe is reported incomplete with a NaN completion distance",
+    "Outlet keeps two phases and the receiving phase stays AQUEOUS",
+    "CO2 transfers from gas to water at every step and dissolution is incomplete at 0.5 m",
+    "Reproduced issue #409 on 3.31.0: the aqueous result is diagnostic only",
+    "A correctly initialised liquid water phase (explicit SRK system, CO2-saturated CPA water) has 950–1060 kg/m3",
+    "Droplet completion distance changes by less than 2 % between step ceilings of 5–20 mm",
+    "A tighter completion tolerance gives a longer completion distance",
+    "Going from 1 % to 0.1 % remaining adds less than 20 % to the distance (the last liquid evaporates fastest)",
+    "Every study run conserves each component (residual < 1e-10 mol/s) and energy (relative residual < 1e-5)",
+    "Tracked fractions stay between 0 and 1 in every profile",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "updated",
+   "status_before": "Passed on 3.31.0 with a vapour-like inlet. The 50% ceiling rejected the dense water inlet in equinor/neqsim#5978, which gives 52.57% dissolved in 0.5 m.",
+   "summary": "Part F checks positive CO₂ flux, partial transfer and liquid density against the Ranz–Marshall flux scale. The dashboard and JSON distinguish the known 3.31.0 failure from a dense inlet. Retained the incomplete-pipe, phase, mass and energy checks.",
+   "neqsim_findings": [
+    "#409 remains open. PyPI 3.31.0 gives 42.35 kg/m³ and 0.030 times the hand flux. This output is diagnostic only. The core draft gives 997.64 kg/m³ and 1.051 times the hand flux. Neither run validates a dissolution length.",
+    "Behaviour change vs the July feature-commit run: oil-dissolution length now ~2.7 m instead of < 0.1 m; consistent with the hand estimate, not filed."
+   ]
+  }
+ ]
+}

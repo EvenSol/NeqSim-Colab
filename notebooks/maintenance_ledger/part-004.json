@@ -666,40 +666,6 @@
       "summary": "Completed the natural-gas combustion tutorial as an executable Cantera and NeqSim workflow covering fuel and oxidizer blending, stoichiometry, equilibrium products, device archetypes, staged combustion, explicit species mapping, a custom Cantera process unit, downstream NeqSim heat recovery, limitations, and 22 stored engineering checks. No NeqSim or Cantera library defect was detected."
     },
     {
-      "path": "notebooks/reservoir/compositiongrad.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-21T23:30:32Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated target environment created with python -m pip install --upgrade --no-cache-dir; all 15 code cells executed sequentially in one shared Python namespace using the documented in-process fallback because the automation sandbox blocks local Jupyter TCP/ZMQ kernel connections",
-      "code_cells": 15,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit"
-      },
-      "key_checks": [
-        "all 15 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 27 focused numerical, thermodynamic, and engineering assertions passed",
-        "the isothermal 1500 m column pressure rose from 120.000000 to 135.357529 bara",
-        "the density-integrated hydrostatic pressure rise was 15.451947 bar, within 0.614801 percent of the NeqSim result",
-        "the maximum isothermal fugacity-potential residual was 1.460e-08",
-        "the maximum composition-normalization residual was 2.220e-16 mol/mol",
-        "all base, geothermal, reference-pressure, and lean-versus-rich scenario states remained single phase",
-        "methane decreased while ethane, propane, and CO2 increased monotonically with depth in the base case",
-        "reference-pressure, geothermal-gradient, and richer-gas sensitivity trends were finite and physically plausible",
-        "repeat bottom-state pressure and methane composition matched within 1e-10 and the reference fluid remained unchanged",
-        "valid JSON and nbformat, sequential execution counts, retained tables, four PNG figures, one Colab badge, and the single pre-existing examples-page link were verified",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 93 characters",
-        "five display equations and 12 inline expressions passed balanced single-backslash Colab syntax; all 17 expressions were rendered through MathJax and visually inspected",
-        "all four unit-labelled profile and sensitivity figures were extracted from the final executed notebook and visually inspected",
-        "the current NeqSim flash guide, thermodynamic-model guide, PyPI package page, API source, Colab target syntax, and catalog target were checked on 2026-07-22"
-      ],
-      "summary": "Rebuilt the unexecuted composition-gradient video shell as a complete reservoir engineering tutorial. Removed the GitHub-source package installation, obsolete Colab magics, wildcard imports, embedded video, Python 3.7 metadata, malformed equation delimiters, and commit-pinned source reference. Added a public synthetic gas, current SRK TPgradientFlash workflow, isothermal fugacity-potential and hydrostatic validation, phase and composition checks, geothermal and pressure sensitivities, lean-versus-rich scenarios, deterministic outputs, limitations, current references, exercises, tables, and four retained figures."
-    },
-    {
       "path": "notebooks/reservoir/fieldDevelopment1.ipynb",
       "verified_date": "2026-07-28",
       "verified_at_utc": "2026-07-28T04:10:35Z",
@@ -1300,63 +1266,6 @@
         "figures_preserved": 10,
         "numerical_refresh": "All ten reproducible figures were regenerated from the current NeqSim 3.16.0 results; engineering values were unchanged by the Markdown repair."
       }
-    },
-    {
-      "path": "notebooks/reservoir/reservoirsimulation.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T07:44:42Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated target environment created with python -m pip install --upgrade --no-cache-dir --target .venv-reservoir-site neqsim; all 16 code cells executed sequentially in one shared Python namespace using the documented in-process fallback because the automation sandbox blocked the attempted standard Jupyter TCP/ZMQ kernel connection",
-      "code_cells": 16,
-      "markdown_cells": 18,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "ledger_commit": "this ledger update commit"
-      },
-      "key_checks": [
-        "the catalog-linked four-cell reservoir placeholder was replaced and its existing catalog link remained exactly once",
-        "valid nbformat 4 JSON with sequential execution counts and 16 complete user-facing outputs",
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 12 focused thermodynamic, conservation, numerical, phase, and scenario-trend assertions passed",
-        "the normalized synthetic Peng-Robinson gas remained a single gas phase throughout every depletion scenario",
-        "initial gas in place was 4.156515 GSm3; base pressure declined from 250.000000 to 108.304741 bara over eight years",
-        "base eight-year recovery was 0.5605502 and 40 percent gas reinjection supported final pressure to 161.4693 bara",
-        "the maximum standard-volume residual was 4.065609 Sm3 and the maximum base relative mole residual was 9.705193e-10",
-        "the independent dry-gas p/z reconstruction agreed within 2.227252e-9 relative difference",
-        "0.5, 0.8, and 1.1 MSm3/day rate cases were finite and gave the expected ordered pressure response",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 88 characters",
-        "six display equations and 32 inline expressions passed balanced single-backslash Colab syntax; all 38 expressions rendered through MathJax and passed visual inspection",
-        "both retained, unit-labelled two-panel engineering figures were extracted from the final execution and visually inspected",
-        "the Colab badge, existing catalog target, current dynamic simulation, model, flash-operation, quickstart, source, and PyPI references were validated"
-      ],
-      "summary": "Replaced the obsolete four-cell video shell with a current, executed SimpleReservoir tutorial. Added a normalized dry gas, Peng-Robinson model, explicit fixed-volume transient stepping, named producer and injector streams, initial inventory diagnostics, annual depletion tables, independent p/z validation, standard-volume and mole closure, production-rate and reinjection sensitivities, two retained figures, limitations, troubleshooting, exercises, and executable acceptance checks."
-    },
-    {
-      "path": "notebooks/reservoir/simplereservoir.ipynb",
-      "verified_date": "2026-07-20",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "in-process sequential executor because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 18,
-      "markdown_cells": 18,
-      "key_checks": [
-        "all 18 code cells executed in order with zero unexpected exceptions or stderr",
-        "all 18 engineering assertions passed",
-        "maximum normalized component-balance residual was 2.073e-16",
-        "pressure declined smoothly in every three-year scenario and increased monotonically with water-injection rate",
-        "gas, oil, and aqueous phases remained present with finite positive properties",
-        "surface-separator mass residual was -2.856e-10 kg/h",
-        "18-step versus 36-step final-pressure difference was 0.001401 percent",
-        "notebook JSON, nbformat, code readability, Colab badge, equations, outputs, links, and plots were validated",
-        "three equations and two engineering plots were rendered and visually inspected"
-      ],
-      "summary": "Replaced the seven-cell legacy sketch, obsolete magics, wildcard imports, weak tank-model prose, and unverified annual stepping with an executed compositional Peng-Robinson tank-reservoir tutorial covering named producer/injector streams, monthly depletion, water-support sensitivity, component conservation, recovery metrics, phase-volume evolution, time-step refinement, and a reusable surface-separator handoff."
     },
     {
       "path": "notebooks/reservoir/subsurface_data_to_opm_flow_production_forecast.ipynb",
