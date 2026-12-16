@@ -1,0 +1,409 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-wells",
+ "updated_at": "2026-12-16T05:07:50Z",
+ "notebooks": [
+  {
+   "path": "notebooks/well/wellcalcs.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T05:07:50Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 17 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times",
+   "code_cells": 17,
+   "markdown_cells": 16,
+   "figures": 9,
+   "acceptance_checks": 35,
+   "key_checks": [
+    "Gas composition closes to 1",
+    "The gas is single phase at reservoir, test, wellhead and standard conditions",
+    "Hand Z = pM/(ρRT) reproduces NeqSim's volume-corrected Z",
+    "Reservoir Z factor is in the expected 0.85–1.0 range for a lean gas",
+    "Bg from densities equals Bg from p, T and Z",
+    "Cricondentherm is below the 25 °C surroundings, so no condensate can form in the tubing",
+    "Z has the classic shape: a minimum below 1 at moderate pressure, deeper for colder gas",
+    "Four-point test fit recovers the Fetkovich exponent within 0.03",
+    "Backpressure fit gives a positive Darcy term a and a positive non-Darcy term b",
+    "WellFlow bottom-hole pressures equal the Fetkovich and backpressure equations (< 1e-6 bar)",
+    "WellFlow in rate mode returns the Fetkovich rate for a given bottom-hole pressure",
+    "IPR rate falls with rising p_wf and AOF exceeds the test rate",
+    "Pressure falls monotonically up the tubing",
+    "Tubing temperature stays between the surroundings and the reservoir temperature",
+    "Tubing conserves mass and the gas is single phase at the wellhead",
+    "Friction share of the tubing loss grows with rate, from < 10 % to > 50 %",
+    "Independent hand march reproduces the NeqSim tubing pressure drop within 3 %",
+    "Average-Z static gas-column formula agrees with the zero-rate march within 0.3 bar",
+    "Operating point meets the 120 bara wellhead target within 0.001 bar",
+    "Operating bottom-hole pressure lies between wellhead and reservoir pressure, and the rate is below AOF",
+    "Bottom-hole node (VLP in flow-rate mode) and wellhead node give the same rate within 1 %",
+    "Flow-rate mode reaches 120 bara at the wellhead for every VLP point and q_VLP rises with p_wf",
+    "Adiabatic wellhead temperature equals the energy balance (PH flash) within 1 K",
+    "Hand heat-loss ODE reproduces the base-case wellhead temperature within 2 K",
+    "Wellhead temperature falls as the heat-transfer coefficient rises",
+    "The thermal model changes the operating rate by less than 5 %",
+    "A larger tubing bore always increases the operating rate",
+    "A higher wellhead back-pressure always reduces the operating rate",
+    "Erosional-velocity ratio falls as the wellhead back-pressure rises (lower rate, denser gas)",
+    "Base case exceeds the conservative RP 14E limit (C = 100) but meets it for clean service (C = 150)",
+    "Reservoir pressure and well deliverability both decline monotonically with production",
+    "Forecast states lie on the p/Z line through the GIIP (slope within 0.1 %)",
+    "The base-case well holds its plateau and then declines",
+    "Lowering the wellhead pressure to 50 bara lengthens the plateau and adds more than 10 % of GIIP to recovery",
+    "All result tables are finite",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on latest PyPI neqsim 3.31.0 in a fresh throwaway venv: the nodal solver only skipped infeasible rates whose error text contained 'Outlet pressure is negative'; 3.31.0 raises PipeBeggsAndBrills$HydraulicDomainException ('Non-positive pipeline pressure') instead, so no bracket was found. Also short: 22 checks, 5 figures, no Parts A-H, no schematic, dashboard or exercises",
+   "summary": "Rebuilt in Parts A-H on the same synthetic dry gas and well (SRK, 220 bara, 90 C, 2500 m x 100 mm, Fetkovich C from 2.0 MSm3/d at 160 bara, n = 0.85, 120 bara wellhead target, U = 8 W/m2K to 25 C): A gas table with hand Z = pM/(rho R T) and Bg checks, phase envelope (cricondentherm -15 C) and Z curves, production-system schematic; B Fetkovich calibration kept, new synthetic four-point test with log-log fit of n and a backpressure a q + b q2 fit, WellFlow verified in both directions (kept and extended); C tubing profiles (kept) and a new gravity/friction split vs rate; D independent 200-step hand march (within 0.94 %) and the average-Z static column (old constant-property screening check replaced); E nodal point at the wellhead node (kept, now Brent) and new bottom-hole node with PipeBeggsAndBrills flow-rate mode (both within 0.03 %); F new heat-transfer part: adiabatic/U = 2/8/25/isothermal, PH-flash energy balance and hand ODE for the wellhead temperature; G tubing size and wellhead-pressure screening kept, reservoir-pressure sensitivity turned into a p/Z plateau/decline forecast at 120 vs 50 bara wellhead pressure, plus API RP 14E erosional-velocity screening; H dashboard, limitations, exercises, references.",
+   "dropped": [
+    "Java runtime printout in the setup cell",
+    "The separate composition table (composition now in the Part A code and gas table)",
+    "Constant-average-property hydraulic screening estimate (replaced by the step-by-step hand march, which checks the same thing more tightly)",
+    "The three-point reservoir-pressure sensitivity (200/220/240 bara), superseded by the depletion forecast",
+    "Exact-version check against NeqSim 3.16.0"
+   ],
+   "neqsim_findings": [
+    "No new defect. Documented in the notebook: 3.31.0 raises PipeBeggsAndBrills$HydraulicDomainException for an infeasible rate, and in isothermal mode getTemperatureProfile() returns a single value. Wellhead temperature at 1.0 MSm3/d is 60.7 C on 3.31.0 vs 68.1 C stored from 3.16.0 (from the old stored output; heat-transfer model changed); the 3.31.0 value is confirmed by a hand ODE within 0.2 K."
+   ]
+  },
+  {
+   "path": "notebooks/well/well_nodal_analysis_and_eclipse_vfp.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T05:07:50Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 16 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times",
+   "code_cells": 16,
+   "markdown_cells": 16,
+   "figures": 6,
+   "acceptance_checks": 31,
+   "key_checks": [
+    "Gas composition closes to 1",
+    "Reservoir fluid is single phase at 250 bara and 85 °C, above the cricondenbar",
+    "Condensate can only form in the top 10 % of the tubing (colder than the cricondentherm)",
+    "Wellhead condensate is below 1 mol % and 0.5 vol %: a homogeneous gas description is adequate",
+    "WellSystem IPR curves equal the PI and Fetkovich equations",
+    "IPR rate rises as bottom-hole pressure falls",
+    "Fetkovich (n < 1) matches PI at 150 bara and has a lower AOF",
+    "Every inverse Gray VLP point replays forward to 50 bara THP within 0.01 bar",
+    "Gray (within 3 %) and Beggs–Brill (within 5 %) agree with the independent hand march",
+    "The SIMPLIFIED VLP under-predicts the required bottom-hole pressure by more than 20 % at high rate",
+    "Hand reconstruction reproduces WellSystem SIMPLIFIED to 1e-6 bar",
+    "Correcting velocity basis and friction factor raises the VLP pressure by more than 20 bar",
+    "The verified inverse is consistent for every rate (replayed THP within 0.5 bar)",
+    "Replay exposes the inconsistent full-correlation WellSystem VLP modes of NeqSim 3.31.0",
+    "Own crossing of the WellSystem IPR and VLP curves agrees with WellSystem.run() within 0.001 MSm³/d",
+    "Verified operating point replays to 50 bara and lies between THP and reservoir pressure",
+    "SIMPLIFIED over-predicts the verified rate by more than 20 %",
+    "Higher tubing-head pressure reduces the rate",
+    "A larger tubing bore increases the rate",
+    "The rate falls as the reservoir pressure declines",
+    "Every VFP table point replays to its THP within 0.01 bar",
+    "Table BHP rises with rate and with tubing-head pressure",
+    "Every table BHP exceeds its THP",
+    "Export has one VFPPROD keyword with table 11, datum 2800 m and gas-rate type",
+    "Exported FLO, THP, WFR, GFR and ALQ axes read back exactly",
+    "One BHP record per THP branch, values read back within 1e-6 bar",
+    "Fine 10-rate table reproduces the direct rate within 1 % at an off-grid THP",
+    "A coarser rate grid gives a larger interpolation error",
+    "Direct rate falls monotonically with depletion",
+    "Written include file matches the exporter output",
+    "All result tables are finite",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "FAILED on latest PyPI neqsim 3.31.0 in a fresh throwaway venv: check pinned neqsim_version == '3.16.0'; with that relaxed, the 'one indexed BHP row per THP' check failed because EclipseVFPExporter now writes single-space separated full-precision values and a complete record 1 ('THP' '' 'METRIC' 'BHP'). Also below the bar: 4 figures, no Parts A-H, no schematic or dashboard; the operating point relied on WellSystem SIMPLIFIED, which over-predicts this well by 35 % (issue #423)",
+   "summary": "Rebuilt in Parts A-H on the same well and gas (SRK lean wet gas, 250 bara, 85 C, PI 80 Sm3/d/bar2, 2800 m x 4.5 in, THP 50 bara, 85 -> 25 C linear): workflow schematic; A properties, cricondentherm 29.8 C and wellhead condensate (0.56 mol %); B PI and Fetkovich IPR in WellSystem checked against the equations; C four VLP models (WellSystem SIMPLIFIED, TubingPerformance Gray and Beggs-Brill with a Brent inverse and forward replay, independent hand march), line-by-line reconstruction of SIMPLIFIED (to 1e-6 bar) and replay table of the other built-in solvers; D WellSystem.run() and its curve crossing (kept from the old version) vs the verified operating point (2.464 vs 3.329 MSm3/d), nodal plot and gas path on the envelope; E THP, tubing size and depletion sensitivities (kept, now with both models); F 10 x 5 VFPPROD table from verified Gray points, exported with EclipseVFPExporter (kept) and read back by an independent parser; G new simulator-style coupling (bilinear table + IPR at THP 45) vs direct, fine vs coarse grid; H dashboard, limitations, exercises, references.",
+   "dropped": [
+    "Exact-version check against NeqSim 3.16.0 and the two-space VFPPROD row-format check (format changed in 3.31.0)",
+    "VFP table values computed with WellSystem SIMPLIFIED (now verified Gray inverse; SIMPLIFIED kept for comparison)",
+    "VFP export file path under /tmp (now written to the working directory)"
+   ],
+   "neqsim_findings": [
+    "Filed EvenSol/NeqSim-Colab#423: WellSystem SIMPLIFIED VLP (density at (THP+p_r)/2, velocity from Sm3/s divided by density, smooth Blasius friction) over-predicts the rate by 35 %; DRIFT_FLUX returns the 1.5 x p_r clamp for single-phase gas; TubingPerformance.generateVLPCurve inverse does not converge at high rate without warning.",
+    "Commented on EvenSol/NeqSim-Colab#294: the inverse-update sign problem also affects VLPSolverMode.GRAY."
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/fmu_norne_subsurface_to_facilities_workflow.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T05:07:50Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "ert_version": "23.0.1",
+   "iterative_ensemble_smoother_version": "1.3.0",
+   "fmu_dataio_version": "2.30.2",
+   "fmu_tools_version": "1.33.0",
+   "execution_method": "unchanged content apart from the setup-cell neqsim pin; executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 35 code cells, zero errors, stderr stripped); re-executed in a second fresh virtual environment with identical text outputs except measured run times",
+   "code_cells": 35,
+   "markdown_cells": 19,
+   "figures": 11,
+   "acceptance_checks": 19,
+   "maintenance_action": "verified, meets bar; neqsim==3.16.0 pin removed and outputs re-executed on 3.31.0",
+   "status_before": "passed on neqsim 3.31.0 with the pin edited for triage (19 checks, 11 figures); as committed it installed neqsim 3.16.0",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs; learning outcomes, FMU workflow schematic, 15 sections from checksum-pinned public Norne data (OPM opm-data) through property QC, vertical upscaling, an implicit-pressure/explicit-saturation finite-volume waterflood, OPM/Eclipse include export, prior ensemble, ES-MDA update (iterative_ensemble_smoother), fmu-dataio metadata, ERT configuration with ert lint, NeqSim separation and compression for Q10/Q50/Q90 posterior cases and a facility-constraint feedback screen; 11 labelled figures, 19 named checks (8 reservoir + 11 end-to-end), extensions and references. Gaps left: numbered sections instead of Parts A-H, no separate limitations list (interpretation section instead), oil feed rate converted with a fixed 830 kg/m3 instead of a NeqSim density. Minimal change: the neqsim==3.16.0 pin in the setup cell removed (installs latest PyPI neqsim when missing); outputs re-executed on 3.31.0."
+  },
+  {
+   "path": "notebooks/reservoir/ert_neqsim_integrated_field_development.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T05:07:50Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "ert_version": "23.0.1",
+   "execution_method": "unchanged content apart from the setup-cell neqsim pin; executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 25 code cells, zero errors, stderr stripped); re-executed in a second fresh virtual environment with identical text outputs except measured run times and the temporary MPLCONFIGDIR path",
+   "code_cells": 25,
+   "markdown_cells": 25,
+   "figures": 8,
+   "acceptance_checks": 16,
+   "maintenance_action": "verified, meets bar; neqsim==3.16.0 pin removed and outputs re-executed on 3.31.0",
+   "status_before": "passed on neqsim 3.31.0 with the pin edited for triage (16 checks, 8 figures); as committed it installed neqsim 3.16.0",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs (ert 23.0.1); text outputs identical except ERT elapsed time and the temporary MPLCONFIGDIR path; learning outcomes, governing equations, 13 sections: ERT GEN_KW/GEN_DATA project with lint, 24 coupled realizations of a 40-cell waterflood, nodal wells, SURF hydraulics, three NeqSim SRK process cases per realization and economics; P10/P50/P90 and Q10/Q50/Q90 spans, capacity-exceedance risk, Spearman sensitivities, representative cases; 8 labelled figures, 6 notebook-level + 10 per-realization checks, limitations, references and exercises. Gaps left: numbered sections instead of Parts A-H, no schematic figure, the normalised prior bar chart carries little information, and production stops abruptly when the recoverable-oil cap is reached (water rate stays near zero in most realizations). Minimal change: the neqsim==3.16.0 pin removed; outputs re-executed on 3.31.0."
+  },
+  {
+   "path": "notebooks/reservoir/xtgeo_spe9_subsurface_to_neqsim.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T05:07:50Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "xtgeo_version": "4.29.0",
+   "xtgeoviz_version": "0.4.0",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 20 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs",
+   "code_cells": 20,
+   "markdown_cells": 15,
+   "figures": 6,
+   "acceptance_checks": 18,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (18 checks, 6 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 (unpinned %pip install) in two fresh Python 3.13 venvs with identical text outputs; 14 sections from checksum-pinned SPE9 files (equinor/xtgeo-testdata) read with XTGeo, unit audit and pore-volume identity, XTGeoViz maps, petrophysical QC, column screening, PVTO parsing, STOIIP uncertainty, an SRK teaching fluid and a composable NeqSim separation/compression process for three rate cases with mass-balance and capacity checks, a JSON handoff; 6 labelled figures, 18 named validation gates, interpretation, limitations and exercises. Gaps left: numbered sections instead of Parts A-H, no schematic or dashboard figure. Stored outputs left unchanged."
+  }
+ ],
+ "issues_filed": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/423"
+ ],
+ "issues_commented": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/294"
+ ],
+ "skipped": [
+  {
+   "path": "notebooks/reservoir/rock_flow_pore_to_field_neqsim.ipynb",
+   "reason": "setup builds NeqSim from equinor/neqsim source with Maven (repo.maven.apache.org blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/reservoir/open_darts_waterflood_to_neqsim.ipynb",
+   "reason": "setup builds NeqSim from source with Maven (repo.maven.apache.org blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/reservoir/hydrocarbon_phase_evolution_neqsim_opm.ipynb",
+   "reason": "needs OPM Flow from ppa:opm/ppa (ppa.launchpadcontent.net blocked) and a NeqSim source build with Maven"
+  },
+  {
+   "path": "notebooks/reservoir/subsurface_data_to_opm_flow_production_forecast.ipynb",
+   "reason": "needs the OPM Flow binary from ppa:opm/ppa (ppa.launchpadcontent.net blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/reservoir/rms_to_opm_flow_agent_ert.ipynb",
+   "reason": "needs OPM Flow from ppa:opm/ppa and a NeqSim source build with Maven (both hosts blocked in the sandbox)"
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/reservoir/fmu_norne_subsurface_to_facilities_workflow.ipynb",
+   "verified_date": "2026-08-20",
+   "verified_at_utc": "2026-08-20T20:28:59Z",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "neqsim_version": "3.16.0",
+   "ert_version": "23.0.1",
+   "iterative_ensemble_smoother_version": "1.3.0",
+   "fmu_dataio_version": "2.30.2",
+   "fmu_tools_version": "1.33.0",
+   "execution_status": "passed",
+   "execution_method": "Executed all 35 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py. The final clean run completed in 11.5 seconds, downloaded checksum-tracked Norne inputs from a pinned OPM commit, retained all result-bearing outputs, stored eleven PNG figures, ran a finite-volume reservoir forecast, completed four ES-MDA updates, passed ert lint, and ran three real NeqSim facility cases with zero stored errors or stderr. Retained PNG outputs were then packaged as visually quality-preserving optimized indexed-color PNG files to keep the executed notebook practical for GitHub and Colab; the numerical data and image dimensions were unchanged.",
+   "code_cells": 35,
+   "substantive_code_cells": 35,
+   "markdown_cells": 19,
+   "git_blob_sha1": "e3d80d1ff5e3396ee46825ec3f129d2dfa70a45e",
+   "notebook_bytes": 685602,
+   "publication": {
+    "branch": "agent/fmu-norne-reservoir-neqsim",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/reservoir/fmu_norne_subsurface_to_facilities_workflow.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/fmu_norne_reservoir_neqsim_20260820.json"
+    ]
+   },
+   "published_data": {
+    "source": "OPM/opm-data public Norne model",
+    "commit": "eaa2261683a97027e057c2bc49612ad1c86390b3",
+    "license_notice": "ODbL 1.0 and DbCL 1.0 notices retained from the published model",
+    "parsed_grid_dimensions": [
+     46,
+     112,
+     22
+    ],
+    "active_cells": 44927,
+    "source_files": 7,
+    "source_sha256_checks": 7
+   },
+   "reservoir_capabilities_demonstrated": [
+    "parsing and quality control of public Norne grid, porosity, permeability, net-to-gross, initial water saturation, activity and schedule data",
+    "transparent vertical upscaling to 2263 active two-dimensional cells with pore-volume and transmissibility preservation",
+    "sparse two-point finite-volume pressure solution and explicit upwind oil-water transport with producer and injector controls",
+    "water-inventory audit, saturation maps, rate forecasts and an educational OPM/Eclipse property include handoff"
+   ],
+   "fmu_capabilities_demonstrated": [
+    "seeded prior ensemble of 60 realizations with auditable parameter ranges",
+    "synthetic educational history observations that remain explicitly separate from published Norne data",
+    "four-step ES-MDA update using iterative-ensemble-smoother and an ERT 23 case that passes ert lint",
+    "FMU-style metadata and prior, posterior and forecast result tables for reproducible case exchange"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "NeqSim SRK reservoir-fluid construction and multiphase TP flash",
+    "three posterior rate cases transferred through streams, mixer, choke, cooler, three-phase separator and compressor",
+    "120 bara export-pressure target, compressor duty, separated phase loads and relative mass-balance audit",
+    "facility-capacity control factors propagated back to the posterior reservoir-rate ensemble"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 19,
+    "assertions_failed": 0,
+    "checks": [
+     "Norne grid size is 113344 cells and the published active-cell count is 44927",
+     "published property ranges are finite and physically bounded",
+     "finite-volume rates remain non-negative and total production matches the imposed control",
+     "water inventory closes within 1e-4 relative fraction",
+     "ES-MDA normalized RMSE decreases from 4.0734 to 0.9304",
+     "all posterior parameters and forecasts are finite",
+     "ERT configuration reports Found no errors",
+     "NeqSim cases reach 120 bara export pressure and close separator mass balance",
+     "facility control factors remain in the physical interval zero to one",
+     "all interface and metadata artifacts are generated"
+    ]
+   },
+   "result_summary": {
+    "educational_upscaled_pore_volume_million_m3": 473.3306,
+    "pv_weighted_porosity": 0.24642,
+    "median_horizontal_permeability_md": 390.70473,
+    "posterior_realizations": 60,
+    "prior_normalized_rmse": 4.0734,
+    "posterior_normalized_rmse": 0.9304,
+    "facility_constraint_probability": 0.5,
+    "controlled_oil_rate_q10_sm3_day": 1642.616,
+    "controlled_oil_rate_q50_sm3_day": 1687.0138,
+    "controlled_oil_rate_q90_sm3_day": 1737.0836,
+    "neqsim_q50_compressor_power_mw": 0.482491,
+    "neqsim_export_pressure_bara": 120.0
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 8,
+    "figures_inspected": 11,
+    "result": "passed",
+    "notes": "All eight display equations rendered with correct fractions, Greek symbols, subscripts, superscripts and delimiters. All eleven optimized retained figures were inspected at original resolution after output packaging for labels, units, legends, contrast, scales, clipping, overlap and consistency with stored numerical tables. The dedicated model-setup figure shows the active grid, upscaled net thickness and permeability, wells, imposed controls and flow arrows. The result dashboard shows pressure, oil and water rates, water cut and the water-inventory residual. The final facility plot visibly shows the capacity boundary and the constrained forecast distribution."
+   },
+   "known_limitations": [
+    "The notebook uses published Norne properties and selected published well locations, but educational cell dimensions, vertical upscaling, fluid composition and synthetic observations; it is not a Norne history match or development-decision model.",
+    "The portable finite-volume model is executed in every runtime. The full published Norne OPM Flow deck is downloaded and inspected but is not executed because a native Flow binary is not guaranteed in Google Colab.",
+    "FMU means Fast Model Update in this notebook, not an FMI Functional Mock-up Unit."
+   ],
+   "issue_handling": "No NeqSim defect or actionable API gap was exposed by the executed workflow, so no upstream NeqSim issue was opened. Documentation impact is handled by the examples catalog and this maintenance record."
+  },
+  {
+   "path": "notebooks/reservoir/xtgeo_spe9_subsurface_to_neqsim.ipynb",
+   "verified_date": "2026-08-23",
+   "verified_at_utc": "2026-08-23T15:33:40Z",
+   "neqsim_version": "3.18.0 public PyPI release",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "xtgeo_version": "4.25.1",
+   "xtgeoviz_version": "0.3.2",
+   "numpy_version": "2.4.6",
+   "execution_status": "passed",
+   "execution_method": "Executed all 20 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py and public PyPI installations of NeqSim, XTGeo, and XTGeoViz. The final clean run completed in 20.9 seconds, retained every result-bearing output, stored six PNG figures, and produced zero error outputs or stderr.",
+   "code_cells": 20,
+   "substantive_code_cells": 20,
+   "markdown_cells": 15,
+   "git_blob_sha1": "0c3653c3b9ff3b5bb6e2c66d57680567e62170fb",
+   "notebook_bytes": 592587,
+   "publication": {
+    "branch": "agent/xtgeo-spe9-to-neqsim",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/reservoir/xtgeo_spe9_subsurface_to_neqsim.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/xtgeo_spe9_to_neqsim_20260823.json"
+    ]
+   },
+   "open_data": {
+    "repository": "equinor/xtgeo-testdata",
+    "commit": "cad17f24e22c19c6cefe6f647185395cc0a11add",
+    "license": "LGPL-3.0",
+    "dataset": "Synthetic SPE9 benchmark EGRID, INIT, DATA, and INITSOL files",
+    "integrity": "All four files are downloaded from immutable commit URLs and verified against embedded SHA-256 checksums."
+   },
+   "xtgeo_capabilities_demonstrated": [
+    "EGRID geometry and INIT property loading with active-cell and property-range audits",
+    "GRDECL restart property loading for pressure, water saturation, gas saturation, and solution GOR",
+    "field-unit pore-volume reconstruction and initial hydrocarbon pore-volume aggregation",
+    "RegularSurface generation and Points-based spaced candidate-column screening"
+   ],
+   "xtgeoviz_capabilities_demonstrated": [
+    "depth-map rendering of an XTGeo RegularSurface",
+    "initial hydrocarbon pore-volume mapping with overlaid XTGeo candidate Points"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "explicit SRK teaching-fluid construction with TBP and plus fractions and a bubble-point audit",
+    "surface oil, gas, and water template construction followed by rate-based recombination",
+    "composable choke, cooler, three-phase separation, low-pressure separation, and gas recompression",
+    "mass-conservation, reconstruction, monotonic-load, and compression-capacity checks"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 18,
+    "assertions_failed": 0,
+    "checks": [
+     "all four open-data files match their pinned SHA-256 checksums",
+     "the grid contains 24 by 25 by 15 cells and all 9000 are active",
+     "porosity, permeability, saturations, and pressure remain within physical bounds",
+     "the field-unit pore-volume identity closes below 1e-6 relative residual",
+     "five candidate columns meet the minimum five-grid-step spacing rule",
+     "the teaching assay closes to 100 mol% and its bubble pressure remains below initial reservoir pressure",
+     "all facility mass and reconstruction residuals remain below 1e-8 kg/s",
+     "compression demand rises monotonically with throughput"
+    ]
+   },
+   "result_summary": {
+    "active_cells": 9000,
+    "initial_hydrocarbon_pore_volume_million_reservoir_m3": 37.787417,
+    "deterministic_stoiip_million_sm3": 34.042718,
+    "p10_stoiip_million_sm3": 31.005,
+    "p50_stoiip_million_sm3": 34.031,
+    "p90_stoiip_million_sm3": 37.255,
+    "pore_volume_weighted_pressure_bara": 268.971411,
+    "pore_volume_weighted_solution_gor_sm3_per_sm3": 247.568,
+    "base_case_compression_mw": 4.431427,
+    "high_case_compression_utilization_percent": 103.399847
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 7,
+    "figures_inspected": 6,
+    "result": "passed",
+    "notes": "All equations rendered with correct fractions, Greek symbols, subscripts, superscripts, operators, and delimiters. All retained figures were inspected at original resolution for labels, units, legends, color contrast, scales, clipping, overlap, and agreement with stored numerical tables."
+   },
+   "known_upstream_issue": null,
+   "issue_handling": "No NeqSim defect was reproduced. The notebook limitations distinguish the synthetic benchmark, screening proxies, teaching PVT reconstruction, nonhistory-matched fluid, and steady-state facility model from decision-grade studies."
+  }
+ ]
+}
