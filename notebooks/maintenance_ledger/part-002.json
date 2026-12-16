@@ -1580,41 +1580,6 @@
       "summary": "Repaired the dynamic separator DQN tutorial into a current, reproducible, high-fidelity NeqSim control workflow and corrected all seven display equations to compact $$expression$$ form. All original examples and four figures are preserved and refreshed; the notebook uses 27 simultaneous actions, efficient replay learning, explicit safety supervision, nominal and disturbance deployments, a custom scenario, a native PI benchmark, 22 engineering checks, five inspected figures, and 20 rendered expressions."
     },
     {
-      "path": "notebooks/process/Separators.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T08:02:29Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "isolated PyPI-only environment; all code cells executed sequentially in one Python process after final formatting because the automation environment has no usable Jupyter kernel runtime",
-      "code_cells": 17,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "replaced the four-cell placeholder with a 36-cell production-separator tutorial using current ThreePhaseSeparator, Stream, ProcessSystem, Separator, and ThrottlingValve APIs",
-        "all 17 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 13 final engineering checks passed, including base and second-stage balances, density ordering, capacity screens, and scenario trends",
-        "valid nbformat 4 JSON, sequential execution counts, at least 15 code and 15 substantive Markdown cells, and no hidden state",
-        "teaching-readability gate passed with one statement per line, conventional indentation, descriptive names, no wildcard imports, Colab magics, semicolon tokens, or inline compound bodies, and code lines at most 100 characters",
-        "Colab equation gate passed with balanced standalone dollar delimiters, single-backslash LaTeX, no obsolete delimiters, successful nbconvert MathJax HTML generation, and visually inspected equation renders",
-        "two embedded SI-labelled engineering figures were visually inspected for readable axes and physically meaningful enrichment and pressure trends",
-        "the SRK-CPA feed converged to distinct gas, oil, and aqueous phases with explicit multiphase checking",
-        "base mass residual was 2.299e-09 kg/h and maximum component residual was 1.191e-07 mol/h",
-        "selected 2.2 m internal diameter and 8.8 m tangent length gave gas load factor 0.140232 m/s, droplet cut size 58.425467 um, and inlet momentum flux 3829.695289 Pa",
-        "oil and water retention times were 6.494360 and 18.702157 min, respectively",
-        "entrainment scenario closed mass to 2.299e-09 kg/h and explicitly reported water-in-oil and oil-in-water contamination",
-        "pressure and produced-water studies followed expected equilibrium and recovery trends without reusing hidden fluid state",
-        "the 5 bara second stage liberated 1932.484 kg/h gas and closed mass to -5.587e-08 kg/h",
-        "the Colab badge, intended repository path, four current official NeqSim documentation links, and exactly-once active-catalog link were validated"
-      ],
-      "summary": "Rebuilt the legacy separator sketch as an executed, teaching-quality three-phase production-separation notebook. It covers SRK-CPA phase equilibrium, stream and flowsheet construction, conservation, phase properties, component enrichment, Souders-Brown and liquid-holdup screens, native separator capacity metrics, entrainment, pressure and water-loading sensitivities, staged oil flashing, troubleshooting, limitations, exercises, assertions, tables, and plots."
-    },
-    {
       "path": "notebooks/process/Simulationofanoilstabilizationprocess.ipynb",
       "verified_date": "2026-07-23",
       "verified_at_utc": "2026-07-23T01:04:30.995Z",
@@ -1680,44 +1645,6 @@
         "the NeqSim Standard_ASTM_D6377 implementation and its current test were verified through the connected GitHub source"
       ],
       "summary": "Implemented the previously empty oil-vapour-pressure notebook as a self-contained SRK tutorial. It distinguishes TVP, VPCR4, D6377 RVPE, D323-82, and water-free VPCR4; validates TVP with an independent bubble-point flash; studies temperature and light-end sensitivities; connects a composable valve, heater, and separator stabilization process; checks mass balance and product-quality trends; documents method and pressure basis limitations; and emits a reusable JSON result object."
-    },
-    {
-      "path": "notebooks/process/TurboExpanderCompressor_Example.ipynb",
-      "verified_date": "2026-07-20",
-      "verified_at_utc": "2026-07-20T19:23:41Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean isolated environment created with python -m venv and the latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir; all code cells executed sequentially in one shared Python namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
-      "code_cells": 16,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic direct-master commit"
-      },
-      "key_checks": [
-        "all 16 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 18 engineering validation items passed",
-        "the reported 0.999900 mol/mol component inputs were explicitly normalized to 1.000000 mol/mol",
-        "an inlet scrubber removed 7027.497079 kg/h of liquid and provided a single-phase expander feed",
-        "the inlet scrubber mass residual was 8.095e-11 kg/h and both turbo-machine material paths closed exactly within reported precision",
-        "the shared shaft matched at 6576.869485 rpm with 2.958998 MW expander power and 2.958989 MW compressor power",
-        "the bearing-corrected shaft-power residual was -8.673e-06 W",
-        "an independent PSflash reproduced 2958.998009 kW expander power with zero difference at displayed precision",
-        "the expander cooled the gas to -41.146887 degrees C at 42 bara and the compressor discharged at 49.671252 bara",
-        "the expander outlet contained gas and oil with phase fractions closing exactly within reported precision",
-        "pressure sensitivity gave monotonic recovered-power, speed, and outlet-temperature trends",
-        "compressor loading sensitivity gave monotonic speed, discharge-pressure, and normalized Q/N trends while efficiency crossed its curve peak",
-        "a repeated ProcessSystem run reproduced speed, powers, and discharge pressure exactly at displayed precision",
-        "valid notebook JSON and nbformat, sequential execution counts, retained outputs, one Colab badge, and exactly one active-catalog link passed",
-        "teaching-readability checks passed with descriptive names, conventional indentation, no wildcard imports or compressed statements, and every code line at most 100 characters",
-        "five governing equations passed balanced single-backslash Colab math checks and were rendered and visually inspected",
-        "three retained SI-labelled engineering figures were visually inspected; a dual-axis speed/IGV plot was refined for legibility",
-        "the official NeqSim process guide, thermodynamic-model guide, source model, and current PyPI release were verified on 2026-07-20"
-      ],
-      "summary": "Rebuilt the eight-cell legacy turbo-expander/compressor sketch as a 33-cell executed engineering tutorial. Removed the Colab magic, wildcard-style imports, shadowed fluid helper, unnormalized composition, premature equipment run, ambiguous units, weak topology, and unverified output. Added an inlet scrubber for single-phase expander feed, explicit SRK assumptions, reusable ProcessSystem construction, transparent reference curves, shaft and mass closure, an independent isentropic-work check, phase diagnostics, pressure-ratio and compressor-loading sensitivities, repeatability, troubleshooting, limitations, references, exercises, tables, and three plots."
     },
     {
       "path": "notebooks/process/absorption.ipynb",
