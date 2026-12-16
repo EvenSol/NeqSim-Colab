@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-lng-bog-pure-component-compressor-dynamics",
- "updated_at": "2026-12-16T14:55:42Z",
+ "updated_at": "2026-12-16T15:21:13Z",
  "notebooks": [
   {
    "path": "notebooks/LNG/LNGprocesses2.ipynb",
@@ -215,59 +215,6 @@
    "summary": "Sections 1-7 kept verbatim as Parts A-G (all 15 figures and interpretations) and extended: A hand polytropic head (1.4 %) and first-law power checks, station schematic; C fan-law check between speed lines; D charted power m·H/η and PH-flash discharge-temperature checks; H summary dashboard; checks added to every part (28 in total); limitations, summary table, exercises and further reading added.",
    "dropped": [
     "Unconditional '%pip install -q neqsim' (replaced by the conditional setup cell)"
-   ]
-  },
-  {
-   "path": "notebooks/process/dynamiccompressor_dyn.ipynb",
-   "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T14:55:42Z",
-   "neqsim_version": "3.31.0",
-   "python_version": "3.13.18",
-   "java_version": "openjdk 21.0.13.1",
-   "execution_status": "passed",
-   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 22 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical apart from the printed notebook run time",
-   "code_cells": 22,
-   "markdown_cells": 18,
-   "figures": 8,
-   "acceptance_checks": 27,
-   "key_checks": [
-    "Part A: composition closes to 100 mol% and the molar mass is that of a natural gas",
-    "Part A: suction compressibility between 0.75 and 1.0",
-    "Part A: charted power equals m·H/η and m·Δh within 2 %",
-    "Part A: base point lies between surge and stonewall at a plausible efficiency",
-    "Part B: every map-sweep point is finite",
-    "Part B: head falls (or stays flat) with flow along every speed line",
-    "Part B: surge margin increases with flow along every speed line",
-    "Part B: the chart's surge flow and surge head increase with speed",
-    "Part B: every chart speed line spans at least 30 % flow between surge and stonewall",
-    "Part C: every strategy keeps the valve command between 0 and 100 %",
-    "Part C: every strategy opens the valve when the margin falls below the control line",
-    "Part C: the PID strategy opens less than the ON_OFF strategy for the same disturbance",
-    "Part D: without recycle the turndown crosses the surge line",
-    "Part D: with native AntiSurge the margin stays above 5 % throughout",
-    "Part D: recycle opens during turndown and closes after recovery",
-    "Part D: native operating history holds every one of the 261 time steps",
-    "Part E: settled margin increases with recycle capacity",
-    "Part E: more recycle capacity costs more compressor power",
-    "Part E: recycle flow never exceeds the selected maximum capacity",
-    "Part E: hand recycle-penalty estimate within 35 % of the NeqSim power difference",
-    "Part F: a speed increase raises discharge pressure and lowers suction pressure",
-    "Part F: discharge stays above suction pressure with positive head throughout the speed step",
-    "Part F: lowering the pressure setpoint makes the controller reduce speed and discharge pressure",
-    "Part F: discharge stays above suction pressure under speed control",
-    "Part G: the native snapshot reports an active chart and a point within it",
-    "Part G: the study summary in the snapshot matches the simulated minimum margin",
-    "Part H: at least 15 acceptance checks were recorded",
-    "all 8 figures visually reviewed"
-   ],
-   "maintenance_action": "rebuilt into Parts A-H (core content kept)",
-   "status_before": "Failed in a fresh throwaway venv on neqsim 3.31.0 at its check cell, which asserted NeqSim version 3.16.0 (all other cells ran: 36 figures, 22 checks); 26 numbered sections plus a 'preservation' appendix; printed the Java runtime version via subprocess; connected-process example 3 ends with the suction separator at 85.6 bara and the discharge at 67.2 bara while the compressor reports +117 kJ/kg head (issue #453 filed), and examples 3-5 plotted a garbled 'sampled surge line'.",
-   "summary": "Kept: gas audit, generated EXPORT chart, base point, workflow figure, map sweep, native AntiSurge strategies, turndown schedule, closed-loop simulator, controlled/uncontrolled cases and their figures, trajectory on the map, recycle-capacity sensitivity, JSON snapshot, preserved examples 1-2 (speed step, PI pressure control by speed) rebuilt as one 6-panel figure. Added: A power hand checks (m·H/η and m·Δh), B native chart surge/stonewall lines replacing the nearest-sample staircase, E recycle power-penalty hand estimate, F physical checks on the connected transients, H dashboard; 27 acceptance checks.",
-   "dropped": [
-    "Connected-process examples 3-5 (recycle anti-surge loop, combined control, depressurisation/restart) and their 22 single-panel figures: non-physical in NeqSim 3.31.0 (suction pressure above discharge pressure, #453)",
-    "Hard-coded 'tested NeqSim version 3.16.0' check",
-    "Java runtime version printout via subprocess",
-    "display_legacy_diagnostics helper and duplicate re-import cell"
    ]
   }
  ],
