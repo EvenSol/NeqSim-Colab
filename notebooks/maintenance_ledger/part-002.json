@@ -237,39 +237,6 @@
       "summary": "Created a source-pinned, executable NCS electrification screening notebook that connects a NeqSim oil-and-gas process load to chronological wind, balancing gas turbines, and native battery storage; distinguishes energy displacement from firm-capacity replacement; quantifies direct CO2, curtailment, storage, ramps, and reserve; and documents transparent public inputs, synthetic-data boundaries, limitations, and next-study extensions."
     },
     {
-      "path": "notebooks/power/neqsim_ecalc_integrated_energy_emissions.ipynb",
-      "verified_date": "2026-07-27",
-      "verified_at_utc": "2026-07-27T16:35:47.723Z",
-      "neqsim_version": "3.16.0",
-      "libecalc_version": "13.9.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "Clean Python 3.12 virtual environment with pinned public PyPI NeqSim and libecalc; all code cells executed sequentially from an empty namespace because the automation sandbox blocks local Jupyter TCP kernel connections. Outputs and optimized PNG figures were retained in the notebook.",
-      "code_cells": 41,
-      "markdown_cells": 29,
-      "retained_figures": 10,
-      "rendered_equations": 11,
-      "publication": {
-        "branch": "agent/neqsim-ecalc-field-life",
-        "mode": "connector-backed branch and draft pull request",
-        "commit": "the commit containing this ledger entry"
-      },
-      "key_checks": [
-        "all 41 code cells executed in order with sequential execution counts, no error outputs, and no stored stderr",
-        "all three compressor maps contain seven speed lines and five points per speed line, with explicit surge and stonewall boundaries",
-        "field-life cases cover two inlet-pressure strategies over 2027–2037 and quantify 0.8421 Mt cumulative incremental synthetic wellstream",
-        "the pressure-reduction case gives 34.6153 percent late-life production uplift while identifying a 2030 export-compressor discharge-head constraint and a 2032 map-envelope constraint",
-        "eCalc 13.9.0 ran successfully for the annual process model and the 336-hour hybrid dispatch model",
-        "eCalc marks the export compressor valid for 3 of 10 annual intervals, making the retrofit boundary explicit",
-        "NeqSim native wind and 40 MWh battery dispatch reduces direct study-period CO2 by 74.3136 percent versus gas-only generation with zero unmet load",
-        "all 38 engineering assertions passed, including balances, map completeness, field-life uplift, eCalc handoffs, battery state, and hourly dispatch",
-        "notebook JSON and nbformat validation, the NeqSim notebook checker, 100-character code-line audit, semicolon and inline-suite audit, and Colab badge check passed",
-        "MathJax rendered all 11 expressions with zero errors and all equation and figure renderings were visually inspected"
-      ],
-      "summary": "Created a standalone Colab study linking NeqSim multiphase separation, flash-gas recompression, generated compressor maps, field depletion and inlet-pressure reduction, native offshore wind and battery dispatch, TITAN 250 fuel curves, and eCalc component-level fuel, CO2, capacity, recirculation, and intensity accounting. The notebook retains all evaluations and explicitly separates valid annual results from post-constraint retrofit screening."
-    },
-    {
       "path": "notebooks/power/process_coupled_offshore_electrification_study.ipynb",
       "verified_date": "2026-07-26",
       "verified_at_utc": "2026-07-26T18:16:01Z",
