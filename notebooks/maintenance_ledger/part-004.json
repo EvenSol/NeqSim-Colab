@@ -467,40 +467,6 @@
       ]
     },
     {
-      "path": "notebooks/production/well_chemistry_and_water_management.ipynb",
-      "verified_date": "2026-07-19",
-      "verified_at_utc": "2026-07-19T14:04:16.204Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim release; all code cells executed in one isolated Python namespace because the automation sandbox blocks local Jupyter TCP kernel connections",
-      "code_cells": 17,
-      "markdown_cells": 17,
-      "publication": {
-        "branch": "master",
-        "mode": "direct",
-        "notebook_commit": "0a821800be453c040181835a63da2478b7f30a4c",
-        "catalog_commit": "b749afdbe8ccf0846c7cfc17a48ef1a2c8f36f5b",
-        "ledger_commit": "this ledger update commit"
-      },
-      "key_checks": [
-        "valid nbformat 4.5 JSON with deterministic cell IDs and no error outputs",
-        "all 17 code cells executed in order with stored fresh outputs",
-        "all 13 focused engineering assertions passed",
-        "70-bara water dew point reproduced the 35 degC saturation state within 0.2 K",
-        "overall equipment mass and water-component balances closed within 1e-9 relative error",
-        "cooling created an increasing aqueous-water load and the knock-out liquid was more than 99 wt% water",
-        "moderate NaCl brine density increased monotonically across the 0-9.1 wt% solution sweep",
-        "hydrate equilibrium temperature increased with pressure and decreased monotonically with aqueous MEG concentration",
-        "lean-MEG dosing algebra exactly recovered the specified mixed-aqueous targets",
-        "specific condensed-water load was rate-invariant within 1e-6 relative variation",
-        "NeqSim documentation link resolved; Colab badge and relative catalog target were syntactically and structurally validated",
-        "the deterministic water/hydrate/MEG envelope plot was rendered and visually inspected"
-      ],
-      "summary": "Implemented the previously unlinked Well chemistry and water management topic as a self-contained CPA-based tutorial covering gas water saturation, water dew point, cooling and aqueous dropout, cooler/separator simulation, total and water balances, moderate-NaCl brine density, hydrate equilibrium, MEG inhibition and dosing, throughput scaling, risk indicators, limitations, troubleshooting, exercises, references, and machine-readable results."
-    },
-    {
       "path": "notebooks/reactions/Methanol_Production.ipynb",
       "verified_date": "2026-07-19",
       "verified_at_utc": "2026-07-19T22:01:14.565Z",
@@ -1967,40 +1933,6 @@
       "neqsim_findings": [
         "SubseaBooster in multiphase-pump mode sets the outlet pressure and an estimated temperature rise without a flash, and its power is the hydraulic power of the inlet volume flow; notebook uses Compressor (PS flash) for the rigorous numbers."
       ]
-    },
-    {
-      "path": "notebooks/subseaequipment/subseaequipment.ipynb",
-      "verified_date": "2026-07-22",
-      "verified_at_utc": "2026-07-22T10:55:52Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "clean sequential in-process execution against the latest public PyPI neqsim release installed with python -m pip install --upgrade --no-cache-dir --target /tmp/neqsim-subsea-clean-20260722 neqsim; all 18 code cells executed in one shared Python namespace after the attempted standard Jupyter TCP/ZMQ kernel connection was blocked by the automation sandbox",
-      "code_cells": 18,
-      "markdown_cells": 19,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "ledger_commit": "this ledger update commit"
-      },
-      "key_checks": [
-        "the three-cell NeqSim 2.5.35 placeholder was replaced and its catalog label was updated while retaining exactly one subseaequipment target link",
-        "valid nbformat 4 JSON with sequential execution counts, complete stored outputs, four retained figures, and no hidden state",
-        "all 18 code cells executed in order with zero exceptions, error outputs, or stderr",
-        "all 25 focused fluid, unit-operation, balance, hydraulic, thermal, pressure, and sensitivity checks passed",
-        "two synthetic wet gas-condensate wells closed to 20000 kg/h through cpa-srk fluids, production chokes, and a subsea manifold",
-        "the base flowline and riser arrived at 89.569058 bara and 17.875162 degrees Celsius with 10.430942 bar pressure drop and 0.462048 outlet liquid holdup",
-        "host three-phase separator mass closure was 1.965e-10 kg/h and maximum component closure was 9.948e-13 mol/s",
-        "the manifold total-enthalpy residual was 1.198e-05 J after an explicit PH flash and choke specific-enthalpy residuals remained below 2e-05 J/kg",
-        "tree-choke, overall heat-transfer coefficient, and throughput sensitivities produced finite, physically interpreted pressure, temperature, and holdup responses",
-        "external seawater pressure at 350 m was independently reconstructed as 36.194607 bara and compared with the internal design state",
-        "readability passed with descriptive names, conventional indentation, no magics, wildcard imports, semicolon chains, inline compound bodies, or code lines over 82 characters",
-        "nine display equations and 14 inline expressions passed balanced single-backslash Colab syntax; all 23 expressions rendered through MathJax and passed visual inspection",
-        "all four retained, unit-labelled engineering figures were extracted from the final execution and visually inspected",
-        "the Colab badge, single active-catalog target, and current NeqSim process, valve, mixer, pipeline, separator, flash, and PyPI references were validated"
-      ],
-      "summary": "Replaced the obsolete installation-only placeholder with a self-contained subsea production tutorial. Added cpa-srk well fluids, production chokes, manifold energy closure, Beggs-Brill flowline and riser profiles, host three-phase separation, external-pressure screening, operating and thermal sensitivities, balance checks, four figures, limitations, troubleshooting, exercises, and executable validation."
     },
     {
       "path": "notebooks/thermodynamics/Asphaltene_Modeling_Tutorial.ipynb",
