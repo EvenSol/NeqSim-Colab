@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261215-multiphase",
- "updated_at": "2026-12-15T22:26:00Z",
+ "updated_at": "2026-12-16T02:22:49Z",
  "notebooks": [
   {
    "path": "notebooks/fluidflow/multiphaseflow.ipynb",
@@ -54,55 +54,6 @@
    "neqsim_findings": [
     "New issue #406: PipeMukherjeeAndBrill inverts the velocity group of the holdup correlation (H_L 0.865 vs 0.271 published form) and uses the reversed surface tension; side notes PipeBeggsAndBrills.getLiquidHoldup() = 0 and getMixtureViscosityProfile() in cP undocumented.",
     "New issue #407: getInterphaseProperties().getSurfaceTension(i, j) is not symmetric (oil-gas 77.8 vs gas-oil 8.44 mN/m)."
-   ]
-  },
-  {
-   "path": "notebooks/fluidflow/pipeline_evaporation_and_gas_dissolution.ipynb",
-   "verified_date": "2026-12-15",
-   "verified_at_utc": "2026-12-15T22:26:00Z",
-   "neqsim_version": "3.31.0",
-   "python_version": "3.13.18",
-   "java_version": "openjdk 21.0.13.1",
-   "execution_status": "passed",
-   "execution_method": "latest PyPI neqsim 3.31.0 (pip install neqsim) in a fresh virtual environment; all 21 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output reproduced except run-time values",
-   "code_cells": 21,
-   "markdown_cells": 15,
-   "figures": 8,
-   "acceptance_checks": 25,
-   "key_checks": [
-    "Methane solubility in decane rises with pressure and is 0.3–0.55 mole fraction at 120 bara",
-    "CO2 solubility in water at 50 bara/22 °C is 1.5–3 mol % (SRK-CPA; literature ≈ 2.2 %, from memory)",
-    "The hot 1.5 bara gas can hold all injected heptane and decane: equilibrium end state is a single gas phase",
-    "Both the droplet and the film case reach the 1 % evaporation criterion inside the pipe",
-    "The film needs much longer than the droplets (less interfacial area per volume of liquid)",
-    "Heptane and decane fluxes are negative (liquid → gas) along the droplet evaporation path",
-    "Droplets heat up by more than 5 K while the gas gives up heat (gas outlet below 127 °C)",
-    "Evaporation length grows with droplet size as d0^n with 1.4 ≤ n ≤ 2.2 (d²-law with convective correction)",
-    "Wall heat transfer changes the droplet evaporation length by less than 5 % (the gas supplies the heat)",
-    "Methane bubbles reach the 1 % dissolution criterion within 10 m with both slip closures",
-    "In the original 0.10 m pipe less than 20 % of the methane dissolves – the residence time (0.2 s) is far too short",
-    "Methane flux is positive (gas → oil) at every step",
-    "NeqSim's inlet methane flux agrees with the Ranz–Marshall hand estimate within a factor of 2",
-    "Bubble size history agrees with the flux mass balance ḋ = −2N/c_g within 3 % of d0",
-    "Constant-flux hand estimate of the dissolution length is within a factor of 3 of NeqSim",
-    "Dissolution length grows with bubble size as d0^n with 1.2 ≤ n ≤ 2.2",
-    "The short aqueous pipe is reported incomplete with a NaN completion distance",
-    "Outlet keeps two phases and the receiving phase stays AQUEOUS",
-    "Net CO2 transfer is gas → water and some, but less than half, of the CO2 dissolves in 0.5 m",
-    "A correctly initialised liquid water phase (explicit SRK system, CO2-saturated CPA water) has 950–1060 kg/m3",
-    "Droplet completion distance changes by less than 2 % between step ceilings of 5–20 mm",
-    "A tighter completion tolerance gives a longer completion distance",
-    "Going from 1 % to 0.1 % remaining adds less than 20 % to the distance (the last liquid evaporates fastest)",
-    "Every study run conserves each component (residual < 1e-10 mol/s) and energy (relative residual < 1e-5)",
-    "Tracked fractions stay between 0 and 1 in every profile",
-    "all 8 figures visually reviewed"
-   ],
-   "maintenance_action": "rebuilt",
-   "status_before": "failed (3.31.0) in a throwaway venv: the released API is present, but the check 'oil case reaches 1% dissolution criterion' fails – 1 mm methane bubbles dissolve only ~6 % in the 0.10 m pipe (0.2 s residence; the hand estimate in the rebuilt notebook confirms this is physical); 13 code cells, 9 checks, 3 figures; setup cell could clone and Maven-build NeqSim source",
-   "summary": "Rebuilt in Parts A-H keeping all original content (explicit two-phase inlet helpers, droplet vs wall-film evaporation, methane bubbles in oil with terminal vs specified slip, incomplete CO2-in-water pipe with NaN completion, step-size study, conservation checks, machine-readable JSON, interpretation/validation limits, references); removed the source-build fallback (API is in PyPI 3.31.0): equilibrium solubility/saturation (Part A); transfer-geometry and flux-sign schematic; droplet size sweep with fitted d0^1.72 scaling and wall-U study; oil bubble pipe extended to 10 m with Ranz-Marshall flux hand check (ratio 0.97), bubble-shrink mass balance (1.2 % of d0) and bubble-size scaling; CO2-water flux vs hand estimate and inlet-density audit; completion-tolerance study; dashboard.",
-   "neqsim_findings": [
-    "New issue #409: explicit two-phase SystemSrkCPAstatoil gives the water phase a vapour root (Z 0.866, 42 kg/m3, type flips to OIL); PipelineDissolutionStudy CO2-water flux 34x below a Ranz-Marshall estimate (methane-decane agrees within 3 %).",
-    "Behaviour change vs the July feature-commit run: oil-dissolution length now ~2.7 m instead of < 0.1 m; consistent with the hand estimate, not filed."
    ]
   },
   {
