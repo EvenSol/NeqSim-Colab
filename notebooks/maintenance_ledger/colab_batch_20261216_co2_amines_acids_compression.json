@@ -1,0 +1,760 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-co2-amines-acids-compression",
+ "updated_at": "2026-12-16T22:50:35Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/CO2_compression.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 25 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 25,
+   "markdown_cells": 24,
+   "figures": 7,
+   "acceptance_checks": 27,
+   "key_checks": [
+    "feed composition sums to 1",
+    "feed is single-phase gas with Z = 0.886 (non-ideal but gas-like)",
+    "feed density 39.69 kg/m³ reproduced by PM/(ZRT) within 0.5 % (difference = volume shift)",
+    "phase envelope traced with at least 15 dew and 15 bubble points",
+    "mixture critical point 29.9 °C / 75.1 bara lies close to pure CO2 (31.0 °C, 73.8 bar)",
+    "PR pure-CO2 saturation pressure at 20 °C within 1.5 bar of the reference 57.3 bara",
+    "stage discharge pressures rise monotonically to the 85 bara train outlet",
+    "base case: every compressor inlet is vapour (positive dew-point margin)",
+    "pump inlet is a single dense phase (746 kg/m³ > 500 kg/m³)",
+    "injection stream reaches 200 bara and 30 °C",
+    "every compressor, cooler and pump closes its energy balance to 1 mW",
+    "mass flow conserved from feed to injection",
+    "Z-corrected ideal-gas head equation reproduces NeqSim stage power within 5 % for all stages",
+    "incompressible v·ΔP/η overestimates NeqSim pump power by less than 10 % (fluid densifies in the pump)",
+    "the last cooler outlet (85 bara) lies above the critical pressure, so the stream never boils in the cooler",
+    "for feasible stage counts, more stages lower both total power and peak discharge temperature",
+    "three stages are feasible at 20 °C intercooling, but some higher stage counts would compress liquid",
+    "for feasible cases, warmer intercooling increases compressor power",
+    "warmer intercooling lowers the dense-phase density delivered to the pump",
+    "10 °C intercooling condenses CO₂ ahead of stage 3 and is flagged infeasible",
+    "screening rates positive; refrigeration COP 1.08 for a -59 °C/+40 °C lift, so electricity ≈ thermal duty",
+    "for feasible switch pressures, switching later moves work to the compressors and raises total power",
+    "with three equal stages, switch pressures above about 100 bara put liquid at the stage-3 inlet",
+    "every switch pressure from 75 bara up delivers a dense (>600 kg/m³) pump inlet at 20 °C",
+    "in the gas phase PR density agrees with GERG-2008 within 2 %",
+    "in the dense phase both cubic equations underpredict density by more than 3 % (PR and SRK)",
+    "at least 15 engineering acceptance checks recorded",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (compressor-inlet feasibility corrected; all original examples kept)",
+   "status_before": "Ran on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (21 code cells, zero errors, 23 checks in one dict assert, 6 figures) but fell short: no Parts A-H, no dashboard, 'java -version' printing, and a physics error - the gas-compression feasibility flag used the phase count only, so single-phase liquid CO2 at a compressor inlet (5 stages; 10 °C intercooling) was reported as feasible and the 'warmer intercooling increases power' check compared against a liquid-compression case",
+   "summary": "Parts A-H: A basis, equations, workflow schematic, feed with PM/(ZRT) check; B PR phase envelope, pure-CO2 saturation curve, dew-point-margin feasibility test; C 3-stage + pump base case with unit energy balances, Z-corrected ideal-gas head equation (within 2.1 %) and v·ΔP/η pump checks; D path on the envelope; E stage-count sweep 1-6 with corrected feasibility (4-6 stages put liquid at an inlet); F intercooler-temperature sweep and the preserved compression-vs-cooling screen with a COP estimate; G compression-to-pumping switch-pressure sweep and a PR/SRK/GERG-2008 density check (PR -7.7 % at the pump inlet); H dashboard, limitations, exercises, references; preserved reinjection video link",
+   "dropped": [
+    "nothing of technical value; the 'java -version' subprocess call was replaced by reading java.version from the running JVM",
+    "phase-count-only feasibility flag (replaced by dew-point margin / density test)"
+   ],
+   "neqsim_findings": [
+    "PR labels single-phase liquid CO2 (782 kg/m3 at 52.5 bara, 10 °C) as 'gas'; the notebook uses the dew-point margin instead of the label"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2richandwater.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical apart from the object addresses in the two YouTubeVideo reprs",
+   "code_cells": 23,
+   "markdown_cells": 21,
+   "figures": 8,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "two phases at every pressure of the 55 °C sweep (10-250 bara)",
+    "CO2 solubility in water rises monotonically with pressure at 55 °C",
+    "aqueous density stays within 980-1030 kg/m³ (water slightly densified by dissolved CO2)",
+    "at every pressure CO2 solubility decreases from 25 to 55 to 85 °C",
+    "at 10-20 bara and 25 °C CPA solubility agrees with Henry's law (H = 1.63 kbar) within 20 %",
+    "brine case has a gas and an aqueous phase",
+    "aqueous phase is electroneutral (charge balance below 0.1 % of the Na+ molality)",
+    "electrolyte CPA pH within 0.3 units of the carbonic-acid hand estimate",
+    "pH falls monotonically as pressure rises from 5 to 100 bara",
+    "dissolved CO2 and bicarbonate both rise monotonically with pressure (molal carbonate chemistry)",
+    "with excess CO2 two phases remain and dissolved CO2 falls monotonically with NaCl (salting-out)",
+    "CO2 solubility in pure water at 55 °C/100 bara is 1.06 mol/kg (literature about 1.0-1.1)",
+    "NeqSim Sechenov coefficient 0.021 kg/mol is positive but below the ~0.1 literature value (#343)",
+    "at 25 °C the saturated water content has a minimum near 50 bara (CO2 saturation ~64 bara)",
+    "water solubility in liquid CO2 at 25 °C/100 bara is 2000-4500 ppm mol (literature about 3000)",
+    "in the gas region (10-30 bara) colder CO2 holds less water: 5 °C < 25 °C < 40 °C",
+    "the minimum water content falls with temperature (450 ppm at 5 °C)",
+    "wet CO2-rich feed is single phase at 100 bara and 55 °C",
+    "separator closes the total and all four component balances to 1e-6 kg/h in every case",
+    "cooler duty equals the enthalpy change (1 mW)",
+    "colder aftercooling recovers more water and needs more cooling duty",
+    "even at 10 °C the gas leaving the knockout holds more than 500 ppm water: dehydration is still needed",
+    "at least 15 engineering acceptance checks recorded",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (failed on 3.31; all original examples and both videos kept; #385, #343, #481)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: three assertion errors - bicarbonate collapsed from 0.54 to 1.7e-5 mmol/kg at 100 bara (default, non-molal carbonate basis, #385), the water-knockout component residual check failed and the final validation failed; water recovery reported 0 % at 15 °C because component getFlowRate() returns ~0 for a stream with a vanishing phase (#481). Also 'java -version' printing, a non-neutral Na+/Cl-/OH- seed and no Parts A-H",
+   "summary": "Parts A-H: A theory (fugacity, Henry, carbonate chemistry), model choice, workflow schematic, video 1; B original 55 °C mutual-solubility sweep; C 25/55/85 °C sensitivity and Henry's-law cross-check (CPA 16 % below at 10-20 bara); D original brine case with molal carbonate chemistry, neutral NaOH seed, charge balance, hand pH (4.536 vs 4.527) and pressure sweep, video 2; E salting-out with excess CO2 and a Sechenov fit (0.021 vs ~0.1 literature, #343); F new water-solubility-in-CO2 minimum at 5/25/40 °C; G knockout with ThreePhaseSeparator and mole-based component balances; H dashboard",
+   "dropped": [
+    "nothing of technical value; the 'java -version' subprocess call was replaced by reading java.version from the running JVM",
+    "the 1 mol CO2 salinity basis (all CO2 dissolved at low salinity, so not a solubility) replaced by 5 mol CO2",
+    "the non-neutral OH- seed (now added as NaOH)"
+   ],
+   "neqsim_findings": [
+    "#481 component getFlowRate() with a vanishing phase",
+    "#385 molal carbonate chemistry needed",
+    "#343 electrolyte CPA salting-out about a fifth of the literature Sechenov coefficient"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2reactions.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 23,
+   "markdown_cells": 21,
+   "figures": 8,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "every reaction scenario conserves C, H, N, O and S",
+    "30 ppm O2 converts all sulfur (15 ppm H2SO4) and all NO2 (5 ppm HNO3)",
+    "acid formation never decreases as oxygen is added",
+    "reacted CO2 at 25 °C / 10 bara splits into a CO2-rich gas and a small condensed acid phase",
+    "acid, water and CO2 fugacities are equal in both phases (converged flash)",
+    "overall mole fractions sum to 1 after the transfer",
+    "acid solubilities in the CO2-rich phase are finite and non-negative over 1-199 bara",
+    "dense (liquid) CO2 dissolves at least 10x more H2SO4 than CO2 gas at the solubility minimum",
+    "even dense CO2 cannot keep 10 ppm H2SO4 in solution at 25 °C: an acid phase remains at every pressure",
+    "the ideal partial-pressure estimate falls as 1/P",
+    "at 10 bara NeqSim and the vapour-pressure estimate agree within an order of magnitude",
+    "electrolyte CPA pH within 0.25 units of the carbonic-acid hand estimate",
+    "charge balance H3O+ = HCO3- + 2 CO3-- + OH- holds to 0.1 %",
+    "electrolyte CPA pH is insensitive to H2SO4 (no sulfuric-acid dissociation in the reaction set)",
+    "the strong-acid hand estimate drops below pH 2 at the highest H2SO4 content",
+    "the acid dew point lies above 25 °C at both pressures: acid condenses in normal coolers",
+    "the first condensate at 25 °C is concentrated (>50 wt%) sulfuric acid",
+    "every conditioning case closes total and component mass balances",
+    "more oxygen means more acid to knock out, up to a plateau once the precursors are used up",
+    "compressor power is insensitive (<0.01 %) to the trace chemistry",
+    "some acid always stays dissolved in the dense CO2 product",
+    "the coldest aftercooler (5 °C) removes the most acid and leaves the least in the CO2 product",
+    "at least 15 engineering acceptance checks recorded",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (all original examples, the StoichiometricState adapter and the preserved H2O/HNO3 data figure kept; #480, #388, #385, #481)",
+   "status_before": "Ran on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (13 code cells, zero errors, 6 figures) but fell short: about 21 scattered asserts/checks, no Parts A-H or dashboard, TPsolidflash (#388), the CO2-rich phase taken by the 'gas' label, an electrolyte CPA pH example that ignored the added sulfuric acid without saying so, no molal carbonate chemistry, a two-phase separator that would send liquid CO2 to the acid outlet",
+   "summary": "Parts A-H: A reaction schematic and oxygen-limited formation sweep with element balances (23.75 ppm O2 for full conversion); B transfer to a PR flash with TPflash + solid check and fugacity-equality check; C original H2SO4 and HNO3 partitioning sweeps (dense CO2 dissolves >10x more acid; 10 ppm H2SO4 never fully dissolves at 25 °C); D HNO3 vapour-pressure estimate vs NeqSim and the preserved literature figure; E original electrolyte example with molal chemistry, carbonic-acid hand pH and the strong-acid gap (#480); F new acid dew point scans at 47 and 110 bara (100-110 °C); G original two-stage conditioning process with a three-phase separator, mole-based balances and an aftercooler sweep; H dashboard",
+   "dropped": [
+    "nothing of technical value",
+    "TPsolidflash call (replaced by TPflash with setSolidPhaseCheck, #388)"
+   ],
+   "neqsim_findings": [
+    "#480 no strong-acid dissociation in electrolyte CPA",
+    "#481 component flows computed from moles"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2alkonolamines.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 19 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 19,
+   "markdown_cells": 18,
+   "figures": 7,
+   "acceptance_checks": 20,
+   "key_checks": [
+    "example 1 is loaded beyond the stoichiometric capacity (α > 1), so its bubble pressure exceeds 1000 bara",
+    "example 3 (α = 0.55) gives a ScRK bubble pressure of 26.8 bara",
+    "methane and water fugacities are equal in gas and aqueous phase (non-reacting components converge)",
+    "reactive electrolyte CPA flash leaves CO2 out of phase equilibrium (aqueous fugacity < half the gas value)",
+    "Deshmukh-Mather loading curve at 40 °C converges at every loading from 0.05 to 0.6",
+    "Deshmukh-Mather pCO2 lies below the ideal hand estimate by less than a factor of 20 at every loading",
+    "electrolyte CPA pCO2 is more than 30x the hand estimate at every loading (not usable for MDEA design)",
+    "at most 20 % of the 30 wt% bubble points rejected (1 of 45)",
+    "heating lean solvent from 40 to 120 °C raises its pCO2 more than 50-fold (the basis of thermal regeneration)",
+    "on every isotherm pCO2 increases with loading",
+    "at fixed loading pCO2 increases with temperature (heat drives CO2 out)",
+    "van 't Hoff heat of absorption between -35 and -75 kJ/mol (MDEA literature about -50 to -60, from memory)",
+    "carbon balance: species loading equals feed loading",
+    "liquid is electroneutral (0.1 % of the MDEAH+ molality)",
+    "more than 90 % of dissolved CO2 is chemically bound and pH falls as loading rises",
+    "every contact case closes the CO2 balance",
+    "more solvent lowers the treated-gas CO2 and the rich loading",
+    "every solvent strength has a positive cyclic capacity above 0.1 mol/mol",
+    "a stronger solvent needs less circulation per tonne of CO2",
+    "at least 15 engineering acceptance checks recorded",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (failed on 3.31; all three original examples kept and audited; #479)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: the final equilibrium-contact flowsheet raised 'Failed to run unit operation lean MDEA' and two later cells failed (NameError); the validation required neqsim_version == '3.16.0'. Also 'java -version' printing, no Parts A-H, and electrolyte CPA results that are not physical for MDEA (reactive TPflash out of CO2 equilibrium; pCO2 ~100x too high; #479)",
+   "summary": "Parts A-H: A chemistry, loading, ideal hand estimate and schematic; B original CPA (α 1.18 -> 1387 bar, explained as beyond stoichiometric capacity) and ScRK bubble-point examples; C original sour-gas CPA flash with speciation and a fugacity check (CO2 ratio 0.013, #479); D four-model comparison (Deshmukh-Mather 4-12x below the hand estimate, electrolyte CPA 40-170x above); E Deshmukh-Mather 30 wt% isotherms 40-120 °C with robust bubble points and van 't Hoff heat of absorption (-54 to -57 kJ/mol); F speciation, carbon and charge balances, pH; G equilibrium contact stage replacing the failing Mixer/Separator flowsheet, cyclic capacity and circulation for 20-50 wt%; H dashboard",
+   "dropped": [
+    "nothing of technical value; the 'java -version' subprocess call was replaced by reading java.version from the running JVM",
+    "the Mixer + Separator electrolyte CPA contact flowsheet (fails in 3.31.0 and its reactive flash is not at equilibrium) replaced by a Deshmukh-Mather equilibrium-stage calculation",
+    "the '3.16.0' version gate"
+   ],
+   "neqsim_findings": [
+    "#479 (reactive CPA flash, model accuracy, molal mode, Deshmukh-Mather size dependence)"
+   ]
+  },
+  {
+   "path": "notebooks/process/CO2_Amine_Absorption.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:50:35Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 22 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 22,
+   "markdown_cells": 19,
+   "figures": 8,
+   "acceptance_checks": 24,
+   "key_checks": [
+    "sour gas is single-phase gas at 60 bara and 40 °C (no hydrocarbon condensate in the absorber)",
+    "the 40 °C design curve converges at every loading from 0.005 to 0.55",
+    "at fixed loading the equilibrium pCO2 rises with temperature from 40 to 100 °C",
+    "at 40 °C a rich loading of 0.4 is in equilibrium with 0.01-0.5 bar CO2 (MDEA rule-of-thumb range)",
+    "for every lean loading the minimum treated-gas CO2 rises with temperature",
+    "lean solvent at α = 0.01 and 40 °C can in principle reach the 50 ppm LNG specification",
+    "the 2 mol% pipeline specification is far from the lean-solvent limit at every temperature",
+    "absorber CO2 balance closes: CO2 removed from gas equals the loading picked up by the amine",
+    "the pipeline spec needs less than one theoretical stage, the 50 ppm LNG spec between 1 and 5",
+    "a higher rich loading lowers the circulation and raises the number of stages",
+    "for every stage count more circulation gives cleaner gas",
+    "at every circulation more stages give cleaner gas",
+    "at 200 t/h one theoretical stage misses the 50 ppm spec while three meet it",
+    "SimpleAmineAbsorber closes the total and CO2 balances",
+    "treated gas meets the 50 ppm design specification",
+    "rich loading from the stream (0.451) matches the 0.45 design point of Part D",
+    "the regenerator releases the CO2 picked up in the absorber (within 3 %) at a lean target of 0.01",
+    "hand estimate of the total reboiler duty within 35 % of SimpleAmineRegenerator",
+    "heat of absorption from the NeqSim curves (-56 kJ/mol) is in the MDEA range",
+    "a hotter rich feed (better lean/rich exchange) lowers the reboiler and sensible duties",
+    "without an effective exchanger (60 °C feed) the specific duty is more than 1.5 times that at a 15 K approach",
+    "a richer lean solvent needs more absorber stages for the same 50 ppm specification",
+    "with a 15 K approach the specific reboiler duty is 2-5 GJ/t CO2 (industrial range about 3-4, from memory)",
+    "at least 15 engineering acceptance checks recorded",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (failed on 3.31; short placeholder-level notebook expanded; original examples kept as Parts B, C, E; #479)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: SimpleAbsorber raised IllegalStateException ('has no inlet stream'). Short (5 code cells, 3 figures, 0 checks, no ledger entry); the Furst electrolyte loading curves and temperature sweep relied on the electrolyte flash that is not at CO2 equilibrium and about 100x too high in pCO2 (#479); exceptions were swallowed with bare except",
+   "summary": "Parts A-H: A loop schematic and SRK sour-gas basis (100 t/h, 60 bara, 5 % CO2); B 50 wt% MDEA loading curves 40-100 °C with Deshmukh-Mather bubble points (original example 1); C lean-end limit vs absorber temperature (original example 2); D McCabe-Thiele stage stepping on the NeqSim curve for 2 mol% and 50 ppm, rich-loading trade-off; E treated gas vs circulation for 1-3 theoretical stages (original example 4); F SimpleAmineAbsorber + Heater + SimpleAmineRegenerator loop with mass/CO2 balances and a hand reboiler-duty check (3.36 GJ/t); G lean/rich exchanger approach and lean-loading sensitivities; H dashboard",
+   "dropped": [
+    "the SimpleAbsorber unit (fails in 3.31.0) replaced by SimpleAmineAbsorber",
+    "bare try/except blocks that hid failed flashes",
+    "savefig of PNG files into the working directory"
+   ],
+   "neqsim_findings": [
+    "#479 (electrolyte EoS models not usable for MDEA; SimpleAmineAbsorber design loadings 0)"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated (descriptions rewritten with check counts)"
+  },
+  {
+   "path": "notebooks/maintenance_ledger/part-002.json and notebooks/notebook_maintenance_ledger.json",
+   "change": "separate first commit (cherry-pick of 76ccc6d from PR #478): master failed check_notebook.py --all (stale duplicate combined_cycle_power_plant entry in part-002 after PR #475, active_notebook_count 368 for 369 unique entries); duplicate removed and the count set to 369. This batch then adds the previously unledgered CO2_Amine_Absorption.ipynb, so active_notebook_count becomes 370"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 479,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/479",
+   "notebook": "notebooks/thermodynamics/CO2alkonolamines.ipynb; notebooks/process/CO2_Amine_Absorption.ipynb",
+   "summary": "MDEA/CO2: electrolyte CPA reactive TPflash leaves CO2 out of phase equilibrium (aqueous/gas fugacity 0.171/3.378 bar at 40 C, 3.5 bara; 0.013 ratio in the old sour-gas example); electrolyte CPA, ScRK and Furst give pCO2 about 100x above Deshmukh-Mather and a hand estimate (3.28/7.33 vs 0.0056 bar at loading 0.2); molal carbonate mode drops MDEA+; Deshmukh-Mather bubble point depends on system size (4.3e-5 vs 0.0317 bar); SimpleAmineAbsorber getRichAmineLoading()=0, calcRichAmineLoading()=105000."
+  },
+  {
+   "number": 480,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/480",
+   "notebook": "notebooks/thermodynamics/CO2reactions.ipynb",
+   "summary": "Electrolyte CPA has no dissociation reactions for sulfuric, nitric or acetic acid (pH unchanged by H2SO4); with molal carbonate chemistry the H2S/HS- reactions also disappear."
+  },
+  {
+   "number": 481,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/481",
+   "notebook": "notebooks/thermodynamics/CO2richandwater.ipynb",
+   "summary": "getComponent(...).getFlowRate('kg/hr') on a process stream returns ~0 (1.6e-14 kg/h) when the stream fluid holds a vanishing second phase; component moles give 6.15 kg/h. Caused the old notebook's 0 % water recovery at 15 C and its failed component-balance checks."
+  }
+ ],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/process/CO2_compression.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T04:09:06.588Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 21 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment. The environment was installed with --no-index and --no-cache-dir from 49 SHA-256-verified wheels originating from public PyPI after the live refresh failed, and retained sequential execution counts, tables, six PNG figures, and zero exceptions or stored stderr.",
+   "code_cells": 21,
+   "markdown_cells": 19,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry"
+   },
+   "preservation_note": "All original learning content remains integrated: the staged compression, cooling, and dense-phase pumping workflow; stage-by-stage state reporting; comparison of compression energy and low-temperature cooling duty; and the sourced CO2 reinjection operations video. The video is retained as a verified source link that renders reliably in Google Colab.",
+   "repairs_made": [
+    "made the Colab setup cell install the current public-PyPI NeqSim package only when needed",
+    "updated the process to use supported Python NeqSim stream, compressor, cooler, pump, and process APIs",
+    "kept every gas-compressor inlet single phase by transferring dense CO2 compression to a pump",
+    "replaced the failing embedded YouTube player with a verified source link",
+    "added explicit SI units, phase-feasibility screening, balances, assertions, sensitivities, and limitations"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "PR-EOS CO2-rich fluid construction and TP-flash property retrieval",
+    "three-stage equal-ratio compression with NeqSim Compressor equipment",
+    "interstage and final cooling with NeqSim Cooler equipment",
+    "dense-phase pressure boosting with NeqSim Pump equipment",
+    "connected ProcessSystem execution and stage-by-stage state extraction",
+    "phase-envelope, critical-point, stage-count, and intercooler-temperature diagnostics"
+   ],
+   "practical_application": "A 100000 kg/h CO2-rich stream is compressed from 20 to 85 bara in three cooled gas-compressor stages, pumped to 200 bara as a single dense phase, and conditioned to 30 degC for injection. The workflow retrieves equipment duties and stream states, checks phase feasibility, and screens design sensitivities for reuse.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "connected compression, intercooling, pumping, and injection workflow",
+     "compressor-stage pressure, temperature, and power profiles",
+     "CO2-rich phase envelope with the calculated operating path",
+     "stage-count power, temperature, and two-phase-feasibility comparison",
+     "intercooler-temperature power, density, and feasibility sensitivity",
+     "compression shaft-power and low-temperature cooling-duty comparison"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six PNG figures were extracted and inspected at full resolution; titles, axes, SI units, legends, annotations, accessible colors, and feasibility markers are readable with no clipping, stale values, overlap, or misleading scales."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 6,
+    "inline_expression_occurrences": 13,
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with single-backslash LaTeX commands.",
+    "visual_inspection": "All six display equations and 13 inline expressions were inspected in Google Colab on the exact staged notebook revision. Fractions, subscripts, superscripts, mass-flow dots, efficiency symbols, and units render correctly, with no MathJax errors."
+   },
+   "validation_environment": {
+    "resolution_mode": "verified-snapshot-fallback",
+    "wheel_count": 49,
+    "artifact_origin": "https://pypi.org/simple",
+    "install_network_required": false,
+    "pip_cache_disabled": true,
+    "wheel_hashes_verified": true,
+    "snapshot_created_at_utc": "2026-07-26T02:55:27Z"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 21 executed code cells and 19 Markdown cells",
+    "execution counts are sequential from 1 through 21",
+    "zero exceptions, error outputs, or stored stderr",
+    "fresh environment installed NeqSim 3.16.0 from 49 verified public-PyPI wheels",
+    "all 23 engineering assertions passed",
+    "feed and every compressor inlet are finite and single phase",
+    "stage pressures increase monotonically from 20 to 85 bara",
+    "dense pump inlet is single phase at 746.340364 kg/m3",
+    "injection stream reaches 200 bara and 30 degC",
+    "relative total mass residual is zero",
+    "maximum equipment energy residual is zero W",
+    "three-stage compressor power is 2347.485433 kW",
+    "dense-phase pump power is 495.825184 kW",
+    "maximum compressor discharge temperature is 69.102822 degC",
+    "maximum Python code-line length is 79 characters",
+    "six display equations and 13 inline expressions passed live Google Colab inspection",
+    "six technical figures passed full-resolution visual inspection",
+    "the target catalog path and ledger path each occur exactly once"
+   ],
+   "summary": "Self-contained CO2 compression, intercooling, dense-phase pumping, and injection tutorial using current NeqSim process equipment. It includes phase-envelope and operating-path analysis, design sensitivities, single-phase feasibility checks, mass and energy closure, six inspected figures, and 23 engineering assertions. No NeqSim library defect was detected."
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2alkonolamines.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T06:17:39Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py",
+    "requested_version": "latest",
+    "verified_public_pypi_wheels": 81,
+    "snapshot_manifest_created_at_utc": "2026-07-26T05:55:33Z",
+    "note": "A new isolated environment was created from the compatible immutable public-PyPI wheel snapshot after the bounded online refresh could not resolve NeqSim. Manifest inventory, file sizes, and SHA-256 hashes passed before offline installation."
+   },
+   "execution_status": "passed",
+   "execution_method": "All 16 code cells were executed sequentially from an empty namespace with the fresh bootstrap-created Python environment. The executor retained execution counts, stdout, result tables, and five PNG figures and failed on any exception, error output, or stored stderr.",
+   "code_cells": 16,
+   "markdown_cells": 21,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "this atomic publication commit"
+   },
+   "pre_existing_cells_preserved": 9,
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "All nine source cells and all three calculations remain represented in their original order: the Electrolyte-CPA low-pressure bubble-point case, the high-pressure sour-gas reactive TP flash, and the Electrolyte-ScRK bubble-point case. Formatting, units, installation, and output handling were repaired. The CPA example now selects the incipient phase by minimum phase fraction because NeqSim 3.16.0 classifies that CO2-rich phase as OIL rather than exposing a GAS phase.",
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 0,
+   "figure_preservation_note": "The source notebook contained no plot, diagram, image, animation, or other substantive visual. Five reproducible technical figures were added and generated from the final clean execution.",
+   "neqsim_capabilities_demonstrated": [
+    "Electrolyte-CPA-EoS and Electrolyte-ScRK-EoS fluid construction",
+    "chemicalReactionInit and model-specific mixing rules 10 and 4",
+    "reactive TPflash and bubble-point pressure calculations",
+    "aqueous CO2, bicarbonate, carbonate, MDEA, and MDEA+ speciation",
+    "robust incipient-phase selection independent of phase labels",
+    "loading and temperature sensitivity with independent fluid systems",
+    "electrolyte model-form comparison in a screened pressure domain",
+    "connected streams, Mixer, Separator, and runProcess workflow",
+    "treated-gas and rich-solvent result retrieval",
+    "total and CO2 component mass-balance validation"
+   ],
+   "practical_application": "A synthetic sour gas at 313.15 K and 5.0 MPa is contacted with 20 mass% MDEA in a native NeqSim stream-mixer-separator process. Increasing MDEA circulation from 1 to 8 kg/s lowers treated-gas CO2 from 1.977293 to 1.946431 mol% and raises one-stage equilibrium removal from 0.255769 to 2.024552%. The maximum absolute CO2 balance residual is 3.03e-12. The notebook clearly limits this result to ideal equilibrium-stage screening.",
+   "retained_figures": {
+    "count": 5,
+    "previous_count": 0,
+    "new_count": 5,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "reactive MDEA stream-mixer-separator workflow overview",
+     "log-scale Electrolyte-CPA aqueous speciation",
+     "CPA loading and temperature sensitivity",
+     "CPA versus ScRK model-form sensitivity",
+     "equilibrium-contact treated-gas, removal, and balance response"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All five PNG figures were extracted and inspected at original resolution for descriptive titles, explicit units, readable labels, legends, accessible colors, correct numerical trends and scales, clipping, overlap, and consistency with stored tables and nearby interpretation."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 5,
+    "unique_inline_expressions": 8,
+    "colab_verified_commit": "451d787761e676f690456eba05966327a0a93691",
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with one nonblank equation line and single-backslash LaTeX.",
+    "visual_inspection": "The exact staged notebook was opened in Google Colab. Both reactions, the aqueous-loading fraction, gas partial pressure, and CO2 removal equations rendered correctly. Fractions, ionic charges, subscripts, superscripts, Greek symbols, and dotted mass-flow notation were visually inspected with no raw delimiters, clipping, or malformed MathJax output."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 16 executed code cells and 21 substantive Markdown cells",
+    "all nine source cells and all three original examples were preserved",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "maximum Python code-line length was 83 characters with no semicolon chains or compressed compound bodies",
+    "all 25 engineering assertions passed",
+    "both preserved bubble-point calculations returned finite positive pressure",
+    "the high-pressure TP flash produced gas and aqueous phases",
+    "aqueous speciation and loading were finite and bounded",
+    "the CPA pressure contribution increased with loading at both temperatures",
+    "the warmer CPA curve required higher pressure at every shared loading",
+    "the CPA-ScRK comparison remained within the screened 0 to 10 MPa domain",
+    "four native process scenarios completed",
+    "treated-gas CO2 decreased and removal increased with MDEA circulation",
+    "total mass and CO2 component balances closed below 1e-8 relative residual",
+    "five figures passed visual and numerical-context inspection",
+    "five display equations and eight inline expressions passed source checks and live Google Colab rendering",
+    "the Colab badge and active catalog reference the notebook exactly once"
+   ],
+   "summary": "A self-contained CO2-MDEA tutorial covering preserved CPA and ScRK examples, reactive speciation, loading and temperature sensitivities, model-form comparison, a connected equilibrium contact process, balances, 25 engineering checks, limitations, troubleshooting, exercises, references, and five inspected figures."
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2reactions.ipynb",
+   "verified_date": "2026-08-04",
+   "verified_at_utc": "2026-08-04T14:04:16Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-co2-reactions-retry-20260804 --neqsim-version latest --extra-package nbconvert --extra-package ipykernel --refresh",
+    "wheelhouse_snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260804T140223Z-4ca6b8fe4100",
+    "wheel_count": 65,
+    "artifact_origin": "public-pypi",
+    "wheel_hashes_verified": true,
+    "fresh_environment": true
+   },
+   "execution_status": "passed",
+   "execution_method": "Cleared stale outputs and executed all 13 code cells sequentially from an empty in-process IPython namespace using the fresh verified environment. The final rerun retained tables and six generated PNG figures with counts 1 through 13, zero exceptions, zero error outputs, and zero stderr.",
+   "code_cells": 13,
+   "markdown_cells": 22,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-co2-reactions",
+    "files": [
+     "notebooks/thermodynamics/CO2reactions.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/part-004.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 28,
+    "preserved_cells": 28,
+    "pre_existing_code_cells": 10,
+    "preserved_code_cells": 10,
+    "pre_existing_markdown_cells": 18,
+    "preserved_markdown_cells": 18,
+    "pre_existing_examples": 7,
+    "preserved_examples": 7,
+    "pre_existing_figures": 4,
+    "preserved_figures": 4,
+    "repairs": [
+     "retained the reaction, NeqSim transfer, H2SO4 and HNO3 pressure sweeps, sourced VLE comparison, ideal HNO3 comparison, and Electrolyte-CPA pH examples",
+     "replaced the runtime-replacing CondaColab and non-PyPI Reaktoro setup with a transparent oxygen-limited, element-balanced formation-bound adapter",
+     "updated deprecated neqsim.thermo.thermoTools imports to current public APIs",
+     "replaced fragile phase-index access with named gas and aqueous phases",
+     "refreshed all three reproducible prior plots with NeqSim 3.16.0",
+     "retained and documented the Boublick and Kuchynka 1960 sourced H2O-HNO3 VLE visual without presenting it as a current NeqSim calculation",
+     "rebuilt the electrolyte example with a physically interpretable CO2-water-acid mixture and documented model limits"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "Peng-Robinson fluid construction, multiphase checking, TP flash, and solid-enabled flash",
+    "named gas and aqueous phase result retrieval and trace-acid partitioning",
+    "Electrolyte-CPA chemical-reaction initialization, mixing rule 10, aqueous pH, and phase fraction",
+    "Stream, Compressor, Cooler, Separator, and ProcessSystem composition",
+    "fresh-object oxygen-scenario execution, compressor-duty retrieval, liquid knock-out, and gas trace-acid reporting",
+    "total-mass, CO2-component, element, pressure, temperature, finiteness, and trend checks"
+   ],
+   "practical_application": "A reusable two-stage CO2 conditioning workflow compresses a 1,000,000 kg/h stream from 20 to 110 bara with 78% compressor efficiency, geometric-mean staging, 25 degC intercooling, aftercooling, and acid-rich liquid separation across five oxygen scenarios. It demonstrates model setup, connected equipment, execution, result retrieval, validation, sensitivity, and safe reuse with fresh process objects.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 4,
+    "new_count": 3,
+    "numerically_refreshed_previous_count": 3,
+    "sourced_previous_count": 1,
+    "purposes": [
+     "new oxygen-limited H2SO4 and HNO3 formation sensitivity",
+     "refreshed H2SO4 gas-phase pressure partitioning",
+     "refreshed HNO3 gas-phase pressure partitioning",
+     "preserved historical H2O-HNO3 VLE comparison with source provenance",
+     "refreshed ideal-versus-NeqSim HNO3 pressure comparison",
+     "new two-stage conditioning process and calculation-order overview",
+     "new reaction, liquid knock-out, residual-acid, and absolute compressor-duty sensitivity dashboard"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six generated PNG outputs and the preserved sourced figure were extracted and inspected for titles, units, readable labels, legends, accessible colors, correct trends, clipping, overlap, and numerical consistency. The compressor panel's misleading automatic offset was corrected to a zero-based absolute-duty scale and the notebook was rerun before approval."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 4,
+    "unique_inline_expressions": 2,
+    "source_rule": "Inline expressions use $...$; display equations use standalone $$ delimiter lines with blank surrounding lines and single-backslash LaTeX.",
+    "validation": "Balanced-delimiter, blank-line, obsolete-delimiter, and double-escape checks passed. Jupyter nbconvert produced HTML with its MathJax path, and the exact four display and two inline expressions were rendered by MathJax 3.2.2 to SVG and visually inspected after rasterization."
+   },
+   "key_checks": [
+    "strict nbformat 4 JSON validation passed",
+    "13/13 code cells executed sequentially with counts 1 through 13",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "all 28 original cells, seven examples, and four original visuals were preserved",
+    "maximum Python code-line length was 80 characters with no semicolon chains or compressed compound bodies",
+    "nine of nine named engineering checks passed",
+    "all reaction scenarios conserved C, H, N, O, and S to a maximum residual of 4.44e-16 mol",
+    "five process scenarios closed total mass below 5.47e-16 relative residual and CO2 below 1.00e-7",
+    "all outlets met 110 bara and 25 degC and all values were finite",
+    "the Electrolyte-CPA aqueous phase was acidic at pH 3.932644",
+    "seven figures passed visual and numerical inspection after one scale correction and complete rerun",
+    "four display equations and two inline expressions passed source, Jupyter HTML, MathJax SVG, and visual checks",
+    "the focused incoming notebook-integrity checker completed with zero errors and zero warnings",
+    "the Colab badge and catalog target resolve to the notebook exactly once"
+   ],
+   "results": {
+    "base_oxygen_mol_ppm": 30.0,
+    "base_h2so4_upper_bound_mol_ppm": 15.0,
+    "base_hno3_upper_bound_mol_ppm": 5.0,
+    "application_feed_kg_per_h": 1000000.0,
+    "application_inlet_pressure_bara": 20.0,
+    "application_outlet_pressure_bara": 110.0,
+    "application_outlet_temperature_degC": 25.0,
+    "compressor_power_range_mw": [
+     29.90322,
+     29.904281
+    ],
+    "maximum_separator_liquid_kg_per_h": 26.313105,
+    "maximum_gas_strong_acid_mol_ppm": 8.275975,
+    "maximum_relative_mass_residual": 5.47e-16,
+    "maximum_relative_co2_residual": 1e-07,
+    "aqueous_ph": 3.932644,
+    "engineering_checks_passed": 9,
+    "engineering_checks_total": 9
+   },
+   "documentation_impact": "Substantial update: executable public-PyPI setup, explicit reaction assumptions, balanced equations, engineering context, named-phase APIs, result interpretation, provenance, limitations, references, exercises, a reusable process application, and an accurate catalog description.",
+   "neqsim_defect_found": false,
+   "summary": "Converted the prior source-only CO2 reaction notebook into a fully executable NeqSim 3.16.0 tutorial, preserved every original example and visual, removed its runtime-replacing dependency path, refreshed numerical outputs, and added a validated two-stage CO2 conditioning application with seven inspected figures.",
+   "substantive_code_cells": 12,
+   "capabilities_documented": [
+    "Peng-Robinson fluid construction, multiphase checking, TP flash, and solid-enabled flash",
+    "named gas and aqueous phase result retrieval and trace-acid partitioning",
+    "Electrolyte-CPA chemical-reaction initialization, mixing rule 10, aqueous pH, and phase fraction",
+    "Stream, Compressor, Cooler, Separator, and ProcessSystem composition",
+    "fresh-object oxygen-scenario execution, compressor-duty retrieval, liquid knock-out, and gas trace-acid reporting",
+    "total-mass, CO2-component, element, pressure, temperature, finiteness, and trend checks"
+   ],
+   "static_validation": {
+    "status": "passed",
+    "checks": [
+     "strict nbformat 4 JSON validation",
+     "all original cells, examples, and visuals preserved",
+     "maximum code-line length 80 characters",
+     "no semicolon chains or compressed compound bodies",
+     "valid Colab badge and one catalog target",
+     "balanced Colab-safe equations with single-backslash LaTeX"
+    ]
+   },
+   "runtime_validation": {
+    "status": "passed",
+    "method": "Cleared stale outputs and executed all 13 code cells sequentially from an empty in-process IPython namespace using the fresh verified environment. The final rerun retained tables and six generated PNG figures with counts 1 through 13, zero exceptions, zero error outputs, and zero stderr.",
+    "engineering_checks": [
+     "strict nbformat 4 JSON validation passed",
+     "13/13 code cells executed sequentially with counts 1 through 13",
+     "zero exceptions, zero error outputs, and zero stored stderr",
+     "all 28 original cells, seven examples, and four original visuals were preserved",
+     "maximum Python code-line length was 80 characters with no semicolon chains or compressed compound bodies",
+     "nine of nine named engineering checks passed",
+     "all reaction scenarios conserved C, H, N, O, and S to a maximum residual of 4.44e-16 mol",
+     "five process scenarios closed total mass below 5.47e-16 relative residual and CO2 below 1.00e-7",
+     "all outlets met 110 bara and 25 degC and all values were finite",
+     "the Electrolyte-CPA aqueous phase was acidic at pH 3.932644",
+     "seven figures passed visual and numerical inspection after one scale correction and complete rerun",
+     "four display equations and two inline expressions passed source, Jupyter HTML, MathJax SVG, and visual checks",
+     "the focused incoming notebook-integrity checker completed with zero errors and zero warnings",
+     "the Colab badge and catalog target resolve to the notebook exactly once"
+    ],
+    "results": {
+     "base_oxygen_mol_ppm": 30.0,
+     "base_h2so4_upper_bound_mol_ppm": 15.0,
+     "base_hno3_upper_bound_mol_ppm": 5.0,
+     "application_feed_kg_per_h": 1000000.0,
+     "application_inlet_pressure_bara": 20.0,
+     "application_outlet_pressure_bara": 110.0,
+     "application_outlet_temperature_degC": 25.0,
+     "compressor_power_range_mw": [
+      29.90322,
+      29.904281
+     ],
+     "maximum_separator_liquid_kg_per_h": 26.313105,
+     "maximum_gas_strong_acid_mol_ppm": 8.275975,
+     "maximum_relative_mass_residual": 5.47e-16,
+     "maximum_relative_co2_residual": 1e-07,
+     "aqueous_ph": 3.932644,
+     "engineering_checks_passed": 9,
+     "engineering_checks_total": 9
+    }
+   },
+   "figures": {
+    "count": 7,
+    "previous_count": 4,
+    "new_count": 3,
+    "numerically_refreshed_previous_count": 3,
+    "sourced_previous_count": 1,
+    "purposes": [
+     "new oxygen-limited H2SO4 and HNO3 formation sensitivity",
+     "refreshed H2SO4 gas-phase pressure partitioning",
+     "refreshed HNO3 gas-phase pressure partitioning",
+     "preserved historical H2O-HNO3 VLE comparison with source provenance",
+     "refreshed ideal-versus-NeqSim HNO3 pressure comparison",
+     "new two-stage conditioning process and calculation-order overview",
+     "new reaction, liquid knock-out, residual-acid, and absolute compressor-duty sensitivity dashboard"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six generated PNG outputs and the preserved sourced figure were extracted and inspected for titles, units, readable labels, legends, accessible colors, correct trends, clipping, overlap, and numerical consistency. The compressor panel's misleading automatic offset was corrected to a zero-based absolute-duty scale and the notebook was rerun before approval."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "maximum_code_line_length": 80,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "catalog_target_occurrences": 1,
+    "executed_outputs_retained": true
+   }
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2richandwater.ipynb",
+   "verified_date": "2026-07-24",
+   "verified_at_utc": "2026-07-24T13:44:43Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 26 code cells were executed sequentially from a clean notebook state in one isolated Python 3.12 process using the latest public PyPI-installed NeqSim 3.16.0 environment. The in-process executor retained stdout, HTML tables, execution results, YouTube embeds, and inline PNG outputs and failed on cell exceptions.",
+   "code_cells": 26,
+   "markdown_cells": 25,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 5,
+   "preservation_note": "All five original executable groups were preserved and integrated: the PyPI/NeqSim setup, the Temperature and Gas Solubility video, the 55 degC mutual CO2-water solubility calculation, the Water Chemistry and Alkalinity video, and the inherited CO2-rich natural-gas/brine Electrolyte-CPA ion-table and pH calculation. Obsolete imports and APIs were repaired without removing the original engineering intent.",
+   "pre_existing_figures_preserved": 3,
+   "figure_preservation_note": "Both externally sourced YouTube teaching videos were preserved with their original IDs and provenance, and the original two-panel mutual-solubility figure was numerically refreshed with NeqSim 3.16.0. Six new technical PNG figures were added.",
+   "neqsim_capabilities_demonstrated": [
+    "CPA and Electrolyte-CPA fluid construction with mixing rule 10",
+    "independent TPflash calculations with explicit aqueous and CO2-rich phase retrieval",
+    "phase composition, density, pH, and calcIonComposition result access",
+    "chemicalReactionInit electrolyte reaction setup",
+    "Stream, Cooler, Separator, and ProcessSystem composition",
+    "total mass, four-component, and cooler-energy closure auditing",
+    "pressure, temperature, salinity, aqueous-chemistry, and aftercooler sensitivities"
+   ],
+   "practical_application": "A reusable 20000 kg/h CO2-rich water-knockout workflow builds a wet CPA feed at 100 bara and 55 degC, cools it to 20 degC, separates gas and aqueous products, retrieves product water and duty, closes mass/component/energy balances, and repeats eight independent aftercooler scenarios. The baseline aqueous product is 5.193626 kg/h, water recovery is 19.398538%, cooler duty is -0.891156 MW, and the relative mass residual is 3.056e-15.",
+   "retained_figures": {
+    "count": 9,
+    "previous_count": 3,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 1,
+    "externally_sourced_previous_count": 2,
+    "purposes": [
+     "preserved Temperature and Gas Solubility video",
+     "preserved and numerically refreshed two-panel mutual CO2-water solubility figure",
+     "preserved Water Chemistry and Alkalinity video",
+     "new NeqSim CO2-water model and validation workflow overview",
+     "new pressure-temperature aqueous-CO2 sensitivity",
+     "new pressure-pH and reactive-species sensitivity",
+     "new Electrolyte-CPA salting-out and pH comparison",
+     "new connected cooler-separator process workflow",
+     "new aqueous-flow, gas-water, and cooling-load aftercooler comparison"
+    ],
+    "visual_inspection": "Passed after the final complete execution. All seven stored PNG figures were extracted and inspected at original resolution and in a contact sheet for titles, readable labels, explicit units, legends, accessible colors, correct scales, clipping, overlap, and agreement with stored tables and nearby interpretation. Both preserved video embeds were present with the original IDs."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 26 executed code cells and 25 Markdown cells",
+    "all cells executed in order with counts 1 through 26, zero exceptions, zero error outputs, and zero stored stderr",
+    "all five original executable groups and all three original visual purposes were preserved",
+    "31 preserved 55 degC pressure flashes and 75 temperature-sensitivity flashes were finite",
+    "aqueous CO2 mole fraction increased from 0.0026558 at 10 bara to 0.0240021 at 250 bara",
+    "aqueous CO2 solubility decreased with temperature at every sampled pressure",
+    "the inherited electrolyte case produced gas and aqueous phases at pH 5.113398 with equal Na+ and Cl- molality",
+    "seven chemistry-pressure cases showed increasing molecular CO2 and decreasing pH",
+    "six salinity cases showed monotonic CO2 salting-out",
+    "baseline water-knockout relative mass residual was 3.056e-15",
+    "maximum four-component residual was below 1e-8 kg/h and cooler energy residual was below 1e-6 W",
+    "eight independent aftercooler scenarios followed expected aqueous-product, gas-water, and cooling-duty trends",
+    "all 30 focused engineering assertions passed",
+    "maximum Python code line length was 74 characters with no semicolons or compressed one-line compound teaching code",
+    "seven display equations and 17 unique inline expressions used Colab-safe standalone delimiters and single-backslash LaTeX and rendered through MathJax",
+    "all nine retained visual outputs passed final visual and numerical-context review",
+    "the Colab badge, unique catalog link, notebook JSON, ledger JSON, official documentation references, and retained outputs were checked on 2026-07-24"
+   ],
+   "summary": "Modernized the CO2-rich gas and water notebook for public PyPI NeqSim 3.16.0 while preserving every original executable group and visual purpose. Replaced the stale 2.5.35 pin, obsolete thermoTools/wildcard imports, hidden state, assumed phase indices, stale results, and sparse validation with current CPA and Electrolyte-CPA APIs, independent flashes, pH/speciation and salting-out studies, a complete cooler-separator ProcessSystem, conservation audits, nine inspected visuals, rendered equations, troubleshooting, limitations, references, and exercises.",
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 7,
+    "inline_expressions": 17,
+    "colab_verified_commit": "this atomic commit",
+    "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with no blank line inside the display block; LaTeX commands use one backslash.",
+    "visual_inspection": "Passed through a Jupyter/Google-Colab-compatible MathJax renderer. Fractions, subscripts, superscripts, phase labels, fugacity, approximate equality, logarithm, summation, overdots, Greek beta, reaction arrows, and engineering symbols displayed correctly. The exact staged commit is additionally checked in Google Colab before master is advanced."
+   }
+  }
+ ]
+}
