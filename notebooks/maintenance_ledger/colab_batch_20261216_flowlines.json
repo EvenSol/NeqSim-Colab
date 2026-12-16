@@ -1,17 +1,17 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-flowlines",
- "updated_at": "2026-12-16T08:41:49Z",
+ "updated_at": "2026-12-16T09:44:20Z",
  "notebooks": [
   {
    "path": "notebooks/production/well_chemistry_and_water_management.ipynb",
    "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T08:41:49Z",
+   "verified_at_utc": "2026-12-16T09:44:20Z",
    "neqsim_version": "3.31.0",
-   "python_version": "3.13.18",
+   "python_version": "3.12.16",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 20 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical",
+   "execution_method": "Two clean runs with scripts/execute_notebook_inprocess.py. PyPI neqsim 3.31.0 and EvenSol/neqsim-python#6 at 455f3be7925fe57386d8d4145a8f3c623c9405f9 with the same engine produced identical outputs. All 20 code cells ran in order with zero errors and all 42 checks passed in each run.",
    "code_cells": 20,
    "markdown_cells": 20,
    "figures": 8,
@@ -39,7 +39,7 @@
     "hydrate equilibrium temperature rises with pressure",
     "hydrate curve follows ln P vs 1/T (Clausius-Clapeyron) with R2 = 0.987",
     "the propane/butane-bearing gas forms structure II hydrate at 70 bara",
-    "structure II is at least 3 K warmer than the structure I-only hydt() value at every pressure (min 4.8 K, issue #429)",
+    "structure II is at least 3 K warmer than the explicit structure I value at every pressure (min 4.8 K, issue #429)",
     "hydrate temperature at 70 bara (18.0 C) is in the 15-21 C band expected for a natural gas with C3/C4 (structure II)",
     "the uninhibited 10 C cooler outlet lies inside the hydrate region (inhibition needed)",
     "MEG lowers the hydrate temperature monotonically",
@@ -63,7 +63,7 @@
    ],
    "maintenance_action": "rebuilt",
    "status_before": "Ran on PyPI neqsim 3.31.0 in a fresh throwaway venv (13 checks), but clearly short of the bar: 1 figure, no Parts A-H, no schematic or dashboard, no independent cross-checks; the setup cell pinned neqsim==3.16.0 when missing",
-   "summary": "Rebuilt in Parts A-H on the same CPA gas, 35 C/70 bara saturation, 10 C cooler and 5 K hydrate margin: A water-content map 5-65 C x 10-150 bara (McKetta-Wehe style) with Raoult/Antoine cross-check and enhancement factor; B water dew point vs pressure (kept) and condensation on cooling (kept) cross-checked against the saturation route; C cooler/knock-out flowsheet with schematic, mass, water and two-flash energy balances, throughput scaling (kept); D hydrate curve 20-200 bara (kept, extended) with ln P vs 1/T fit and operating margin; E MEG and methanol inhibition with Hammerschmidt cross-check and methanol gas losses; F required MEG by Brent on hydt, dosing algebra (kept) verified with a NeqSim injection-cool-separate flowsheet; G brine density (kept) vs handbook values, NaCl as hydrate inhibitor, field-life MEG demand with formation water and risk indicators (kept); H dashboard, limitations, exercises, references.",
+   "summary": "Rebuilt in Parts A-H on the same CPA gas, 35 C/70 bara saturation, 10 C cooler and 5 K hydrate margin: A water-content map 5-65 C x 10-150 bara (McKetta-Wehe style) with Raoult/Antoine cross-check and enhancement factor; B water dew point vs pressure (kept) and condensation on cooling (kept) cross-checked against the saturation route; C cooler/knock-out flowsheet with schematic, mass, water and two-flash energy balances, throughput scaling (kept); D hydrate curve 20-200 bara (kept, extended) with ln P vs 1/T fit and operating margin; E MEG and methanol inhibition with Hammerschmidt cross-check and methanol gas losses; F required MEG by Brent on the controlling hydrate temperature, dosing algebra (kept) verified with a NeqSim injection-cool-separate flowsheet; G brine density (kept) vs handbook values, NaCl as hydrate inhibitor, field-life MEG demand with formation water and risk indicators (kept); H dashboard, limitations, exercises, references.",
    "dropped": [
     "The JSON result record printed at the end (replaced by the summary table and dashboard)",
     "The exact-version pin neqsim==3.16.0 in the setup cell"
@@ -71,7 +71,8 @@
    "neqsim_findings": [
     "No defect filed. Documented: NaCl as one undissociated CPA component depresses the hydrate curve about as much as MEG per wt % (likely conservative); MEG injection dries the gas so the rich MEG is 0.5-1.9 wt % below the simple dosing algebra; Hammerschmidt constant and handbook brine densities quoted from memory."
    ],
-   "hydrate_fix_429": "Follow-up in the thermodynamics/process batch PR: the gas contains 3 % propane and 1 % n-butane, so every hydt() call (structure I only in 3.31.0, issue #429) was replaced by hydrate_t(), a wrapper around hydrateFormationTemperatureWithDiagnostics() that returns the controlling structure (sII here). hydt() is kept only for a structure I comparison curve in Part D. Results changed: hydrate temperature at 70 bara 11.02 -> 18.04 C; uninhibited margin at the 10 C cooler -1.0 -> -8.0 K; required MEG for a 5 K margin 20.7 -> 38.4 wt%; lean-MEG rate and the field-life MEG demand scale accordingly; seawater NaCl depression 0.82 -> 0.76 K. The '8-16 C lean gas' check became a 15-21 C structure II band, and two checks were added (structure II controls at 70 bara; sII at least 3 K above the hydt() value at every pressure)."
+   "hydrate_fix_429": "Follow-up in the thermodynamics/process batch PR: the gas contains 3 % propane and 1 % n-butane, so every design hydt() call (structure I only in 3.31.0, issue #429) was replaced by hydrate_t(), a wrapper around hydrateFormationTemperatureWithDiagnostics() that returns the controlling structure (sII here). Explicit hydt(system, type=1) is kept only for a structure I comparison curve in Part D. Results changed: hydrate temperature at 70 bara 11.02 -> 18.04 C; uninhibited margin at the 10 C cooler -1.0 -> -8.0 K; required MEG for a 5 K margin 20.7 -> 38.4 wt%; lean-MEG rate and the field-life MEG demand scale accordingly; seawater NaCl depression 0.82 -> 0.76 K. The '8-16 C lean gas' check became a 15-21 C structure II band, and two checks were added (structure II controls at 70 bara; sII at least 3 K above the explicit structure I value at every pressure).",
+   "render_validation": "Inspected nbconvert HTML with MathJax 3.2.2 in Chromium. All 30 math expressions, 18 tables and 8 figures rendered without math errors or horizontal overflow."
   },
   {
    "path": "notebooks/fluidflow/twophasepipeline.ipynb",
