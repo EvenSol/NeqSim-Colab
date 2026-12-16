@@ -957,41 +957,6 @@
       "summary": "Repaired an unexecuted Java-in-Python HIPPS draft into a production-quality safety tutorial using released NeqSim 3.16.0 APIs. Obsolete namespaces, nonexistent alarm and bypass helpers, stale setup, stored SyntaxError output, and missing validation were replaced with native HIPPSValve, PressureTransmitter, AlarmConfig, SafetyValve, ProcessSystem, transient protection scenarios, diagnostics, testing, conservation audits, sensitivity analysis, and explicit design-certification limitations."
     },
     {
-      "path": "notebooks/process/MEGprocess.ipynb",
-      "verified_date": "2026-11-17",
-      "neqsim_version": "3.29.0",
-      "python_version": "3.12.14",
-      "java_version": "OpenJDK 21.0.13",
-      "execution_status": "passed",
-      "execution_method": "Fresh isolated Python virtual environment, public PyPI installation from notebook setup, and all cells executed in order with scripts/execute_notebook_inprocess.py. Final rendered-source revision rerun from a fresh Python process.",
-      "code_cells": 10,
-      "markdown_cells": 12,
-      "dependency_provenance": {
-        "distribution": "https://pypi.org/project/neqsim/3.29.0/",
-        "wheel_sha256": "a60898162ffb17686e317e88a5c4e81a7640f1cfd727aad2b6771a2d3aafa80a",
-        "loaded_jar": "neqsim-3.29.0.jar",
-        "loaded_jar_sha256": "d75c8314a0ac14bebdd2be5c0a733be836cbc9752a19bb6c9185b8cbb32d40bb",
-        "jpype_version": "1.7.1",
-        "scipy_version": "1.18.1"
-      },
-      "publication": {
-        "branch": "example/meg-regeneration-neqsim-3.29.0",
-        "mode": "draft pull request"
-      },
-      "key_checks": [
-        "The original notebook completed the simulation on 3.29.0 and then failed its hard-coded 3.16.0 version assertion. The new setup verifies both the released Python package and the Java core loaded through JPype.",
-        "All 10 code cells have saved execution counts. Notebook schema and strict catalog checker passed with zero warnings or errors and no stored stderr. All six repository checker unit tests passed.",
-        "Original vacuum flash at 135 °C produced 91.9181 wt% lean MEG and 89.3627% MEG recovery. Rebuilt temperature, pressure, and rich-feed water scans passed material and energy audits.",
-        "For 92 wt% lean MEG at 0.8 bara, reflux at 105 °C improved MEG recovery from 89.168% to 99.012%, cutting overhead MEG from 487.291 to 44.322 kg/h. Lean/rich heat exchange reduced reboiler duty from 1376.355 to 1256.363 kW relative to reflux only.",
-        "Across the four tested condenser settings, 108 °C was the minimum-duty setting meeting 98.5% MEG recovery. It achieved 98.594% recovery at 1153.706 kW reboiler duty.",
-        "Matched flowsheets closed mass, individual component and external energy balances. The 105 °C integrated case had a total mass residual of 0.00474 kg/h and an energy residual of -0.390 W. The two exchanger duties agreed, with both terminal approaches positive.",
-        "With reflux only, deferred execution reduced post-recycle cooler and pump calls from nine to one each. The integrated exchanger is outside the release deferral allowlist. Performance follow-up is covered by equinor/neqsim#2939.",
-        "CPA bubble-point deviations were within 0.90 K for three atmospheric water–MEG points from Kamihama et al., using mole fractions reproduced at Table 3-6 precision. Evidence does not qualify vacuum vapor composition or plant operation.",
-        "Rendered Jupyter nbconvert HTML with MathJax 3.2.2 and visually reviewed the rendered Markdown, seven mathematical expressions, 13 tables and two stored figures. All 336 catalog notebook links resolved against the repository tree."
-      ],
-      "summary": "Upgraded the existing MEG regeneration tutorial to the released NeqSim 3.29.0 runtime. Added native partial condensation, accelerated reflux and heat recovery loops, equal-purity comparison, condenser-temperature screening, deferral profiling, and public bubble-point checks."
-    },
-    {
       "path": "notebooks/process/MEGwaterprocess.ipynb",
       "verified_date": "2026-07-25",
       "verified_at_utc": "2026-07-25T15:26:22Z",
@@ -1578,40 +1543,6 @@
       "limitations": "The synthetic fluid, equipment dimensions, controller gains, reward weights, safety bounds, and disturbance schedules are educational. Real deployment requires governed plant data, instrumentation dynamics and noise, actuator travel and fail-safe logic, alarm and trip layers, constraint-aware offline validation, independent safety review, and hardware-in-the-loop testing.",
       "neqsim_library_issue_detected": false,
       "summary": "Repaired the dynamic separator DQN tutorial into a current, reproducible, high-fidelity NeqSim control workflow and corrected all seven display equations to compact $$expression$$ form. All original examples and four figures are preserved and refreshed; the notebook uses 27 simultaneous actions, efficient replay learning, explicit safety supervision, nominal and disturbance deployments, a custom scenario, a native PI benchmark, 22 engineering checks, five inspected figures, and 20 rendered expressions."
-    },
-    {
-      "path": "notebooks/process/Simulationofanoilstabilizationprocess.ipynb",
-      "verified_date": "2026-07-23",
-      "verified_at_utc": "2026-07-23T01:04:30.995Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
-      "java_version": "openjdk 17.0.19",
-      "execution_status": "passed",
-      "execution_method": "fresh Python 3.12 virtual environment with latest public PyPI neqsim installed using python -m pip install --upgrade --no-cache-dir neqsim; all 18 code cells executed sequentially in one isolated shared namespace after final readability formatting",
-      "code_cells": 18,
-      "markdown_cells": 23,
-      "publication": {
-        "branch": "master",
-        "mode": "atomic direct-to-default-branch commit",
-        "commit": "this atomic commit"
-      },
-      "key_checks": [
-        "replaced the 10-code/eight-Markdown legacy notebook, incomplete execution, obsolete Colab magics, wildcard imports, semicolon-compressed statements, monolithic flowsheet, local-file save, ambiguous pressure units, duplicated imports, and unverified equipment sizing",
-        "valid nbformat 4.5 JSON with execution counts 1 through 18, complete meaningful outputs, two embedded PNG figures, and zero exceptions, error outputs, or stderr",
-        "all 24 focused engineering checks passed",
-        "current Peng-Robinson fluid, defined-component and TBP pseudo-component characterization, Stream, Heater, ThrottlingValve, Separator, Pump, and ProcessSystem APIs executed against a normalized 17-component synthetic reservoir fluid",
-        "base products were 7330.608292 kg/h HP gas, 7993.994511 kg/h stage-two gas, 3545.527387 kg/h stage-three gas, and 81129.869809 kg/h stabilized oil",
-        "overall mass residual was 1.979e-8 kg/h and maximum component residual was 1.013e-10 mol/s",
-        "maximum unit energy residual was 5.922e-4 W; heater, valve, separator, and pump sign conventions were independently audited",
-        "oil mass recovery was 81.129870 percent, stabilized-oil density was 753.482232 kg/m3, and TVP at 37.8 degC was 1.091297 bara",
-        "HP separator screening gave 0.441601 m capacity diameter and 0.507841 m after the stated 15 percent contingency",
-        "intermediate-pressure, oil-heater-temperature, and final-separator-pressure sensitivities were finite and physically interpreted; heater and final-pressure limiting trends were monotonic",
-        "readability audit passed with one statement per line, no semicolon chains, wildcard imports, magics, compressed compound bodies, or code lines over 89 characters",
-        "five display equations and 17 inline expressions passed Colab-safe source validation; all 22 expressions rendered through MathJax and passed visual inspection",
-        "both stored, unit-labelled engineering figures were extracted from the final execution and passed visual inspection",
-        "the Colab badge, updated single catalog target, NeqSim documentation source paths, source repository, and DOI reference were validated"
-      ],
-      "summary": "Rebuilt the oil-stabilization catalog page as an executable three-stage flash study for a synthetic reservoir fluid. Added Peng-Robinson and flash theory, explicit SI units and absolute pressures, TBP characterization, reusable process construction, stream and composition audits, total/component/energy closure, oil recovery and TVP interpretation, HP separator capacity screening, three operating sensitivities, limitations, troubleshooting, references, and exercises."
     },
     {
       "path": "notebooks/process/TVP_RVP_Study.ipynb",
