@@ -62,7 +62,7 @@
    "summary": "Rebuilt in Parts A-H keeping the explicit, auditable experiment loops of the old version (CCE with mass closure, DL with component balance, fixed-cell CVD gas-removal iteration, CO2 swelling, viscosity survey, SRK/PR sensitivity) and cross-checking each against NeqSim's class (ConstantMassExpansion, DifferentialLiberation, MultiStageSeparatorTest, ConstantVolumeDepletion, ViscositySim, SwellingTest): lab schematic; bubble point and upper/lower dew points vs phase envelopes; oil and condensate CCE with Y-function and dew-point Z hand check; DL ideal- vs real-gas standard-volume Rs; new separator-test part with first-stage optimisation and DL-to-separator correction; CVD vs CCE dropout and produced-gas richness; DL residual-oil viscosity; EOS sensitivity extended to PR-1978 and no volume shift for both fluids; dashboard; limitations, exercises, references.",
    "dropped": [
     "Java runtime printout in the setup cell",
-    "The old oil's single n-C10 heavy end (12 mol %): split into n-C10..n-C24 (same 12 mol % plus 3 mol % moved from C6-C9) so the stock-tank oil is 56 instead of 68 deg API; condensate composition unchanged",
+    "The old oil's single n-C10 heavy end (12 mol %): together with 6 mol % taken from n-C6..n-C9 it is now spread over n-C10..n-C24 (18 mol %), so the stock-tank oil is 56 instead of 68 deg API; condensate composition unchanged",
     "The note that the 2 % CO2 swelling point was omitted near a critical-root crossover (no longer applies to the new oil; the swelling test now runs 0-40 % CO2)",
     "engineering_summary table (its values are now acceptance checks and dashboard entries)"
    ],
