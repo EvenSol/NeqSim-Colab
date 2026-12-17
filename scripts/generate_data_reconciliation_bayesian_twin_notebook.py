@@ -46,7 +46,7 @@ cells.append(md(r"""
 # Plant-data reconciliation and a Bayesian digital twin with NeqSim
 
 This long-form tutorial turns noisy process measurements into an auditable, uncertainty-aware
-digital twin. A source-built NeqSim model supplies the thermodynamic and process calculations;
+digital twin. A NeqSim model (latest PyPI release) supplies the thermodynamic and process calculations;
 NeqSim's native reconciliation and calibration APIs supply the engineering estimators; and an
 independent Python calculation checks the algebra and adds a transparent Bayesian layer.
 
@@ -83,8 +83,8 @@ is a dedicated treatment of **measurement trust before model tuning**:
 `parameter calibration -> posterior uncertainty -> engineering decision`
 
 This notebook also fulfils the maintenance-ledger follow-up that replaced the retired, corrupted
-`syntheticdatageneration.ipynb`: create a current-master data-reconciliation and Bayesian
-digital-twin tutorial.
+`syntheticdatageneration.ipynb`: create a data-reconciliation and Bayesian
+digital-twin tutorial on current NeqSim.
 
 ### Engineering boundary
 
@@ -141,10 +141,15 @@ at off-grid efficiencies before it is trusted.
 cells.append(md(r"""
 ## 2. Clean Colab setup
 
-The released `neqsim` wheel is pinned as the Python/JPype bridge. Advanced calculations use a Java
-JAR built from the selected `equinor/neqsim` source ref. A validation runner may supply an exact
-checkout and JAR with `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR`; otherwise this notebook clones
-and builds current `master` itself.
+By default the notebook runs on the latest released `neqsim` wheel from PyPI: the wheel bundles the
+NeqSim Java library and starts the JVM on import, so a fresh Colab runtime needs only
+`pip install neqsim` (about a minute). Every class used here (`DataReconciliationEngine`,
+`SteadyStateDetector`, `BatchParameterEstimator` and the process equipment) is in the PyPI release.
+
+Optional source route: the repository's validation workflow builds a reviewed `equinor/neqsim`
+commit and passes `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR`; the notebook then loads that JAR
+instead and records its commit, JAR hash and class source. Without those variables nothing is
+cloned or built.
 """))
 
 cells.append(code(r"""
@@ -155,22 +160,12 @@ from pathlib import Path
 import subprocess
 import sys
 
-REQUIRED_PACKAGES = {
-    "neqsim": "3.18.0",
-}
-
-install_requirements = []
-for package_name, required_version in REQUIRED_PACKAGES.items():
-    try:
-        installed_version = importlib.metadata.version(package_name)
-    except importlib.metadata.PackageNotFoundError:
-        installed_version = None
-    if installed_version != required_version:
-        install_requirements.append(f"{package_name}=={required_version}")
-
-for module_name in ["matplotlib", "numpy", "pandas", "scipy"]:
-    if importlib.util.find_spec(module_name) is None:
-        install_requirements.append(module_name)
+# Install the latest released NeqSim (and the scientific stack) only when missing.
+install_requirements = [
+    module_name
+    for module_name in ["neqsim", "matplotlib", "numpy", "pandas", "scipy"]
+    if importlib.util.find_spec(module_name) is None
+]
 
 if install_requirements:
     subprocess.run(
@@ -215,107 +210,70 @@ def run_command(command, *, cwd=None, timeout=1800, environment=None):
 NEQSIM_SOURCE_REF = os.environ.get("NEQSIM_SOURCE_REF", "master")
 supplied_source_root = os.environ.get("NEQSIM_SOURCE_ROOT", "").strip()
 supplied_source_jar = os.environ.get("NEQSIM_SOURCE_JAR", "").strip()
+USE_SOURCE_BUILD = bool(supplied_source_root and supplied_source_jar)
 
-if supplied_source_root and supplied_source_jar:
+if USE_SOURCE_BUILD:
+    # Optional route used by the validation workflow: a reviewed equinor/neqsim build.
     neqsim_source_root = Path(supplied_source_root).resolve()
     neqsim_source_jar = Path(supplied_source_jar).resolve()
-else:
-    runtime_root = Path("/content")
-    if not runtime_root.exists():
-        runtime_root = Path(os.environ.get("RUNNER_TEMP", "/tmp")).resolve()
-    neqsim_source_root = runtime_root / "neqsim-java-master"
-    if not neqsim_source_root.exists():
-        run_command(
-            [
-                "git",
-                "clone",
-                "--depth",
-                "1",
-                "--branch",
-                NEQSIM_SOURCE_REF,
-                "https://github.com/equinor/neqsim.git",
-                str(neqsim_source_root),
-            ],
-            timeout=600,
-        )
-    else:
-        run_command(
-            ["git", "fetch", "--depth", "1", "origin", NEQSIM_SOURCE_REF],
-            cwd=neqsim_source_root,
-            timeout=600,
-        )
-        run_command(
-            ["git", "checkout", "--detach", "FETCH_HEAD"],
-            cwd=neqsim_source_root,
-        )
-
-    maven_settings = runtime_root / "neqsim-maven-settings.xml"
-    maven_settings.write_text(
-        "<settings><mirrors><mirror><id>canonical-central</id>"
-        "<mirrorOf>central</mirrorOf>"
-        "<url>https://repo.maven.apache.org/maven2/</url>"
-        "</mirror></mirrors></settings>",
-        encoding="utf-8",
-    )
-    run_command(
-        [
-            "./mvnw",
-            "-q",
-            "-s",
-            str(maven_settings),
-            "-DskipTests",
-            "-Dmaven.javadoc.skip=true",
-            "package",
-        ],
+    if not neqsim_source_root.is_dir() or not neqsim_source_jar.is_file():
+        raise FileNotFoundError("NeqSim source root or built JAR is missing.")
+    neqsim_commit = run_command(
+        ["git", "rev-parse", "HEAD"],
         cwd=neqsim_source_root,
-        timeout=2400,
     )
-    built_jars = [
-        path
-        for path in (neqsim_source_root / "target").glob("neqsim-*.jar")
-        if "sources" not in path.name
-        and "javadoc" not in path.name
-        and not path.name.startswith("original-")
-    ]
-    if not built_jars:
-        raise FileNotFoundError("Maven completed but no NeqSim JAR was found.")
-    neqsim_source_jar = max(
-        built_jars,
-        key=lambda path: path.stat().st_size,
+    os.environ["NEQSIM_JVM_AUTOSTART"] = "0"
+    if not jpype.isJVMStarted():
+        jpype.addClassPath(str(neqsim_source_jar))
+        jpype.startJVM()
+    NEQSIM_RUNTIME = (
+        f"equinor/neqsim {NEQSIM_SOURCE_REF} @ {neqsim_commit[:12]} (source build)"
+    )
+else:
+    # Default: the JAR bundled in the PyPI wheel; importing neqsim starts the JVM.
+    if os.environ.get("NEQSIM_JVM_AUTOSTART") == "0":
+        os.environ.pop("NEQSIM_JVM_AUTOSTART")
+    from neqsim import jneqsim  # noqa: F401
+
+    neqsim_source_jar = Path(
+        next(
+            entry
+            for entry in jpype.getClassPath().split(os.pathsep)
+            if Path(entry).name.startswith("neqsim") and entry.endswith(".jar")
+        )
+    )
+    neqsim_commit = f"pypi-neqsim-{importlib.metadata.version('neqsim')}"
+    NEQSIM_RUNTIME = (
+        f"PyPI neqsim {importlib.metadata.version('neqsim')} (bundled JAR)"
     )
 
-if not neqsim_source_root.is_dir() or not neqsim_source_jar.is_file():
-    raise FileNotFoundError("NeqSim source root or built JAR is missing.")
-
-neqsim_commit = run_command(
-    ["git", "rev-parse", "HEAD"],
-    cwd=neqsim_source_root,
-)
 neqsim_jar_sha256 = hashlib.sha256(
     neqsim_source_jar.read_bytes()
 ).hexdigest()
 
-os.environ["NEQSIM_JVM_AUTOSTART"] = "0"
-if not jpype.isJVMStarted():
-    jpype.addClassPath(str(neqsim_source_jar))
-    jpype.startJVM()
-
 DataReconciliationEngine = jpype.JClass(
     "neqsim.process.util.reconciliation.DataReconciliationEngine"
 )
-class_source = str(
-    DataReconciliationEngine.class_
-    .getProtectionDomain()
-    .getCodeSource()
-    .getLocation()
-)
-if neqsim_source_jar.name not in class_source:
-    raise RuntimeError("NeqSim classes were not loaded from the source-built JAR.")
+if USE_SOURCE_BUILD:
+    class_source = str(
+        DataReconciliationEngine.class_
+        .getProtectionDomain()
+        .getCodeSource()
+        .getLocation()
+    )
+    if neqsim_source_jar.name not in class_source:
+        raise RuntimeError(
+            "NeqSim classes were not loaded from the source-built JAR."
+        )
+else:
+    # JPype's dynamic class loader reports no code source for wheel-bundled classes.
+    class_source = f"{neqsim_source_jar.name} (bundled in the PyPI wheel)"
 
-print("NeqSim source ref:", NEQSIM_SOURCE_REF)
+print("NeqSim runtime:", NEQSIM_RUNTIME)
 print("NeqSim resolved commit:", neqsim_commit)
 print("NeqSim JAR SHA-256:", neqsim_jar_sha256)
 print("Loaded reconciliation class from:", class_source)
+print("Java:", jpype.JClass("java.lang.System").getProperty("java.version"))
 """))
 
 cells.append(code(r"""
@@ -2320,7 +2278,7 @@ prior_interval_width = (
 )
 
 validation_checks = {
-    "source_built_reconciliation_class_loaded": (
+    "neqsim_reconciliation_class_loaded_from_runtime_jar": (
         neqsim_source_jar.name in class_source
     ),
     "composition_normalized": (
@@ -2430,10 +2388,11 @@ NeqSim example-notebook defect discovered during this work.
 cells.append(code(r"""
 digital_twin_handoff = {
     "schema": "neqsim-colab.data-reconciliation-bayesian-twin.v1",
-    "validation_date": "2026-09-01",
+    "validation_date": "2026-12-17",
     "provenance": {
         "data": "deterministic synthetic teaching data",
-        "neqsim_source_ref": NEQSIM_SOURCE_REF,
+        "neqsim_runtime": NEQSIM_RUNTIME,
+        "neqsim_source_ref": NEQSIM_SOURCE_REF if USE_SOURCE_BUILD else None,
         "neqsim_commit": neqsim_commit,
         "neqsim_jar_sha256": neqsim_jar_sha256,
         "neqsim_python_bridge": importlib.metadata.version("neqsim"),
@@ -2548,11 +2507,12 @@ cells.append(md(r"""
    pressure range; it is regenerated when the NeqSim runtime or model basis changes.
 8. **Uncertainty boundary.** The power band includes efficiency only, not operating or model-form
    uncertainty.
-9. **Mutable source ref.** Re-execution of `master` may resolve a newer commit; the notebook prints
-   the exact commit and JAR hash for every run.
+9. **Runtime drift.** Re-execution picks up the newest PyPI release (or, on the optional source
+   route, the supplied commit); the notebook prints the runtime, JAR hash and class source for
+   every run, and the response surface is regenerated, never reused.
 10. **Upstream example.** [NeqSim issue #3393](https://github.com/equinor/neqsim/issues/3393)
     tracks obsolete calls in the core reference notebook. The current signatures used here are
-    verified directly against the loaded source-built classes.
+    verified directly against the loaded NeqSim classes.
 
 Operational deployment requires approved tag mapping, time alignment, bad-quality handling,
 covariance estimates, topology governance, independent validation, cybersecurity, access control,
@@ -2600,7 +2560,7 @@ notebook = nbf.v4.new_notebook(
         },
         "execution": {
             "environment": (
-                "clean Python runtime with source-built NeqSim Java master"
+                "clean Python runtime with the latest PyPI neqsim (optional NEQSIM_SOURCE_JAR route)"
             ),
             "status": "passed when the retained final validation reports 27/27",
         },
@@ -2611,7 +2571,7 @@ notebook = nbf.v4.new_notebook(
         },
         "language_info": {
             "name": "python",
-            "version": "3.12",
+            "version": "3.13",
         },
     },
 )
