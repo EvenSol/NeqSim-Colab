@@ -1,0 +1,704 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-ai-process-ml-monitoring",
+ "updated_at": "2026-12-17T07:25:26Z",
+ "notebooks": [
+  {
+   "path": "notebooks/AI/Real_Time_process_monitoring_for_operational_safety_and_compliance.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T07:25:26Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 21 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 21,
+   "markdown_cells": 23,
+   "figures": 9,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "26/26 acceptance checks (no bubble point above Tc, flash vs envelope bubble point, Kay bound, TP-flash phase probes around every dew point, negative margin == multiphase, SRK within 1 % of GERG-2008, density/slew alert timing, persistence reduces activations, valve PH-flash JT, cooler first law, scrubber gas at its dew point, mass closure, monotone sensitivity, cricondentherm vs heavy end, export HCDP spec met)",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (failed to run on 3.31.0; all previous sections, figures and the 16 original checks kept and extended)",
+   "status_before": "Failed on PyPI neqsim 3.31.0 in its own fresh venv: calculate_bubble_pressure(-20 C) raised IsNaNException. NeqSim is right: the mixture critical temperature is -45.7 C, so no bubble point exists at -20 C (older releases returned a spurious 49.55 bara that the old text called a 'cold reference bubble pressure'). Otherwise 13 numbered sections, 6 figures, 16 checks; persistence was mentioned but not implemented; runtime cell stored `java -version` stderr.",
+   "summary": "Parts A-H: A SRK phase envelope with critical point/cricondenbar/cricondentherm, bubble point at -60 C (flash 65.76 vs envelope 65.79 bara), Kay pseudo-critical check; B deterministic historian frame with data-quality gate, pressure and companion signals (+Plotly trace); C dew-point margin at every sample with +/-0.5 K TP-flash probes; D density twin vs GERG-2008 and PR (SRK-Peneloux -0.35 %, PR +1.0..1.6 %, sets the 3 % residual limit in context), sensor now derived from GERG-2008; E rule engine with deadband and 3-of-4 persistence, raw vs annunciated alert matrices, chatter demo (13 -> 3 activations), workflow schematic; F valve-cooler-scrubber with first-law duty check, independent PH-flash JT check (0.454 K/bar) and scrubber gas at its own dew point (15.000 C); G heavy-end/CO2 dew-curve sensitivity (cricondentherm 23.8/34.0/41.6 C) and cooler setpoint for a 10 C export HCDP (9.5 C, confirmed 9.67 C); H dashboard and 26 checks; limitations, exercises, further reading.",
+   "dropped": [
+    "'cold reference bubble pressure at -20 C' (no bubble point exists there; replaced by the -60 C bubble point and the envelope)",
+    "cooler sensitivity range above the valve outlet temperature (the old 0-20 C range is kept inside the new 0-22.5 C range)",
+    "density sensor generated from the SRK twin itself (now from GERG-2008 so the healthy residual contains real model error)",
+    "subprocess `java -version` call"
+   ]
+  },
+  {
+   "path": "notebooks/process/Machine_learning_and_process_simulation.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T07:25:26Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 19,
+   "markdown_cells": 23,
+   "figures": 6,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "26/26 named checks (table size, finite/positive NeqSim results, unit mass balances <= 0.2 %, held-out MAE limits, domain check, NeqSim confirmation within 10 ppm / 75 kW / 15 kg/h)",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 26/26 named checks, 6 figures (TEG workflow schematic, space-filling design, NeqSim responses, held-out parity, sensitivity with NeqSim confirmation, feature importance).",
+   "summary": "Meets the bar with small gaps (numbered sections, ~8 teaching sections): public 43-row TEG design table, CPA TEG absorber/regenerator NeqSim process over a 24-row space-filling subset, unit mass balances, decision tree vs random forest on held-out rows, in-domain check, constrained lean-TEG screening and independent NeqSim confirmation. NeqSim water results moved by <=0.2 ppm on most rows vs the 3.16 run (row 38: 31.9 -> 27.2 ppm), so the recommended circulation changed 4300 -> 4800 kg/h; the notebook text computes these numbers. Gap noted: the 20-point surrogate is weak (held-out aggregate R2 0.39); the notebook states this and relies on NeqSim confirmation.",
+   "dropped": [
+    "subprocess `java -version` call"
+   ]
+  },
+  {
+   "path": "notebooks/process/AIgasprocessing.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T07:25:26Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 31 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 31,
+   "markdown_cells": 36,
+   "figures": 6,
+   "acceptance_checks": 29,
+   "key_checks": [
+    "29 assertions (mass residual, R2 > 0.999, held-out RMSE, constraint margins after NeqSim verification, injected faults isolated, monotone trends)",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 29 assertions, 6 figures; results within 0.01 % of the stored run.",
+   "summary": "Meets the bar with small gaps (numbered sections): choke-cooler-three-phase-separator-compressor NeqSim model, 60/12 factorial train/held-out design, transparent quadratic surrogate (min held-out R2 0.9997), constrained envelope screen, mandatory NeqSim verification of the selected point, residual monitoring with injected faults, monotonic trend checks, validation summary, troubleshooting, limitations, exercises.",
+   "dropped": [
+    "subprocess `java -version` call"
+   ]
+  },
+  {
+   "path": "notebooks/process/advanced_ml_process_surrogates.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T07:25:26Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 25 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except wall-clock timing fields (data-generation/fit seconds, ms per case, speed ratios, break-even count)",
+   "code_cells": 25,
+   "markdown_cells": 34,
+   "figures": 13,
+   "acceptance_checks": 20,
+   "key_checks": [
+    "20/20 acceptance checks (584 cases converged, mass/component/energy closure, extensivity, GP R2, exact modular conservation, ideal-gas vs real-gas, shift degradation, conformal coverage, active learning, two-fidelity ordering, optimum replay and constraints, rollout error growth, registry routing)",
+    "all 13 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (setup switched from pinned NeqSim source build to PyPI; acceptance-check table 0 -> 20; all content kept)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim at commit 65dd873 and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every class it uses (SystemSrkEos, SystemPrEos, Stream, ThrottlingValve, Cooler, Separator, Compressor, ProcessSystem, SurrogateModelRegistry and its SurrogateMetadata/SurrogateModel, SourceTermFrame) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With PyPI it ran cleanly and reproduced the stored run (base power 3219.007 -> 3219.028 kW; energy residual 3.7e-10 -> 1.3e-14; same accepted optima within 0.003 kW). It had 18 sections and 13 figures but only ~10 scattered inline asserts and no acceptance-check table.",
+   "summary": "Meets the bar after a top-up (numbered sections): ten-unit NeqSim plant, balance audits, leakage-free splits, polynomial/tree/MLP/GP surrogates, conservative modular surrogate, physics-residual and SRK->PR discrepancy learning, split-conformal coverage, active learning, surrogate-assisted optimisation replayed in NeqSim, dynamic NARX rollout, guarded native registry, honest timing; new acceptance-check cell with 20 physics/ML checks. Only run-to-run differences are wall-clock timings.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim commit 65dd873, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route and neqsim==3.20.0 and other version pins (no workflow references this notebook)",
+    "source-commit/class-origin assertions against the built JAR (provenance now records the PyPI release and bundled-JAR SHA-256)",
+    "Colab link to the notebooks/advanced-ml-surrogates-3819 branch (now master)",
+    "absolute path in the 'Created:' archive message"
+   ]
+  },
+  {
+   "path": "notebooks/AI/agentic_neqsim_workflow_demo.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T07:25:26Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 26 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 26,
+   "markdown_cells": 32,
+   "figures": 5,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "26 assertions (run status, discovery counts, mass/component/compressor/cooler energy residuals < 1e-6, monotone power, envelope feasibility, malformed candidate rejected, optimizer feasible and replayed)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 26 named assertions, 5 figures; results identical to the stored run to 4-5 significant figures.",
+   "summary": "Meets the bar with small gaps (numbered sections, 5 figures): case-as-data, ProcessAutomation discovery, safe reads/writes, mass/component/energy audits, atomic evaluate trials, 2-D operating envelope, malformed-candidate rejection, native AgenticProcessOptimizer with replayable trajectory and independent final check, troubleshooting, exercises.",
+   "dropped": [
+    "subprocess `java -version` call (JSON provenance now records the JVM java.version)"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "advanced ML surrogate line says it runs on PyPI NeqSim with 20 acceptance checks"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  }
+ ],
+ "issues_filed": [],
+ "issues_commented": [],
+ "skipped": [
+  {
+   "path": "notebooks/performance/tornadovm_gpu_property_batches.ipynb",
+   "reason": "needs a CUDA GPU and the TornadoVM SDK (plus a Maven source build); the notebook stops by design without a GPU, so it cannot run in this sandbox"
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/process/advanced_ml_process_surrogates.ipynb",
+   "execution_status": "passed",
+   "code_cells": 24,
+   "last_validated": "2026-09-22",
+   "notebook_sha256": "03a1dc88eca821fdbc81ad47dc38e1b10f47f627944ab59f091b66aa64236cb6",
+   "source_provenance": {
+    "NeqSim commit": "65dd8733383d64618fa002ac8137925482093365",
+    "NeqSim JAR SHA256": "105702eb2537873c5bb4448280cdb5df57be51294c0e2af78332eb3ea1747d92",
+    "Loaded class location": "file:/workspace/scratch/3821cb0d6e55/neqsim-runtime/target/neqsim-3.21.0.jar",
+    "Java": "17.0.20",
+    "Python": "3.12.14",
+    "packages": {
+     "neqsim": "3.20.0",
+     "numpy": "2.5.3",
+     "pandas": "3.0.6",
+     "scipy": "1.18.1",
+     "scikit-learn": "1.9.1",
+     "matplotlib": "3.11.2",
+     "joblib": "1.6.0"
+    }
+   },
+   "execution": {
+    "method": "Fresh isolated Python venv; immutable public-PyPI wheel snapshot; source-built current-master JAR; fresh process using repository in-process runner",
+    "source_build": "Maven package -DskipTests; Maven proxy bootstrap applied; exit 0",
+    "result": "24/24 code cells in 70.2 s; all user-relevant outputs retained; zero exceptions, stderr or training warnings",
+    "primary_process_cases": 584,
+    "split_counts": {
+     "train": 240,
+     "validation": 64,
+     "calibration": 100,
+     "test": 120,
+     "shift": 60
+    },
+    "follow_on_experiments": "Equal-budget active learning; paired SRK/PR; native pressure slice; native optimization replay; 8 lag-model trajectories; repeated latency benchmark"
+   },
+   "validation": {
+    "conservation": {
+     "mass_residual": 3.0008918382689678e-12,
+     "component_residual": 1.5834584504599384e-12,
+     "energy_residual": 4.3243884158364463e-10
+    },
+    "invariance": "3 flow-scaled cases; extensive rates/duties and invariant temperature assertions passed",
+    "ml": "Independent training/validation/calibration/IID-test/shift sets; no test or calibration tuning",
+    "gp_test_power_rmse_kW": 5.7798552043088405,
+    "joint_coverage": [
+     {
+      "set": "IID test",
+      "n": 120,
+      "jointly covered": 102,
+      "joint coverage": 0.85,
+      "mean power half-width kW": 122.4817019077894
+     },
+     {
+      "set": "Shift",
+      "n": 60,
+      "jointly covered": 56,
+      "joint coverage": 0.9333333333333333,
+      "mean power half-width kW": 609.0033859389979
+     }
+    ],
+    "optimization": [
+     {
+      "method": "Point prediction",
+      "accepted feed kg/s": 24.512225536171556,
+      "replayed power kW": 2999.738753238609,
+      "accepted": true,
+      "native replay calls": 1
+     },
+     {
+      "method": "Calibrated margin",
+      "accepted feed kg/s": 23.33633003842235,
+      "replayed power kW": 2855.8253563503545,
+      "accepted": true,
+      "native replay calls": 1
+     }
+    ],
+    "native_registry": "JProxy prediction and physics fallback executed; input dimension/NaN guard tests passed",
+    "repository_checker": "validate_notebook(strict_execution=True, expected_code_cells=24, require_main_source=True): passed",
+    "repository_checker_unit_tests": "6 passed",
+    "catalog_and_ledger": "322 catalog links checked against authoritative GitHub tree; 315 unique active entries including this notebook; no missing targets",
+    "repository_wide_integrity": "Pending draft PR CI; unchanged notebook tree not materialized locally",
+    "readability": "AST valid; <=100 characters per code line; no compressed compound statements",
+    "math": "Colab-safe delimiters and single-backslash commands; all 23 expressions rendered"
+   },
+   "visual_review": {
+    "renderer": "nbconvert Jupyter HTML plus MathJax 3 SVG; WeasyPrint 70.0 rasterized for inspection",
+    "coverage": "All 57 cells; 33 Markdown cells; all result tables and logs; 13 plots; 23 unique formula/display combinations",
+    "result": "passed; final inline Greek symbols, color scale, scientific residuals and plot scaling re-inspected"
+   },
+   "documentation_impact": [
+    "New advanced notebook adds research context, reproducible setup, plant definition, equations, results, interpretation, units, caveats and exercises.",
+    "README featured entry, examples catalog and dedicated ledger shard added; root active count incremented.",
+    "No Java or existing numerical API behavior changed."
+   ],
+   "issues": [
+    "https://github.com/equinor/neqsim/issues/3819",
+    "https://github.com/equinor/neqsim/issues/3906"
+   ],
+   "limitations": [
+    "Synthetic dry sweet composition family; no experimental validation",
+    "Fixed topology, efficiencies and outlet specifications; no surge/map/UA constraints",
+    "GP and ensemble uncertainty excludes EOS and measurement uncertainty",
+    "Conformal coverage assumes exchangeability, not adaptive optimizer-selected points",
+    "SRK/PR experiment is model discrepancy, not established fidelity or cost hierarchy",
+    "Dynamic section uses declared lag dynamics, not native equipment transients",
+    "Single acquisition seed; no universal active-learning improvement claim"
+   ],
+   "moved_from": "advanced_ml_surrogates_20260922.json"
+  },
+  {
+   "path": "notebooks/AI/agentic_neqsim_workflow_demo.ipynb",
+   "verified_date": "2026-07-24",
+   "verified_at_utc": "2026-07-24T00:10:10Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "all 26 code cells executed sequentially in one shared namespace with counts 1 through 26 in an isolated Python 3.12 environment installed from the latest public PyPI NeqSim release using python -m pip install --upgrade --no-cache-dir neqsim; a normal Jupyter kernel was attempted first but the sandbox disallowed local TCP, and no local checkout, editable install, unpublished wheel, or manually injected JAR was used",
+   "code_cells": 26,
+   "markdown_cells": 32,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 4,
+   "preservation_note": "Preserved and integrated all four substantive placeholder examples: the reusable make_gas fluid builder, structured case dictionary, Stream-Compressor-ProcessSystem execution, and JSON-style result object displayed as a pandas table. Replaced stale 3.15.0 output and compatibility fallbacks with current NeqSim 3.16.0 APIs, expanded the original single compressor case into a complete guarded gas-conditioning application, and kept the original agent-facing input/output pattern.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "The original notebook contained no plot, diagram, image, animation snapshot, or other substantive visual output; its matplotlib import was unused. Five new technical figures were added, so no previous visual was removed, replaced, or left numerically stale.",
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos construction, classic mixing rule, multiphase checking, explicit component fractions, and named Stream boundaries",
+    "Compressor, Cooler, Separator, and ProcessSystem composition with current steady-state execution and explicit efficiency and operating setpoints",
+    "cached ProcessAutomation discovery of units, variables, topology, and adjustable parameters",
+    "safe address recovery, runJson, structured diagnostics, rejected setpoints, and atomic evaluate calls",
+    "fresh-object operating-envelope evaluation and the native bounded AgenticProcessOptimizer with constraints and independent final recheck"
+   ],
+   "practical_application": "A reusable end-to-end rich-gas conditioning workflow builds a fresh SRK fluid and Stream-Compressor-Cooler-Separator-ProcessSystem graph, discovers its automation surface, safely evaluates candidate discharge pressures and aftercooler temperatures, maps a 20-case operating envelope, and uses AgenticProcessOptimizer to minimize compressor power while requiring at least 2165 kg/h liquid product.",
+   "retained_figures": {
+    "count": 5,
+    "previous_count": 0,
+    "new_count": 5,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "agent-facing case-to-model-to-automation-to-validated-JSON workflow overview",
+     "baseline compressor and cooler energy rates with separator product mass split",
+     "discharge-pressure sensitivity for power and liquid recovery",
+     "two-dimensional pressure and aftercooler-temperature liquid-recovery operating envelope",
+     "native AgenticProcessOptimizer objective and constraint trajectory"
+    ],
+    "visual_inspection": "passed after final full execution; all five stored PNG figures were extracted and inspected at original resolution for descriptive titles, readable labels, explicit units, legends or color scale, accessible colors, correct scales, clipping, overlap, and agreement with stored tables and nearby engineering interpretation; the sensitivity legend was repositioned before the final rerun"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 26 executed code cells and 32 Markdown cells",
+    "all cells executed in order with counts 1 through 26, zero exceptions, zero error outputs, and zero stderr",
+    "all four original example intentions were preserved and integrated; the original notebook had no substantive figure to preserve",
+    "ProcessAutomation discovered 4 units, 42 variables, and 7 adjustable parameters",
+    "safe typo recovery returned a nearest valid address and an unknown candidate setpoint was rejected as an infeasible structured evaluation",
+    "baseline compressor power was 199.147529 kW, cooler duty was -585.740362 kW, gas product was 7911.721224 kg/h, and liquid product was 2088.278776 kg/h",
+    "baseline total-mass residual was -1.819e-12 kg/h, maximum component residual was 8.882e-16 mol/s, compressor energy residual was -2.910e-11 W, and cooler energy residual was 0 W",
+    "all 20 independent operating-envelope cases used fresh process objects; compressor power increased with pressure while liquid recovery was correctly treated as nonmonotonic",
+    "native optimization was feasible after 30 evaluations and selected 81.71875 bara at 129.639438 kW with 2165.027286 kg/h liquid product",
+    "the independently rebuilt final process closed total mass to -1.819e-12 kg/h and satisfied all 26 stored engineering assertions",
+    "maximum code-line length was 76 characters with no magics, wildcard imports, semicolons, inline compound bodies, or compressed teaching code",
+    "all three display equations and representative inline fractions, subscripts, Greek symbols, and units rendered through a Jupyter-compatible MathJax path and passed visual inspection",
+    "all five stored figures passed visual and numerical inspection after the final full rerun",
+    "the Colab badge, current reference-manual Process Automation API entry, process guide, thermodynamic-model documentation, current source links, unique catalog target, and changed catalog path were checked"
+   ],
+   "summary": "Rebuilt the four-code-cell agentic placeholder as a current, self-contained ProcessAutomation tutorial. Preserved every original example intention, removed stale compatibility fallbacks, added safe discovery and diagnostics, atomic evaluations, malformed-candidate rejection, conservation and energy audits, a two-variable operating envelope, native constrained optimization, five inspected figures, troubleshooting, limitations, references, and exercises.",
+   "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/process/AIgasprocessing.ipynb",
+   "verified_date": "2026-07-29",
+   "verified_at_utc": "2026-07-29T12:23:58Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-ai-gas-processing-final-20260729-1404 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260729T121845Z-4c04a8605977",
+    "verified_public_pypi_wheels": 49,
+    "manifest_created_at_utc": "2026-07-29T12:18:45Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 31 code cells sequentially from an empty in-process Python namespace using the final fresh bootstrap environment. Stored tables and six PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 31,
+   "substantive_code_cells": 31,
+   "markdown_cells": 36,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "the direct master commit containing this ledger entry",
+    "files": [
+     "notebooks/process/AIgasprocessing.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "source_basis": {
+    "neqsim_documentation": "https://equinor.github.io/neqsim/",
+    "neqsim_process_documentation": "https://equinor.github.io/neqsim/process/",
+    "neqsim_javadoc": "https://equinor.github.io/neqsim/javadoc/index.html",
+    "nist_process_modelling": "https://www.itl.nist.gov/div898/handbook/pmd/pmd.htm"
+   },
+   "existing_content_preservation": {
+    "pre_existing_cells": 6,
+    "pre_existing_code_cells": 2,
+    "pre_existing_nonempty_code_cells": 1,
+    "pre_existing_markdown_cells": 4,
+    "pre_existing_figures": 0,
+    "preserved_examples": [
+     "the Google Colab badge and original catalog path",
+     "the original ChatGPT conceptual workflow covering data, training, validation, implementation, optimization, and continuous learning",
+     "the original Examples of use of AI technologies with NeqSim section",
+     "the original ChatGPT reference",
+     "the original NeqSim installation purpose, updated from pinned 2.5.35 to current public PyPI installation"
+    ],
+    "repairs": "Retained all six original cells and their teaching purposes. Replaced the obsolete pinned installation with a clean Colab-compatible setup and expanded the placeholder into an executable, unit-labelled NeqSim-to-surrogate-to-NeqSim workflow."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "Peng-Robinson compositional wellstream construction",
+    "classic mixing rule and multiphase stability checking",
+    "unit-aware stream mass-flow specification",
+    "ThrottlingValve isenthalpic pressure letdown",
+    "Cooler separator-temperature specification",
+    "ThreePhaseSeparator gas, oil, and aqueous product streams",
+    "Compressor discharge-pressure and isentropic-efficiency calculation",
+    "ProcessSystem connected execution",
+    "60-case first-principles design of experiments",
+    "12 independent NeqSim validation cases",
+    "first-principles verification of an AI-screened operating candidate"
+   ],
+   "practical_application": "Builds a rich-gas choke, cooler, three-phase separator, and export compressor; generates an auditable three-input training design; fits a transparent multi-response quadratic surrogate; screens 13,125 constrained candidates; reruns the selected point in NeqSim; and demonstrates clearly labelled synthetic residual monitoring.",
+   "engineering_validation": {
+    "assertions_passed": 29,
+    "assertions_failed": 0,
+    "checks": [
+     "composition closes to one",
+     "reference gas, oil, and aqueous product rates are positive",
+     "compressor power and discharge-temperature direction are physical",
+     "all 60 training cases are finite and mass-balanced",
+     "12 held-out cases remain separate from coefficient fitting",
+     "minimum held-out R-squared exceeds 0.995",
+     "compressor-power RMSE remains below 0.08 MW",
+     "gas-rate RMSE remains below 0.25 kg/s",
+     "surrogate search remains inside sampled bounds",
+     "independent NeqSim rerun satisfies power, temperature, liquid-rate, and mass constraints",
+     "increasing feed raises gas rate, liquid rate, and compressor power",
+     "synthetic injected power and liquid anomalies are detected without false positives",
+     "valid notebook JSON, sequential execution, readable code, figures, math, and unique catalog link"
+    ],
+    "key_results": {
+     "training_cases": 60,
+     "held_out_cases": 12,
+     "candidates_screened": 13125,
+     "surrogate_feasible_candidates": 1191,
+     "minimum_held_out_r_squared": 0.999714,
+     "gas_rate_rmse_kg_s": 0.024592,
+     "compressor_power_rmse_mw": 0.022866,
+     "maximum_relative_mass_residual": 3.638e-14,
+     "selected_feed_rate_kg_s": 100,
+     "selected_separator_pressure_bara": 66,
+     "selected_separator_temperature_k": 310.15,
+     "verified_gas_export_kg_s": 61.511656,
+     "verified_compressor_power_mw": 4.72638,
+     "verified_power_margin_mw": 0.02362,
+     "verified_compressor_outlet_temperature_k": 359.091586,
+     "verified_temperature_margin_k": 15.908414,
+     "verified_liquid_rate_kg_s": 38.488344,
+     "verified_liquid_rate_margin_kg_s": 3.488344
+    }
+   },
+   "figures": {
+    "previous_figures_preserved": 0,
+    "previous_figures_numerically_refreshed": 0,
+    "new_figures": 6,
+    "total_retained_figures": 6,
+    "purposes": [
+     "hybrid NeqSim-AI training, screening, and verification workflow",
+     "connected choke-cooler-three-phase-separator-compressor process topology",
+     "raw NeqSim compressor-power and liquid-rate training responses",
+     "four-target held-out surrogate parity validation",
+     "constrained operating-envelope screening and selected candidate",
+     "synthetic compressor-power and separator-liquid residual monitoring"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All six figures have readable titles, units, labels, legends or color scales, accessible colors, and no clipping, overlap, stale values, or misleading axes. The final residual figure uses a labelled symmetric-log scale so normal and injected deviations remain visible."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_expressions_verified": 6,
+    "inline_expressions_verified": 27,
+    "renderer": "Jupyter-compatible single-backslash math source rendered through Matplotlib MathText in the final fresh environment",
+    "visual_inspection": "Enthalpy, mass-flow over-dots and subscripts, ridge-regression matrix notation, RMSE fraction and summation, R-squared, residual scaling, Greek symbols, superscripts, and units rendered correctly."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 67,
+    "maximum_code_line_length": 79,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "sequential_execution_counts": true,
+    "catalog_target_occurrences": 1,
+    "notebook_checker": "passed",
+    "original_cell_ids_preserved": 6
+   },
+   "summary": "Repaired the nonfunctional AI-in-gas-processing placeholder without removing any original cell or teaching purpose. Added a real NeqSim process, physics-led design of experiments, transparent surrogate construction, held-out validation, constrained screening, independent NeqSim verification, synthetic monitoring, engineering interpretations, limitations, troubleshooting, references, exercises, equations, plots, and focused assertions.",
+   "moved_from": "part-005.json"
+  },
+  {
+   "path": "notebooks/process/Machine_learning_and_process_simulation.ipynb",
+   "verified_date": "2026-07-29",
+   "verified_at_utc": "2026-07-29T19:47:26Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "scikit_learn_version": "1.7.1",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-ml-teg-final2-20260729-2059 --neqsim-version latest --extra-package scikit-learn --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260729T193836Z-2192263aa749",
+    "verified_public_pypi_wheels": 54,
+    "manifest_created_at_utc": "2026-07-29T19:38:36Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested scikit-learn toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 19 code cells sequentially from an empty in-process IPython namespace in the final fresh bootstrap environment. Stored tables and six PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 19,
+   "substantive_code_cells": 19,
+   "markdown_cells": 23,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "the direct master commit containing this ledger entry",
+    "files": [
+     "notebooks/process/Machine_learning_and_process_simulation.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "existing_content_preservation": {
+    "pre_existing_cells": 18,
+    "pre_existing_code_cells": 9,
+    "pre_existing_markdown_cells": 9,
+    "pre_existing_examples": 4,
+    "pre_existing_figures": 0,
+    "preserved_examples": [
+     "public TEG operating-design data retrieval and inspection",
+     "complete CPA TEG absorber, regeneration, heat-recovery, make-up, and recycle flowsheet",
+     "NeqSim-generated multi-output surrogate training and held-out assessment",
+     "single-point process prediction with the trained model"
+    ],
+    "repairs": "Preserved all 18 original cells and four substantive purposes. Replaced the NeqSim 2.5.35 and wget pins, live raw-file dependency, obsolete processTools signatures, semicolon-compressed code, duplicate unit name, unsafe clearProcess plus runAsThread pattern, missing completion barrier, bare exception handling, nondeterministic split, and unqualified surrogate use. Embedded the unchanged 43-row public input table, executed 24 space-filling NeqSim cases, retained deterministic decision-tree training, compared a random forest, added domain and confirmation checks, and documented units and limitations."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "CPA fluid construction with hydrocarbons, water, and TEG using mixing rule 10",
+    "Stream, StreamSaturatorUtil, Heater, SimpleTEGAbsorber, ThrottlingValve, HeatExchanger, Separator, Filter, DistillationColumn, WaterStripperColumn, Pump, SetPoint, Calculator, Mixer, and Recycle workflows",
+    "full absorber, rich-solvent flash, regeneration, stripping-gas, heat-recovery, make-up, and lean-solvent recycle process",
+    "ProcessSystem copy, deterministic sequential execution, named-unit result retrieval, and unit-level mass-balance reporting",
+    "dry-gas water, reboiler duty, flare rate, dry-gas rate, and operating-domain calculations"
+   ],
+   "practical_application": "Builds 24 complete TEG dehydration and regeneration flowsheets from a deterministic space-filling subset, trains and compares multi-output tree surrogates, screens 101 lean-TEG circulation settings under an illustrative water constraint, selects the lowest predicted duty, and independently rebuilds and reruns the recommended point in NeqSim.",
+   "engineering_validation": {
+    "assertions_passed": 26,
+    "assertions_failed": 0,
+    "checks": [
+     "43-row public input snapshot and all 17 original features retained",
+     "24 independent NeqSim process objects executed sequentially",
+     "all targets finite with positive dry-gas rates, positive duties, and nonnegative flare rates",
+     "all reportable unit mass balances below the 0.2 percent threshold",
+     "maximum reportable unit mass-balance residual 0.15958 percent",
+     "four held-out rows retained and all surrogate predictions finite",
+     "held-out water, duty, and flare MAE below 15 ppm(mol), 75 kW, and 20 kg/h",
+     "original prediction and optimization screen constrained to the training domain",
+     "recommended setting independently rerun in NeqSim",
+     "confirmation water, duty, and flare differences below 10 ppm(mol), 75 kW, and 15 kg/h",
+     "feature importance finite and normalized"
+    ],
+    "key_results": {
+     "simulated_neqsim_cases": 24,
+     "public_design_rows": 43,
+     "selected_model": "Random forest",
+     "selected_model_train_r_squared": 0.9523,
+     "selected_model_held_out_r_squared": 0.4326,
+     "held_out_water_mae_ppm_mol": 12.766,
+     "held_out_reboiler_duty_mae_kw": 37.464,
+     "held_out_flare_mae_kg_per_h": 10.282,
+     "maximum_unit_mass_balance_residual_percent": 0.15958,
+     "illustrative_water_limit_ppm_mol": 12.2,
+     "recommended_lean_teg_kg_per_h": 4300,
+     "confirmed_water_ppm_mol": 4.348,
+     "confirmed_reboiler_duty_kw": 180.807,
+     "confirmed_flare_kg_per_h": 185.231
+    }
+   },
+   "figures": {
+    "previous_figures_preserved": 0,
+    "previous_figures_numerically_refreshed": 0,
+    "new_figures": 6,
+    "total_retained_figures": 6,
+    "purposes": [
+     "complete gas, rich-TEG, regeneration, and lean-TEG recycle workflow",
+     "space-filling NeqSim design coverage across gas rate, TEG circulation, and absorber pressure",
+     "principal dehydration and regeneration-energy results",
+     "held-out water, duty, and flare parity comparison",
+     "surrogate water and duty sensitivities with independent NeqSim confirmation",
+     "tree-model input-importance diagnostic"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All six figures have descriptive titles, explicit units, readable labels, legends or color scales, accessible colors, and no clipping, overlap, stale values, misleading scales, or inconsistent annotations."
+   },
+   "equations": {
+    "display_equations": 4,
+    "inline_equations": 5,
+    "delimiter_validation": "passed",
+    "renderer": "Jupyter-compatible single-backslash math source rendered through Matplotlib MathText in the final fresh environment because a local MathJax runtime was unavailable.",
+    "render_inspection": "Passed. Fractions, over-dots, subscripts, superscripts, inequality symbols, objective notation, and units rendered correctly."
+   },
+   "code_readability": {
+    "maximum_line_length": 87,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "syntax_validation": "passed"
+   },
+   "links": {
+    "colab_badge": "passed",
+    "catalog_occurrences": 1,
+    "changed_or_introduced_links": "passed"
+   },
+   "neqsim_defect": {
+    "repository": "equinor/neqsim-python",
+    "affected_release": "3.16.0",
+    "summary": "simpleTEGAbsorber(name) and waterStripperColumn(name) redundantly call setName before outlet streams exist, causing SimpleAbsorber.setName to throw NullPointerException.",
+    "validated_workaround": "Constructed the same released Java equipment classes with their name-taking constructors and added them through NeqSim's current process registry.",
+    "prepared_fix_commit": "EvenSol/neqsim-python@ab3ef7b3627fb8c4ac0ac9822c08ab701bd4dc17",
+    "pull_request_status": "Cross-repository draft PR creation was attempted through the installed GitHub connector and blocked by GitHub with HTTP 403 Resource not accessible by integration."
+   },
+   "documentation_impact": "The notebook is the documentation update. The confirmed Python-wrapper defect has a focused fix and regression prepared on the writable fork; upstream PR creation remains blocked by connector permission.",
+   "summary": "Modernized the complete NeqSim-to-machine-learning TEG tutorial while preserving every original cell and purpose. Added current APIs, reproducible public inputs, deterministic execution, mass and surrogate validation, six inspected visuals, rigorous screening confirmation, theory, interpretations, limitations, references, and exercises.",
+   "moved_from": "part-006.json"
+  },
+  {
+   "path": "notebooks/AI/Real_Time_process_monitoring_for_operational_safety_and_compliance.ipynb",
+   "verified_date": "2026-07-30",
+   "verified_at_utc": "2026-07-30T20:21:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-realtime-safety-pr-exec-20260730-2159 --neqsim-version latest --extra-package plotly --extra-package nbconvert --extra-package ipykernel --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260730T201853Z-5b9d2d0929ce",
+    "verified_public_pypi_wheels": 68,
+    "manifest_created_at_utc": "2026-07-30T20:18:53Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 15,
+    "markdown": 23,
+    "total": 38
+   },
+   "preservation": {
+    "original_cells": 13,
+    "original_cells_preserved": 13,
+    "pre_existing_examples": 6,
+    "pre_existing_examples_preserved": 6,
+    "pre_existing_figures": 1,
+    "pre_existing_figures_preserved": 1,
+    "details": "Preserved the setup, SRK fluid, phase-boundary helper, deterministic sensor series, pressure plot, and alert example. The original pressure trend was recomputed and retained."
+   },
+   "neqsim_capabilities": [
+    "SRK natural-gas construction and classic mixing rule",
+    "TP flash and multiphase phase-count checks",
+    "bubble-point pressure and hydrocarbon dew-point temperature flashes",
+    "gas density and compressibility-factor retrieval",
+    "Stream, ThrottlingValve, Cooler, Separator, and ProcessSystem",
+    "cooler-setpoint sensitivity with phase and mass-balance checks"
+   ],
+   "practical_application": "A traceable monitoring workflow combines deterministic sensor data, quality gates, timestamped NeqSim equilibrium calculations, transparent alert rules, and a valve-cooler-scrubber scenario study.",
+   "figures": {
+    "retained": 6,
+    "previous_preserved": 1,
+    "previous_numerically_refreshed": 1,
+    "new": 5,
+    "purposes": [
+     "inlet-pressure limit monitoring",
+     "monitoring and response workflow",
+     "hydrocarbon dew-point margin",
+     "density model-versus-sensor validation",
+     "concurrent alert matrix",
+     "scrubber condensate and cooler-duty sensitivity"
+    ],
+    "visual_inspection": "passed"
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 3,
+    "inline_expressions": 8,
+    "source_check": "Standalone display delimiters, balanced inline delimiters, and single-backslash LaTeX commands verified.",
+    "visual_preview": "Fractions, subscripts, dotted mass flow, absolute values, symbols, and units rendered correctly."
+   },
+   "key_checks": [
+    "15/15 code cells executed sequentially with zero errors or stderr",
+    "16/16 named engineering assertions passed",
+    "composition sum equals 1.000000",
+    "cold-reference bubble pressure is finite and physically plausible",
+    "negative dew-point margins resolve as two equilibrium phases",
+    "base-process relative mass residual is below 1e-6",
+    "all five cooler-sensitivity mass residuals are below 1e-6",
+    "liquid removal decreases monotonically with warmer setpoint",
+    "cooling-duty magnitude decreases monotonically with warmer setpoint",
+    "all six retained figures passed visual and numerical inspection",
+    "nbformat, JSON, Markdown, equations, Colab badge, and links passed",
+    "maximum code-line length is 83 characters"
+   ],
+   "results": {
+    "cold_reference_bubble_pressure_bara": 49.55,
+    "base_valve_outlet_pressure_bara": 45,
+    "base_gas_product_kg_per_h": 20536.07279,
+    "base_liquid_removed_kg_per_h": 809.86351,
+    "base_cooler_duty_kw": -141.622685,
+    "base_relative_mass_residual": 6.39e-17,
+    "sensitivity_liquid_kg_per_h": {
+     "0_degC": 1665.192938,
+     "20_degC": 568.456758
+    }
+   },
+   "summary": "Corrected the temperature-independent and invalid bubble-point helper, replaced the stored function object with real NeqSim results, modernized the setup and APIs, added phase, density, trend, and mass-balance validation, and expanded the notebook into a realistic monitoring and inlet-scrubber workflow.",
+   "documentation_impact": "Notebook-only educational and API-usage correction; no NeqSim public API, default, or numerical implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-realtime-process-monitoring",
+    "files": [
+     "notebooks/AI/Real_Time_process_monitoring_for_operational_safety_and_compliance.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "moved_from": "part-006.json"
+  }
+ ]
+}
