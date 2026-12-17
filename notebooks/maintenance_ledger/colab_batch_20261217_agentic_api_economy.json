@@ -97,7 +97,7 @@
    ],
    "maintenance_action": "upgraded in place (hydt() -> sI/sII hydrate-formation flash, #429; hydrate section and figure; checks 18 -> 24; java version from JVM)",
    "status_before": "Ran cleanly on PyPI neqsim 3.31.0, but used neqsim.thermo.hydt() on a gas with 3 % propane and 0.8 % n-butane: on 3.31 this is sI only (#429) and returned 10.8 C at 70 bara instead of 17.9 C (sII) - does not meet the bar per the campaign rule. Also stored `java -version` stderr. Otherwise 2 endpoints, sensitivities, facade, constrained selection, 4 figures incl. workflow schematic, 18 checks.",
-   "summary": "All endpoints and sections kept. TEG endpoint now returns the controlling hydrate temperature and structure from hydrateFormationTemperatureWithDiagnostics (17.93 C, sII at 70 bara). New section 'Hydrate equilibrium of the wet feed: why the structure matters' with an sI/sII curve 20-150 bara (gap 6.4-9.4 K) and figure; 6 new checks (structure sII, sII >= sI + 4 K, controlling = warmer structure, rises with pressure, 70-bara value 14-22 C, dried-gas dew point far below).",
+   "summary": "All endpoints and sections kept. TEG endpoint now returns the controlling hydrate temperature and structure from hydrateFormationTemperatureWithDiagnostics (17.93 C, sII at 70 bara). New section 'Hydrate equilibrium of the wet feed: why the structure matters' with an sI/sII curve 20-150 bara (gap 5.4-9.4 K) and figure; 6 new checks (structure sII, sII >= sI + 4 K, controlling = warmer structure, rises with pressure, 70-bara value 14-22 C, dried-gas dew point far below).",
    "dropped": [
     "neqsim.thermo.hydt() call",
     "subprocess `java -version` call"
