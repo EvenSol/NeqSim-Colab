@@ -1,12 +1,12 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-reservoir-valuechain-aq",
- "updated_at": "2026-12-17T10:53:40Z",
+ "updated_at": "2026-12-17T10:59:41Z",
  "notebooks": [
   {
    "path": "notebooks/reservoir/reservoir_well_topside_market_system_curves.ipynb",
    "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T10:53:40Z",
+   "verified_at_utc": "2026-12-17T10:59:41Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -31,7 +31,7 @@
   {
    "path": "notebooks/reservoir/ensamble_based_modelling.ipynb",
    "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T10:53:40Z",
+   "verified_at_utc": "2026-12-17T10:59:41Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -53,7 +53,7 @@
   {
    "path": "notebooks/valuechain/early_phase_subsurface_to_flow_assurance_handoff.ipynb",
    "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T10:53:40Z",
+   "verified_at_utc": "2026-12-17T10:59:41Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -78,7 +78,7 @@
   {
    "path": "notebooks/valuechain/norne_geo_to_market_full_workflow.ipynb",
    "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T10:53:40Z",
+   "verified_at_utc": "2026-12-17T10:59:41Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -102,7 +102,7 @@
   {
    "path": "notebooks/fielddevelopment/volve/05_volve_integrated_field_twin.ipynb",
    "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T10:53:40Z",
+   "verified_at_utc": "2026-12-17T10:59:41Z",
    "neqsim_version": "3.31.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
@@ -118,7 +118,7 @@
    ],
    "maintenance_action": "rebuilt into Parts A-H (Maven master build -> PyPI; NeqSim PVT, NeqSim facility capacities, constraint graph, interventions with NeqSim power/CO2, uncertainty, dashboard; checks 9 -> 27)",
    "status_before": "Old setup pinned neqsim==3.17.0 + databricks-sdk/segyio/lasio/dlisio and git-cloned/built equinor/neqsim master with mvnw (not runnable here). Content clearly short of the bar: 2 figures, 9 checks, and NeqSim was loaded but not used in any calculation (capacities, model residuals and intervention uplifts were fixed numbers or sin() perturbations).",
-   "summary": "Rebuilt on PyPI neqsim with the series helper and Marketplace/fallback data modes kept. Part A inventory + contract registry; Part B history with a NeqSim recombined-fluid PVT basis (pb 188 bara, Bo 1.42, Rs 126, CCE figure); Part C NeqSim oil train (HP/LP separation, recompression, export compression, CPA injection pump) run for every month, hand checks (compressor -4.1 %, pump +0.5 %), linearity check; Part D constraint graph with NeqSim compression/liquid/water limits, active-constraint map and 0.16 MSm3 deferred oil; Part E residual and GOR-vs-pb diagnostics; Part F interventions credited only through their node, ISO 6976 fuel LHV and composition-based CO2 factor (57.6 kg/GJ); Part G 400-sample joint uncertainty with re-run constraint graph; Part H gates, handoff contract (round-trip), 8-panel dashboard; 8 figures, 27 checks, limitations, exercises.",
+   "summary": "Rebuilt on PyPI neqsim with the series helper and Marketplace/fallback data modes kept. Part A inventory + contract registry; Part B history with a NeqSim recombined-fluid PVT basis (pb 188 bara, Bo 1.46, Rs 140 from volume-corrected volumes (#350), CCE figure); Part C NeqSim oil train (HP/LP separation, recompression, export compression, CPA injection pump) run for every month, hand checks (compressor -4.1 %, pump +0.5 %), linearity check; Part D constraint graph with NeqSim compression/liquid/water limits, active-constraint map and 0.16 MSm3 deferred oil; Part E residual and GOR-vs-pb diagnostics; Part F interventions credited only through their node, ISO 6976 fuel LHV and composition-based CO2 factor (57.6 kg/GJ); Part G 400-sample joint uncertainty with re-run constraint graph; Part H gates, handoff contract (round-trip), 8-panel dashboard; 8 figures, 27 checks, limitations, exercises.",
    "dropped": [
     "neqsim==3.17.0 / databricks-sdk / segyio / lasio / dlisio pins and the git clone + mvnw build of NeqSim master",
     "fixed capacity series (facility 4100, SURF 4400 kept, export kept) replaced by NeqSim-derived facility limits",
