@@ -1,0 +1,1145 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-maven-to-pypi-flowlines-hydrates-subsea",
+ "updated_at": "2026-12-17T05:23:29Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fluidflow/flixiblepipes.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:23:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 27 code cells executed top to bottom with nbconvert, zero errors; re-executed independently in a second fresh virtual environment: every stored text output identical except wall-clock timings (and CSV byte sizes that contain them), Python object addresses, the wellstream rollback-test serialized-state hash (contains a random UUID) and stream ordering of the version banner",
+   "code_cells": 27,
+   "markdown_cells": 32,
+   "figures": 8,
+   "acceptance_checks": 32,
+   "key_checks": [
+    "all 32 engineering checks pass (29 original + API RP 14E hand check x2 + riser loading)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; narrative refreshed for 3.31 results; API RP 14E hand check and 3 checks added)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (PipeBeggsAndBrills with specified and DETAILED_U heat transfer, profiles, getMaxAllowableVelocity, EngineeringDesignLoop probe, Stream) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 16 numbered sections, 8 figures, 29 engineering checks (all passed). Two results changed on 3.31: the erosional screening velocity now uses the no-slip density (9.3 vs 7.3 m/s), and the 0.35 m bore at 2 MSm3/d now loads the riser with liquid (outlet 61.6 vs 86.3 bara), so two figure-interpretation paragraphs had become wrong.",
+   "summary": "Meets the bar with small gaps (numbered sections instead of Part letters): preserved 100 km Beggs-Brill example, thermal modes, connected lazy-wave riser, API RP 14E screen, 9-case diameter/rate study and selection. Changes: PyPI setup and setup text, API RP 14E hand check (NeqSim uses C = 100 in SI units, 18 % below the imperial API value, #507 filed), riser liquid-loading interpretation at turndown, 3 added checks (32 total), summary/exercise lines; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of NeqSim master, neqsim==3.16.0 bridge pin and source-JAR class-location assertion"
+   ]
+  },
+  {
+   "path": "notebooks/fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:23:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 18 code cells executed top to bottom with nbconvert, zero errors; re-executed independently in a second fresh virtual environment: every stored text output identical except wall-clock timings (and CSV byte sizes that contain them), Python object addresses, the wellstream rollback-test serialized-state hash (contains a random UUID) and stream ordering of the version banner",
+   "code_cells": 18,
+   "markdown_cells": 29,
+   "figures": 11,
+   "acceptance_checks": 183,
+   "key_checks": [
+    "all 183 stored validation checks pass (throughput, phase volumes, mesh refinement, ledgers, hydrate/wax)",
+    "all 11 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; oil-water slip narrative refreshed)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (TwoFluidPipe (steady, transient, mass-balance report, unsplit solver, serialized rollback), TwoFluidMassBalanceReport$Phase, UnsplitTransientSolver, SystemSrkEos, hydrate and wax flashes) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly with all 183 checks passing and 11 figures. One behaviour changed: the 8 kg/s, 10 deg uphill fixture is classified annular on 3.31, where oil-water slip is not applied (slip 0 vs 0.45 m/s, arrival 15.8 vs 7.5 bara); slip still acts in stratified/slug flow (checked at 2 kg/s).",
+   "summary": "Meets the bar (17 numbered sections, 11 figures, 183 checks): steady two/three-phase flowline, uphill mesh refinement, rate screen, 120 s rate cycles with phase ledgers, unchanged-boundary control, outer-step/mesh sensitivity, flow-field animation, hydrate and wax screens, unsplit continuation and rollback. Changes: PyPI setup cell and text, title ('with NeqSim' instead of 'on NeqSim master'), annular-regime slip note in Section 5, source-link note; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of NeqSim master, classpath file and class-origin assertion against target/classes"
+   ]
+  },
+  {
+   "path": "notebooks/subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:23:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 14 code cells executed top to bottom with nbconvert, zero errors; re-executed independently in a second fresh virtual environment: every stored text output identical except wall-clock timings (and CSV byte sizes that contain them), Python object addresses, the wellstream rollback-test serialized-state hash (contains a random UUID) and stream ordering of the version banner",
+   "code_cells": 14,
+   "markdown_cells": 17,
+   "figures": 9,
+   "acceptance_checks": 22,
+   "key_checks": [
+    "22/22 acceptance checks pass (balances, pump identities, trends, phase envelope, CO2 reference, capacity replay)",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (setup switched from pinned NeqSim source build to PyPI; phase-envelope part, schematic, dashboard, 22-check table, limitations and exercises added; all original sections kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos, SystemSrkEos, Stream, Heater, Cooler, Separator, Pump.calculateAsCompressor, Compressor, Mixer, ProcessSystem, SubseaSeparationStation, PS flash) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly with unchanged results, but fell short of the bar: 9 teaching sections, 6 figures, inline asserts only (no check table), no schematic or dashboard, no limitations section, Colab badge pointing to a study branch.",
+   "summary": "Sections 1-9 kept (two-route ProcessSystem, balances, component partition, separation P/T sweep, density map, compressible pump v-dp check, capacity screen, CoolProp CO2 check, PR/SRK). Added: learning objectives; 10 NeqSim PT phase envelope of the bypass gas with cooler and pump paths (cricondenbar 151.8 bara, 0.1 mol% liquid band 53-79 C); 11 process schematic and 4-panel dashboard; 12 table of 22 acceptance checks; 14 limitations and 6 exercises; badge fixed to master; run record version 1.1.0.",
+   "dropped": [
+    "Maven/git build of the pinned master commit a049b0c, audited-manifest route and class-location assertions (replaced by PyPI install and the wheel JAR SHA-256)",
+    "exercise sentence in the references cell (moved into the new exercises section)"
+   ]
+  },
+  {
+   "path": "notebooks/flowassurance/hydrate_mitigation_chemical_choice_4016.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:23:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 11 code cells executed top to bottom with nbconvert, zero errors; re-executed independently in a second fresh virtual environment: every stored text output identical except wall-clock timings (and CSV byte sizes that contain them), Python object addresses, the wellstream rollback-test serialized-state hash (contains a random UUID) and stream ordering of the version banner",
+   "code_cells": 11,
+   "markdown_cells": 19,
+   "figures": 8,
+   "acceptance_checks": 34,
+   "key_checks": [
+    "uninhibited 80 bara hydrate flash returns a finite temperature",
+    "gas, condensate and aqueous phases coexist at the hydrate boundary",
+    "water fugacity in hydrate equals that in the aqueous phase",
+    "structure II controls at every pressure (propane-bearing gas)",
+    "controlling temperature equals max(sI, sII) within 0.05 K",
+    "sI-only (hydt) under-predicts the hydrate temperature of this gas by more than 2 K",
+    "hydrate temperature increases with pressure",
+    "all 27 hydrate temperatures are in a physical range",
+    "hydrate fugacity residual below 2e-6 for all points",
+    "component balance closes to 1e-8 for all points",
+    "condensate phase present at every hydrate point",
+    "more inhibitor always lowers the hydrate temperature (both inhibitors, all pressures)",
+    "per unit mass, methanol depresses the hydrate temperature more than MEG",
+    "NeqSim depression within 25 % of Hammerschmidt up to 20 wt% (both inhibitors)",
+    "NeqSim depression within 30 % of Nielsen-Bucklin at all doses",
+    "hydrate depression is nearly independent of pressure (spread < 1.5 K over 60-100 bara)",
+    "more than 99.99 % of the MEG stays in the aqueous phase",
+    "methanol concentration in the gas is more than 100x that of MEG at every station",
+    "methanol in gas increases with the aqueous methanol concentration",
+    "NeqSim methanol-in-gas at the arrival is within a factor 2 of the GPSA rule of thumb",
+    "aqueous inhibitor concentration does not exceed the injected 30 wt% (losses only reduce it)",
+    "uninhibited line has a negative margin (hydrate risk)",
+    "MEG needs a higher wt% dose than methanol at every station",
+    "design doses give at least 3 K margin at every station (re-solved)",
+    "the cold, low-pressure arrival point governs the dose",
+    "uninhibited subcooling at the arrival exceeds 5 K (AA must be qualified for it)",
+    "methanol demand includes a positive loss to gas",
+    "MEG circulation scales linearly with water rate (mass-basis dose)",
+    "all saturation indices are finite",
+    "raising pH from 6.5 to 9.2 raises calcite SI by more than 2 units (carbonate speciation)",
+    "sulphate scale index is practically independent of pH (< 0.01 SI units)",
+    "anhydrite SI increases from water A to C (more Ca and SO4)",
+    "dashboard: MEG design dose exceeds methanol design dose",
+    "at least 15 acceptance checks executed",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short; source build replaced by PyPI neqsim; all original calculations kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemSrkCPAstatoil, hydrateFormationTemperature, ScalePredictionCalculator) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly but was short: 6 sections, 9 code cells, 1 figure, 13 inline asserts, no hand checks, no dashboard.",
+   "summary": "Parts A-H: A CPA hydrate curve 20-150 bara with sI/sII and diagnostics (sII controls; hydt sI-only 3.3-8.6 K low, #429); B methanol/MEG 10-40 wt% at 60/80/100 bara (original table); C Hammerschmidt and Nielsen-Bucklin hand checks (within 10 % and 8 %); D inhibitor partitioning and methanol in gas (447 kg/MSm3 vs GPSA ~530); E station margins and NeqSim bisection for the 3 K dose (methanol 27 wt%, MEG 39 wt%); F AA-LDHI subcooling and daily chemical demand; G prescribed-pH scale screen (#503 noted); H dashboard with screening logic, decision table, 34 checks, limitations, exercises, further reading.",
+   "dropped": [
+    "Maven/git build of the pinned master commit, neqsim==3.20.0/JPype1 pins and class-location assertion",
+    "JSON validation printout (replaced by the acceptance-check list; the same quantities are checked)"
+   ]
+  },
+  {
+   "path": "notebooks/flowassurance/co2_hydrate_brines_and_drilling_fluids.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:23:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 24 code cells executed top to bottom with nbconvert, zero errors; re-executed independently in a second fresh virtual environment: every stored text output identical except wall-clock timings (and CSV byte sizes that contain them), Python object addresses, the wellstream rollback-test serialized-state hash (contains a random UUID) and stream ordering of the version banner",
+   "code_cells": 24,
+   "markdown_cells": 26,
+   "figures": 9,
+   "acceptance_checks": 22,
+   "key_checks": [
+    "all 22 numerical/workflow checks pass plus inline asserts (balances, charge, benchmarks, KCl regression)",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim source build to PyPI; narrative refreshed for 3.31 KCl and mixed-brine results)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemElectrolyteCPAstatoil, hydrateFormationTemperature with diagnostics, reactive chemicalReactionInit, neqsim.thermo.hydt for CO2 (structure I, appropriate for CO2)) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 15 sections, 9 figures, 22 workflow checks plus ~45 inline asserts, Burgass and 110-point Dholabhai benchmarks. Results changed on 3.31: single-salt KCl error fell from up to 6.7 K to < 0.6 K (K10 +0.30 K), while mixed NaCl-KCl brines now over-predict inhibition by 1.4-2.3 K (#506 filed); the 'What the saved results show' text had become wrong.",
+   "summary": "Meets the bar (numbered sections instead of Part letters): salinity/salt identity curves, water activity, NaCl+MEG, CO2/CH4 guest, finite inventory and reactive chemistry, published benchmarks with family/recipe metrics, synthetic lab-correlation workflow, temperature margin, lab template, validation table. Changes: PyPI setup and setup text, hydt note (#429), Section 9.2 results paragraph and tracked-issue list rewritten for 3.31 (#506), provenance JSON now records the PyPI version; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of the pinned master commit f598101, JAR hash and class-location assertion"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "wellstream line no longer says 'current NeqSim master'"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 506,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/506",
+   "summary": "Electrolyte CPA over-predicts CO2 hydrate inhibition in mixed NaCl+KCl brines by 1.4-2.3 K vs Dholabhai (1993) after the 3.31 KCl fix"
+  },
+  {
+   "number": 507,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/507",
+   "summary": "PipeBeggsAndBrills API RP 14E erosional velocity applies C = 100 to SI units (18 % below the API value)"
+  }
+ ],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/flowassurance/co2_hydrate_brines_and_drilling_fluids.ipynb",
+   "verified_date": "2026-10-05",
+   "verified_at_utc": "2026-10-05T21:20:53.534087+00:00",
+   "neqsim_version": "3.20.0 Python bridge; source-built Java 3.23.0 runtime",
+   "neqsim_java_commit": "f59810115c07d9a3ef479e55be45a5972963231d",
+   "neqsim_jar_sha256": "e26d9dd82e86d351fa58fe05e04801e2af6aebb17d19081c690736d924536f19",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "package_versions": {
+    "neqsim": "3.20.0",
+    "JPype1": "1.7.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.0"
+   },
+   "execution_status": "passed",
+   "execution_method": "All 24 code cells executed in order in a fresh Python/IPython process and JVM. Immutable source checkout and previously source-built JAR were verified against the existing SHA-256 and source files; class origin asserted. Every result, nine plots, and 110 experimental endpoints retained. Hosted Colab install/build was not rerun locally.",
+   "execution_seconds": 253.4,
+   "code_cells": 24,
+   "substantive_code_cells": 24,
+   "markdown_cells": 26,
+   "git_blob_sha1": "5ff70f3731d2c6be04496f84b4a5e5ede4375245",
+   "notebook_bytes": 1435071,
+   "publication": {
+    "branch": "codex/hydrate-dholabhai-comparison-20261005",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/flowassurance/co2_hydrate_brines_and_drilling_fluids.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/maintenance_ledger/co2_hydrate_drilling_fluids_20260908.json"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "Electrolyte CPA / mixing rule 10 / ComponentHydrateGF CO2 hydrate equilibrium",
+    "NaCl, KCl and mixed NaCl-KCl brines with explicit concentration and ion inventories",
+    "MEG inhibition, incoming CO2/CH4 composition and aqueous water activity",
+    "Finite CO2 inventory and an unbuffered reactive CO2-NaCl aqueous example",
+    "Pointwise phase-state, fugacity residual, component balance and charge diagnostics",
+    "Published-data benchmark and an explicitly synthetic mud-discrepancy fitting workflow",
+    "10 wt% KCl at 11.3 bara and 2.805906013 mol CO2/kg water",
+    "Pressure/inventory phase classification and saturated-inventory independence",
+    "hydt kelvin return, structure-I overload and fresh-fluid comparison",
+    "Conservation against the original input inventory and structured solver diagnostics",
+    "Independent pure-water, single-salt and binary-brine hydrate comparison against 110 Dholabhai (1993) endpoints with numerical diagnostics and family/recipe residuals"
+   ],
+   "independent_validation": {
+    "doi": "10.2516/stet/2023005",
+    "table": 4,
+    "license": "CC BY 4.0",
+    "points": 10,
+    "MAE_K": 0.1433749226550674,
+    "RMSE_K": 0.18699753103326525,
+    "source": "Burgass et al. (2023), Table 4, doi:10.2516/stet/2023005, CC BY 4.0",
+    "interpretation": "Limited NaCl benchmark; no KCl calibration or commercial-mud qualification."
+   },
+   "engineering_validation": {
+    "named_assertions_passed": 22,
+    "assertions_failed": 0,
+    "principal_curve_attempts": 36,
+    "principal_curve_accepted": 36,
+    "all_hydrate_attempts": 197,
+    "accepted_hydrate_attempts": 197,
+    "max_accepted_component_error": 5.379030554308883e-14,
+    "max_accepted_original_feed_error": 5.380506159803984e-14,
+    "max_accepted_charge_error": 5.096317915411774e-12,
+    "max_accepted_absolute_hydrate_residual": 9.782797104618268e-07,
+    "kcl_regression": {
+     "pressure_bara": 11.3,
+     "salt_wt_percent_water_plus_salt": {
+      "KCl": 10.0
+     },
+     "co2_mol_per_kg_water": 2.805906013,
+     "hydrate_temperature_c": -2.5456589399638005,
+     "phase_state": "GAS+AQUEOUS",
+     "pressure_inventory_cases": 16,
+     "saturated_inventory_spread_limit_K": 0.005,
+     "hydt_agreement_limit_K": 0.002,
+     "undersaturated_handling": "Single-aqueous roots are separate finite-inventory screens.",
+     "original_source_probe": "Exact September source 76f14ae079a7b1db1888203d20e11a6433774b4c did not return within a 90-second external process deadline; exit 124. Bundled Python-bridge 3.20.0 JAR also exceeded a separate 60-second deadline."
+    }
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert HTML, MathJax 3.2.2 SVG, WeasyPrint PDF and Poppler PNG",
+    "display_equations_inspected": 8,
+    "inline_equations_inspected": 24,
+    "figures_inspected": 9,
+    "result": "passed",
+    "notes": "Every Markdown/result cell inspected; all equations, tables, plots and units checked. Catalog text fully rendered and inspected; scientific figures inspected individually."
+   },
+   "repository_validation": {
+    "checker_unit_tests": "6 passed",
+    "focused_checker": "0 errors, 0 warnings; strict execution and --require-main-source",
+    "scope": "Focused ledger/output/provenance checker with a catalog containing the exact changed link. Existing catalog target set unchanged. Repository-wide integrity and full catalog resolution run in the existing GitHub CI workflow.",
+    "source_checks": "AST, notebook schema, <=100-character code lines, retained outputs, Colab math passed",
+    "pre_commit": "No .pre-commit-config.yaml on the inspected Colab base; workflow runs notebook checker.",
+    "ci": "pending"
+   },
+   "documentation_impact": "Adds Dholabhai measured recipes, complete supported-point comparison, family/per-recipe metrics, two figures, matched K10 concentration/inventory controls, experimental uncertainty and model-discrepancy discussion, CSV exports and citation. Catalog and this ledger updated. No Java API or model parameters changed.",
+   "issue_handling": [
+    {
+     "url": "https://github.com/equinor/neqsim/issues/3584",
+     "handling": "Existing phase-selection repair used; 40/200 bara and KCl controls retested."
+    },
+    {
+     "url": "https://github.com/equinor/neqsim/issues/3585",
+     "handling": "Existing inventory repair used; NaCl-CaCl2 feed passes original-feed conservation."
+    },
+    {
+     "url": "https://github.com/equinor/neqsim/issues/4234",
+     "handling": "Dedicated empirical accuracy follow-up; no fitting in this comparison."
+    }
+   ],
+   "improvement_assessment": "KCl model-accuracy limitation documented in equinor/neqsim#4234 under #3144; not a recurrence of the numerical hang. No model fitted to this paper.",
+   "previous_validation": {
+    "source_commit": "76f14ae079a7b1db1888203d20e11a6433774b4c",
+    "validation_date": "2026-09-08",
+    "code_cells": 20,
+    "independent_validation": {
+     "source": "Burgass et al. (2023), Table 4, doi:10.2516/stet/2023005, CC BY 4.0",
+     "doi": "10.2516/stet/2023005",
+     "table": 4,
+     "license": "CC BY 4.0",
+     "points": 10,
+     "MAE_K": 0.14266259173620027,
+     "RMSE_K": 0.18623514999416388,
+     "interpretation": "Limited NaCl benchmark; no calibration or commercial-mud qualification."
+    },
+    "principal_curve_attempts": 36,
+    "principal_curve_accepted": 35,
+    "note": "Historical evidence; superseded by clean execution of the updated source pin."
+   },
+   "neqsim_java_master_inspected": "17c0beca5a5ca53401fa214c2a542892e5a6a467",
+   "master_comparison": "No thermo, hydrate flash, electrolyte or database changes from tested pin.",
+   "dholabhai_validation": {
+    "doi": "10.1021/je00012a045",
+    "tables": [
+     "I",
+     "III",
+     "IV"
+    ],
+    "source": "User-supplied paper; manually transcribed numerical endpoints",
+    "points": 110,
+    "compared": 110,
+    "excluded": "Five synthetic seawater points: recipe outside the three-salt builder",
+    "family_metrics": [
+     {
+      "Family": "Pure water",
+      "Measured": 4,
+      "Compared": 4,
+      "Bias [K]": 0.3639718239515872,
+      "MAE [K]": 0.3639718239515872,
+      "RMSE [K]": 0.3830125365504527,
+      "Max absolute error [K]": 0.5243938347231278
+     },
+     {
+      "Family": "NaCl",
+      "Measured": 25,
+      "Compared": 25,
+      "Bias [K]": 0.15801747910150651,
+      "MAE [K]": 0.2647777588608801,
+      "RMSE [K]": 0.32486187038181336,
+      "Max absolute error [K]": 0.7773410951842266
+     },
+     {
+      "Family": "KCl",
+      "Measured": 21,
+      "Compared": 21,
+      "Bias [K]": 1.7411253670351812,
+      "MAE [K]": 1.7411253670351812,
+      "RMSE [K]": 2.685081832407701,
+      "Max absolute error [K]": 6.729003869912958
+     },
+     {
+      "Family": "CaCl2",
+      "Measured": 21,
+      "Compared": 21,
+      "Bias [K]": 0.4448687376450569,
+      "MAE [K]": 0.47048312904848627,
+      "RMSE [K]": 0.7608002512078572,
+      "Max absolute error [K]": 2.145490223592219
+     },
+     {
+      "Family": "NaCl + KCl",
+      "Measured": 17,
+      "Compared": 17,
+      "Bias [K]": 0.05710972524584309,
+      "MAE [K]": 0.7451141124244901,
+      "RMSE [K]": 0.9997587971638354,
+      "Max absolute error [K]": 1.7640223174028051
+     },
+     {
+      "Family": "NaCl + CaCl2",
+      "Measured": 22,
+      "Compared": 22,
+      "Bias [K]": -0.01524452654061034,
+      "MAE [K]": 0.37705945714725947,
+      "RMSE [K]": 0.5105665176898994,
+      "Max absolute error [K]": 1.186529079953857
+     }
+    ],
+    "parameters_fitted": false,
+    "accuracy_follow_up": "https://github.com/equinor/neqsim/issues/4234",
+    "recipe_count": 28,
+    "excluded_seawater_points": 5,
+    "original_units": {
+     "temperature": "K",
+     "pressure": "MPa"
+    },
+    "pressure_basis": "absolute: corrected gauge reading plus atmosphere in the paper",
+    "salt_basis": "mass percent of water plus all dissolved salts, Table I actual values",
+    "paper_sha256": "229d7d6a011d2bc63dc2d56ec84af7ab1942511ceacd71f6206f7a62b8014765",
+    "access_conditions": "User-supplied ACS copyrighted paper; factual numerical transcription. No paper pages, figures or PDF redistributed.",
+    "recipe_metrics": [
+     {
+      "Solution": "water",
+      "Compared": 4,
+      "Bias [K]": 0.3639718239515872,
+      "MAE [K]": 0.3639718239515872,
+      "RMSE [K]": 0.3830125365504527,
+      "Min error [K]": 0.1967875349310475,
+      "Max error [K]": 0.5243938347231278
+     },
+     {
+      "Solution": "Na3-1",
+      "Compared": 4,
+      "Bias [K]": 0.3477767342162963,
+      "MAE [K]": 0.3477767342162963,
+      "RMSE [K]": 0.3891925871958145,
+      "Min error [K]": 0.1276623547657323,
+      "Max error [K]": 0.6060719764695364
+     },
+     {
+      "Solution": "Na3-2",
+      "Compared": 1,
+      "Bias [K]": 0.3618092085234252,
+      "MAE [K]": 0.3618092085234252,
+      "RMSE [K]": 0.3618092085234252,
+      "Min error [K]": 0.3618092085234252,
+      "Max error [K]": 0.3618092085234252
+     },
+     {
+      "Solution": "Na3-3",
+      "Compared": 1,
+      "Bias [K]": -0.044139815524943,
+      "MAE [K]": 0.044139815524943,
+      "RMSE [K]": 0.044139815524943,
+      "Min error [K]": -0.044139815524943,
+      "Max error [K]": -0.044139815524943
+     },
+     {
+      "Solution": "Na5-1",
+      "Compared": 4,
+      "Bias [K]": 0.4939312713169244,
+      "MAE [K]": 0.4939312713169244,
+      "RMSE [K]": 0.5263035496206743,
+      "Min error [K]": 0.3117722678024393,
+      "Max error [K]": 0.7773410951842266
+     },
+     {
+      "Solution": "Na5-2",
+      "Compared": 1,
+      "Bias [K]": -0.2233135520441465,
+      "MAE [K]": 0.2233135520441465,
+      "RMSE [K]": 0.2233135520441465,
+      "Min error [K]": -0.2233135520441465,
+      "Max error [K]": -0.2233135520441465
+     },
+     {
+      "Solution": "Na10-1",
+      "Compared": 2,
+      "Bias [K]": -0.0967227684019746,
+      "MAE [K]": 0.0967227684019746,
+      "RMSE [K]": 0.0968029155125083,
+      "Min error [K]": -0.1006611087097439,
+      "Max error [K]": -0.0927844280942054
+     },
+     {
+      "Solution": "Na10-2",
+      "Compared": 5,
+      "Bias [K]": 0.1505309560605951,
+      "MAE [K]": 0.236233116737128,
+      "RMSE [K]": 0.2962645837769826,
+      "Min error [K]": -0.1260039275048825,
+      "Max error [K]": 0.531083075277536
+     },
+     {
+      "Solution": "Na15",
+      "Compared": 4,
+      "Bias [K]": 0.0073302246820219,
+      "MAE [K]": 0.1950904463798792,
+      "RMSE [K]": 0.2209570313280566,
+      "Min error [K]": -0.2895708933221499,
+      "Max error [K]": 0.3075423986202281
+     },
+     {
+      "Solution": "Na20",
+      "Compared": 3,
+      "Bias [K]": -0.0330936759255564,
+      "MAE [K]": 0.1561254890958328,
+      "RMSE [K]": 0.1721427224915065,
+      "Min error [K]": -0.2272434745776195,
+      "Max error [K]": 0.1845477197554146
+     },
+     {
+      "Solution": "K3",
+      "Compared": 6,
+      "Bias [K]": 0.3400518262451442,
+      "MAE [K]": 0.3400518262451442,
+      "RMSE [K]": 0.3871564822812567,
+      "Min error [K]": 0.1077415950883278,
+      "Max error [K]": 0.6033697674800464
+     },
+     {
+      "Solution": "K5",
+      "Compared": 7,
+      "Bias [K]": 0.5214696766857401,
+      "MAE [K]": 0.5214696766857401,
+      "RMSE [K]": 0.5310665844154743,
+      "Min error [K]": 0.4244962785168127,
+      "Max error [K]": 0.6788289152129323
+     },
+     {
+      "Solution": "K10",
+      "Compared": 4,
+      "Bias [K]": 2.056410731209624,
+      "MAE [K]": 2.056410731209624,
+      "RMSE [K]": 2.083688640731458,
+      "Min error [K]": 1.5834853509147138,
+      "Max error [K]": 2.4720390600299997
+     },
+     {
+      "Solution": "K15",
+      "Compared": 4,
+      "Bias [K]": 5.661847772157316,
+      "MAE [K]": 5.661847772157316,
+      "RMSE [K]": 5.726306774548871,
+      "Min error [K]": 4.477513615322721,
+      "Max error [K]": 6.729003869912958
+     },
+     {
+      "Solution": "Ca3",
+      "Compared": 4,
+      "Bias [K]": 0.2138087640509809,
+      "MAE [K]": 0.218556645079758,
+      "RMSE [K]": 0.2822304836804269,
+      "Min error [K]": -0.0094957620575542,
+      "Max error [K]": 0.482801819277995
+     },
+     {
+      "Solution": "Ca5",
+      "Compared": 4,
+      "Bias [K]": 0.1312393476264759,
+      "MAE [K]": 0.1685436460759746,
+      "RMSE [K]": 0.2333741709171692,
+      "Min error [K]": -0.0746085968989973,
+      "Max error [K]": 0.435992477865966
+     },
+     {
+      "Solution": "Ca10",
+      "Compared": 5,
+      "Bias [K]": 0.0689090433379647,
+      "MAE [K]": 0.1428477436497473,
+      "RMSE [K]": 0.1889431294106265,
+      "Min error [K]": -0.0990009000423128,
+      "Max error [K]": 0.3727507573752859
+     },
+     {
+      "Solution": "Ca15",
+      "Compared": 4,
+      "Bias [K]": 0.2925894817580285,
+      "MAE [K]": 0.2925894817580285,
+      "RMSE [K]": 0.3055930777255068,
+      "Min error [K]": 0.1459495808307451,
+      "Max error [K]": 0.3678909782612436
+     },
+     {
+      "Solution": "Ca20",
+      "Compared": 4,
+      "Bias [K]": 1.6117869750286076,
+      "MAE [K]": 1.6117869750286076,
+      "RMSE [K]": 1.6633280810881284,
+      "Min error [K]": 1.018679175139198,
+      "Max error [K]": 2.145490223592219
+     },
+     {
+      "Solution": "Na3K3",
+      "Compared": 5,
+      "Bias [K]": 0.1341771918263134,
+      "MAE [K]": 0.1665289357648248,
+      "RMSE [K]": 0.2077153294797957,
+      "Min error [K]": -0.0772794177613036,
+      "Max error [K]": 0.3137855993855964
+     },
+     {
+      "Solution": "Na5K5",
+      "Compared": 4,
+      "Bias [K]": 0.0626582963828639,
+      "MAE [K]": 0.1172039927521382,
+      "RMSE [K]": 0.1190740219907959,
+      "Min error [K]": -0.1090913927385486,
+      "Max error [K]": 0.1523227454111406
+     },
+     {
+      "Solution": "Na7K10",
+      "Compared": 4,
+      "Bias [K]": 1.4268531807374956,
+      "MAE [K]": 1.4268531807374956,
+      "RMSE [K]": 1.475801649248203,
+      "Min error [K]": 0.821105651898165,
+      "Max error [K]": 1.7640223174028051
+     },
+     {
+      "Solution": "Na15K5",
+      "Compared": 4,
+      "Bias [K]": -1.414516634608418,
+      "MAE [K]": 1.414516634608418,
+      "RMSE [K]": 1.4148670679217996,
+      "Min error [K]": -1.4684805759328017,
+      "Max error [K]": -1.3915922237843006
+     },
+     {
+      "Solution": "Na3Ca3",
+      "Compared": 5,
+      "Bias [K]": 0.1375118701681231,
+      "MAE [K]": 0.1522163646830449,
+      "RMSE [K]": 0.2042579163404697,
+      "Min error [K]": -0.0367612362873046,
+      "Max error [K]": 0.3466357046389134
+     },
+     {
+      "Solution": "Na8Ca2",
+      "Compared": 4,
+      "Bias [K]": 0.0458206756673149,
+      "MAE [K]": 0.1267876040098343,
+      "RMSE [K]": 0.144952123722395,
+      "Min error [K]": -0.1619338566850388,
+      "Max error [K]": 0.2114326195965645
+     },
+     {
+      "Solution": "Na2Ca8",
+      "Compared": 4,
+      "Bias [K]": -0.0565060348203303,
+      "MAE [K]": 0.1118383603220252,
+      "RMSE [K]": 0.1190746244802942,
+      "Min error [K]": -0.1607910711805402,
+      "Max error [K]": 0.1106646510033897
+     },
+     {
+      "Solution": "Na5Ca15",
+      "Compared": 5,
+      "Bias [K]": 0.5599524878375064,
+      "MAE [K]": 0.5599524878375064,
+      "RMSE [K]": 0.5798214012575342,
+      "Min error [K]": 0.3682485387117822,
+      "Max error [K]": 0.8228473050418756
+     },
+     {
+      "Solution": "Na15Ca5",
+      "Compared": 4,
+      "Bias [K]": -0.9449899843273784,
+      "MAE [K]": 0.9449899843273784,
+      "RMSE [K]": 0.9623654985899016,
+      "Min error [K]": -1.186529079953857,
+      "Max error [K]": -0.7019803566178666
+     }
+    ],
+    "k10_at_11_3_bara": {
+     "solution": "K10",
+     "family": "KCl",
+     "table": "III",
+     "NaCl_wt_percent": 0.0,
+     "KCl_wt_percent": 10.02,
+     "CaCl2_wt_percent": 0.0,
+     "salt_total_wt_percent": 10.02,
+     "measured_K": 269.02,
+     "pressure_MPa": 1.13,
+     "pressure_bara": 11.3,
+     "measured_c": -4.129999999999996,
+     "predicted_c": -2.5465146490852817,
+     "raw_returned_c": -2.5465146490852817,
+     "comparable": true,
+     "material_phases": "GAS+AQUEOUS",
+     "numerically_accepted": true,
+     "saturated_boundary": true,
+     "hydrate_residual": -1.5598766722746404e-10,
+     "original_feed_error": 1.0373514122669443e-16,
+     "error_K": 1.5834853509147138
+    },
+    "interpretation": "Reliable numerical boundaries, with concentration-dependent KCl accuracy gap and opposing mixture biases. No fitting or empirical correction. Solid-phase stability and full mud qualification remain outside scope."
+   },
+   "validation_history": [
+    {
+     "verified_at_utc": "2026-10-05T15:03:41.708994+00:00",
+     "code_cells": 21,
+     "execution_seconds": 198.1,
+     "git_blob_sha1": "63693bce99487ebb1aab3eb953f6a22a5d11b35f",
+     "note": "October KCl hang repair validation, before Dholabhai comparison."
+    }
+   ],
+   "moved_from": "co2_hydrate_drilling_fluids_20260908.json"
+  },
+  {
+   "path": "notebooks/subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb",
+   "version": "1.0.0",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 11,
+   "validation_date": "2026-11-01",
+   "notebook_sha256": "3d7356fe486a264a25d978864d5c8355b6b5a920c514fff642523ccb71c6b1f7",
+   "notebook_git_blob_sha1": "0f081a6feb6d27071b5e953ae80860a65702385d",
+   "source_commit": "a049b0c147a7dc27999f4182fe8f7c5041614daa",
+   "source_jar_sha256": "cf841ef2adac9e7ad2ef369b345f472f5a3019afb42700ed1a6ced40e407932d",
+   "execution": {
+    "method": "Fresh isolated Python environment; repository in-process IPython runner; sequential native Java calculations",
+    "all_code_cells_executed_in_order": true,
+    "stored_error_count": 0,
+    "stored_stderr_count": 0,
+    "static_figures": 6,
+    "colab_bootstrap_tested": false,
+    "environment_resolution_mode": "online-new-snapshot",
+    "python": "3.12.14",
+    "java": "17.0.20",
+    "python_bridge_distribution": "3.27.0",
+    "runtime": "All current Java source compiled with Eclipse ECJ 3.40.0, Java 8 target; current resources overlaid; released shaded JAR supplies third-party dependencies",
+    "source_audit": "All 3770 current Java/resource Git blobs verified against connector-fetched master tree; all Java source compiled"
+   },
+   "visual_validation": {
+    "renderer": "nbconvert classic HTML, offline MathJax 3.2.2 SVG for all equations, WeasyPrint A3 review PDF",
+    "markdown_cells_inspected": 12,
+    "code_cells_inspected": 11,
+    "figures_inspected": 6,
+    "display_equations_inspected": 5,
+    "inline_math_expressions_rendered": 18,
+    "review_pages": 15,
+    "result": "passed; complete rendered review, six figures, equation rendering and table wrapping inspected"
+   },
+   "engineering_validation": {
+    "mass_and_component_balance": true,
+    "energy_balance": true,
+    "pump_integral_relative_error": 2.7573574117312205e-06,
+    "pump_enthalpy_relative_error": 1.1102230246251565e-15,
+    "pure_CO2_max_density_difference_percent": 7.141793452901258,
+    "native_capacity_replay": true
+   },
+   "representative_results": {
+    "feed_kg_s": 50.0,
+    "CO2_mole_fraction": 0.45,
+    "subsea_separation_bara": 150.0,
+    "subsea_separation_C": 80.0,
+    "injection_target_bara": 300.0,
+    "topside_reference_gas_kg_s": 28.565113485657882,
+    "concept_topside_gas_kg_s": 10.627130485058652,
+    "subsea_bypass_kg_s": 18.606242368125862,
+    "feed_CO2_bypassed_fraction": 0.595792689485319,
+    "reference_electrical_processing_MW": 6.37619815567274,
+    "concept_electrical_processing_MW": 3.3457360688766404
+   },
+   "validation_checks": [
+    "Repository checker validate_notebook: strict execution and require_main_source passed",
+    "Repository notebook checker unit suite: 6 tests passed",
+    "nbformat schema, zero errors/stderr, line lengths and Colab math syntax passed",
+    "Catalog links checked against authoritative repository tree"
+   ],
+   "documentation_impact": {
+    "assessment": "New educational screening workflow; no core Java API changes",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "limitations": [
+    "Dry synthetic fluid; no measured assay/PVT calibration or water/hydrate/corrosion qualification",
+    "Equilibrium separation and assumed efficiencies; no vendor maps, carryover or kinetics",
+    "Common reference elevation and target P/T; no riser, flowline or downhole hydraulics",
+    "Capacity results use declared limits and fixed-state scaling; no reservoir recovery forecast",
+    "Pure-CO2 reference-EOS comparison does not qualify the synthetic multicomponent oil",
+    "Normal Colab network clone/Maven bootstrap not executed here; audited source-build path executed"
+   ],
+   "upstream_improvements": [],
+   "upstream_assessment": "Native APIs support the bounded screening scope. Explicitly disabling volume correction avoids mixing density-only volume translation with the untranslated-EOS work integral; no library defect demonstrated.",
+   "references": [
+    "https://www.technipfmc.com/en/media/news/2024/03/inside-hisep-how-technipfmc-is-taking-dense-gas-separation-and-storage-fully-subsea/",
+    "https://www.sulzer.com/en/shared/news/240604-sulzer-supports-technipfmc-on-innovative-co2-pumps-for-subsea-oil-and-gas-separation",
+    "https://doi.org/10.48072/2525-7579.roge.2024.2792",
+    "https://doi.org/10.1063/1.555991",
+    "https://doi.org/10.1021/ie4033999",
+    "https://doi.org/10.3390/pr12122924"
+   ],
+   "moved_from": "hisep_dense_gas_reinjection_20261101.json"
+  },
+  {
+   "path": "notebooks/flowassurance/hydrate_mitigation_chemical_choice_4016.ipynb",
+   "verified_date": "2026-09-26",
+   "verified_at_utc": "2026-09-26",
+   "neqsim_version": "3.22.0 source build; Python bridge 3.20.0",
+   "neqsim_java_commit": "bbdd569337e88591bab324960fb016fb2fae7ea0",
+   "neqsim_jar_sha256": "cb97ce9fce0a6df5eb7ce1958b39190e162692b0dc6dce6f3b5622a93a50d1eb",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "execution_status": "passed",
+   "execution_method": "Clean in-process IPython namespace using scripts/execute_notebook_inprocess.py with source root and JAR set to a clean, exact master checkout. All code cells executed sequentially and result tables and plot are retained. The notebook bootstrap also supports a clean Google Colab source build.",
+   "code_cells": 9,
+   "substantive_code_cells": 9,
+   "markdown_cells": 8,
+   "git_blob_sha1": "e75e9afccf3088de855089207df9b5d37808e242",
+   "notebook_bytes": 232935,
+   "engineering_validation": {
+    "hydrate_cases": 27,
+    "max_hydrate_fugacity_residual": 7.127825091268747e-07,
+    "max_component_fraction_error": 5.773159728050814e-15,
+    "synthetic_scale_ph_scenarios": 6,
+    "paper_numerical_reproduction": false,
+    "aa_performance_prediction": false
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 HTML; MathJax 3.2.2 SVG equations; stored Matplotlib PNG",
+    "display_equations_inspected": 1,
+    "inline_equations_inspected": 10,
+    "figures_inspected": 1,
+    "result": "passed",
+    "notes": "All Markdown, data tables, outputs, equation delimiters, units, axes and legend inspected."
+   },
+   "source_paper": "Baraka-Lokmane (OTC Asia 2026), abstract only; no public numerical data reproduced",
+   "documentation_impact": "Adds a direct relative link in the Flow assurance catalog; no Java API change.",
+   "issues": [
+    "https://github.com/equinor/neqsim/issues/4016",
+    "https://github.com/equinor/neqsim/issues/3144"
+   ],
+   "moved_from": "hydrate_mitigation_choice_4016_20260926.json"
+  },
+  {
+   "path": "notebooks/fluidflow/flixiblepipes.ipynb",
+   "verified_date": "2026-08-04",
+   "verified_at_utc": "2026-08-04T08:45:00Z",
+   "neqsim_version": "3.16.0 Python bridge; Java runtime built from current master",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "Clean sequential in-process execution (10.8 seconds) in a newly created Python 3.12.13 environment from a SHA-256-verified public-PyPI wheel snapshot. The released neqsim 3.16.0 distribution supplied only the JPype bridge; Java calculations used the JAR built from current equinor/neqsim master at 13a6f31ee4ce3d5394291edc2179ffb6993eb130. All cells ran in order with zero errors and zero stored stderr.",
+   "code_cells": 26,
+   "markdown_cells": 31,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "this atomic publication commit"
+   },
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "Preserved and integrated the public introductory multiphase-flow video/literature context, the methane-n-heptane-water SRK fluid and 100 km horizontal Beggs-Brill calculation, and the inlet/outlet fluid-property comparison. The pinned 2.5.35 setup, wildcard imports, global helpers, obsolete jNeqSim name, blank cell, and ambiguous pressure-drop output were repaired with current supported APIs.",
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 1,
+   "figure_preservation_note": "The original notebook stored no plotted figure output. Its public YouTube visual with identifier 7Tsomarcq30 was preserved with documented external provenance. Eight new reproducible engineering figures were generated from the final NeqSim 3.16.0 execution.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK three-phase methane-n-heptane-water fluid construction",
+    "direct NeqSim Stream and PipeBeggsAndBrills composition",
+    "pressure, liquid-holdup, phase-velocity, density, and regime profiles",
+    "adiabatic, specified-U, and detailed-insulation thermal modes",
+    "connected flowline, sag, arch, and top-riser calculations",
+    "pressure recovery in a descending leg and hydrostatic loss in rises",
+    "API RP 14E mixture-velocity screening",
+    "diameter and standard-rate scenario analysis"
+   ],
+   "practical_application": "A reusable four-leg 11.75 km flexible flowline and lazy-wave riser workflow builds a common wellstream, connects hydraulic segments, retrieves stitched pressure, elevation, holdup, velocity, and temperature profiles, checks pressure and velocity constraints, screens nine diameter/rate scenarios, and selects the smallest tested bore satisfying a 75 bara outlet-pressure criterion and a nonnegative API RP 14E velocity margin at 4.0 MSm3/day.",
+   "retained_figures": {
+    "count": 8,
+    "previous_count": 0,
+    "new_count": 8,
+    "numerically_refreshed_previous_count": 0,
+    "externally_sourced_previous_visual_count": 1,
+    "purposes": [
+     "recalculated 100 km pressure, liquid-holdup, and phase-velocity profiles",
+     "adiabatic, specified-U, and detailed-insulation thermal comparison",
+     "idealized flexible flowline and lazy-wave-riser geometry",
+     "connected elevation and absolute-pressure profiles",
+     "stitched liquid-holdup and phase-superficial-velocity profiles",
+     "segment mixture velocity versus API RP 14E screening velocity",
+     "diameter/rate outlet-pressure and velocity-margin heatmaps",
+     "final target-flow diameter selection against the pressure criterion"
+    ],
+    "visual_inspection": "Passed after the 2026-08-04 main-source clean execution. All 8 technical PNG figures were extracted at original resolution and reviewed for titles, units, labels, legends, clipping, overlap, numerical scale, and consistency with nearby results."
+   },
+   "key_checks": [
+    "current NeqSim master resolved to 13a6f31ee4ce3d5394291edc2179ffb6993eb130; source JAR SHA-256 ee992a648f93835feca4bfb4a2b6cb0f356afe4f89282259b3b4048f32310da3",
+    "valid nbformat 4 JSON with 26 executed code cells and 31 substantive Markdown cells",
+    "all cells executed in order with counts 1 through 26, zero exceptions, zero error outputs, and zero stored stderr",
+    "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0 in a newly created environment",
+    "all 29 focused engineering assertions passed",
+    "the normalized three-component composition summed to 1.000000000000",
+    "the refreshed 100 km pressure drop was 36.141459 bar and matched the pressure-profile endpoint",
+    "the four connected legs closed pressure exactly: total and segment-sum pressure drop were both 16.926512 bar",
+    "the descending sag leg showed physically consistent pressure recovery",
+    "the detailed 50 mm insulation model calculated U = 0.941650 W/(m2 K)",
+    "the 0.30 m bore at 4.0 MSm3/day delivered 78.189863 bara with a 0.436830 m/s velocity margin",
+    "maximum Python code line length was 75 characters with no semicolon chains or compressed one-line compound teaching code",
+    "three display equations and ten representative unique inline expressions used Colab-safe delimiters and rendered successfully through MathJax",
+    "all eight stored PNG figures passed final visual and numerical-context review",
+    "the corrected Colab badge points to the intended notebook path",
+    "the active catalog contains the notebook path exactly once"
+   ],
+   "summary": "Modernized the flexible-pipe tutorial around the current released PipeBeggsAndBrills API. Preserved every original example and the public video, corrected stale installation and obsolete API usage, reconciled the old inconsistent pressure-drop output, and added profile retrieval, thermal modeling, a connected lazy-wave riser, API RP 14E screening, scenario analysis, engineering validation, limitations, troubleshooting, exercises, and eight inspected figures.",
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 3,
+    "inline_expressions": 11,
+    "representative_unique_inline_rendered": 10,
+    "colab_verified_commit": "this atomic publication commit",
+    "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with blank lines around the block; LaTeX commands use one backslash.",
+    "visual_inspection": "Passed through a Jupyter and Google-Colab-compatible MathJax SVG renderer. Fractions, subscripts, Greek lambda and rho, Delta variables, dotted mass flow, exponential temperature decay, and units displayed correctly.",
+    "renderer": "MathJax 3.2.2 TeX-to-SVG with AllPackages, followed by visual inspection",
+    "verified_date": "2026-08-04"
+   },
+   "neqsim_python_bridge_version": "3.16.0",
+   "neqsim_source": {
+    "repository": "https://github.com/equinor/neqsim",
+    "requested_ref": "master",
+    "resolved_commit": "13a6f31ee4ce3d5394291edc2179ffb6993eb130",
+    "runtime_jar": "neqsim-3.16.0.jar",
+    "runtime_jar_sha256": "ee992a648f93835feca4bfb4a2b6cb0f356afe4f89282259b3b4048f32310da3",
+    "classpath_assertion": "EngineeringDesignLoop loaded from the source-built runtime JAR before simulation imports"
+   },
+   "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 18,
+   "validation_date": "2026-09-13",
+   "notebook_sha256": "094c2bb183949b88f434a53c4222c39322b35c7fe48d069e12d8fc7c23f9850c",
+   "notebook_git_blob_sha1": "114c36f23a4415ee50e4da8cae875fb1a32bbe25",
+   "source_commit": "b017290b304d0f6d2099d2a97a255351226ddecf",
+   "source_class_sha256": "3217e543ad7f056ebf216e036c3a461f8d94b7b1144303212893f82f0557e754",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "package_versions": {
+    "JPype1": "1.7.1",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "matplotlib": "3.11.1"
+   },
+   "execution": {
+    "command": "NEQSIM_SOURCE_DIR=<clean exact-source checkout> python scripts/execute_notebook_inprocess.py notebooks/fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb",
+    "method": "Fresh isolated Python/IPython process; notebook setup compiles the clean master checkout with Maven and loads its target/classes through JPype.",
+    "exit_code": 0,
+    "elapsed_seconds": 65.1,
+    "stored_error_count": 0,
+    "stderr_outputs": 0,
+    "static_figures": 11,
+    "animated_figures": 1,
+    "animation_frames": 31,
+    "all_code_cells_executed_in_order": true,
+    "all_code_cells_retain_outputs": true,
+    "setup_limit": "The fresh-Colab clone and package-install path was not exercised locally. The documented existing-clean-checkout path was executed, including the actual Maven compile and class-origin assertion. Python packages were installed in an isolated environment."
+   },
+   "source_provenance": {
+    "repository": "equinor/neqsim",
+    "requested_ref": "master",
+    "master_commit_when_started": "b017290b304d0f6d2099d2a97a255351226ddecf",
+    "verification": "Exact clean detached Git worktree from available object cache; commit identity independently verified with the GitHub connector. No production Java source edits or substituted stub classes.",
+    "compile": "Maven wrapper: -B -q -DskipTests compile dependency:build-classpath; Java 17.0.20",
+    "class_origin_asserted": true,
+    "release_neqsim_jar_used": false
+   },
+   "engineering_validation": {
+    "checks_passed": 183,
+    "checks_total": 183,
+    "steady": [
+     {
+      "Case": "Gas–oil",
+      "Arrival [bara]": 57.627795382516325,
+      "Arrival [°C]": 41.76636919135092,
+      "Mean liquid holdup [-]": 0.2693633274825322,
+      "Liquid inventory [m³]": 95.2008582111328,
+      "Total inventory [kg]": 72409.79940471232,
+      "Dominant regime": "SLUG"
+     },
+     {
+      "Case": "Gas–oil–water",
+      "Arrival [bara]": 57.77011703831909,
+      "Arrival [°C]": 42.42042912135207,
+      "Mean liquid holdup [-]": 0.28223277750874953,
+      "Liquid inventory [m³]": 99.74929729766959,
+      "Total inventory [kg]": 78530.49055434916,
+      "Dominant regime": "SLUG"
+     }
+    ],
+    "uphill_refinement": [
+     {
+      "Cells": 30,
+      "Arrival [bara]": 7.469114147160852,
+      "Mean liquid holdup [-]": 0.2743005945176059,
+      "Mean oil−water slip [m/s]": 0.44987616119681834
+     },
+     {
+      "Cells": 60,
+      "Arrival [bara]": 7.4291457429261625,
+      "Mean liquid holdup [-]": 0.2716300675438177,
+      "Mean oil−water slip [m/s]": 0.4596110355167282
+     }
+    ],
+    "dynamic_sensitivity": [
+     {
+      "Comparison": "Outer partition: 1 → 0.5 s",
+      "Max arrival difference [kg/s]": 0.14870495711982556,
+      "Max inlet-pressure difference [bar]": 0.015221266013469403,
+      "Final inventory difference [%]": 0.0023901815613291966,
+      "Final inventory-change difference [kg]": 1.8728857418900589
+     },
+     {
+      "Comparison": "Spatial mesh: 20 → 40 cells",
+      "Max arrival difference [kg/s]": 0.49044040671106615,
+      "Max inlet-pressure difference [bar]": 0.1352980355009592,
+      "Final inventory difference [%]": 0.004046799277102053,
+      "Final inventory-change difference [kg]": 3.828988171138917
+     }
+    ],
+    "unchanged_boundary_maximum_inventory_drift_percent": 0.18086769536233005,
+    "dynamic_diagnostics": [
+     {
+      "Case": "dry N=20, dt=1.0, event=True",
+      "Elapsed [s]": 119.999999999999,
+      "Maximum phase residual [-]": 5.071163383711526e-16,
+      "Maximum global residual [kg]": 3.7914560380158946e-11,
+      "Pressure-limit count": 0,
+      "Coupled failure": false,
+      "Pressure correction limited": false,
+      "Rejected coupled substeps": 0,
+      "Outlet backflow clamped": false
+     },
+     {
+      "Case": "wet N=20, dt=1.0, event=True",
+      "Elapsed [s]": 119.999999999999,
+      "Maximum phase residual [-]": 6.136451709389386e-16,
+      "Maximum global residual [kg]": 3.342393029015511e-11,
+      "Pressure-limit count": 0,
+      "Coupled failure": false,
+      "Pressure correction limited": false,
+      "Rejected coupled substeps": 0,
+      "Outlet backflow clamped": false
+     }
+    ],
+    "unsplit": [
+     {
+      "Elapsed [s]": 2.5,
+      "Accepted substeps": 50,
+      "In [kg]": 0.25,
+      "Out [kg]": 0.24999995642431094,
+      "Inventory [kg]": 66.76336414825275,
+      "Relative residual [-]": 2.5297172412851904e-11,
+      "Outlet [kg/s]": 0.09999998256972437
+     },
+     {
+      "Elapsed [s]": 5.0,
+      "Accepted substeps": 50,
+      "In [kg]": 0.24999999999999986,
+      "Out [kg]": 0.2500000046914596,
+      "Inventory [kg]": 66.76336414825275,
+      "Relative residual [-]": 7.026997228667084e-11,
+      "Outlet [kg/s]": 0.10000000187658384
+     }
+    ],
+    "hydrate_screen": [
+     {
+      "Case": "Warm line: U = 5",
+      "Minimum hydrate margin [K]": 28.041391861341445,
+      "First flagged sample [m]": null,
+      "Flagged samples": 0
+     },
+     {
+      "Case": "Cold screen: U = 60",
+      "Minimum hydrate margin [K]": -4.719493962257795,
+      "First flagged sample [m]": 3625.0,
+      "Flagged samples": 6
+     }
+    ],
+    "wax_onset_bracket": [
+     {
+      "Pressure [bara]": 40.0,
+      "Wax-positive lower [°C]": 64.5625,
+      "Wax-free upper [°C]": 64.59375,
+      "Bracket width [K]": 0.03125
+     },
+     {
+      "Pressure [bara]": 60.0,
+      "Wax-positive lower [°C]": 64.5,
+      "Wax-free upper [°C]": 64.53125,
+      "Bracket width [K]": 0.03125
+     },
+     {
+      "Pressure [bara]": 80.0,
+      "Wax-positive lower [°C]": 64.75,
+      "Wax-free upper [°C]": 64.78125,
+      "Bracket width [K]": 0.03125
+     }
+    ],
+    "wax_issue": "https://github.com/equinor/neqsim/issues/3709",
+    "scope": "Synthetic wellstreams: gas/oil and gas/oil/water; steady residuals and throughput, 30/60-cell uphill fixture, 120 s rate cycles with gas/oil/water/total mass ledgers, unchanged-boundary control, outer-step and spatial sensitivity, five-second gas unsplit continuation and complete serialized-state rollback.",
+    "flow_assurance": "Freshwater hydrate equilibrium for the wet feed with a checked pressure interpolation; deliberately cold clean-fluid path. Separate characterized heavy assay with raw wax TP-flash curves, 0.03125 K onset brackets and one-ppm mass-closure gate. Direct calcWAT output is excluded from safe-margin claims and tracked in issue #3709.",
+    "limitations": [
+     "Synthetic teaching examples, without field or experimental calibration.",
+     "Hydraulic transients disable phase transfer and named-component advection; no composition-front or full thermal-energy validation claim.",
+     "120 s is early response, not complete liquid-residence-time settling.",
+     "Unsplit example is gas-only and isothermal; current multiphase riser and severe-slugging qualification gaps remain open.",
+     "Hydrate and wax calculations are equilibrium screens; no deposition kinetics, inhibitor sizing, blockage prediction or solids feedback to hydraulics.",
+     "Wax uses an explicitly separate characterized fluid from the original wellstreams."
+    ]
+   },
+   "visual_validation": {
+    "renderer": "nbconvert classic HTML with MathJax 3 SVG; WeasyPrint 70 and PyMuPDF page inspection",
+    "status": "passed",
+    "markdown_cells_inspected": 29,
+    "result_code_cells_inspected": 18,
+    "math_expressions_rendered": 13,
+    "static_figures_inspected": 11,
+    "animation_frames_inspected": 31,
+    "pages_inspected": 16,
+    "result": "All Markdown, equations, result tables, figures and animation frames inspected. Axes and units, legends, event timing, color scales and static animation fallback are legible. Area-fraction display is explicitly distinguished from physical layer heights."
+   },
+   "integrity_validation": {
+    "notebook_schema": "nbformat validation passed",
+    "checker_unit_tests": "6 passed",
+    "targeted_repository_checker": "validate_notebook(strict_execution=True, expected_code_cells=18, require_main_source=True): zero errors and warnings",
+    "code_readability": "All code cells AST-parsed and Black-formatted at line length 96.",
+    "catalog_and_readme_links": "328 relative notebook links verified against exact GitHub base tree plus the new notebook.",
+    "active_notebook_count": 307,
+    "repository_wide_ci": "To be checked on the published PR; the complete historical notebook repository was not materialized locally.",
+    "pre_commit": "No .pre-commit-config.yaml exists in the inspected target repository base tree."
+   },
+   "documentation_impact": {
+    "assessment": "New advanced notebook documenting current master flowline and flow-assurance capabilities; no library implementation changes.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb"
+    ],
+    "scope": "Source setup and provenance, units, boundary contracts, model assumptions, plots and animation, numerical checks, equilibrium-only limits, source references and reproducible CSV/JSON/image exports."
+   },
+   "related_issues": [
+    "https://github.com/equinor/neqsim/issues/3709",
+    "https://github.com/equinor/neqsim/issues/3298",
+    "https://github.com/equinor/neqsim/issues/2907",
+    "https://github.com/equinor/neqsim/issues/2911"
+   ],
+   "publication": {
+    "mode": "feature branch and draft pull request",
+    "base": "master",
+    "merge_authorized": false
+   },
+   "moved_from": "wellstream_multiphase_master_20260913.json"
+  }
+ ]
+}
