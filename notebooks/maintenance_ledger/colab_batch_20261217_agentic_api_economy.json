@@ -1,0 +1,654 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-agentic-api-economy",
+ "updated_at": "2026-12-17T08:02:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 19,
+   "markdown_cells": 18,
+   "figures": 4,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "17/17 checks (all trials feasible, mass/energy closure, repeatability, efficiency sensitivity, pressure/curtailment invalidate old plan, hand work within 2 %, hand T2 within 6 K, shaft/electric/flow/cooling limits every cycle, suction and inlet-T trends)",
+    "all 4 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (pinned NeqSim source build -> PyPI; hand compressor-work check, 4th figure, checks 9 -> 17; all content kept)",
+   "status_before": "Old setup cloned equinor/neqsim at c53327e and built it with mvnw on top of a neqsim==3.20.0 pin. Per the source-build rule every class it uses (SystemSrkEos, Stream, Splitter, Cooler, Compressor, Mixer, ProcessSystem, process.operations.continuous.ImprovementCycle) exists in PyPI neqsim 3.31.0, so the setup was switched to pip. With PyPI it ran cleanly and reproduced the stored flows within 0.001 kg/s (102.984 / 92.799 / 81.426 kg/s). Gaps: 3 figures and 9 named checks.",
+   "summary": "Section structure kept (goal and limits, three-train NeqSim station, initial solve, twelve-cycle living task, physics evidence, public agent/skill instructions, bounded tools, scripted and mock-SDK loops, optional live LLM, handoff). Added a real-gas hand check of compressor work (NeqSim Z and ideal-gas cp0; work within 0.3 %, discharge T within 3.5 K) with a new two-panel figure (hand vs NeqSim per train; specific work vs inlet T at 42/39 bara) and 8 new checks (hand work, hand T2, shaft ceiling, electric budget, flow envelope, cooling limit, suction-pressure and inlet-temperature trends). The recorded opt-in live gpt-5.4 output (27 Sep 2026) is retained in Section 8 and labelled as not regenerated; this re-execution's handoff reports live_language_model_executed=false.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim c53327e, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route, neqsim==3.20.0 and openai==3.19.2 pins (no workflow references this notebook)",
+    "source-commit/class-location assertions (provenance now records the PyPI release and bundled-JAR SHA-256)"
+   ]
+  },
+  {
+   "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 34 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except wall-clock timing fields (optimizer seconds, per-step tool seconds)",
+   "code_cells": 34,
+   "markdown_cells": 32,
+   "figures": 14,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "17/17 validation checks (protected host feeds, nominal/derated/margin feasibility, old recommendation rejected, holdout 96/96, pressure-decline replans at 0/3 bar, capacity falls or flagged, mass/component/enthalpy closure for 1992 simulations, fresh repeatability, replay verification, guarded tools, resource conservation)",
+    "all 14 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (pinned NeqSim source build -> PyPI; fixed to run on 3.31.0: derated host-only reference and two checks updated)",
+   "status_before": "Old setup cloned equinor/neqsim at 5eb26eb and built it with mvnw (neqsim==3.20.0 pin). All classes it uses (incl. CompressorChartGenerator, CompressorOperatingPointResult, ProcessAutomation, Standard_ISO6976) exist in PyPI 3.31.0, so setup was switched to pip. On 3.31.0 it then FAILED in section 13: 'Even the protected host baseline is infeasible'. Cause (checked by running PyPI 3.20.0 side by side): a compressor chart generated at a design point now reproduces that point (30 t/h: 77.0 kJ/kg, 78 %, 1508 kW per train = m*h/eta); 3.20 returned 73.7 kJ/kg / 1447 kW at the same point. With ~4-5 % more power the 80 t/h host alone at 55 bara/30 C/50:50 needs 1257 kW in Compressor 1, 2 % above its derated 1232 kW, and shifting gas to train 2 violates the 10 % surge margin. This is a NeqSim correction, not a regression.",
+   "summary": "Meets the bar (29 numbered sections, 14 figures incl. flowsheet schematic, compressor maps, envelope, uncertainty, economics; 17 validation checks plus audits). Code fixes: fixed_setting_capacity returns the infeasible zero-discovery row instead of raising; the economic host-only reference under derating is re-planned on a small P/T/split grid (56.5 bara, 32 C, 50:50); the 'pressure-decline replans feasible' check became 'feasible at 0 and 3 bar' plus 'capacity falls or is flagged infeasible' because the 6-bar snapshot has no feasible host envelope (grid search found none). New results: 25.0 t/h at original settings (was 30.3), 56.7 t/h nominal optimum (was 60), 0 t/h derated original settings (was 6.1), 47.3 t/h derated maximum (was 52.6), 36.6 t/h 8 %-margin candidate with 96/96 holdout passes (was 42.9), NPV 277 MEUR (was 340). Release note added in section 02 and section 13.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim 5eb26eb, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route and neqsim==3.20.0 pin (no workflow references this notebook)",
+    "check 'pressure-decline replans feasible' at 6 bar (encoded 3.20 compressor-chart behaviour; replaced, see summary)",
+    "economic reference at the original 50:50 settings (infeasible on 3.31; re-planned host-only point)"
+   ]
+  },
+  {
+   "path": "notebooks/API/NeqSimPVTAPI.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the execution timestamp",
+   "code_cells": 24,
+   "markdown_cells": 25,
+   "figures": 8,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 checks (composition and phase closure, single-phase methane, Z plausible, three phases resolved, GERG coverage and agreement, GERG density monotone, CPA IFT, ideal-gas limit 0.5 %, methane SRK vs GERG 3 %, component balance 1e-8, density ordering, gas fraction vs T)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (install line unpinned from neqsim==3.16.0; cross-check section, dashboard, checks 13 -> 18; all content kept)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: six examples, 6 figures, 13 checks. Gaps: a fresh Colab would install neqsim==3.16.0; checks were closure/finite/trend only; no summary dashboard.",
+   "summary": "Six worked examples kept (pure methane, defined three-phase fluid, characterized condensate, SRK+GERG hybrid, GERG-2008 natural gas, CPA sweep). New 'Cross-checks against independent references': SRK methane vs ideal-gas density at standard conditions (+0.20 %), pure-methane SRK vs GERG-2008 at the three request points (-0.09..-0.36 %), component material balance z = sum beta*x (2e-14), with a new figure; a 2x2 summary dashboard; 5 new checks (ideal-gas limit, GERG agreement, material balance, phase-density ordering, gas fraction rising with T in SRK and CPA).",
+   "dropped": [
+    "neqsim==3.16.0 pin in the install cell"
+   ]
+  },
+  {
+   "path": "notebooks/API/NeqSimProcessAPI.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 20 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 20,
+   "markdown_cells": 26,
+   "figures": 5,
+   "acceptance_checks": 24,
+   "key_checks": [
+    "24/24 checks (responses ok, invalid request rejected, TEG water removal/trends/mass closure, hydrate structure sII, sII-sI gap, controlling = warmer, P trend, 70-bara range, offshore products/mass closure/pressure path/export pressure, determinism, feasible selection)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (hydt() -> sI/sII hydrate-formation flash, #429; hydrate section and figure; checks 18 -> 24; java version from JVM)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0, but used neqsim.thermo.hydt() on a gas with 3 % propane and 0.8 % n-butane: on 3.31 this is sI only (#429) and returned 10.8 C at 70 bara instead of 17.9 C (sII) - does not meet the bar per the campaign rule. Also stored `java -version` stderr. Otherwise 2 endpoints, sensitivities, facade, constrained selection, 4 figures incl. workflow schematic, 18 checks.",
+   "summary": "All endpoints and sections kept. TEG endpoint now returns the controlling hydrate temperature and structure from hydrateFormationTemperatureWithDiagnostics (17.93 C, sII at 70 bara). New section 'Hydrate equilibrium of the wet feed: why the structure matters' with an sI/sII curve 20-150 bara (gap 6.4-9.4 K) and figure; 6 new checks (structure sII, sII >= sI + 4 K, controlling = warmer structure, rises with pressure, 70-bara value 14-22 C, dried-gas dew point far below).",
+   "dropped": [
+    "neqsim.thermo.hydt() call",
+    "subprocess `java -version` call"
+   ]
+  },
+  {
+   "path": "notebooks/fielddevelopment/economy.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 21 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 21,
+   "markdown_cells": 27,
+   "figures": 5,
+   "acceptance_checks": 20,
+   "key_checks": [
+    "20/20 checks (composition, mass balances, power/duty signs, export spec, native CAPEX, 78 % marginal tax, decline trends, NPV/IRR finite, break-even closes, cash-flow reconciles, sensitivity signs)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content changes)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv; 20/20 checks; 5 figures (process-to-economics schematic, life-of-field 4-panel, cash flow, NPV heat map, tornado); already installs unpinned neqsim and reads Java from the JVM.",
+   "summary": "Meets the bar with small gaps (sectioned rather than Parts A-H): NeqSim SRK separation and export compression with native mechanical-design cost, corrected Norwegian tax algebra, synthetic field-life schedule re-simulated year by year, cash flow, NPV/IRR/break-even, price/discount sensitivity, tornado, 20 engineering/economic checks, limitations, troubleshooting, references and exercises.",
+   "dropped": []
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the four changed notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "the two agentic notebook lines say they run on PyPI NeqSim (source-build variables removed)"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  }
+ ],
+ "issues_filed": [],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 34,
+   "validation_date": "2026-09-12",
+   "source_commit": "5eb26ebad6e180b3756248237ecc33129ec071f4",
+   "source_jar_sha256": "43c82351ec1f2b164492dcfc9f168cfb10c66ca5f8932b0d1db2101971fe07e8",
+   "notebook_sha256": "5579bc8f32be047e9c8176e2bb6836c1e35a00092531d9e199660554d759e40e",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "package_versions": {
+    "neqsim": "3.20.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "plotly": "7.0.0",
+    "jsonschema": "4.26.0"
+   },
+   "execution": {
+    "method": "Fresh isolated Python process; repository execute_notebook_inprocess.py runner",
+    "command": "python scripts/execute_notebook_inprocess.py notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
+    "elapsed_seconds": 157.1,
+    "exit_code": 0,
+    "stored_error_count": 0,
+    "stderr_outputs": 0,
+    "static_figures": 14,
+    "interactive_explorers": 1,
+    "live_api_status": "not_run",
+    "live_api_limitation": "No API credential available. Default executed agent-plan replay is explicitly labelled; live HTTP inference is not claimed as tested."
+   },
+   "engineering_validation": {
+    "checks": {
+     "protected host feeds": true,
+     "nominal recommendation feasible": true,
+     "old recommendation rejected after derating": true,
+     "derated replan feasible": true,
+     "margin candidate feasible": true,
+     "margin holdout fully passes": true,
+     "pressure-decline replans feasible": true,
+     "mass closure every process": true,
+     "component closure every process": true,
+     "enthalpy closure every process": true,
+     "fresh power repeatability": true,
+     "fresh liquid repeatability": true,
+     "replay final verification": true,
+     "malformed calls did not simulate": true,
+     "resource scenarios conserve resource": true
+    },
+    "simulations": 1848,
+    "stored_operating_rejections": 871,
+    "maximum_mass_error": 1.4795666835817146e-15,
+    "maximum_component_error": 3.62482569035995e-15,
+    "maximum_energy_error": 1.490032129442962e-10,
+    "holdout_passed": 96,
+    "holdout_cases": 96,
+    "live_api_status": "not_run"
+   },
+   "representative_results": {
+    "question": "Accept the discovery while protecting 80 t/h host production?",
+    "nominal_accepted_tie_t_h": 60.0,
+    "derated_original_settings_t_h": 6.0671234130859375,
+    "derated_maximum_screened_t_h": 52.617810581951105,
+    "derated_margin_candidate_t_h": 42.91154906169144,
+    "margin_candidate_controls": {
+     "simulation_id": "SIM-01848",
+     "tie_kg_h": 42911.54906169144,
+     "pressure_bara": 61.54888549862234,
+     "temperature_C": 22.0,
+     "split": 0.4640055207721075,
+     "power_kW": 2467.900008946506,
+     "cooling_kW": 5314.822340785109,
+     "gas_kg_h": 118668.21069837571,
+     "liquid_kg_h": 4243.338363315701,
+     "co2_mol_pct": 2.93551436503273,
+     "wobbe_MJ_Sm3": 52.3320530906568,
+     "feasible": true,
+     "limiting": "deliverability_B"
+    },
+    "holdout_pass_fraction": 1.0,
+    "nomination_shortfall_t_h": 17.08845093830856,
+    "driver_package_nominal_t_h": 60.0,
+    "economic_scenario_npv_MEUR": 340.16918007515017,
+    "qualification": "Synthetic host-capacity screening; no plant operating approval",
+    "open_engineering_actions": [
+     "Replace synthetic maps and limits with vendor-qualified equipment evidence.",
+     "Replace reduced deliverability with reservoir, well and SURF calculations.",
+     "Qualify downstream condensation, dehydration, water/hydrate and export specifications.",
+     "Run transient controls and anti-surge studies before defining an operating transition.",
+     "Validate cooling utility approach, hydraulics, fouling and off-design performance.",
+     "Replace commercial assumptions with project estimates and fiscal/economic models."
+    ]
+   },
+   "source_provenance": {
+    "repository": "equinor/neqsim",
+    "ref": "master at study start; pinned commit for reproduction",
+    "verification": "All regular source blobs matched the connector-fetched exact GitHub tree before Maven build; commit, JAR hash and loaded Java class location retained.",
+    "build": "./mvnw -q -DskipTests -Dmaven.javadoc.skip=true package: exit 0",
+    "tests_boundary": "Java source was not changed; Javadocs and Java test suite were not run for this notebook study."
+   },
+   "visual_validation": {
+    "renderer": "nbconvert classic HTML + MathJax SVG; WeasyPrint/PyMuPDF visual inspection",
+    "status": "passed",
+    "markdown_cells_inspected": 32,
+    "display_equations": 12,
+    "inline_math_expressions": 16,
+    "all_static_figures_inspected": true,
+    "pages_inspected": 24,
+    "interactive_fallback": "Plotly explorer has retained static envelope/trade-off figures. Browser interaction was not exercised in this environment.",
+    "result": "All equations, figures, result tables and Markdown reviewed; readable labels and units, no clipped plots or broken equations."
+   },
+   "integrity_validation": {
+    "checker_unit_tests": "6 passed",
+    "targeted_checker": "Strict execution and require_main_source: 0 errors, 0 warnings",
+    "code_readability": "All code parsed; lines <=100 characters except URLs; conventional Black formatting.",
+    "relative_notebook_links": "318 checked against exact repository tree plus new notebook; none broken.",
+    "repository_wide_ci": "Pending GitHub notebook-integrity workflow; full repository not materialized locally."
+   },
+   "documentation_impact": {
+    "assessment": "New user-visible notebook; no NeqSim library source change.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb"
+    ],
+    "scope": "Setup, model construction, units, pressure decline, optimization, agent contracts, uncertainty, economics, validation, limitations and book navigation."
+   },
+   "related_neqsim_issues": [],
+   "improvement_assessment": "No distinct actionable NeqSim library defect established. Synthetic model assumptions and unexecuted optional live HTTP path are disclosed in the notebook.",
+   "publication": {
+    "mode": "feature branch and draft pull request",
+    "base": "master",
+    "merge_authorized": false
+   },
+   "moved_from": "agentic_asset_team_20260912.json"
+  },
+  {
+   "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 18,
+   "validation_date": "2026-09-27",
+   "source_commit": "c53327e166448312291b4023c24b58f989c05a33",
+   "source_jar_sha256": "13f8499c79fb3be33d6efa69f459e4f79e7daa7cef4ea75a3dee26f4fa9ddd9a",
+   "notebook_sha256": "4544f7a2130907e62fd22b1bff690a4cc8348619c9d593e10db8f48c506e2b89",
+   "python_version": "3.13.15",
+   "java_version": "21.0.12",
+   "package_versions": {
+    "neqsim": "3.20.0",
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "openai": "3.19.2"
+   },
+   "execution": {
+    "method": "Initial clean validation followed by user Colab opt-in run; live cells and handoff rerun with outputs retained",
+    "stored_error_count": 0,
+    "static_figures": 3,
+    "live_api_status": "four_proposals_for_human_review",
+    "live_api_model": "gpt-5.4",
+    "live_api_cycles_attempted": [
+     1,
+     5,
+     8,
+     11
+    ],
+    "live_api_tool_calls": [
+     7,
+     11,
+     11,
+     11
+    ],
+    "live_api_limitation": "Model rationales are unverified; cycle 8 monotonicity and power history language corrected in notebook. Provider run was not independently repeated, and no operating action was implemented. RUN_LLM reset to False for publication.",
+    "source_after_recording": "The prompt round wording and default toggle were changed after the opt-in run; the saved outputs show the original instruction and opt-in execution."
+   },
+   "visual_validation": {
+    "status": "passed",
+    "renderer": "Prior nbconvert HTML/MathJax/Chromium review plus visual inspection of three retained PNGs and four Colab tables/rationales",
+    "content_and_output_cells_inspected": 29,
+    "all_static_figures_inspected": true,
+    "result": "Stored figures legible; four recorded result tables and correction note reviewed; no output errors."
+   },
+   "documentation_impact": {
+    "assessment": "Recorded bounded real provider outputs and reviewer corrections in the teaching notebook; no NeqSim library API change.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
+     "notebooks/maintenance_ledger/continuous_agentic_compressor_20260927.json"
+    ]
+   },
+   "improvement_assessment": "No distinct NeqSim defect established. The step between 36 and 37 C is caused by the declared 0.10 MW cooling-auxiliary discontinuity; model rationale remains unverified.",
+   "publication": {
+    "mode": "draft pull request",
+    "base": "master",
+    "merge_authorized": false
+   },
+   "live_run_review": {
+    "model": "gpt-5.4",
+    "cycles": [
+     1,
+     5,
+     8,
+     11
+    ],
+    "proposal_statuses": [
+     "proposal_for_review",
+     "proposal_for_review",
+     "proposal_for_review",
+     "proposal_for_review"
+    ],
+    "goal_met": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "selected_flow_kg_s": [
+     102.984773,
+     92.799679,
+     81.426719,
+     92.799679
+    ],
+    "controller_round_budget": 12,
+    "recorded_prompt_round_limit": 6,
+    "tool_call_cap": 12,
+    "secret_scan": "No API key literal found; credentials retrieved from Colab Secrets/environment",
+    "rationale_corrections": "Cycle 1 initial 16 MW was not restored; cycle 8 budget was reduced to 14 MW, and flow at 37 C (79.353 kg/s) exceeds 36 C (79.088 kg/s) due to auxiliary-power discontinuity. Only cycle 11 restores power."
+   },
+   "moved_from": "continuous_agentic_compressor_20260927.json"
+  },
+  {
+   "path": "notebooks/API/NeqSimPVTAPI.ipynb",
+   "verified_date": "2026-07-25",
+   "verified_at_utc": "2026-07-25T10:56:27Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 22 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment after python -m pip install --upgrade --no-cache-dir neqsim resolved public PyPI NeqSim 3.16.0. The in-process executor retained execution counts, tables, diagnostics, and six PNG figures and failed on any exception or stored stderr.",
+   "code_cells": 22,
+   "markdown_cells": 24,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry",
+    "colab_validation_commit": "b3050524c8f04bbe4d97557ad2ea259f5c54fa81"
+   },
+   "pre_existing_examples_preserved": 6,
+   "preservation_note": "The pure-methane, defined-fluid, characterized SRK condensate, hybrid SRK/GERG, direct GERG-2008 gas, and CPA temperature-sweep use cases are all executable and integrated into a progressive PVT workflow.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "The prior notebook contained no substantive visual outputs. Six reproducible engineering figures are retained from the final clean execution.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK, GERG-2008, and CPA thermodynamic-system construction",
+    "unit-explicit TP flashes and physical-property initialization",
+    "named gas, oil, and aqueous phase-property retrieval",
+    "heavy-fraction characterization by molar mass and relative density",
+    "hybrid SRK equilibrium with normalized GERG-2008 gas-property evaluation",
+    "temperature and pressure sweeps with phase-closure and trend validation",
+    "phase interfacial-tension retrieval for the CPA fluid"
+   ],
+   "practical_application": "The final application compares representative results from six reusable PVT workflows and verifies composition closure, phase closure, model coverage, single-phase validity, density trends, and nonnegative interfacial tension.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "SRK methane density and compressibility at three pressure-temperature points",
+     "gas, oil, and aqueous phase split for the defined fluid",
+     "SRK gas-condensate phase split versus temperature at 50 bara",
+     "hybrid SRK and GERG-2008 gas-density comparison",
+     "GERG-2008 natural-gas density and heat capacity versus pressure",
+     "CPA phase split and maximum interfacial tension versus temperature"
+    ],
+    "visual_inspection": "Passed after final clean execution. All six PNG figures were inspected for titles, readable labels, explicit units, accessible colors, legends, clipping, overlap, physical trends, and agreement with stored tables."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 5,
+    "colab_verified_commit": "b3050524c8f04bbe4d97557ad2ea259f5c54fa81",
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines without blank lines inside the block; LaTeX commands use one backslash.",
+    "visual_inspection": "The exact staged notebook was opened in Google Colab. Composition closure, compressibility, phase closure, relative density difference, and interfacial tension rendered correctly with fractions, sums, subscripts, Greek symbols, inequalities, and units. No raw delimiters, malformed output, or clipping appeared."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 22 executed code cells and 24 substantive Markdown cells",
+    "execution counts are sequential from 1 through 22",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0",
+    "all six existing PVT use cases executed and remained independently documented",
+    "all 13 focused engineering assertions passed",
+    "the defined fluid resolved gas, oil, and aqueous phases and phase fractions closed",
+    "SRK condensate phase fractions closed throughout the temperature sweep",
+    "GERG mapping covered more than 98 percent of the SRK gas phase",
+    "SRK and GERG gas densities agreed within the stated 10 percent teaching bound",
+    "GERG gas density increased monotonically from 7.803 to 99.016 kg/m3 over 10 to 100 bara",
+    "the CPA sweep completed 100 TP flashes with finite nonnegative interfacial tension",
+    "maximum Python code-line length was 79 characters with no semicolon chains",
+    "five display equations rendered correctly in Google Colab",
+    "six figures passed visual and numerical-context inspection",
+    "the Colab badge and active catalog target the notebook exactly once"
+   ],
+   "summary": "A self-contained NeqSim PVT API tutorial covering SRK, GERG-2008, CPA, unit-aware TP flashes, phase-property tables, heavy-fraction characterization, model comparison, pressure and temperature sweeps, engineering validation, five rendered equations, and six inspected figures.",
+   "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/API/NeqSimProcessAPI.ipynb",
+   "verified_date": "2026-07-25",
+   "verified_at_utc": "2026-07-25T05:43:18Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 19 code cells were executed sequentially from an empty notebook namespace in a newly created Python 3.12 virtual environment after python -m pip install --upgrade --no-cache-dir neqsim resolved the public PyPI NeqSim 3.16.0 release. The executor retained stdout and four PNG figures and failed on any exception or stored stderr.",
+   "code_cells": 19,
+   "markdown_cells": 25,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "this atomic publication commit"
+   },
+   "pre_existing_examples_preserved": 2,
+   "preservation_note": "Both substantive source examples remain integrated: a TEG gas-dehydration calculation reporting gas quality, hydrate temperature, water dew point, solvent circulation and regeneration duty; and an offshore oil-and-gas process reporting staged separation products and compression. The workflows use reproducible local NeqSim requests without credentials or proprietary server responses.",
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 0,
+   "figure_preservation_note": "The source notebook contained no substantive plot, diagram, image, animation, or other visual output. Four new reproducible technical figures were generated from the final execution.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK-CPA wet-gas and aqueous TEG fluid construction with mixing rule 10",
+    "Stream and SimpleTEGAbsorber configuration, ProcessSystem execution, dry-gas and rich-solvent result retrieval",
+    "NeqSim hydrate-equilibrium calculation and water-saturation flashes",
+    "Peng-Robinson wellstream construction and multiphase checking",
+    "ThrottlingValve, Heater, ThreePhaseSeparator, Mixer, Cooler, and Compressor objects in a staged offshore process",
+    "mass-flow, gas-quality, pressure-target, finiteness, trend, input-validation, and deterministic-response checks",
+    "independent scenario evaluation through JSON-compatible service functions that build fresh process models"
+   ],
+   "practical_application": "A local process-calculation facade validates unit-aware request dictionaries, builds a fresh NeqSim model for each call, and returns finite JSON-compatible results. Four TEG circulation cases quantify gas-quality and regeneration-duty trade-offs. Twelve independent offshore cases vary feed rate and first-stage pressure, then select a 90 t/h operating point that retains at least 17.5 t/h stable oil while using no more than 2.5 MW compression.",
+   "retained_figures": {
+    "count": 4,
+    "previous_count": 0,
+    "new_count": 4,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "request-validation, NeqSim calculation, and response workflow",
+     "TEG circulation trade-off between dry-gas water and screening regeneration duty",
+     "stable-oil, export-gas, and compressor-power response to first-stage separator pressure",
+     "compressor-power map across wellstream rate and first-stage pressure scenarios"
+    ],
+    "visual_inspection": "Passed after final clean execution. All four retained PNG figures were extracted and inspected at original resolution for titles, labels, explicit units, legends or color scale, accessible colors, clipping, overlap, correct numerical trends, and consistency with the stored result tables and nearby interpretation."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 19 executed code cells and 25 substantive Markdown cells",
+    "all cells executed in order with counts 1 through 19",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0",
+    "all 18 focused engineering assertions passed",
+    "wellstream mole fractions summed to exactly 1.0",
+    "TEG water content decreased monotonically as circulation increased",
+    "screening reboiler duty increased monotonically with TEG circulation",
+    "base TEG mass residual was 4.37e-11 kg/h",
+    "water dew point and hydrate-equilibrium temperature were finite",
+    "all offshore products and all 12 scenario results were finite",
+    "all offshore scenario mass residuals were below 7e-8 kg/h",
+    "the export compressor reached 140 bara",
+    "repeated API requests returned deterministic result dictionaries",
+    "the selected 60 bara first-stage case satisfied stable-oil and power constraints",
+    "maximum Python code-line length was 84 characters with no semicolon chains, wildcard imports, or compressed one-line compound bodies",
+    "three display equations and 14 unique inline expressions used Colab-safe syntax",
+    "four figures passed visual and numerical-context review",
+    "the Colab badge and active catalog target the notebook exactly once"
+   ],
+   "summary": "A self-contained process API tutorial covering unit-aware request validation, SRK-CPA TEG dehydration, hydrate and water-dew-point calculations, a Peng-Robinson offshore separation and compression process, JSON-compatible responses, independent scenario screening, 18 engineering checks, troubleshooting, limits, references, exercises, and four inspected figures.",
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 3,
+    "inline_expressions": 14,
+    "representative_unique_inline_rendered": 14,
+    "colab_verified_commit": "e2dd045078907b89132bc3754756d6a22c898e5a",
+    "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with blank lines around the block; LaTeX commands use one backslash.",
+    "visual_inspection": "All three display equations and 14 unique inline expressions rendered through the MathJax path. Mass-flow balances, water-removal fraction, compressor-power summation, subscripts, fractions, dotted rates, temperature, energy, power, and mass-flow units displayed correctly. Google Colab verification used the staged commit e2dd045078907b89132bc3754756d6a22c898e5a."
+   },
+   "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/fielddevelopment/economy.ipynb",
+   "verified_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T03:05:16Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-economy-20260728-0449 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260728T025337Z-c801012d0aa1",
+    "verified_public_pypi_wheels": 49,
+    "manifest_created_at_utc": "2026-07-28T02:53:37Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 21 code cells sequentially from an empty in-process Python namespace using the fresh bootstrap environment. Stored tables and five PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 21,
+   "substantive_code_cells": 21,
+   "markdown_cells": 27,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/fielddevelopment/economy.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 8,
+    "preserved_cells": 8,
+    "pre_existing_substantive_examples": 1,
+    "preserved_substantive_examples": 1,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "repairs": "Preserved the Colab badge, economy checklist, tax headings, one-period tax explanation, and original numerical tax example. Corrected the broken 'neqim' installation command and stored pip error, replaced obsolete additive 22% plus 56% tax algebra with the current 22% ordinary and 71.8% special-basis bridge, clarified units and scope, and retained the original example as an explicitly labelled historical comparison. No original cell, example, or functionality was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos synthetic sales-gas fluid construction",
+    "classic cubic-EOS mixing rule and thermodynamic state initialization",
+    "connected Stream, Separator, Compressor, Cooler, and ThrottlingValve",
+    "ProcessSystem sequential execution and equipment-result retrieval",
+    "separator gas and liquid mass-flow retrieval",
+    "compressor power and cooler-duty retrieval",
+    "native mechanical design and ProcessCostEstimate execution",
+    "North Sea location-factor cost estimation",
+    "independent annual flow-rate and inlet-pressure scenario execution"
+   ],
+   "practical_application": "Connects a 5.0 MSm3/day, 70-bara synthetic gas facility to separation, compression to 160 bara, cooling to 35 degC, and 155-bara export. It then models 2028-2042 plateau and decline with inlet pressure falling to 30 bara, converts NeqSim duties and native cost estimates into annual CAPEX/OPEX/revenue, and evaluates tax, discounted cash flow, NPV, IRR, payback, break-even price, and commercial sensitivities.",
+   "engineering_validation": {
+    "assertions_passed": 20,
+    "assertions_failed": 0,
+    "checks": [
+     "feed composition sums to unity",
+     "base and all annual process mass balances close below 1e-10 relative",
+     "compressor power is positive and cooler duty follows NeqSim sign convention",
+     "export pressure meets specification",
+     "native process CAPEX is finite and positive",
+     "corrected combined marginal tax bridge evaluates to approximately 78%",
+     "production and inlet pressure decline after the plateau",
+     "late-life compressor energy intensity rises",
+     "pre-tax and simplified after-tax NPV and IRR are finite",
+     "discounted payback and break-even price are positive",
+     "break-even NPV closes within 1e-3 million NOK",
+     "cash-flow NPV reconciles",
+     "NPV rises with gas price and falls with discount rate",
+     "valid nbformat JSON, readable code, unique catalog link, figures, and math"
+    ],
+    "key_results": {
+     "base_feed_mass_flow_kg_per_h": 170819.17483382375,
+     "base_export_gas_million_sm3_per_day": 5.000000000000001,
+     "base_export_pressure_bara": 155,
+     "base_compressor_power_mw": 6.923403328480437,
+     "base_cooler_duty_mw": -11.753754821642897,
+     "native_process_total_project_cost_usd": 18958346.0027132,
+     "total_development_capex_million_nok": 9199.063,
+     "pre_tax_npv8_million_nok": 11972.696,
+     "simplified_after_tax_npv8_million_nok": 2633.514,
+     "pre_tax_irr_percent": 31.396,
+     "discounted_pre_tax_payback_years_from_2026": 3.903,
+     "discounted_sales_gas_billion_sm3": 9.858,
+     "technical_unit_cost_nok_per_sm3": 1.286,
+     "break_even_gas_price_nok_per_sm3": 1.286
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 5,
+    "total_retained_figures": 5,
+    "purposes": [
+     "NeqSim process-to-economic-evaluation workflow",
+     "field-life production, pressure, power, and energy-intensity results",
+     "annual and cumulative discounted cash-flow profile",
+     "gas-price and discount-rate NPV sensitivity heatmap",
+     "commercial-variable NPV tornado comparison"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All figures have descriptive titles, explicit units, readable labels, accessible colors, appropriate legends or color scales, and nearby interpretation. No clipping, overlap, stale values, misleading scales, or unit inconsistencies were found."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "expressions_verified": 22,
+    "renderer": "Jupyter/Colab-compatible single-backslash math source rendered through Matplotlib MathText in the fresh environment",
+    "visual_inspection": "NPV, IRR, discounted payback, tax-basis, mass-balance, energy-intensity, unit-cost, and break-even expressions rendered correctly with balanced delimiters, fractions, sums, subscripts, superscripts, Greek symbols, and units."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 48,
+    "maximum_code_line_length": 82,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "catalog_target_occurrences": 1
+   },
+   "summary": "Expanded the eight-cell economy placeholder into an executed, self-contained field-development economics tutorial while preserving every original cell and the tax example. Added a realistic NeqSim process, native cost estimation, field-life decline, corrected tax algebra, discounted economics, sensitivities, engineering decisions, limitations, troubleshooting, exercises, and authoritative references.",
+   "moved_from": "part-001.json"
+  }
+ ]
+}
