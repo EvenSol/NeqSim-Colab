@@ -1,0 +1,683 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-maven-to-pypi-power-co2",
+ "updated_at": "2026-12-17T06:27:18Z",
+ "notebooks": [
+  {
+   "path": "notebooks/power/electrical_engineering_fundamentals_oil_gas.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:27:18Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 21 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv: identical outputs except wall-clock timing lines (CO2 blowdown run time)",
+   "code_cells": 21,
+   "markdown_cells": 24,
+   "figures": 8,
+   "acceptance_checks": 25,
+   "key_checks": [
+    "all 25 validation checks pass (mass conservation, pump hand check within 3 %, power triangle, N-1 transformer, ampacity, voltage drop, fault duty, starting, harmonics, monotonic sensitivities) plus 3 asserts",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim source build to PyPI; intro/limitations text refreshed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (GasTurbineUnit, Compressor, Pump, Stream, ProcessSystem, SystemSrkEos, SystemSrkCPAstatoil) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 19 numbered teaching sections, 8 figures (one-line schematic, phasors, load list, motor starting, relay coordination, harmonic spectra, throughput sensitivity, 24 h N-1 profile), 25 validation checks plus 3 asserts, all passed. Results identical to the stored source-build run.",
+   "summary": "Meets the bar with small gaps (numbered sections instead of Part letters): AC fundamentals, power triangle, NeqSim compressor and pump duties with an independent pump hand check, motors/VFDs and load list, transformers and per-unit, cable current/voltage drop, short circuit, motor starting, protection, harmonics, earthing/Ex, reliability/UPS, throughput-electrical coupling with 24 h contingency screen, tool boundaries, 25 validation gates, limitations, standards, exercises. Changes: PyPI setup cell, one validation label, intro and limitations text; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "git fetch/mvnw build of NeqSim commit 0c1dfa3, neqsim==3.16.0 bridge pin and class-location assertion against the source JAR (validation row 'source-built class is proven' replaced by 'PyPI NeqSim GasTurbineUnit class is available')"
+   ]
+  },
+  {
+   "path": "notebooks/power/ncs_wind_battery_gas_electrification.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:27:18Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 21 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv: identical outputs except wall-clock timing lines (CO2 blowdown run time)",
+   "code_cells": 21,
+   "markdown_cells": 24,
+   "figures": 6,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "all 26 validation checks pass (NeqSim benchmark 312/144/168 MWh and 75,600 kg CO2, compressor mass/energy closure, profile calibration, hourly balances, battery bounds and round-trip efficiency, N+1)",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim source build to PyPI; setup section and provenance text refreshed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (EnergyBus, EnergyPort(+Direction/Mode), EnergyType, EnergyTimeSeriesProfile, EnergyTimeSeriesSimulator(+ProfileTarget), OffshoreEnergyReferenceCase, BatteryStorage, Compressor, Stream, ProcessSystem, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 11 teaching sections, 6 figures, 26 validation checks (all passed); the NeqSim 24 h benchmark reproduces exactly (312 MWh served, 144 wind, 168 gas, 75,600 kg CO2) and all numbers are identical to the stored source-build run.",
+   "summary": "Meets the bar with small gaps (numbered sections; annualised CO2 bar chart and storage heatmap act as summary figures, no schematic): public Hywind Tampen basis, native NeqSim benchmark, NeqSim export-compressor load, synthetic wind chronology, native EnergyBus dispatch gas-only vs wind+gas, native battery with explicit policy, battery-only emissions argument, battery/field-maturity sensitivity, firm capacity and ramps, annualised comparison, decision interpretation, 26 checks, limitations, extensions, references. Changes: PyPI setup cell, setup section, objective 1, benchmark and validation wording, reference to the original source commit; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "git fetch/mvnw build of NeqSim commit 77f4b5b, jpype1==1.7.1 pin and the 'Pinned NeqSim commit loaded' check (replaced by 'PyPI NeqSim release loaded')"
+   ]
+  },
+  {
+   "path": "notebooks/power/process_coupled_offshore_electrification_study.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:27:18Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv: identical outputs except wall-clock timing lines (CO2 blowdown run time)",
+   "code_cells": 23,
+   "markdown_cells": 15,
+   "figures": 8,
+   "acceptance_checks": 48,
+   "key_checks": [
+    "all 48 validation gates pass (mass balance, export pressure/temperature, shaft-bus residual, interpolation <0.5 %, hourly energy balances, battery limits, GT within firm capacity, native turbine map)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim source build to PyPI; setup section refreshed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (GasTurbineUnit, GasTurbineCatalog, EnergyBus, EnergyPort, EnergyTimeSeriesSimulator(+ProfileTarget), EnergyTimeSeriesProfile, BatteryStorage, ThrottlingValve, Cooler, Separator, Compressor, ProcessSystem, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 9 teaching sections, 8 figures (process/shaft-coupling schematic, duty curves, demand, GT fleet map, dispatch, emissions, cost heatmap, field maturity), 48 validation gates (all passed). Numbers identical to the stored run except a shaft-bus diagnostic residual 0.0062 W -> 0.0 W.",
+   "summary": "Meets the bar (numbered sections): NeqSim separation/recompression/export compression train, duty-to-electric load conversion with checked interpolation, native GasTurbineUnit fleet at the actual fuel composition coupled to both compressors through an EnergyBus, chronological wind/shore/battery cases, hourly fuel and CO2 from the native part-load map, economics and field-maturity sensitivity, 48 gates, interpretation, limitations, extensions. Changes: PyPI setup cell and setup section; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "git fetch/mvnw build of NeqSim commit 77f4b5b and jpype1==1.7.1 pin"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:27:18Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv: identical outputs except wall-clock timing lines (CO2 blowdown run time)",
+   "code_cells": 24,
+   "markdown_cells": 27,
+   "figures": 8,
+   "acceptance_checks": 15,
+   "key_checks": [
+    "all 15 engineering checks pass (EOS-CG vs Span-Wagner <0.1 %, EOS-CG vs HEOS <2 %, component balance, fugacity equality, stage pressures, mass closure, interior HEM maximum, blowdown monotonic and above triple point)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; java -version replaced by JVM property; release note on the 6-bara cubic flash)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (DynamicCapabilityReport, SystemEOSCGEos, SystemGERG2008Eos, SystemPrEos, SystemSrkEos, Compressor, Cooler, Separator, Stream, ProcessSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 7 parts, 8 multi-panel figures, 15 engineering checks (all passed). EOS-CG/HEOS bracket and blowdown results identical; one change: at 6 bara on the isenthalp the earlier build gave SRK/PR gas fractions 0.28/0.83 (non-monotonic), 3.31.0 gives 0.59/0.58, continuing the trend.",
+   "summary": "Meets the bar (Part 1-7 structure): Span-Wagner benchmark of SRK/PR/GERG-2008/EOS-CG, saturation margin, EOS-CG impurity sensitivity with HEOS cross-check and final-cooler map, five-stage PR/SRK compression with EOS-CG audit, isenthalpic relief, HEM critical-flow search, transient vessel blowdown with lumped wall, decision table, 15 checks, conclusions, limitations, references, extensions. Changes: PyPI setup cell, setup text, runtime table Java version from the JVM, one sentence in the EOS-CG interpretation, release note in Part 4; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "in-notebook git clone/mvnw build of NeqSim master, neqsim==3.17.0/CoolProp==8.0.0 pins, java -version subprocess in the runtime table (the optional NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR/NEQSIM_SOURCE_BUILD_METADATA route is kept so the repository's CO2 low-temperature validation workflow can still run the notebook on a current-master JAR with commit, JAR-hash and class-source provenance; tested here with a stand-in JAR; default is PyPI)"
+   ]
+  },
+  {
+   "path": "notebooks/fluidflow/co2_decompression_fracture_arrest_paper.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:27:18Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 16 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv: identical outputs except wall-clock timing lines (CO2 blowdown run time)",
+   "code_cells": 16,
+   "markdown_cells": 17,
+   "figures": 8,
+   "acceptance_checks": 16,
+   "key_checks": [
+    "all 16 verification groups pass (single-phase start, entropy closure, native PS flash closure, acoustic derivative, refinement, impurity phase-entry ordering, triple-point bound, 0<w<c) plus 20 asserts",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim source build to PyPI; PS-flash text updated because the native mixture PS flash now closes; 3 physics checks added, 13 -> 16)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos/SystemSrkEos PS/PH/TP flashes, CO2InjectionWellAnalyzer, TransientWellbore, ImpurityMonitor, Stream, ProcessSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 15 sections, 8 figures (20 panels), 13 verification groups plus 20 asserts, all passed. One behaviour changed: the native mixture PS flash that the notebook documented as failing (equinor/neqsim #3751; 2 % N2 at 50 bara returned 11.1 C, 348 kg/m3, entropy residual 182 J/(kg K)) now closes on 3.31.0 (8.107 C, 642.5 kg/m3, residual -2.6e-9), so the 'regression' text had become wrong. All other numbers identical.",
+   "summary": "Meets the bar with a small gap (numbered sections): paper boundary, PR/SRK vs Span-Wagner, isentropic vs isenthalpic paths with explicit verified TP-root solve, equilibrium acoustic derivative vs phase-speed average, simple-wave decompression characteristic, N2/H2 redistribution, temperature/N2 phase-entry brackets, hoop-stress and inventory scale, process handoff and TransientWellbore appendix, verification and refinement, benchmark data contract, exercises, references. Changes: PyPI setup cells, runtime/provenance text, PS-flash section and #3751 bullet rewritten for 3.31, native-PS closure check plus impurity phase-entry ordering, triple-point and 0<w<c checks (16 checks); outputs refreshed on 3.31.0.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim commit 0852741, version pins (JPype1 1.7.1, numpy 2.3.5, pandas 2.2.3, matplotlib 3.10.8, scipy 1.17.0, CoolProp 8.0.0), jpype.startJVM with -Xmx2g and class-origin assertions against the source JAR",
+    "'Native PSflash - diagnostic only' label and the statement that the native mixture PS flash misses entropy"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "fracture-arrest line says it runs on PyPI NeqSim instead of pinned master"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries "
+  }
+ ],
+ "issues_filed": [],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/fluidflow/co2_decompression_fracture_arrest_paper.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 16,
+   "validation_date": "2026-09-17",
+   "notebook_sha256": "8690ca6e1bf5dfdd00d3ce21af5aaf40754126553d2c709a0c451f33aa3afd96",
+   "notebook_git_blob_sha1": "682eda13be7a6738bfba74569a0fe19b901bb471",
+   "source_commit": "0852741babb7601304c70d10528e8de562bdf0be",
+   "source_jar_sha256": "bb6dda2fa0cb134dd43106095bbfee8daaba1bbef746e3744071454adae7acd3",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "package_versions": {
+    "JPype1": "1.7.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.0",
+    "CoolProp": "8.0.0"
+   },
+   "execution": {
+    "command": "python scripts/execute_notebook_inprocess.py notebooks/fluidflow/co2_decompression_fracture_arrest_paper.ipynb",
+    "method": "Fresh Python/IPython process, top-to-bottom execution, source-built JAR from a clean checkout of the pinned current master commit",
+    "elapsed_seconds": 9.0,
+    "exit_code": 0,
+    "all_code_cells_executed_in_order": true,
+    "all_code_cells_retain_outputs": true,
+    "stored_error_count": 0,
+    "stderr_outputs": 0,
+    "static_figures": 8,
+    "setup_limit": "Fresh-Colab network/bootstrap path not separately exercised. Local validation supplied the same clean checkout and source-built JAR through NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR; commit, JAR hash and three Java class origins were checked by the executed notebook."
+   },
+   "source_provenance": {
+    "repository": "equinor/neqsim",
+    "branch_when_inspected": "master",
+    "commit": "0852741babb7601304c70d10528e8de562bdf0be",
+    "class_origin_assertions": 3,
+    "build_command": "./mvnw -q -DskipTests -Dmaven.test.skip=true -Dcheckstyle.skip -Dspotless.skip=true -Dmaven.javadoc.skip=true package",
+    "build_exit_code": 0,
+    "maven_bootstrap": "work-with-neqsim scripts/prepare_maven.py",
+    "working_tree": "git status --porcelain --untracked-files=no returned empty",
+    "source_review": "Issue, recursive repository trees, API sources and default-branch identity inspected through the connected GitHub capability; local checkout used for source compilation and execution."
+   },
+   "engineering_validation": {
+    "source_commit": "0852741babb7601304c70d10528e8de562bdf0be",
+    "jar_sha256": "bb6dda2fa0cb134dd43106095bbfee8daaba1bbef746e3744071454adae7acd3",
+    "java_version": "17.0.20",
+    "python_version": "3.12.14",
+    "class_origins_verified": 3,
+    "issue": "https://github.com/equinor/neqsim/issues/3750",
+    "known_psflash_issue": "https://github.com/equinor/neqsim/issues/3751",
+    "input_basis": "synthetic teaching cases; no paper numerical data used",
+    "model": "PR, mixing rule 2, EOS volume without volume correction",
+    "entropy_residual_max_J_kgK": 3.631871550169308e-07,
+    "component_residual_max": 2.997793435710605e-08,
+    "wave_grid_refinement_max_m_s": 0.3834043038579864,
+    "verification_groups_passed": 12,
+    "fracture_arrest_qualified": false,
+    "phase_entry_refinement_diagnostics": [
+     {
+      "attempted_P_bara": 63.515625,
+      "verified_low_bara": 63.4375,
+      "verified_high_bara": 63.59375,
+      "rejected_entropy_residual": "-0.2554154064346221",
+      "status": "Stopped; wider interval retained"
+     }
+    ],
+    "packages": {
+     "JPype1": "1.7.1",
+     "numpy": "2.3.5",
+     "pandas": "2.2.3",
+     "matplotlib": "3.10.8",
+     "scipy": "1.17.0",
+     "CoolProp": "8.0.0"
+    }
+   },
+   "visual_validation": {
+    "status": "passed",
+    "renderer": "nbconvert classic HTML with MathJax 3.2.2 SVG; WeasyPrint 70 and PyMuPDF page rendering",
+    "markdown_cells_inspected": 17,
+    "result_code_cells_inspected": 16,
+    "display_equations": 10,
+    "inline_math_expressions": 28,
+    "figures_inspected": 8,
+    "inspection_pages": 11,
+    "result": "All equations, result tables and figures inspected. A truncated diagnostic status was shortened, then the notebook was re-executed and re-rendered. Final tables and labels are readable without clipping or missing outputs. Single-phase vapor quality is explicitly undefined."
+   },
+   "integrity_validation": {
+    "nbformat": "passed",
+    "targeted_repository_checker": "validate_notebook(strict_execution=True, expected_code_cells=16, require_main_source=True): zero errors and warnings",
+    "checker_unit_tests": "python -m unittest discover -s scripts -p test_check_notebook.py: 6 passed",
+    "relative_notebook_links_verified": 321,
+    "catalog_and_companion_links": "Verified against exact base tree plus the new notebook",
+    "code_readability": "Every cell parsed; formatted with Black at 98 columns; no code line exceeds 100 except URLs and no semicolon compound statements",
+    "colab_math": "Balanced compact dollar delimiters, single-backslash commands, no obsolete math delimiters; all 38 expressions rendered successfully",
+    "repository_wide_ci": "Pending GitHub notebook-integrity on published head",
+    "pre_commit": "No .pre-commit-config.yaml or AGENTS.md in the inspected NeqSim-Colab base tree"
+   },
+   "documentation_impact": {
+    "assessment": "New user-visible educational workflow; no Java library change.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/fluidflow/co2_decompression_fracture_arrest_paper.ipynb"
+    ],
+    "coverage": "Scope, setup, provenance, models and units, residual guards, limitations, source references, numerical verification, examples navigation and reproducible CSV/JSON export"
+   },
+   "paper": {
+    "doi": "10.1115/IPC2024-132853",
+    "source_access": "Publisher metadata and publisher-deposited Crossref abstract; full paper and numerical burst-test records unavailable",
+    "comparison_claim": "Thermodynamic companion using synthetic inputs and an independent pure-CO2 reference EOS; no numerical reproduction or fracture-arrest qualification"
+   },
+   "related_issues": [
+    "https://github.com/equinor/neqsim/issues/3750",
+    "https://github.com/equinor/neqsim/issues/3751",
+    "https://github.com/equinor/neqsim/issues/3752",
+    "https://github.com/equinor/neqsim/issues/2937"
+   ],
+   "publication": {
+    "mode": "feature branch and draft pull request",
+    "base": "master",
+    "merge_authorized": false
+   },
+   "moved_from": "co2_decompression_fracture_20260917.json"
+  },
+  {
+   "path": "notebooks/thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb",
+   "verified_date": "2026-09-13",
+   "verified_at_utc": "2026-09-13T08:15:52.400585+00:00",
+   "neqsim_version": "3.17.0 Python bridge with the Java runtime source-built from current equinor/neqsim master",
+   "neqsim_java_commit": "1e7fda16e3872f74d918367a708737fbbad93927",
+   "neqsim_jar_sha256": "c189fe3210cc6e220d1ed10719fdcaecc70655741003b536f4a02c1301bae722",
+   "python_version": "3.12.14",
+   "java_version": "openjdk version \"17.0.20\" 2026-07-21",
+   "coolprop_version": "8.0.0",
+   "execution_status": "passed",
+   "execution_method": "Executed all 24 code cells in a fresh Python 3.12 process with scripts/execute_notebook_inprocess.py and a clean neqsim 3.17.0/CoolProp 8.0.0 validation environment. Reused the unmodified source-built JAR and commit/hash metadata from GitHub Actions run 34746413969, artifact 10313873258. The notebook verified the JAR SHA-256 before JVM startup. Every code cell retains its output; eight PNG figures, zero errors and zero stderr streams.",
+   "code_cells": 24,
+   "substantive_code_cells": 24,
+   "markdown_cells": 27,
+   "git_blob_sha1": "951eae24d2ca0260526f42afde0d457469fd88ae",
+   "notebook_bytes": 1257390,
+   "publication": {
+    "branch": "feat/centrifugal-compressor-sizing-production-optimization",
+    "mode": "CI repair in existing draft pull request #163",
+    "files": [
+     ".github/workflows/co2-low-temperature-notebook-validation.yml",
+     "notebooks/thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb",
+     "notebooks/maintenance_ledger/co2_low_temperature_20260813.json"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK and PR multistage CO2-rich compression with intercooling, shaft power, cooler duty, and mass closure",
+    "EOS-CG and GERG-2008 equilibrium density and phase audits for CO2 with nitrogen, oxygen, and argon",
+    "EOS-CG final-cooler temperature and impurity phase map",
+    "PR and SRK isenthalpic mixture relief paths",
+    "reference-EOS audit gates at dense and model-sensitive states"
+   ],
+   "independent_validation": [
+    "Span-Wagner pure-CO2 density and saturation calculations through CoolProp HEOS",
+    "published EOS-CG, EOS-CG-2021, GERG-2008, and CO2 blowdown literature",
+    "homogeneous-equilibrium critical-flow reconstruction",
+    "transient rigid-vessel mass and energy balances with a lumped metal wall",
+    "CoolProp 8.0.0 HEOS mixture PT flashes at 25 degC and 66/70/72 bara, compared with EOS-CG phase count and bulk density; no fitted or overridden interaction parameters"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 15,
+    "assertions_failed": 0,
+    "checks": [
+     "composition normalized",
+     "EOS-CG pure-CO2 density within 0.1% of reference",
+     "all compressor powers finite and positive",
+     "all stage pressure targets met",
+     "compression-train total mass closure",
+     "EOS-CG and HEOS resolve the 25 C pressure bracket",
+     "EOS-CG bracket densities within 2% of HEOS",
+     "phase-bracket component balance closes",
+     "two-phase fugacities agree",
+     "HEM critical maxima are interior",
+     "HEM critical fluxes finite and positive",
+     "blowdown pressure decreases monotonically",
+     "blowdown stops above triple pressure",
+     "blowdown fluid approaches triple temperature",
+     "lumped wall remains warmer than final fluid"
+    ],
+    "maximum_component_mole_fraction_residual": 1.1102230246251565e-16,
+    "maximum_absolute_log_fugacity_ratio": 5.040675778381556e-09,
+    "phase_audit_density_tolerance_percent": 2.0
+   },
+   "result_summary": {
+    "maximum_eoscg_pure_co2_density_deviation_percent": 0.0315,
+    "pr_density_deviation_at_70_bara_25_degC_percent": -12.0182,
+    "srk_density_deviation_at_70_bara_25_degC_percent": -14.9228,
+    "span_wagner_saturation_pressure_at_25_degC_bara": 64.3424,
+    "nominal_eoscg_final_phase_count": 1,
+    "nominal_eoscg_final_bulk_density_kg_m3": 707.16372,
+    "nominal_eoscg_final_gas_beta": null,
+    "pr_total_compressor_power_MW": 7.76941,
+    "srk_total_compressor_power_MW": 7.83471,
+    "hem_critical_flux_20_degC_kg_m2_s": 50050.1037,
+    "hem_critical_flux_25_degC_kg_m2_s": 38964.9963,
+    "adiabatic_blowdown_minimum_fluid_degC": -55.8815,
+    "ambient_heat_leak_blowdown_minimum_wall_degC": -10.1619,
+    "nominal_gas_beta_note": "Not applicable: one phase; this field denotes the gas mole fraction in a two-phase split.",
+    "phase_pressure_audit": [
+     {
+      "Pressure [bara]": 66.0,
+      "EOS-CG phases [-]": 2,
+      "HEOS phases [-]": 2,
+      "EOS-CG [kg/m³]": 294.95942,
+      "HEOS [kg/m³]": 293.74216,
+      "Density difference [%]": 0.4144
+     },
+     {
+      "Pressure [bara]": 70.0,
+      "EOS-CG phases [-]": 1,
+      "HEOS phases [-]": 1,
+      "EOS-CG [kg/m³]": 707.16372,
+      "HEOS [kg/m³]": 706.36869,
+      "Density difference [%]": 0.11255
+     },
+     {
+      "Pressure [bara]": 72.0,
+      "EOS-CG phases [-]": 1,
+      "HEOS phases [-]": 1,
+      "EOS-CG [kg/m³]": 719.49922,
+      "HEOS [kg/m³]": 718.82921,
+      "Density difference [%]": 0.09321
+     }
+    ],
+    "maximum_phase_audit_density_deviation_percent": 0.4144
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 with MathJax SVG conversion; reader HTML and a complete PDF render with retained inline Matplotlib PNGs",
+    "display_equations_inspected": 8,
+    "figures_inspected": 8,
+    "result": "passed",
+    "notes": "All 17 math expressions, eight figures, tables, phase-audit results, updated interpretation and 15 validation checks were reviewed in the complete rendered notebook. No malformed equations, overlapping labels or truncated results.",
+    "inline_equations_inspected": 9
+   },
+   "documentation_impact": "Updated the CO2 notebook phase interpretation, physical acceptance criteria, historical-change explanation, references and retained results. The existing catalog description and path remain accurate. The workflow still builds current NeqSim master and now requires all 15 engineering checks.",
+   "issue_handling": "Addresses NeqSim-Colab #151. The historical two-phase expectation was invalidated by the reference-EOS fugacity and liquid-root correction in equinor/neqsim #3223; no new NeqSim source modification is required for this repair.",
+   "phase_regression_investigation": {
+    "issue": "https://github.com/EvenSol/NeqSim-Colab/issues/151",
+    "upstream_correction": "https://github.com/equinor/neqsim/pull/3223",
+    "correction_commit": "5b32fc9b2f350a76890d75af005f06f6a8e8851f",
+    "pre_correction_parent": "b11c336eb0a1e300287a87d35e781bd601a55bd9",
+    "method": "Compiled the seven pre-correction reference-EOS classes and placed them ahead of the current JAR in a separate diagnostic JVM; this is an isolated class regression experiment, not a full historical source rebuild. The final notebook uses the unmodified current-source JAR.",
+    "pre_correction_nominal_phases": 2,
+    "pre_correction_nominal_density_kg_m3": 668.8951984400072,
+    "current_nominal_phases": 1,
+    "current_nominal_density_kg_m3": 707.1637175128669,
+    "independent_heos_nominal_density_kg_m3": 706.3686904566285,
+    "workflow_source_policy": "current equinor/neqsim master; no workflow source pin or skipped phase check"
+   },
+   "moved_from": "co2_low_temperature_20260813.json"
+  },
+  {
+   "path": "notebooks/power/electrical_engineering_fundamentals_oil_gas.ipynb",
+   "execution_status": "passed",
+   "code_cells": 21,
+   "validation_date": "2026-08-22",
+   "notebook_purpose": "Teach electrical-engineering fundamentals for oil and gas operations by coupling NeqSim compressor and pump duties to transparent Python power-system screening calculations.",
+   "source_provenance": {
+    "neqsim_repository": "https://github.com/equinor/neqsim",
+    "neqsim_commit": "0c1dfa371e20a6d0a274d6f756ea6d5ed8a0408a",
+    "bridge_release": "neqsim 3.16.0",
+    "source_built_jar": "neqsim-3.18.0.jar",
+    "source_built_jar_sha256": "4f64571df09d4e21a1cbe990db4cb646d6828b3178b4a1c3d8c5d682290751a2",
+    "case_data": "Synthetic teaching assumptions",
+    "standards_checked": "Official scope pages checked 2026-08-22"
+   },
+   "validation": {
+    "clean_runtime": {
+     "status": "passed",
+     "execution_method": "scripts/execute_notebook_inprocess.py",
+     "execution_time_seconds": 10.3,
+     "fresh_environment": true,
+     "resolution_mode": "online-new-snapshot",
+     "wheel_hashes_verified": true,
+     "artifact_origin": "public-pypi",
+     "wheel_count": 62,
+     "python": "3.12.13",
+     "java": "OpenJDK 17.0.19",
+     "jpype1": "1.7.1",
+     "numpy": "2.5.2",
+     "pandas": "3.0.5",
+     "scipy": "1.18.1",
+     "matplotlib": "3.11.1"
+    },
+    "retained_outputs": {
+     "status": "passed",
+     "executed_code_cells": "21/21",
+     "stored_errors": 0,
+     "stored_stderr": 0,
+     "figures": 8,
+     "display_equations": 11,
+     "notebook_sha256": "5da3565853bb575124b79cf2d912f427b89173b71ad5d207e391ba8b3abb33c9"
+    },
+    "repository_checker": "python scripts/check_notebook.py <path> --require-main-source: 0 errors, 0 warnings",
+    "repository_wide_checker": "Reached and validated the new notebook; current master remains red only on the pre-existing MultiphaseOptim.ipynb 21-versus-22 code-cell ledger mismatch and unexecuted code cell 22",
+    "rendered_html": "nbconvert 7.17.1 Jupyter HTML completed",
+    "rendered_pdf": "nbconvert 7.17.1 LaTeX/XeLaTeX completed; 44-page validation rendering",
+    "visual_inspection": "All 8 retained figures, all 11 display equations, all Markdown cells, result tables, and the full rendered layout inspected; no clipping, overlap, truncation, blank output, or malformed equation remains",
+    "teaching_readability": "0 non-URL code lines over 100 characters; no semicolon-compressed or inline compound statements",
+    "engineering_checks": "25/25 passed",
+    "representative_results": {
+     "compressor_shaft_power_mw": 7.4687,
+     "water_injection_pump_shaft_power_mw": 4.6274,
+     "pump_independent_check_difference_percent": -1.2831,
+     "coincident_real_demand_mw": 18.4386,
+     "coincident_apparent_demand_mva": 19.323,
+     "aggregate_power_factor": 0.9542,
+     "initial_symmetrical_fault_current_ka": 10.8278,
+     "dol_voltage_dip_percent": 20.4309,
+     "vfd_voltage_dip_percent": 4.4832,
+     "maximum_daily_n_minus_one_transformer_utilization_percent": 77.2737
+    }
+   },
+   "documentation_impact": "Adds the notebook to the Power production catalog and records dedicated maintenance evidence. No NeqSim public API or model behaviour is changed.",
+   "neqsim_improvement_issues": [],
+   "moved_from": "electrical_engineering_fundamentals_20260822.json"
+  },
+  {
+   "path": "notebooks/power/ncs_wind_battery_gas_electrification.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T15:41:45Z",
+   "neqsim_version": "3.16.0 from pinned repository source",
+   "neqsim_commit": "77f4b5b1d225372947a69864b47940fe0f86430a",
+   "python_version": "3.12.13",
+   "java_version": "Temurin 21.0.11",
+   "environment_resolution": {
+    "mode": "pinned-repository-source-build",
+    "repository": "equinor/neqsim",
+    "commit": "77f4b5b1d225372947a69864b47940fe0f86430a",
+    "build": "Maven package with freshly compiled classes placed before the shaded NeqSim 3.16.0 JAR",
+    "note": "The notebook does not substitute the packaged Python NeqSim release; it fetches and verifies the exact repository commit before starting JPype."
+   },
+   "public_data_provenance": {
+    "source": "Equinor Hywind Tampen public project page",
+    "url": "https://www.equinor.com/energy/hywind-tampen",
+    "values": [
+     "94.6 MW total wind capacity",
+     "11 turbines rated at 8.6 MW",
+     "about 35 percent of estimated annual electricity demand for five Snorre and Gullfaks platforms"
+    ],
+    "boundary": "Only public project values are used. The hourly wind profile and both process-load archetypes are synthetic and explicitly labelled."
+   },
+   "execution_status": "passed",
+   "execution_method": "GitHub Actions run 30208408418 executed all 21 code cells sequentially from a clean Python 3.12 kernel with Java 21, built the pinned NeqSim repository source, retained stdout, tables, and six PNG figures, and failed on any exception, error output, missing output collection, or non-sequential execution count.",
+   "code_cells": 21,
+   "markdown_cells": 24,
+   "publication": {
+    "branch": "master",
+    "mode": "connector-backed pull request #59 after clean-kernel validation",
+    "commit": "the merge commit containing this ledger entry"
+   },
+   "capabilities_demonstrated": [
+    "pinned NeqSim repository source build and JPype startup",
+    "SRK export-gas compression from 55 to 120 bara with flow sensitivity and material-energy closure",
+    "native OffshoreEnergyReferenceCase acceptance benchmark",
+    "EnergyTimeSeriesProfile and EnergyTimeSeriesSimulator chronological wind and gas dispatch",
+    "typed EnergyPort producers and consumers connected through an electrical EnergyBus",
+    "native BatteryStorage state of charge, efficiencies, power limits, and bidirectional bus allocation",
+    "direct gas-turbine CO2 accounting, curtailment, ramping, N+1 firm-capacity, and spinning-reserve screens",
+    "battery capacity and field-maturity sensitivity plus an explicit battery-only gas-charging counterexample"
+   ],
+   "practical_application": "For the 135.143 MW mean reference cluster, the annualised synthetic screening case falls from 532.733 kt/y direct CO2 with gas turbines only to 346.277 kt/y with Hywind-scale wind, a 35.000 percent reduction. No wind is curtailed, so a 100 MWh battery adds no energy-only CO2 benefit. For the 74.329 MW mean compact mature hub, wind plus gas reduces direct CO2 from 293.003 to 108.180 kt/y; the 100 MWh battery captures 258.429 MWh of otherwise-surplus wind over 30 days, delivers 233.232 MWh, and reduces the annualised value further to 106.903 kt/y. Gas turbines remain installed: the N+1 screen retains 175 MW firm capacity and all cases have zero unmet energy.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "purposes": [
+     "NeqSim export-compressor power and discharge-temperature sensitivity",
+     "synthetic wind chronology and process-derived reference and mature-hub loads",
+     "reference-cluster wind and balancing-gas chronological dispatch",
+     "mature-hub wind, native battery discharge, gas dispatch, charging demand, and state of charge",
+     "battery-capacity and demand-scale sensitivity of additional direct CO2 reduction",
+     "annualised direct offshore CO2 comparison for reference and mature-hub archetypes"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six PNG figures were extracted and inspected at full resolution for titles, axes, explicit units, legends, accessible colors, charging and discharging balance, correct trends and scales, clipping, overlap, and agreement with stored tables."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 5,
+    "inline_expression_occurrences": 5,
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with blank separation and single-backslash LaTeX.",
+    "visual_inspection": "All five display equations from the final executed notebook were rendered through MathJax to SVG and PNG and visually inspected. Fractions, summation, overbars, mass-flow dots, subscripts, superscripts, efficiencies, time increments, and CO2 notation were clear with no raw delimiters, clipping, or malformed output."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 21 sequentially executed code cells and 24 Markdown cells",
+    "zero exceptions and zero stored error outputs",
+    "repository notebook checker passed with five display equations and five inline expressions",
+    "all 26 engineering assertions passed",
+    "native offshore benchmark reproduced 312 MWh served, 144 MWh wind, 168 MWh gas, zero unmet energy, and 75600 kg CO2",
+    "compressor mass and energy residuals were within tolerance and power increased monotonically from 14.513 to 36.281 MW",
+    "synthetic wind capacity factor equals 50 percent and the reference annual wind-energy share equals 35 percent",
+    "gas-only and wind-plus-gas native time-series cases served all load with exact chronological power balance",
+    "battery state of charge stayed within capacity and its EnergyBus allocation matched the controller request",
+    "100 MWh mature-hub battery reduced 30-day gas generation from 19758.823 to 19525.591 MWh",
+    "battery-only gas charging showed 90.25 percent round-trip efficiency and increased direct CO2 under a constant gas emission factor",
+    "six retained figures passed visual and numerical-context inspection",
+    "five display and five inline expressions passed source and MathJax checks",
+    "Colab badge, catalog target, and ledger path each occur exactly once"
+   ],
+   "summary": "Created a source-pinned, executable NCS electrification screening notebook that connects a NeqSim oil-and-gas process load to chronological wind, balancing gas turbines, and native battery storage; distinguishes energy displacement from firm-capacity replacement; quantifies direct CO2, curtailment, storage, ramps, and reserve; and documents transparent public inputs, synthetic-data boundaries, limitations, and next-study extensions.",
+   "moved_from": "part-002.json"
+  },
+  {
+   "path": "notebooks/power/process_coupled_offshore_electrification_study.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T18:16:01Z",
+   "neqsim_version": "3.16.0 from pinned repository source",
+   "neqsim_commit": "77f4b5b1d225372947a69864b47940fe0f86430a",
+   "python_version": "3.12.13",
+   "java_version": "Temurin 17.0.19",
+   "environment_resolution": {
+    "mode": "pinned-repository-source-build",
+    "repository": "equinor/neqsim",
+    "commit": "77f4b5b1d225372947a69864b47940fe0f86430a",
+    "build": "Maven package with freshly compiled classes placed before the shaded NeqSim 3.16.0 JAR",
+    "note": "The notebook does not substitute the packaged Python NeqSim release; it fetches and verifies the exact repository commit before starting JPype."
+   },
+   "source_process": {
+    "notebook": "notebooks/process/comparesimulations.ipynb",
+    "retained_topology": [
+     "70 bara rich-gas feed",
+     "30 bara throttling",
+     "5 degC cooling",
+     "cold separation",
+     "30-to-70 bara recompression"
+    ],
+    "additions": [
+     "35 degC recompression aftercooling",
+     "70-to-160 bara export compression",
+     "35 degC export cooling",
+     "direct compressor-to-GasTurbineUnit power-consumer coupling",
+     "shaft-work EnergyBus balance"
+    ]
+   },
+   "public_data_provenance": {
+    "sources": [
+     {
+      "name": "Equinor Hywind Tampen public project page",
+      "url": "https://www.equinor.com/energy/hywind-tampen",
+      "values": [
+       "94.6 MW installed wind capacity",
+       "about 35 percent annual contribution"
+      ]
+     },
+     {
+      "name": "NVE Norwegian electricity-use emission factor",
+      "url": "https://www.nve.no/nytt-fra-nve/nyheter-energi/klimagassutslipp-knyttet-til-norsk-stroemforbruk-gaar-ned/",
+      "values": [
+       "11.9 g CO2e/kWh average physical electricity use in 2024"
+      ]
+     },
+     {
+      "name": "Norwegian Offshore Directorate, The shelf in 2025",
+      "url": "https://www.sodir.no/en/whats-new/publications/reports/the-shelf/the-shelf-in-2025/production-operating-fields-and-investments/",
+      "values": [
+       "gas-turbine combustion is the main offshore emission source",
+       "power from shore is the most important reduction measure since 2015"
+      ]
+     }
+    ],
+    "boundary": "Wind, production, outage, utility, cable, battery, and economic time series and assumptions are synthetic or illustrative and are explicitly labelled."
+   },
+   "execution_status": "passed",
+   "execution_method": "GitHub Actions run 30214264263 executed all 23 code cells sequentially from a clean Python 3.12 kernel with Java 17, built the pinned NeqSim repository source, retained stdout, tables, diagnostics, and eight PNG figures, and failed on any exception, stored error, missing execution count, insufficient figure count, or failed engineering gate.",
+   "code_cells": 23,
+   "markdown_cells": 15,
+   "publication": {
+    "branch": "master",
+    "mode": "connector-backed pull request after clean-kernel validation",
+    "commit": "the merge commit containing this ledger entry"
+   },
+   "capabilities_demonstrated": [
+    "pinned NeqSim repository source build and JPype startup",
+    "SRK rich-gas throttling, cooling, separation, recompression, aftercooling, export compression, and export cooling",
+    "60 kg/s hub-scale flow with 70-to-160 bara export compression",
+    "direct GasTurbineUnit.addPowerConsumer coupling to both NeqSim compressors",
+    "shaft-work and electrical EnergyBus balances",
+    "EnergyTimeSeriesProfile and EnergyTimeSeriesSimulator chronological dispatch",
+    "native part-load LM2500PLUS_G4 fuel and CO2 calculation at process fuel composition",
+    "native BatteryStorage state of charge, efficiencies, and power limits",
+    "gas-only, partial-shore, full-shore, wind, battery, and hybrid scenarios",
+    "direct versus location-based CO2e, N+1 capacity, cost-proxy, and field-maturity sensitivities"
+   ],
+   "practical_application": "At 60 kg/s the solved process exports 202941.8 kg/h gas and 13058.2 kg/h liquid. Recompression requires 6.876 MW and the new 70-to-160 bara export compressor requires 7.210 MW; the process electrical equivalent including explicit cooling assumptions is about 14.94 MW. The synthetic chronology has 39.04 MW mean and 44.72 MW peak total load, while two available LM2500PLUS_G4 units provide 67.14 MW N+1 firm capacity. Annualised direct CO2 falls from 197.86 kt/y for gas turbines only to 85.44 kt/y with 25 MW shore power, 6.92 kt/y with 60 MW shore power and the staged outage, 21.12 kt/y with wind, 18.18 kt/y with wind plus 100 MWh storage, and 5.69 kt/y for the 25 MW shore-wind-battery hybrid. These are transparent screening results for the synthetic chronology, not asset forecasts.",
+   "retained_figures": {
+    "count": 8,
+    "previous_count": 0,
+    "new_count": 8,
+    "purposes": [
+     "real NeqSim separation, recompression, export-compression, and direct shaft-power topology",
+     "NeqSim compressor and process electrical duty versus gas flow",
+     "hourly production flow and process-coupled electrical load",
+     "native gas-turbine part-load efficiency and fuel-specific CO2 intensity",
+     "hybrid dispatch and battery inventory through the designed low-wind spell",
+     "annual direct and location-based emissions comparison",
+     "shore-power and gas-value operating-cost-proxy sensitivity",
+     "field-maturity effect on gas balancing energy and wind curtailment"
+    ],
+    "visual_inspection": "Passed after final clean execution. All eight PNG figures were extracted and inspected at full resolution for titles, axes, units, legends, accessible colors, process topology, low-wind battery depletion, gas balancing, physical trends, clipping, overlap, and agreement with tables."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 8,
+    "inline_expression_occurrences": 3,
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines with single-backslash LaTeX.",
+    "visual_inspection": "All eight display equations and all three inline expressions from the final executed notebook were rendered through MathJax to SVG and PNG and visually inspected. Fractions, dotted mass flow, vector composition, subscripts, superscripts, efficiencies, summations, inequalities, and CO2 notation rendered without raw delimiters, clipping, or malformed output."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 23 sequentially executed code cells and 15 Markdown cells",
+    "zero exceptions and zero stored error outputs",
+    "repository notebook checker passed with eight display equations and three inline expressions",
+    "all 48 engineering assertions passed",
+    "base process mass balance closed and the 160 bara, 35 degC export target was reached",
+    "the new export compressor has 7.2096 MW material duty at 60 kg/s",
+    "GasTurbineUnit direct demand equals the sum of both compressor powers",
+    "shaft-work EnergyBus residual is 0.0062 W on 14.085 MW, below 1e-9 relative",
+    "NeqSim process electrical duty rises monotonically from 8.219 to 18.680 MW over 33-to-75 kg/s",
+    "four independent process cases confirmed interpolation error below 0.5 percent",
+    "all hourly flows remained inside the solved NeqSim envelope",
+    "all six scenarios closed every hourly energy balance with zero unmet demand",
+    "two gas turbines provide N+1 firm capacity above the 44.716 MW peak load",
+    "battery state of charge and charge/discharge power remained inside native limits",
+    "wind plus 100 MWh battery reduced annualised gas generation from 33.09 to 29.37 GWh",
+    "eight retained figures passed visual and numerical-context inspection",
+    "eight display and three inline expressions passed source and MathJax checks",
+    "Colab badge, catalog target, and ledger path each occur exactly once"
+   ],
+   "summary": "Created a source-pinned, process-coupled offshore electrification study based on the real comparesimulations process, added hub-scale export compression, derived chronological demand from solved NeqSim equipment duties, coupled compressors directly to native gas-turbine performance, and compared shore, wind, battery, and hybrid concepts with transparent emissions, reliability, economic-boundary, maturity, validation, and limitation evidence.",
+   "moved_from": "part-002.json"
+  }
+ ]
+}
