@@ -1,0 +1,842 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-maven-to-pypi-dexpi-compressor-safety-transport",
+ "updated_at": "2026-12-17T05:54:52Z",
+ "notebooks": [
+  {
+   "path": "notebooks/flowassurance/hot_oil_commissioning_neqsim_ml.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:54:52Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 20 code cells executed top to bottom with nbconvert, zero errors; re-run in a second brand-new venv (same versions): identical outputs except wall-clock run times and random calculation UUIDs",
+   "code_cells": 20,
+   "markdown_cells": 16,
+   "figures": 9,
+   "acceptance_checks": 28,
+   "key_checks": [
+    "all 28 recorded checks pass (properties, wax balance, energy/mass conservation, mesh refinement, surrogate test errors)",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from pinned NeqSim master source build to PyPI; setup text refreshed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (MultilayerThermalCalculator, PipeBeggsAndBrills with constant surface temperature and U, SystemSrkEos TBP characterization with wax model, Heater, Stream, NeqSimDataBase.setCreateTemporaryTables) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 15 numbered sections, 9 figures, 28 recorded checks (all passed), 180-case dataset with RF/MLP surrogates. Results unchanged within 0.1 % (WAT 45 C, baseline deficit 10.45 C, peak risk 0.39 m).",
+   "summary": "Meets the bar with small gaps (numbered sections instead of Part letters; route-geometry figure serves as the diagram): NeqSim fluid properties, wax appearance vs gelation, native thermal resistance and Beggs-Brill check, transient displacement solver with verification and mesh refinement, sensitivities, 180-case dataset, RF/MLP with held-out test, guarded operating map, restart-pressure sensitivity, provenance export. Changes: PyPI setup cells, runtime section and run note; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of NeqSim master commit 08e460b, neqsim==3.20.0 pin and class-location assertion against the source JAR"
+   ]
+  },
+  {
+   "path": "notebooks/process/centrifugal_compressor_sizing_production_optimization.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:54:52Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors; re-run in a second brand-new venv (same versions): identical outputs except wall-clock run times and random calculation UUIDs",
+   "code_cells": 23,
+   "markdown_cells": 22,
+   "figures": 8,
+   "acceptance_checks": 29,
+   "key_checks": [
+    "all 29 engineering checks pass (conservation, perfect-gas check, sizing consistency, map replay, recycle balance)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from PR #3695 source build to PyPI; PR now in the release; setup/provenance text refreshed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (CompressorMechanicalDesign with isImpellerSizingFeasible/getImpellerSizingIssues/getFlowCoefficient (PR #3695), Compressor, Cooler, Separator, ProcessSystem, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 20 numbered sections, 8 figures, 29 engineering checks (all passed). Results reproduce in the fifth significant figure (6 impellers of 257.24 mm at 18,000 rpm, 6,000 rpm infeasible, net-production optimum and active limits unchanged).",
+   "summary": "Meets the bar (numbered sections): design basis, composable NeqSim process, head/work units, perfect-gas check, coupled diameter-speed-head sizing, PR #3695 cases, candidate enumeration, stage audit, stale-state protection, synthetic map, production optimization with NeqSim replay, driver and anti-surge recycle studies, sensitivity, vendor-data boundary, 29 checks, exercises, sources. Changes: PyPI setup cells, setup and provenance text (PR #3695 now part of the release), provenance JSON records the PyPI version; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Pinned-commit (ef8093d) Maven/ECJ source build, NEQSIM_VALIDATED_RUNTIME manifest route and class-origin assertion"
+   ]
+  },
+  {
+   "path": "notebooks/fluidflow/asgard_transport_dynamic_co2_tracing.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:54:52Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 13 code cells executed top to bottom with nbconvert, zero errors; re-run in a second brand-new venv (same versions): identical outputs except wall-clock run times and random calculation UUIDs",
+   "code_cells": 13,
+   "markdown_cells": 12,
+   "figures": 5,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "14 conservation/bounds/EOS/CFL/pressure/recovery gates, joint refinement gate and 11 TwoFluidPipe component gates pass (plus 53 asserts)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build + devtools neqsim_init to PyPI; 'master' wording removed)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (PipeFlowSystem with SpeciesAdvectionScheme TVD and ConstantAxialDispersion, LoopedPipeNetwork, PipeData, TwoFluidPipe component transport with conservation/mass-balance reports, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 11 sections, 5 figures, 14 conservation/pressure gates, 11 TwoFluidPipe gates, refinement gate and 53 asserts. Results within 1-2 % of the stored run (event inlet pressure 207.35 vs 207.03 bara, TVD peak transmitted 81.7 vs 80.7 %, TVD peak 1.555 vs 1.547 mol%).",
+   "summary": "Meets the bar with small gaps (no Part letters or exercises section; limitations section present): conservative source mixing, NeqSim hydraulic root solve for the inlet pressure, first-order vs TVD vs physical dispersion, conservation/CFL/pressure gates, joint grid/time-step refinement, assessment table, TwoFluidPipe component gate. Changes: PyPI setup cell and 'master' wording in four markdown cells; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "git clone of NeqSim master df68ad7, mvnw package, devtools neqsim_init bootstrap and target/classes class-location assertion"
+   ]
+  },
+  {
+   "path": "notebooks/process/dexpi_safety_study_workflow.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:54:52Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 26 code cells executed top to bottom with nbconvert, zero errors; re-run in a second brand-new venv (same versions): identical outputs except wall-clock run times and random calculation UUIDs",
+   "code_cells": 26,
+   "markdown_cells": 26,
+   "figures": 10,
+   "acceptance_checks": 54,
+   "key_checks": [
+    "upstream shut-in pressure exceeds V-101 design pressure, so an overpressure protection layer is required",
+    "pressure hierarchy: operating 75 < HIPPS trip 82 < relief set 95 < design 100 bara",
+    "process mass balance closes to 1e-6",
+    "compressor power equals the gas enthalpy rise (energy balance)",
+    "ideal-gas hand estimate of compressor power within 10 % of NeqSim",
+    "letdown through the HIPPS cools the gas (Joule-Thomson effect > 3 K)",
+    "feed is a dry gas at separator conditions (no liquid drop-out at 75 bara and 29 C)",
+    "density inversion reproduces the 75 bara start point",
+    "blocked-outlet pressure rises monotonically",
+    "real-gas pressure rise is slower than frozen-Z and ideal-gas estimates",
+    "NeqSim initial dp/dt within 20 % of the frozen-Z hand estimate",
+    "trip, relief set and design pressure are reached in that order",
+    "HIPPS response (sensor + 6 s closure) is shorter than the time from trip to design pressure",
+    "small buffer volumes give a negative HIPPS margin; the design volume a positive one",
+    "NeqSim real-gas nozzle area within 15 % of the API 520 ideal-gas area",
+    "NeqSim critical pressure ratio is in the physical range 0.45-0.65",
+    "selected API 526 orifice is at least the required area",
+    "isentropic temperature falls monotonically with pressure",
+    "isentropic expansion is always colder than isenthalpic (work extraction)",
+    "gas downstream of the blowdown valve (isenthalpic) stays above the -29 C MDMT",
+    "isentropic lower bound for vessel gas falls below the MDMT, so a detailed blowdown study is required",
+    "NeqSim Joule-Thomson coefficient matches the PH-flash slope within 15 %",
+    "audit detects default max operating pressure (100 bara) below the 105 bara compressor/cooler operation",
+    "after setting, every max operating pressure covers operation",
+    "V-101 mechanical max design pressure equals its 100 bara design condition",
+    "Proteus exchange carries every audited safety semantic except the externalized trip set point",
+    "exported max design pressure exceeds the calculated operating pressure for every equipment item",
+    "V-101 exported max design pressure agrees with its exported 100 bara design pressure",
+    "rendered P&ID shows HIPPS, V-101, K-101, E-101, the PSHH transmitters and SIL 3",
+    "DexpiSimulationBuilder rebuilds a runnable feed-valve-separator-compressor-cooler process",
+    "reader recovers the three PSHH transmitters from the P&ID",
+    "P&ID import reports no errors (gaps are warnings/info)",
+    "as imported, compressor power is >15 % low: efficiency is not in the P&ID and the builder uses 1.0",
+    "after re-applying the register efficiency the rebuilt process matches the original within 0.5 %",
+    "HAZOP nodes have unique identifiers",
+    "every calculated deviation is linked to an existing HAZOP node",
+    "cause-and-effect functions have unique identifiers",
+    "proteus profile is explicit",
+    "proteus semantic output is deterministic",
+    "native dexpi 2 output is byte deterministic",
+    "native dexpi 2 process output is byte deterministic",
+    "native dexpi 2 process report is deterministic",
+    "native dexpi 2 process topology and profile valid",
+    "native dexpi 2 process uses canonical topology",
+    "native dexpi 2 process uses canonical case values",
+    "native dexpi 2 process reports missing case values",
+    "native dexpi 2 schema and profile conformant",
+    "native dexpi 2 report has no errors",
+    "protected equipment tag present",
+    "hipps exported as gate valve",
+    "three pressure sensor tags present",
+    "proteus safety mapping complete",
+    "native hipps profile boundary observed",
+    "trip set point externalized",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (source build replaced by PyPI neqsim; all original sections kept; process physics, design-data audit, rendered P&ID, P&ID->simulation round trip and dashboard added)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (DexpiXmlWriter, Dexpi20XmlWriter.writeAndAssess, Dexpi20ProcessModelWriter.writeAndAssessTopology, HIPPSValve, PressureTransmitter, DesignConditions) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly but fell clearly short of the bar: 3 figures (two schematics and a readiness heatmap), one simple process result table as the only physics, 20 mostly data-model checks, no exercises or limitations section.",
+   "summary": "Parts A-H: A design basis and calculated train with energy balance and ideal-gas hand check; B blocked-outlet pressure build-up by density-pressure inversion (trip 17 s, design 61 s, HIPPS margin 36 s; buffer-volume sensitivity); C API 520 relief sizing with NeqSim k/Z/M cross-checked by a NeqSim isentropic-nozzle PS-flash calculation (830 vs 790 mm2, J orifice); D isentropic/isenthalpic depressurization vs -29 C MDMT; E design-data audit (default 100/110 bara mechanical design, #352), three exports, Proteus inventory, safety semantics audit; F rendered P&ID (DexpiXmlSvgRenderer), reader diagnostics and DexpiSimulationBuilder round trip (efficiency lost, -25 % power, #509); G semantic graph, HAZOP nodes with calculated deviations, C&E, readiness matrix; H dashboard, 54 acceptance checks, limitations, exercises, next steps, further reading.",
+   "dropped": [
+    "Maven/git build of NeqSim master, neqsim>=3.17 bridge, run_command helper, Maven settings mirror and class-source assertion",
+    "runtime table rows neqsim_java_commit and neqsim_java_class_source (replaced by the bundled JAR name and SHA-256)",
+    "separate 'Validation checks' table (its 20 checks are kept in the single acceptance-check list; the mass-balance, HAZOP-ID and C&E-ID checks moved next to their calculations)"
+   ]
+  },
+  {
+   "path": "notebooks/safety/neqsim_live_safety_source_terms.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T05:54:52Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 27 code cells executed top to bottom with nbconvert, zero errors; re-run in a second brand-new venv (same versions): identical outputs except wall-clock run times and random calculation UUIDs",
+   "code_cells": 27,
+   "markdown_cells": 22,
+   "figures": 4,
+   "acceptance_checks": 16,
+   "key_checks": [
+    "all 16 named validations pass (station closure, dilute-gas reference within 1.5 %, stale capture, conservation, refinement, receiver rejections, delivery, uncertainty) plus 39 asserts",
+    "all 4 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; flashing-mixture text refreshed for 3.31)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (neqsim.process.safety.release (ReleaseFlowRequest, HEM/IdealGas/LegacyScreening models, SourceTermFrame, SourceTermSession, ReleaseInventory, ReleaseFlowEnsemble) and the bundled source-term JSON schema, ProcessSystem, ProcessModel, Stream, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (the bundled JAR is located from the JVM class path because JPype's dynamic class loader reports no code source). With the PyPI setup it ran cleanly: 14 sections, 4 figures (one 4-panel), 16 named validations and 39 asserts. One behaviour changed: the propane/n-butane flashing mixture, documented as unresolved (INVALID, no rate), is now resolved by incipient-phase continuation (VALID_WITH_WARNINGS, 1.62 kg/s), so the text describing it as a fail-closed example had become wrong. Coupled-inventory residuals also fell (e.g. -2e-4 to -4e-7).",
+   "summary": "Meets the bar with a small gap (4 figures, 9 data panels; numbered sections): release physics and stations, independent discharge equation, flashing/dense/solid cases, steady and external-ownership capture, ProcessModel dynamics, coupled blowdown with timestep refinement and analytical limit, versioned exchange, standalone receiver with deliberate failures, live delivery (callbacks, HTTP, separate process), weighted uncertainty, handoff package. Changes: PyPI setup cells and setup text, intro provenance note, flashing-mixture case renamed and its text rewritten for 3.31, reference note; outputs refreshed on 3.31.0 (absolute scratch path of the ZIP printout shortened to the file name).",
+   "dropped": [
+    "git clone/fetch of NeqSim master, mvnw compile, apt-get JDK install, audited-manifest route and JAR class-location assertion",
+    "'Unresolved flashing mixture' label (now 'Propane/n-butane flashing mixture')"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "live safety source-term line no longer says it builds NeqSim master or mentions source-build variables"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries (unchanged, 375)"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 509,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/509",
+   "summary": "DexpiSimulationBuilder silently rebuilds compressors with isentropic efficiency 1.0 (efficiency not exported, no diagnostic; power -25 %)"
+  }
+ ],
+ "issues_commented": [
+  {
+   "number": 352,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/352",
+   "summary": "unset mechanical-design defaults (100/110 bara) exported to DEXPI and drawn as design pressure, also for a 150 bara compressor"
+  }
+ ],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/fluidflow/asgard_transport_dynamic_co2_tracing.ipynb",
+   "verified_date": "2026-08-06",
+   "verified_at_utc": "2026-08-06T06:46:10Z",
+   "neqsim_version": "source master commit df68ad7295b9dae6a324d941761a303d9f301fb5",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "numpy_version": "2.5.1",
+   "pandas_version": "3.0.5",
+   "matplotlib_version": "3.11.1",
+   "jpype_version": "1.7.1",
+   "neqsim_source": {
+    "repository": "equinor/neqsim",
+    "ref": "master",
+    "commit": "df68ad7295b9dae6a324d941761a303d9f301fb5",
+    "runtime_guard": "The notebook clones NeqSim master, detaches at the recorded exact commit, builds with Maven, disables Python-wheel JVM autostart, loads target/classes through JPype, asserts the exact commit, and verifies PipeFlowSystem's Java code-source location."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 13 code cells sequentially with the repository's canonical scripts/execute_notebook_inprocess.py runner after the sandbox prohibited a standard Jupyter ZeroMQ kernel. The exact-master runner is fail-fast on stderr, validated nbformat, retained five PNG figures plus all tables/stdout, and completed in 126.5 seconds with zero stored errors and zero stderr. Jupyter HTML conversion passed.",
+   "code_cells": 13,
+   "substantive_code_cells": 13,
+   "markdown_cells": 12,
+   "publication": {
+    "branch": "agent/asgard-transport-dynamic-co2-tracing",
+    "mode": "feature branch and draft pull request",
+    "commit": "the pull-request commit containing this ledger entry",
+    "files": [
+     "notebooks/fluidflow/asgard_transport_dynamic_co2_tracing.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/maintenance_ledger/asgard_transport_dynamic_co2_tracing_20260805.json",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "LoopedPipeNetwork component-molar-flow source mixing",
+    "source-built SystemSrkEos fluid construction and physical properties",
+    "PipeFlowSystem coupled hydraulic/EOS steady initialization",
+    "conservative one-phase transient species transport",
+    "first-order implicit versus bounded TVD Van Leer/SSP-RK2 advection",
+    "independent constant physical axial-dispersion sensitivity and boundary-condition diagnostics",
+    "per-step CFL, automatic-substep, Peclet/dispersion, and numerical-dispersion diagnostics",
+    "steady hydraulic root solve for event inlet pressure at a fixed 110 bara receipt target",
+    "component inventory, boundary flux, bounds, and thermo-sync diagnostics",
+    "joint spatial and temporal refinement of a finite CO2 and field-flow event",
+    "TwoFluidPipe component-resolved gas/oil transport, phase inventory, immutable history, and mass-balance reports"
+   ],
+   "engineering_validation": {
+    "assertions_failed": 0,
+    "checks": [
+     "source junction mixing converged with component residuals below tolerance",
+     "baseline 200 bara inlet gave 110.338 bara simulated Kårstø pressure",
+     "a 6.25 percent total-flow uplift at 200 bara reduced simulated Kårstø pressure to 97.892 bara",
+     "the event pressure root solve required 207.03 bara to restore 110.005 bara at Kårstø",
+     "every accepted first-order, TVD, and TVD-plus-dispersion transport step converged",
+     "maximum TVD step component residual was 7.209e-10 relative",
+     "maximum cumulative TVD component residual was 1.070e-9 relative",
+     "maximum thermodynamic synchronization error was 6.661e-16",
+     "mass fractions stayed between 0.016673 and 0.876971 and remained normalized",
+     "maximum full-step CFL was 0.3123 and maximum physical-dispersion number was 0.0016",
+     "the TVD peak retained 80.7 percent of inlet amplitude versus 42.2 percent for first-order implicit and 80.4 percent for TVD plus illustrative dispersion",
+     "base-to-fine common-time difference 1.700735e-4 was lower than coarse-to-base 4.205446e-4",
+     "TwoFluid preflash contained gas and oil; named-component and total phase-mass reports converged",
+     "TwoFluid maximum component residual was 3.177e-16 relative and total phase-mass residual was 7.653e-17 relative",
+     "TwoFluid CO2 inventories were positive in gas and oil; repeated fresh runs were identical"
+    ],
+    "key_results": {
+     "inlet_pressure_bara": 200,
+     "karsto_pressure_bara": 110.338,
+     "event_total_flow_kg_per_s": 486.09375,
+     "event_total_flow_uplift_percent": 6.25,
+     "event_outlet_pressure_at_200_bara": 97.892,
+     "required_event_inlet_pressure_bara": 207.03,
+     "event_outlet_pressure_at_required_inlet_bara": 110.005,
+     "equivalent_standard_flow_gsm3_per_year": 19.92,
+     "mixed_baseline_co2_mol_percent": 0.8988,
+     "mixed_event_co2_mol_percent": 1.7013,
+     "ten_percent_arrival_time_h": 50.5,
+     "peak_time_h": 61.5,
+     "peak_co2_mol_percent": 1.5465,
+     "first_order_peak_amplitude_transmitted_percent": 42.2,
+     "tvd_peak_amplitude_transmitted_percent": 80.7,
+     "tvd_plus_illustrative_dispersion_peak_amplitude_transmitted_percent": 80.4,
+     "physical_axial_dispersion_m2_per_s": 250,
+     "maximum_physical_dispersion_number": 0.0016,
+     "outlet_excess_centroid_delay_h": 49.2,
+     "linepack_over_mass_flow_h": 48.9,
+     "time_above_illustrative_one_mol_percent_h": 22,
+     "final_pulse_amplitude_percent": 0,
+     "maximum_full_step_cfl": 0.3123,
+     "maximum_transport_substeps": 1,
+     "first_order_numerical_dispersion_reference_m2_per_s": 96827.6388,
+     "coarse_peak_co2_mol_percent": 1.34044,
+     "base_peak_co2_mol_percent": 1.5465,
+     "fine_peak_co2_mol_percent": 1.64371,
+     "coarse_to_base_common_time_mad": 0.0004205446,
+     "base_to_fine_common_time_mad": 0.0001700735,
+     "twofluid_maximum_component_relative_residual": 3.177e-16,
+     "twofluid_total_phase_mass_relative_residual": 7.653e-17,
+     "twofluid_maximum_mass_fraction_sum_error": 2.22e-16,
+     "twofluid_maximum_phase_component_sync_error_kg": 1.137e-13,
+     "twofluid_gas_co2_inventory_kg": 7.870596,
+     "twofluid_oil_co2_inventory_kg": 9.485444,
+     "twofluid_repeat_maximum_difference": 0
+    }
+   },
+   "figures": {
+    "count": 5,
+    "purposes": [
+     "two-source network topology and source/mixed CO2 states",
+     "first-order/TVD/physical-dispersion pulse comparison, temporary flow uplift, pressure schedule, and transient pressure profiles",
+     "space-time CO2 propagation heatmap",
+     "selected axial CO2 profiles",
+     "grid/time-step outlet sensitivity"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All five PNGs were extracted at original resolution and inspected; titles, labels, legends, units, scales, topology arrows, pressure target, flow/pressure schedules, pulse timing, physical-dispersion overlay, and profile progression are readable with no clipping."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_expressions_verified": 4,
+    "renderer": "Jupyter nbconvert HTML with Colab-safe dollar delimiters plus an independent Matplotlib equation contact sheet",
+    "visual_inspection": "Source mixing, modified-equation numerical dispersion, conservative physical axial dispersion, and component inventory residuals rendered with correct sums, indices, derivatives, overbars, subscripts, and signs."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 25,
+    "colab_badge_valid": true,
+    "source_master_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "sequential_execution_counts": true,
+    "catalog_target_occurrences": 1,
+    "notebook_checker": "passed: focused --require-main-source check completed with 0 errors/0 warnings; repository-wide check covered 303 notebooks with 0 errors and 40 baseline warnings"
+   },
+   "upstream_findings": [
+    {
+     "repository": "equinor/neqsim",
+     "pull_request": "https://github.com/equinor/neqsim/pull/2835",
+     "finding": "Bounded TVD Van Leer/SSP-RK2 species transport is merged and exercised from the exact master commit."
+    },
+    {
+     "repository": "equinor/neqsim",
+     "pull_request": "https://github.com/equinor/neqsim/pull/2838",
+     "finding": "Independent conservative physical axial dispersion is merged and exercised as an explicitly non-calibrated 250 m2/s sensitivity."
+    },
+    {
+     "repository": "equinor/neqsim",
+     "pull_request": "https://github.com/equinor/neqsim/pull/2837",
+     "finding": "Component-resolved TwoFluidPipe phase inventories and conservation diagnostics are merged and pass the final gas/oil integration gate."
+    },
+    {
+     "repository": "equinor/neqsim",
+     "issue": "https://github.com/equinor/neqsim/issues/2825",
+     "finding": "LoopedPipeNetwork steady mixing and PipeFlowSystem transient edge inventories are not yet integrated into a dynamic network."
+    }
+   ],
+   "documentation_impact": "Updated the executable tutorial, catalog entry, dedicated maintenance-ledger shard, root ledger count/timestamp, capability status, limitations, equations, and links to the three merged NeqSim pull requests. No separate guide or release note is required because this repository change is itself a tutorial-only update.",
+   "neqsim_improvement_needs_found": true,
+   "summary": "Updated the Åsgard/Kristin-to-Kårstø screening tutorial to exact NeqSim master after the required transport improvements merged. The notebook calculates the event pressure boundary, separates advection resolution from an illustrative physical-dispersion sensitivity, closes one-phase component balances, and finishes with a deterministic component-resolved TwoFluid gas/oil conservation gate.",
+   "moved_from": "asgard_transport_dynamic_co2_tracing_20260805.json"
+  },
+  {
+   "path": "notebooks/process/centrifugal_compressor_sizing_production_optimization.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 23,
+   "validation_date": "2026-09-13",
+   "notebook_sha256": "95907b27458c84edeeb1c3ac392dd2faf5c0aa96254050d05efa90cb4f7b19af",
+   "notebook_git_blob_sha1": "c9481162ae5342cc156cc529b7415387cfcb0998",
+   "source_commit": "ef8093d6a41c2ae25fae2cbf300275bfd6446102",
+   "source_jar_sha256": "00fffb3d8e11a5544b8d8497b85b8e045f38075bf977981ed234d67cafca3db3",
+   "python_version": "3.12.14",
+   "java_version": "17.0.20",
+   "package_versions": {
+    "JPype1": "1.7.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+   },
+   "execution": {
+    "command": "python scripts/execute_notebook_inprocess.py notebooks/process/centrifugal_compressor_sizing_production_optimization.ipynb",
+    "method": "Fresh isolated Python/IPython process; audited exact-source runtime manifest supplied through NEQSIM_VALIDATED_RUNTIME",
+    "exit_code": 0,
+    "elapsed_seconds": 37.2,
+    "stored_error_count": 0,
+    "stderr_outputs": 0,
+    "static_figures": 8,
+    "all_code_cells_executed_in_order": true,
+    "all_code_cells_retain_outputs": true,
+    "setup_limit": "Fresh-Colab git/Maven bootstrap was not exercised locally; the equivalent pinned source was compiled and loaded through the documented validated-runtime path."
+   },
+   "source_provenance": {
+    "repository": "equinor/neqsim",
+    "pull_request": 3695,
+    "ref": "ef8093d6a41c2ae25fae2cbf300275bfd6446102",
+    "pr_state_when_validated": "open draft",
+    "base_commit_verified": "0d4f064f283ab9001175b87333c8f57bd9f67802",
+    "verification": "3494 source/resource/POM Git blob hashes matched the connector-fetched base tree. The connector compare showed one subsequent commit; all three changed production-source blobs were fetched at ef8093d6a41c2ae25fae2cbf300275bfd6446102 and verified. Unchanged source/resources were retained.",
+    "compile": "ECJ 3.41.0 -17: all 3365 original Java files compiled; three updated production classes recompiled for the final PR revision; 3494 source/POM/resource Git blobs verified via the exact base tree and connector-fetched source delta",
+    "class_origin_asserted": true
+   },
+   "engineering_validation": {
+    "checks_passed": 29,
+    "design": {
+     "gas_rate_kg_s": 20.0,
+     "suction_bara": 30.0,
+     "discharge_bara": 90.0,
+     "impellers": 6,
+     "diameter_m": 0.2572358464180622,
+     "shaft_speed_rpm": 18000.0
+    },
+    "production_optimum": {
+     "Suction [bara]": 33.11868916929278,
+     "Net flow [kg/s]": 27.260727843766862,
+     "Compressor flow [kg/s]": 27.260727843766862,
+     "Recycle [kg/s]": 0.0,
+     "Power [kW]": 5499.999999999276,
+     "Speed [rpm]": 17430.160471581665,
+     "Tip speed [m/s]": 234.76399763892942,
+     "phi [-]": 0.07101893328985531,
+     "Head [kJ/kg]": 157.36923917019845,
+     "Discharge [°C]": 131.97927932346744,
+     "Actual flow [m³/s]": 1.1032364901611829,
+     "Well potential [kg/s]": 27.260727843769555,
+     "Specific energy [kWh/t net]": 56.043176342663266,
+     "Map residual [kJ/kg]": 0.0,
+     "Feasible": true,
+     "margins": {
+      "well supply": 8.976523228435932e-14,
+      "driver power": 1.3162868774750016e-13,
+      "maximum speed": 0.1196888650716331,
+      "minimum speed": 0.4525133726318054,
+      "surge control": 0.717900779453638,
+      "high-flow limit": 0.23209922054636192,
+      "discharge temperature": 0.2001255798577731,
+      "tip speed": 0.3292457210316302,
+      "head per impeller": 0.125726449054453
+     }
+    },
+    "independent_search": {
+     "pressure_points": 101,
+     "flow_points": 143,
+     "feasible_grid_best_kg_s": 27.0
+    },
+    "reference_regression": "6000-rpm rich-gas case is infeasible; 18000-rpm case has eight impellers and is feasible; all head/speed/flow identities checked.",
+    "stage_audit": "Six equal-head Schultz steps end at 90.31652 bara: 0.35169% difference from the single-casing model, within the disclosed 0.5% teaching tolerance; not an exact final pressure-specified train.",
+    "coverage": [
+     "total and component mass balance",
+     "enthalpy/power closure",
+     "independent ideal-gas equation screen",
+     "independent stage/diameter enumeration",
+     "JSON mm/m and kJ/kg/J/kg conversions",
+     "stale speed and zero-speed null export",
+     "frozen installed geometry",
+     "map head residual",
+     "active constraints and multi-start search",
+     "full-flow NeqSim replay",
+     "12 driver/reservoir scenarios",
+     "9 productivity/efficiency scenarios",
+     "steady recycle external mass and energy balances"
+    ],
+    "limitations": [
+     "Synthetic constant-efficiency map and well deliverability; no measured uplift or vendor calibration",
+     "Preliminary equal-head/inlet-stage sizing only; no blade/diffuser/rotordynamic qualification",
+     "30 kJ/kg head per impeller retained as a conservative operating constraint",
+     "Algebraic thermally conditioned steady recycle; no transient surge/controller model",
+     "No motor/gearbox loss or code/certification claim"
+    ]
+   },
+   "visual_validation": {
+    "renderer": "nbconvert classic HTML + MathJax 3 SVG; WeasyPrint 70 and PyMuPDF page inspection",
+    "status": "passed",
+    "markdown_cells_inspected": 22,
+    "result_code_cells_inspected": 23,
+    "display_equations": 13,
+    "inline_math_expressions": 36,
+    "static_figures_inspected": 8,
+    "pages_inspected": 12,
+    "result": "All Markdown, equations, result tables and figures inspected; no malformed math, missing outputs, clipped labels or text truncation. Map legend moved below the plot."
+   },
+   "integrity_validation": {
+    "checker_unit_tests": "6 passed",
+    "targeted_repository_checker": "validate_notebook(strict_execution=True, expected_code_cells=23, require_main_source=True): zero errors and warnings",
+    "colab_math_source": "Balanced compact dollar delimiters; single-backslash LaTeX; no obsolete delimiters",
+    "code_readability": "All code parsed; Black line length 99; no code line longer than 100 except unavoidable URLs",
+    "catalog_and_companion_links": "316 relative notebook links verified against exact GitHub tree plus the new notebook",
+    "repository_wide_ci": "Pending GitHub notebook-integrity; the complete historical repository was not materialized locally",
+    "pre_commit": "No .pre-commit-config.yaml exists in the inspected NeqSim-Colab base tree"
+   },
+   "documentation_impact": {
+    "assessment": "New user-visible educational workflow; no NeqSim library implementation changes.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/process/centrifugal_compressor_sizing_production_optimization.ipynb"
+    ],
+    "scope": "Setup, pinned source provenance, units, thermodynamic/sizing methods, synthetic operating assumptions, validation, exports and example-book navigation"
+   },
+   "related_issues": [
+    "https://github.com/equinor/neqsim/issues/3676"
+   ],
+   "related_pull_requests": [
+    "https://github.com/equinor/neqsim/pull/3695"
+   ],
+   "publication": {
+    "mode": "feature branch and draft pull request",
+    "base": "master",
+    "merge_authorized": false
+   },
+   "moved_from": "centrifugal_compressor_sizing_20260913.json"
+  },
+  {
+   "path": "notebooks/process/dexpi_safety_study_workflow.ipynb",
+   "verified_date": "2026-08-11",
+   "verified_at_utc": "2026-08-11T17:56:37Z",
+   "neqsim_version": "3.17.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv ${RUNNER_TEMP}/neqsim-dexpi-acceptance --wheelhouse-root ${RUNNER_TEMP}/neqsim-validation-wheelhouse --neqsim-version latest --refresh --require-online-resolution --extra-package nbclient --extra-package nbconvert --extra-package ipykernel",
+    "snapshot": "/home/runner/work/_temp/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.17.0/20260811T175605Z-cdf2c3ff8990",
+    "verified_public_pypi_wheels": 65,
+    "manifest_created_at_utc": "2026-08-11T17:56:05Z",
+    "integrity": "Complete public-PyPI inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before fresh-environment installation."
+   },
+   "execution_status": "passed",
+   "execution_method": "GitHub Actions run 31519985841 checked out equinor/neqsim master 12b0e2fab3c4ea244a810e8058ca57c08e72631f, built its Java runtime, resolved the verified public-PyPI Python environment, executed all 15 code cells in order, retained outputs, validated the notebook with --require-main-source, rendered Colab-compatible HTML, and published notebook, HTML, three exchange profiles, repeat exports, and the topology report as artifact 9112681359.",
+   "artifact_evidence": {
+    "workflow_run": 31519985841,
+    "workflow_head": "d987744280fada1b080a2bb809e55bb68120ed55",
+    "artifact_id": 9112681359,
+    "artifact_digest": "sha256:3d207e3fef3347e1ca44dcd0e2b5a60488c97093d04c2f4ae7303bd047ef9ecc",
+    "neqsim_java_commit": "12b0e2fab3c4ea244a810e8058ca57c08e72631f",
+    "neqsim_jar_sha256": "fc16ab4be4eda4970b50c6b4d7dfca43047493aa09d7db4a71e9663746de1df3",
+    "html_sha256": "35d1002d526c161cea6e732b6b23f2d5576899417ebf8260842e6a28a881905b"
+   },
+   "code_cells": 15,
+   "substantive_code_cells": 14,
+   "markdown_cells": 19,
+   "publication": {
+    "branch": "automation/dexpi-current-master-acceptance",
+    "mode": "focused draft pull request linked to equinor/neqsim#2899",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/process/dexpi_safety_study_workflow.ipynb",
+     "notebooks/maintenance_ledger/dexpi_safety_study_workflow.json",
+     ".github/workflows/dexpi-acceptance-current-master.yml"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 33,
+    "preserved_cells": 33,
+    "pre_existing_figures": 3,
+    "preserved_figures": 3,
+    "repairs": "Preserved all 33 prior cells and three figures, then added one current-master source/JAR provenance cell. Extended the existing three-profile matrix to execute the canonical DEXPI 2.0 Process/PFD path without removing the Proteus or native Plant/P&ID evidence."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "composable calculated ProcessSystem with stable equipment and instrument tags",
+    "Proteus P&ID export through DexpiXmlWriter.write",
+    "native DEXPI 2.0 Plant/P&ID export and conformance assessment through Dexpi20XmlWriter.writeAndAssess",
+    "native DEXPI 2.0 Process/PFD export through the canonical engineering graph and NORMAL-001 calculation nodes",
+    "stable material-topology fingerprint, deterministic XML/report output, explicit units, calculated/review-required provenance, and structured missing-value or unsupported-scope diagnostics",
+    "exact typed HIPPS and SIS GenericAttribute audit",
+    "DEXPI equipment, piping, instrumentation, loop, nozzle, and design-condition inventory",
+    "HAZOP-node, cause-and-effect, and cross-study readiness registers",
+    "byte-level and engineering-semantic determinism checks",
+    "explicit profile-loss and qualification-boundary reporting"
+   ],
+   "engineering_validation": {
+    "focused_checks_passed": 20,
+    "focused_checks_failed": 0,
+    "checks": [
+     "relative mass-balance error below 1e-6",
+     "explicit Proteus 4.1.1 profile",
+     "Proteus engineering-semantic fingerprint deterministic after excluding only export Date and Time",
+     "native DEXPI 2.0 payload byte deterministic",
+     "native DEXPI 2.0 Process/PFD payload and topology report byte deterministic",
+     "native Process/PFD schema, profile, and supported material topology valid",
+     "canonical engineering graph is the recorded topology source",
+     "canonical NORMAL-001 calculation nodes are the recorded operating-value source",
+     "missing downstream calculation nodes are exposed by structured diagnostics without live-stream fallback",
+     "native DEXPI 2.0 schema and supported semantic profile conformant with zero errors",
+     "protected equipment and three pressure-sensor tags present",
+     "HIPPS final element exported as GateValve",
+     "SIL 3, 2oo3, proof-test interval, closure time, safe state, and SIS attributes mapped exactly",
+     "native-profile HIPPS extension boundary observed",
+     "82 bara trip set point explicitly retained outside both exchange profiles",
+     "HAZOP and cause-and-effect identifiers complete"
+    ],
+    "key_results": {
+     "feed_pressure_bara": 90.0,
+     "protected_pressure_bara": 75.0,
+     "mass_balance_relative_error": 0.0,
+     "proteus_export_bytes": 141391,
+     "proteus_semantic_sha256": "07473045399c2a4e78f38716ec5488623239e4e5ba9ba6ab04c7e51937c868d3",
+     "native_dexpi_20_export_bytes": 9749,
+     "native_dexpi_20_sha256": "3870f349952d4920f6e6fdb8840cfc6e9a6e2a3bbc85888bc4486c985b587338",
+     "native_conformance_status": "CONFORMANT",
+     "native_dexpi_20_process_export_bytes": 17463,
+     "native_dexpi_20_process_sha256": "061ad6ddbb7f940ef20413452925f685b03ec8b5e847c0c5f2cba835ee394997",
+     "native_dexpi_20_process_topology_report_sha256": "3818a94c7dfc861d1eef2ab13e770f06a6c5ba23c05c0794a6c0b7a360195b6f",
+     "native_dexpi_20_process_conformance_status": "CONFORMANT",
+     "native_dexpi_20_process_topology_equivalent": true,
+     "native_dexpi_20_process_operating_value_source": "CANONICAL_ENGINEERING_GRAPH_CALCULATION_NODES",
+     "native_dexpi_20_process_missing_value_diagnostics": 15,
+     "proteus_equipment_objects": 3,
+     "proteus_piping_network_segments": 4,
+     "proteus_process_instrumentation_functions": 3,
+     "proteus_instrumentation_loops": 3,
+     "proteus_nozzles": 9,
+     "hipps_safety_attributes_verified": 6,
+     "external_trip_set_points": 1
+    }
+   },
+   "figures": {
+    "total_retained_figures": 3,
+    "visual_inspection": "Passed on the exact-current-master artifact at original stored resolution. Process topology, semantic graph, and readiness matrix have readable titles, labels, SI or stated engineering units, accessible colors, nearby explanatory prose, and no clipping or material overlap. The notebook supplies per-output alt metadata and nearby explanatory prose; nbconvert still warns that generated PNG attachments do not embed alt text in the binary payload."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 1,
+    "inline_expressions": 5,
+    "renderer": "Jupyter/Colab-compatible MathJax 3.2.2 SVG path",
+    "visual_inspection": "The compact completeness equation rendered with the fraction, roman subscripts, and balanced delimiters intact; source uses single-backslash LaTeX commands."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 34,
+    "maximum_code_line_length": 83,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "wildcard_imports": 0,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "catalog_target_occurrences": 1,
+    "sha256": "fcfbd8ef6687caccb73b9eb021634feddb25623284bd4b576e4125fafd2848b9",
+    "bytes": 338409
+   },
+   "documentation_impact": "Updated the acceptance notebook, its dedicated maintenance ledger, and an exact-current-master execution/render workflow. The catalog target remains unchanged and occurs once. No JavaDoc, migration, or release-note change is needed because NeqSim APIs and behavior are unchanged.",
+   "neqsim_improvements": {
+    "new_issues_created": 0,
+    "resolved_evidence_reused": "equinor/neqsim#2653 and merged PR #2654",
+    "campaign": "equinor/neqsim#2899",
+    "status": "Exercises and qualifies the merged canonical DEXPI Process/PFD operating-case path on exact current master beside the preserved Proteus and native Plant/P&ID profiles."
+   },
+   "limitations": "Generated exchanges, HAZOP nodes, C&E rows, SIL-related attributes, and engineering values are software-qualified proposals or calculated evidence only. Native conformance is not DEXPI e.V. certification, rendered-P&ID approval, commercial CAE interoperability, multidisciplinary study approval, or approved-for-construction status.",
+   "summary": "Phase 0 current-master acceptance tranche: exact-master evidence retains the graphical Proteus and native Plant/P&ID profiles while adding canonical native Process/PFD topology, operating-case provenance, deterministic output, and structured loss diagnostics.",
+   "moved_from": "dexpi_safety_study_workflow.json"
+  },
+  {
+   "path": "notebooks/flowassurance/hot_oil_commissioning_neqsim_ml.ipynb",
+   "verified_date": "2026-09-12",
+   "verified_at_utc": "2026-09-12T10:28:07.885236Z",
+   "execution_status": "passed",
+   "execution_method": "Fresh Python process with the repository IPython in-process runner; all code cells executed in order with installation, source-JAR provenance, full results and figures retained.",
+   "execution_seconds": 35.7,
+   "code_cells": 20,
+   "substantive_code_cells": 18,
+   "markdown_cells": 16,
+   "neqsim_version": "3.20.0 Python bridge; Java source pinned to current master at authoring",
+   "neqsim_commit": "08e460b43dfe3e2a53368377e4aa9aa3164ece98",
+   "neqsim_jar_sha256": "acd4e25041e7682b8fd5dce57965d8ad7e070efe458eb1eea6fd9154846080eb",
+   "python_version": "3.12.14",
+   "runtime_versions": {
+    "neqsim": "3.20.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "scikit-learn": "1.8.0",
+    "JPype1": "1.7.1"
+   },
+   "git_blob_sha1": "b590ab7f0b5999cefa08dbaa05c26ce34fcfe903",
+   "notebook_bytes": 1042781,
+   "paper": {
+    "doi": "10.3390/en19153483",
+    "license": "CC BY",
+    "data_scope": "Full paper inspected; original 69 CFD records not available here; 180 new synthetic 1D cases generated."
+   },
+   "capabilities_demonstrated": [
+    "SRK TBP hydrocarbon and CPA water property tables",
+    "Pedersen wax equilibrium with raw results, failed-flash and characterization-mass checks",
+    "Native multilayer thermal resistance and connected heater/PipeBeggsAndBrills process",
+    "Conservative axial advection-dispersion and radial wall-energy storage in notebook Python",
+    "Mass/energy and analytical front checks, independent U-value, axial/time/radial refinements",
+    "Operating/closure sensitivity, held-out RF/MLP evaluation, prediction guard, direct candidate checks",
+    "Explicit full-bore gel restart scenarios, separate from equivalent cold-oil exposure"
+   ],
+   "engineering_validation": {
+    "checks_passed": 28,
+    "checks_failed": 0,
+    "simulation_dataset_cases": 180,
+    "held_out_cases": 36,
+    "retained_png_figures": 9,
+    "baseline": {
+     "max_drop_c": 10.451167490831466,
+     "peak_pressure_bar": 0.029597604658172526,
+     "peak_risk_m": 0.39057553156749614,
+     "outlet_c": 69.35708022549449,
+     "end_time_s": 70.0
+    },
+    "native_U_W_m2K": 3.1327149932771667,
+    "wax_appearance_temperature_c": 44.99999880932485,
+    "MLP_held_out_RMSE": {
+     "temperature_deficit_C": 0.1531484322599369,
+     "pressure_bar": 0.0003298356273527443,
+     "equivalent_exposure_m": 0.012868274108345118
+    },
+    "MLP_target_R2": [
+     0.9968571516107798,
+     0.9993516647236372,
+     0.9962222757466582
+    ],
+    "mesh_bias_note": "Six held-out cases rerun at 160 cells; risk-length mesh differences 0.019-0.097 m exceed ML RMSE against the 80-cell labels. Explicitly displayed in notebook."
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 basic HTML; MathJax 3.2.2 SVG for every expression; WeasyPrint 70.0; PyMuPDF raster inspection",
+    "notebook_pages_inspected": 12,
+    "catalog_pages_inspected": 18,
+    "markdown_cells_inspected": 16,
+    "result_bearing_and_setup_code_cells_inspected": 20,
+    "display_equations_inspected": 8,
+    "inline_math_occurrences_inspected": 34,
+    "figures_inspected": 9,
+    "result": "passed",
+    "notes": "Inspected every Markdown/result cell, equation, table and figure. Reduced displayed training-table width, then re-executed and re-rendered; no clipped values or malformed equations remain."
+   },
+   "repository_validation": {
+    "checker_unit_tests": "python -m unittest discover -s scripts -p test_check_notebook.py: 6 passed",
+    "focused_integrity": "Repository check_notebook.validate_notebook with strict_execution=True, expected_code_cells=20 and require_main_source=True: 0 errors, 0 warnings; nbformat schema valid",
+    "math_and_code": "All code parses, non-URL code lines <=100 characters; compact balanced Colab math; zero stored errors or stderr",
+    "link_validation": "312 relative notebook links in tutorial/catalog resolved against authoritative GitHub tree 17d6b3f49c00cd0db07c528aa24a44e9fd2423f1 plus new notebook",
+    "whole_repository_integrity": "Pending exact-head GitHub Actions; partial local source mirror used for focused validation",
+    "java_build": "Maven package succeeded with tests and Javadoc packaging skipped; full current src/main source inputs verified against GitHub blob identities. No Java source changed."
+   },
+   "documentation_impact": "Added worked tutorial, main catalog flow-assurance entry, README feature, dedicated evidence shard and index count; existing catalog source preserved except one entry.",
+   "known_upstream_issues": [
+    "https://github.com/equinor/neqsim/issues/108"
+   ],
+   "issue_handling": "Linked existing embedded-database wax initialization issue #108; used explicit temporary tables and post-characterization database initialization. No duplicate issue created.",
+   "limitations": [
+    "One-dimensional homogeneous liquid screening; no three-dimensional CFD or original-paper numerical replication",
+    "Synthetic assay; frozen density/heat capacity; assumed axial dispersion and heat-transfer coefficients",
+    "Newtonian hydraulic estimate excludes emulsions, yield stress and transient momentum",
+    "WAT, cold-oil exposure, deposition and connected gel length are distinct; restart yield stresses are assumed",
+    "Fixed two-pipe-volume observation window; ML interpolation only within the synthetic case basis",
+    "ML accuracy measures approximation of the discrete model, not agreement with field or CFD observations"
+   ],
+   "moved_from": "hot_oil_commissioning_20260912.json"
+  },
+  {
+   "path": "notebooks/safety/neqsim_live_safety_source_terms.ipynb",
+   "execution_status": "passed",
+   "code_cells": 27,
+   "last_validated": "2026-09-21",
+   "notebook_sha256": "5e8e541484b47c2092a9a866296771fde0536b38076d27a9df972971b7356f3c",
+   "source_provenance": {
+    "source_repository": "https://github.com/equinor/neqsim",
+    "requested_ref": "master",
+    "source_commit": "e4e9f27534870f510203512f912dd3aa2b9cde1d",
+    "source_basis": "Full connector-tree blob verification",
+    "jar_sha256": "3155bb426af80c22dada2dcef6afe8426bf7aed82253c809670b07608ffabe41",
+    "loaded_class_location": "file:/workspace/scratch/14968d4bce5d/neqsim-master/target/neqsim-safety-master.jar",
+    "java": "17.0.20",
+    "python": "3.12.14"
+   },
+   "execution": {
+    "method": "Fresh isolated Python environment from a verified public-PyPI wheel snapshot; repository in-process runner, new process and JVM",
+    "result": "27/27 code cells, retained outputs, zero stored exceptions or stderr",
+    "duration_seconds": 7.7,
+    "source_build": "8155 substantive source blobs verified against the connector master tree; fresh Maven compile plus runtime JAR; loaded class location asserted"
+   },
+   "validation": {
+    "checks": {
+     "station_energy_entropy_phase_closure": true,
+     "dilute_gas_reference_within_1_5_percent": true,
+     "unavailable_rates_not_zero_filled": true,
+     "steady_process_mass_balance": true,
+     "stale_capture_omits_numeric_payload": true,
+     "process_model_composition_and_identity": true,
+     "native_separator_dynamics_reach_frames": true,
+     "coupled_inventory_mass_energy_and_closure_event": true,
+     "both_containers_and_HEM_component_conservation": true,
+     "export_disable_does_not_stop_physics": true,
+     "gas_blowdown_refinement_and_analytical_limit": true,
+     "standalone_fingerprint_schema_and_receiver_rejections": true,
+     "bounded_native_callback_delivery": true,
+     "HTTP_and_separate_process_round_trip": true,
+     "external_rate_integration_matches_inventory": true,
+     "weighted_statistics_and_retained_failure_probability": true
+    },
+    "schema_and_fingerprint_frames": 64,
+    "expected_rejections": 10,
+    "dilute_gas_max_rate_difference_percent": 0.260385,
+    "inventory_mass_residual_kg_max": 5.995204332975845e-15,
+    "inventory_energy_residual_J_limit": 0.01,
+    "external_integrated_mass_difference_percent": -0.033278,
+    "timestep_pressure_change_ratio": 0.499108109,
+    "repository_checker_unit_tests": "6 passed",
+    "repository_wide_integrity": "Pending hosted notebook-integrity CI; scoped notebook checker and full remote-tree catalog/ledger checks run locally",
+    "inventory_energy_residual_J_max": 0.00020212876734149177
+   },
+   "visual_review": {
+    "renderer": "Jupyter nbconvert HTML plus MathJax 3 SVG-pre-rendered HTML, WeasyPrint and PNG inspection",
+    "coverage": "All 49 Markdown/result cells, all 36 unique formula/display combinations, all tables, all four embedded figures, and diagnostic messages",
+    "result": "passed"
+   },
+   "documentation_impact": [
+    "New detailed notebook documents current Java APIs, physics, units, lifecycle, consumer contract, applicability and failure semantics.",
+    "README, examples catalog, dedicated ledger shard and root count updated. No Java model or schema changed."
+   ],
+   "issues": [
+    "https://github.com/equinor/neqsim/issues/3860"
+   ],
+   "limitations": [
+    "UNQUALIFIED models: analytical and conservation/software evidence, no facility qualification.",
+    "Gas-only coupled inventory; broader inventory, receiving-pressure event location, full-bore/non-equilibrium and solid-risk extensions remain in #3860.",
+    "Propane THROAT_MACH_MISMATCH retained and explained; unresolved mixture fails closed.",
+    "Synthetic source coordinates and fixed replay clock; application HTTP adapter, no external commercial consequence solver executed."
+   ],
+   "moved_from": "live_safety_source_terms_20260921.json"
+  }
+ ]
+}
