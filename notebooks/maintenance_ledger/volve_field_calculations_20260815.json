@@ -270,29 +270,6 @@
       "next_candidate": "notebooks/fielddevelopment/volve/03_volve_wells_surf_flow_assurance.ipynb"
     },
     {
-      "path": "notebooks/fielddevelopment/volve/05_volve_integrated_field_twin.ipynb",
-      "verified_date": "2026-08-15",
-      "verified_at_utc": "2026-08-15T08:56:49Z",
-      "execution_status": "passed",
-      "execution_scope": "deterministic teaching fallback only; measured Volve data acceptance remains pending",
-      "execution_method": "Executed all cells sequentially from a fresh in-process IPython namespace with VOLVE_VALIDATION_MODE=1; retained outputs and raised on any cell error or captured stderr.",
-      "code_cells": 15,
-      "substantive_code_cells": 15,
-      "markdown_cells": 15,
-      "stored_outputs": 18,
-      "stored_png_figures": 2,
-      "display_equations": 2,
-      "git_blob_sha1": "003ee5ac4941cee5a2c6b971bf41715ff1031c5e",
-      "notebook_bytes": 380602,
-      "capabilities": [
-        "versioned discipline-contract registry, history alignment and residual diagnostics",
-        "reservoir-to-export constraint ownership, intervention and uncertainty evaluation",
-        "discounted economics, emissions context, seven decision gates and final integrated handoff"
-      ],
-      "engineering_validation": "All integrated-field assertions passed; one contract schema, non-negative rates, finite capacity, named constraints, finite economics, physical probabilities, seven gates and final handoff existence were verified.",
-      "rendered_visual_validation": "passed: two equations and two stored multi-panel figures inspected at original resolution"
-    },
-    {
       "path": "notebooks/fielddevelopment/volve/06_volve_reservoir_history_matching.ipynb",
       "verified_date": "2026-08-15",
       "verified_at_utc": "2026-08-15T09:56:37Z",
