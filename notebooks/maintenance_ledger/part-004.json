@@ -95,27 +95,25 @@
     },
     {
       "path": "notebooks/reservoir/neqsim_opm_flow_blackoil_coupling.ipynb",
-      "verified_date": "2026-07-27",
-      "verified_at_utc": "2026-07-27T21:17:06.206Z",
-      "neqsim_version": "3.16.0",
-      "python_version": "3.12.13",
+      "verified_date": "2026-12-18",
+      "verified_at_utc": "2026-12-18T08:00:00Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13",
       "java_version": "OpenJDK 17",
-      "opm_python_version": "2026.4",
+      "opm_python_version": "2026.10",
       "opm_flow_versions_validated": [
-        "2021.10",
-        "2026.04"
+        "2026.10 (opm-simulators BlackOilSimulator, PyPI)"
       ],
       "environment_resolution": {
-        "mode": "authenticated Google Colab run plus isolated local dual-version regression",
-        "colab_setup": "Public PyPI neqsim==3.16.0 and opm==2026.4; Ubuntu libopm-simulators-bin installed through the OPM PPA.",
-        "colab_flow_version": "2021.10",
-        "local_regression": "The same explicit-group deck completed with extracted Ubuntu Flow 2021.10 and current Flow 2026.04."
+        "mode": "clean-kernel nbconvert run in a Linux container",
+        "colab_setup": "pip install neqsim opm opm-simulators (no apt/PPA); falls back to a flow binary on PATH if opm-simulators is unavailable.",
+        "colab_flow_version": "2026.10"
       },
       "execution_status": "passed",
-      "execution_method": "Executed all 26 code cells in order with stored outputs in the isolated local runtime, then ran the exact validation commit from top to bottom in the authenticated shared Google Colab runtime. Colab completed without traceback or simulator exception and printed 'All 25 engineering checks passed.'",
-      "code_cells": 26,
-      "substantive_code_cells": 26,
-      "markdown_cells": 19,
+      "execution_method": "Executed all 37 code cells top to bottom with stored outputs (about 25 s). 'All 34 engineering checks passed.'",
+      "code_cells": 37,
+      "substantive_code_cells": 37,
+      "markdown_cells": 31,
       "publication": {
         "branch": "master",
         "mode": "direct atomic connector-backed fast-forward commit after exact-commit Colab validation",
@@ -134,7 +132,9 @@
         "surface oil and gas composition characterization",
         "reconstruction of time-varying OPM well rates as 23-component NeqSim material streams",
         "choke, three-phase separation, gas compression, aftercooling, and oil letdown process integration",
-        "snapshot and integrated-process mass-balance closure"
+        "snapshot and integrated-process mass-balance closure",
+        "PT phase envelope and CCE (ConstantMassExpansion)",
+        "facility run for every reservoir report step and HP separator pressure sweep"
       ],
       "reservoir_capabilities_demonstrated": [
         "10 × 10 × 3 Cartesian OPM Flow grid with 300 active cells and heterogeneous permeability layers",
@@ -146,7 +146,7 @@
       ],
       "practical_application": "Characterizes a synthetic C20+ reservoir oil in NeqSim, generates Flow-compatible black-oil PVT, simulates depletion and water injection, visualizes the spatial reservoir state, reconstructs characterized facility feeds from OPM surface components, and sizes a screening separation-and-compression load at the maximum surface mass case.",
       "engineering_validation": {
-        "assertions_passed": 25,
+        "assertions_passed": 34,
         "assertions_failed": 0,
         "checks": [
           "assay and characterized compositions close",
@@ -218,7 +218,7 @@
         "stored_stderr_outputs": 0,
         "catalog_target_occurrences": 1
       },
-      "summary": "Added an executable NeqSim–OPM Flow reservoir-to-facility coupling workbook with characterized black-oil table generation, a dual-version-compatible 300-cell forecast, direct grid/restart graphics, characterized well-stream reconstruction, surface-process integration, stored outputs, Colab validation, and engineering audit evidence."
+      "summary": "Daily rebuild 2026-12-18: pip-only OPM Flow via opm-simulators; fixed stock-oil reconstruction (setTotalFlowRate m3/day gave ~70x too little oil mass); added phase envelope, CCE, PVT keyword and relperm plots, annotated reservoir dashboard, depletion path on envelope, restart time-lapse, lifetime well-stream composition, facility run for every report step, HP separator pressure trade-off, 9 new checks."
     },
     {
       "path": "notebooks/reservoir/subsurface_data_to_opm_flow_production_forecast.ipynb",
