@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-flowlines",
- "updated_at": "2026-12-16T09:44:20Z",
+ "updated_at": "2026-12-19T07:08:04Z",
  "notebooks": [
   {
    "path": "notebooks/production/well_chemistry_and_water_management.ipynb",
@@ -243,20 +243,33 @@
   },
   {
    "path": "notebooks/subseaequipment/subseaequipment.ipynb",
-   "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T07:12:29Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-19",
+   "verified_at_utc": "2026-12-19T07:08:04Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
-   "java_version": "openjdk 21.0.13.1",
+   "java_version": "openjdk 21",
    "execution_status": "passed",
-   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 18 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except the printed Java banner",
-   "code_cells": 18,
-   "markdown_cells": 19,
-   "figures": 4,
-   "acceptance_checks": 25,
-   "maintenance_action": "verified only, no content changes",
-   "status_before": "passed on neqsim 3.31.0 (25 checks, 4 figures)",
-   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 (installs latest when missing) in two fresh Python 3.13 venvs with identical text outputs except the Java banner line; learning objectives, CPA two-well -> chokes -> manifold -> 18 km flowline/riser -> three-phase separator flowsheet, choke isenthalpic and manifold enthalpy closure, Beggs-Brill profiles, separator mass and component balances, external-pressure screen, choke-pressure, heat-transfer and rate sensitivities; 4 labelled figures, 25 named checks, interpretation, limitations, references, exercises. Gaps left: numbered sections instead of Parts A-H, no schematic or dashboard figure, the setup cell prints the Java banner. Stored outputs left unchanged."
+   "execution_method": "daily notebook improvement run: rebuilt from a Python build script and executed top to bottom with jupyter nbconvert on latest PyPI neqsim 3.32.0 (all 22 code cells, zero errors, about 55 s); Java stderr banner stripped",
+   "code_cells": 22,
+   "markdown_cells": 24,
+   "figures": 12,
+   "acceptance_checks": 37,
+   "maintenance_action": "rebuilt in Parts A-J",
+   "status_before": "passed on neqsim 3.32.0, but numbered sections, no schematic/dashboard and the setup cell printed the Java banner",
+   "key_checks": [
+    "ESD closes the tree and stops the flow",
+    "Choke rate is constant below the critical pressure ratio",
+    "Sized beans deliver the design rates",
+    "Well-test routing conserves mass",
+    "Turndown system curve has an interior minimum",
+    "Higher rate improves the hydrate margin at the design U",
+    "1-inch MEG tube is too small and 1.5-inch is adequate at the late-life MEG demand",
+    "Host separator mass balance closes",
+    "Component balances close",
+    "SURF categories add up to the total",
+    "all figures visually reviewed"
+   ],
+   "summary": "Rebuilt as an equipment tour in Parts A-J on a two-well 18 km gas-condensate tie-back: field schematic; CPA well fluids with phase envelopes; SubseaWell shut-in pressure vs API 17D tree class, SubseaTree fail-safe-close sequence and mechanical screen; Sachdeva critical/subcritical choke curves and bean sizing; Joule-Thomson cooling incl. cold start-up; SubseaJumper and SubseaManifold production/test header routing, erosional-velocity header sizing; segmented PipeBeggsAndBrills route with regime shading, pressure budget and turndown system curve; CPA hydrate curves and rate x U hydrate-margin operating map; Umbilical hydraulic response vs step-out, MEG tube sizing, SubseaPowerCable losses; three-phase host separator with component split; SURFCostEstimator items and cost vs distance; dashboard and 37 checks."
   }
  ],
  "issues_filed": [
@@ -585,6 +598,23 @@
     "the Colab badge, single active-catalog target, and current NeqSim process, valve, mixer, pipeline, separator, flash, and PyPI references were validated"
    ],
    "summary": "Replaced the obsolete installation-only placeholder with a self-contained subsea production tutorial. Added cpa-srk well fluids, production chokes, manifold energy closure, Beggs-Brill flowline and riser profiles, host three-phase separation, external-pressure screening, operating and thermal sensitivities, balance checks, four figures, limitations, troubleshooting, exercises, and executable validation."
+  },
+  {
+   "path": "notebooks/subseaequipment/subseaequipment.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T07:12:29Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 18 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except the printed Java banner",
+   "code_cells": 18,
+   "markdown_cells": 19,
+   "figures": 4,
+   "acceptance_checks": 25,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (25 checks, 4 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly top to bottom on PyPI neqsim 3.31.0 (installs latest when missing) in two fresh Python 3.13 venvs with identical text outputs except the Java banner line; learning objectives, CPA two-well -> chokes -> manifold -> 18 km flowline/riser -> three-phase separator flowsheet, choke isenthalpic and manifold enthalpy closure, Beggs-Brill profiles, separator mass and component balances, external-pressure screen, choke-pressure, heat-transfer and rate sensitivities; 4 labelled figures, 25 named checks, interpretation, limitations, references, exercises. Gaps left: numbered sections instead of Parts A-H, no schematic or dashboard figure, the setup cell prints the Java banner. Stored outputs left unchanged."
   }
  ]
 }
