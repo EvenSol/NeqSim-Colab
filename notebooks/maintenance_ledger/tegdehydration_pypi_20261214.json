@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "shard": "tegdehydration_pypi_20261214",
+  "updated_at": "2026-12-14T07:02:15Z",
+  "notebooks": [
+    {
+      "path": "notebooks/process/TEGdehydration.ipynb",
+      "verified_date": "2026-12-14",
+      "verified_at_utc": "2026-12-14T07:02:15Z",
+      "neqsim_version": "3.31.0",
+      "python_version": "3.13.18",
+      "java_version": "openjdk 21.0.13.1",
+      "environment_resolution": {
+        "mode": "online-new-snapshot",
+        "verified_public_pypi_wheels": 47,
+        "manifest_created_at_utc": "2026-12-14T06:47:41Z"
+      },
+      "execution_status": "passed",
+      "execution_method": "Fresh public-PyPI environment from bootstrap_neqsim_validation_env.py --neqsim-version latest --refresh --require-online-resolution, then ordered execution with execute_notebook_inprocess.py using Matplotlib's stock defaults. All 28 code cells ran in order with zero exceptions and zero stderr. A second run in an environment without NeqSim confirmed that the committed '!pip install neqsim' cell itself installs neqsim 3.31.0 and jpype1 from public PyPI and gives identical results and figures.",
+      "execution_seconds": 7.0,
+      "code_cells": 28,
+      "markdown_cells": 32,
+      "git_blob_sha1": "3c1ff6ac148a9ef27533874a02f25ba663e9970e",
+      "campaign": "EvenSol/NeqSim-Colab#140",
+      "classification": "PyPI simplified and verified",
+      "installer_change": {
+        "before": "pinned neqsim 3.16.0 Python bridge, equinor/neqsim master clone, Maven build, NEQSIM_JVM_AUTOSTART=0, manual JPype classpath and an EngineeringDesignLoop class-origin probe",
+        "after": "one unpinned '!pip install neqsim' cell; the imports cell prints the installed NeqSim version",
+        "source_build_markers_remaining": 0
+      },
+      "preservation": {
+        "code_cells": "28 of 28 kept; the setup cell is replaced by the install cell and the imports cell gains the version print. The other 26 code cells are unchanged",
+        "markdown_cells": "32 of 32 kept; only the setup heading and paragraph are reworded",
+        "figures": "7 of 7 technical figures kept at the same pixel dimensions",
+        "tables": "13 of 13 rich tables kept",
+        "external_visuals": "The Kimray YouTube embed is kept. Its stored thumbnail is carried over from the previous execution because img.youtube.com was not reachable from the validation runtime."
+      },
+      "baseline_comparison": {
+        "baseline": "stored outputs on master, produced on 2026-08-04 with Java built from equinor/neqsim master 13a6f31ee4ce3d5394291edc2179ffb6993eb130",
+        "unchanged": "Wet-gas saturation, lean-TEG equilibrium, purity sweep, Campbell screen and regeneration results are unchanged to at least 8 significant digits.",
+        "changed": [
+          "Printed Souders-Brown gas load factor Ks: 0.1413 to 0.0340 m/s. NeqSim 3.19.0 corrected the formula to vs*sqrt(rho_gas/(rho_liquid-rho_gas)) (equinor/neqsim#3292). The notebook does not use Ks in any calculation or check.",
+          "Base-case dry-gas water loading: 106.3824 to 106.4230 kg/MSm3 (+0.04 %); water dew point 1.5046 to 1.5214 degrees Celsius (+0.017 K); hydrate equilibrium 4.7793 to 4.7840 degrees Celsius (+0.005 K). The shift first appears in NeqSim 3.27.0. TP-flash results are unchanged, so it is confined to the contactor solution path. The upstream commit was not identified.",
+          "Base-case total mass residual: -4.4e-9 to -3.6e-11 kg/h, from NeqSim 3.28.0/3.29.0.",
+          "Figures are re-rendered with the typeface available in the validation runtime, so PNG bytes differ. Side-by-side comparison shows the same curves, axes, legends and annotations."
+        ],
+        "release_bisect": "The migrated notebook was also run on neqsim 3.17.0, 3.18.0, 3.19.0, 3.20.0, 3.24.0, 3.26.0, 3.27.0, 3.28.0, 3.29.0 and 3.30.1. Releases 3.17.0 and 3.18.0 reproduce the stored master-build results exactly."
+      },
+      "neqsim_capabilities_demonstrated": [
+        "SystemSrkCPAstatoil water-TEG-hydrocarbon fluids with CPA mixing rule 10, multiphase TP flashes, phase extraction, physical-property initialization, water dew-point flashes, hydrate-equilibrium calculations, and water activity coefficients",
+        "named Stream, SimpleTEGAbsorber, and ProcessSystem objects assembled into a reusable dehydration contactor workflow",
+        "current SimpleTEGAbsorber stage count and efficiency, NTU, dry-gas and rich-TEG product retrieval, Fs-factor capacity, minimum-diameter, utilization, and design-validation APIs",
+        "independent NeqSim cases for lean-TEG purity, circulation, regeneration temperature, pressure, and contactor-diameter sensitivities",
+        "total mass, per-component mass, enthalpy-rate, physical-trend, capacity, preservation, and deterministic JSON-snapshot validation"
+      ],
+      "practical_application": "A reusable end-to-end TEG contactor application builds compatible wet-gas and lean-TEG streams, configures six actual stages at 0.25 efficiency and a 1.2 m diameter, executes the ProcessSystem, retrieves dry gas and rich TEG, validates capacity and balances, varies seven circulation rates and eleven diameters with fresh objects, and exports a governed JSON result snapshot.",
+      "retained_figures": {
+        "count": 7,
+        "previous_count": 7,
+        "new_count": 0,
+        "numerically_refreshed_previous_count": 3,
+        "purposes": [
+          "NeqSim TEG-dehydration object and validation workflow",
+          "SRK-CPA lean-TEG purity sensitivity for equilibrium gas water and aqueous water activity",
+          "Campbell theoretical-stage and target-water circulation screening",
+          "SRK-CPA regeneration-temperature sensitivity for activity coefficient and aqueous density",
+          "SimpleTEGAbsorber circulation sensitivity for dry-gas water loading and dew point",
+          "contactor-diameter Fs-factor utilization and minimum-diameter capacity screen",
+          "wet-feed versus dry-product water loading, water dew point, and hydrate-equilibrium comparison"
+        ],
+        "visual_inspection": "All 7 PNG figures were extracted at original resolution and compared side by side with the previous stored figures for titles, units, labels, legends, clipping and numerical scale. Two pre-existing cosmetic points are unchanged: a grid line crosses the first legend entry in the purity figure, and the legend sits over the first data points in the regeneration figure."
+      },
+      "external_visuals": {
+        "count": 1,
+        "preserved_count": 1,
+        "provenance": "Public Kimray introductory TEG-dehydration video embedded from YouTube identifier HDBUS_ebFHQ; accessed 23 July 2026 and explicitly distinguished from NeqSim-calculated results."
+      },
+      "key_checks": [
+        "newest public-PyPI resolution installed neqsim 3.31.0; no NeqSim version is pinned or required in the notebook source",
+        "valid nbformat 4 JSON with 28 code cells and 32 Markdown cells",
+        "all 28 code cells executed sequentially with execution counts 1 through 28, zero exceptions, zero error outputs and zero stderr",
+        "all 31 engineering assertions in the notebook passed",
+        "base SimpleTEGAbsorber case gave 106.422976 kg/MSm3 dry-gas water, 1.521358 degrees Celsius water dew point, 4.783998 degrees Celsius hydrate equilibrium, 36.190228 percent Fs utilization and a 0.721900 m minimum diameter",
+        "base total mass residual was -3.638e-11 kg/h, maximum component residual was 2.183e-11 kg/h and relative enthalpy-rate residual was -0.005337",
+        "scripts/check_notebook.py on the notebook reported 0 errors and 0 warnings; scripts/check_notebook.py --all reported 0 errors",
+        "the existing catalog path notebooks/process/TEGdehydration.ipynb remained linked exactly once"
+      ],
+      "equation_rendering": {
+        "status": "passed",
+        "renderer": "nbconvert 7.18.0 HTML with MathJax 2.7.9 served from a local copy, opened in headless Chromium",
+        "result": "5 of 5 display equations and all inline expressions were typeset with no MathJax errors and no raw TeX left in the page. The setup section, all display equations, the base-case tables and the purity figure were reviewed in screenshots.",
+        "verified_date": "2026-12-14"
+      },
+      "limitations": [
+        "Not executed in a live Google Colab runtime. The run used Python 3.13.18 and OpenJDK 21 on Linux.",
+        "The Colab badge image and the YouTube iframe could not load in the offline HTML review because their hosts were not reachable; both are unchanged notebook content.",
+        "The 16-column circulation table is wider than the HTML text column and scrolls horizontally, as before."
+      ],
+      "summary": "Installer-only migration for campaign 140. The master clone, Maven build and custom JAR classpath are replaced by one unpinned '!pip install neqsim' cell. Every example, equation, table and figure is kept."
+    }
+  ]
+}

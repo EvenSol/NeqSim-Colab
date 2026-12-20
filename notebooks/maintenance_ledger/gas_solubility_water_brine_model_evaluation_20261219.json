@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "shard": "gas-solubility-water-brine-model-evaluation-20261219",
+  "updated_at": "2026-12-19T22:10:00Z",
+  "notebooks": [
+    {
+      "path": "notebooks/thermodynamics/gas_solubility_in_water_and_brine_model_evaluation.ipynb",
+      "verified_date": "2026-12-19",
+      "verified_at_utc": "2026-12-19T22:01:00Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --execute with MATPLOTLIBRC unset; all cells executed in order; outputs retained. NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR pointed to a local checkout and Maven build (mvn -DskipTests package) of the pinned commit. The Colab clone-and-build branch of the setup cell was not executed; the fetch of the pinned commit by SHA was tested separately.",
+      "execution_seconds": 193,
+      "code_cells": 16,
+      "markdown_cells": 25,
+      "neqsim_version": "equinor/neqsim pull request 6119 at fd446881fc05428d95a55b0477aefa009ac50059 (source build, JAR SHA-256 8230e8e3728f43f9132a4ec7169752bbbca56d97d8d3a9701e986f7f771f6095); bridge and before-case JAR neqsim 3.32.0 from PyPI",
+      "runtime_versions": {
+        "neqsim": "3.32.0 bridge; Java classes from pull request 6119 at fd446881",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "SystemSoreideWhitson with LEGACY, CHABAB_2019 and BURGOYNE_NIELSEN_2026 parameterizations in fresh water and NaCl brine",
+        "SystemSrkCPAstatoil, SystemElectrolyteCPAstatoil and SystemElectrolyteCPAMM gas-water and gas-brine flashes",
+        "Conversion between salt-free, molecular and ionic aqueous mole fractions and molality",
+        "Scoring against 1554 fresh-water and 333 NaCl-brine literature points (Burgoyne and Nielsen 2026 compilation, fetched at a fixed commit with SHA-256 checks)",
+        "Evaluation of equinor/neqsim pull request 6119: 21 author check values, point-by-point comparison with the authors' implementation, and before/after against the released 3.32.0 JAR"
+      ],
+      "summary": "2026-12-19 new notebook: gas solubility in water and NaCl brine, five NeqSim models against experimental data, with an evaluation of the Soreide-Whitson corrections in equinor/neqsim pull request 6119.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 5,
+        "acceptance_checks_passed": 9,
+        "figure_review": "All five figures inspected as PNG after execution.",
+        "html_mathjax_review": "Not performed in this run."
+      },
+      "limitations": [
+        "Builds a pull-request commit, not equinor/neqsim master; switch NEQSIM_SOURCE_REF to master when the pull request is merged.",
+        "Experimental data are downloaded at run time from github.com/mwburgoyne/SW_Framework_Refresh at a fixed commit; the notebook does not run offline.",
+        "Brine data are NaCl only (two CO2 sources are multi-salt, scored on total molality); conclusions do not extend to mixed brines.",
+        "Eight data points give no gas-aqueous phase pair and 13 brine points need a second gas feed because the salinity loop does not converge with the first."
+      ]
+    }
+  ]
+}

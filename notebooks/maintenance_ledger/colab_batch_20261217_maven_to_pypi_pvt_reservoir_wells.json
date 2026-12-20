@@ -1,0 +1,647 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-maven-to-pypi-pvt-reservoir-wells",
+ "updated_at": "2026-12-17T04:30:31Z",
+ "notebooks": [
+  {
+   "path": "notebooks/PVT/low_gor_oil_pseudofraction_paper_4528.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T04:30:31Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 19 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment: every stored text output identical, except open-DARTS wall-clock times and its temporary output-folder name",
+   "code_cells": 19,
+   "markdown_cells": 20,
+   "figures": 10,
+   "acceptance_checks": 25,
+   "key_checks": [
+    "composition rounding under 1e-4 mol percent: passed",
+    "C7 plus lump total: passed",
+    "Table 2 sum mismatch detected: passed",
+    "six lump component count: passed",
+    "envelope bubble point matches saturation pressure: passed",
+    "reservoir temperature left of cricondentherm: passed",
+    "Whitson Gamma mass and moles: passed",
+    "CCE component inventory: passed",
+    "CCE independent volume: passed",
+    "CCE positive compressibility trend: passed",
+    "CCE saturation pressure matches SaturationPres...: passed",
+    "CCE single phase above and two phase below Pb: passed",
+    "DLE component ledger: passed",
+    "DLE positive Bo: passed",
+    "DLE Rs nonnegative: passed",
+    "DLE Rs decreases: passed",
+    "DLE liquid inventory decreases: passed",
+    "DLE Bo maximum at last undersaturated step: passed",
+    "Standing Bo within 10 percent of NeqSim DL: passed",
+    "stock tank oil is light crude 30 to 50 API: passed",
+    "positive finite viscosities: passed",
+    "PR rebuild reproduces base fluid Pb: passed",
+    "SRK liquid density below PR: passed",
+    "single target fit residual: passed",
+    "Pb increases monotonically with Tc multiplier: passed",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (source build replaced by PyPI neqsim; all original sections kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos with user Tc/Pc/omega on TBP lumps, Pedersen and Whitson Gamma characterization, SaturationPressure, ConstantMassExpansion, DifferentialLiberation, LBC/PFCT viscosity, phaseToSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran but FAILED its CCE_independent_volume gate (max difference 0.20 vs 2e-6): the independent CCE volume used SystemInterface.getVolume('m3'), which is the uncorrected EOS volume on 3.31.0 while ConstantMassExpansion uses Peneloux-corrected volumes (#483 comment). Structure: 9 numbered sections, 13 code cells, 4 figures, 14 checks, no learning objectives, schematic, dashboard or exercises section.",
+   "summary": "Parts A-H: A published inputs and Table 2 audit; B six-lump PR fluid with NeqSim PT phase envelope (envelope Pb 193.05 vs SaturationPressure 193.10 bara); C Pedersen/Whitson moment conservation (both conserve on 3.31.0; #4549 drift was a master-build observation); D CCE with corrected-volume cross-check and the uncorrected getVolume() column (3.5 % difference); E DL with component ledger and Standing (1947) Bo cross-check (+2.7 %); F PFCT/LBC viscosity, Pc psig/psia basis and PR vs SRK; G one-parameter Tc fit with sensitivity curve and hold-out errors; H dashboard, 25 checks, limitations, exercises, further reading, CSV/JSON export.",
+   "dropped": [
+    "Maven/git build of the pinned master commit, audited-manifest hash route and source-JAR class-location assertion (replaced by PyPI install and JAR SHA-256 from the wheel)",
+    "exact pins JPype1==1.7.1, numpy==2.5.4, pandas==3.1.0, matplotlib==3.11.2, scipy==1.18.1",
+    "independent CCE volume from getVolume('m3') (replaced by sum of phase mass / getDensity; uncorrected ratio kept as a column)"
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/rock_flow_pore_to_field_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T04:30:31Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 25 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment: every stored text output identical, except open-DARTS wall-clock times and its temporary output-folder name",
+   "code_cells": 25,
+   "markdown_cells": 17,
+   "figures": 9,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "all 17 stored validation/engineering checks pass",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; validation table topped up from 13 to 17 physics checks)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemSrkCPAstatoil, ThermodynamicOperations, Stream, ThreePhaseSeparator, ProcessSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 25 code cells, 9 figures (NeqSim PVT, pore images, drainage curve, pore network, SCAL, permeability field, waterflood maps and rates, facility loads), 12 teaching sections with results/limitations, exercises and references, 13 validation checks.",
+   "summary": "Meets the bar with small gaps (numbered sections instead of Part letters, no separate schematic): digital rock (PoreSpy), OpenPNM permeability with NeqSim fluids, Corey/Brooks-Corey SCAL and Buckley-Leverett, GSTools heterogeneity, finite-volume waterflood, well productivity, NeqSim three-phase separator loads, OPM handoff. Changes: PyPI bootstrap cell and a one-line note, learning-outcome text, four added physics checks (connected porosity near target, BL shock inside movable range, recovery below movable-oil limit, live-oil density minimum at the bubble point); outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of NeqSim master and source-JAR provenance (replaced by PyPI install and JAR SHA-256 from the wheel)"
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/open_darts_waterflood_to_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T04:30:31Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 19 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment: every stored text output identical, except open-DARTS wall-clock times and its temporary output-folder name",
+   "code_cells": 19,
+   "markdown_cells": 19,
+   "figures": 5,
+   "acceptance_checks": 47,
+   "key_checks": [
+    "all 47 stored validation/engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; neqsim==3.20.0 pin removed; java -version line replaced)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos, Stream, Cooler, ThrottlingValve, ThreePhaseSeparator, ProcessSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. Its install cell also pinned neqsim==3.20.0 and it printed `java -version`. With the PyPI setup it ran cleanly: 19 numbered teaching sections, 5 multi-panel figures, 47 validation checks (material balance, Buckley-Leverett, grid/time/OBL sensitivity, controls, NeqSim surface mass/component/energy closure).",
+   "summary": "Meets the bar with a small gap (numbered sections instead of Part letters): open-DARTS 1.5.0 waterflood with validation against Buckley-Leverett and a conserved NeqSim separator handoff. Changes: PyPI bootstrap cell (JAR digest from the wheel, Java version from the JVM), unpinned neqsim in the install cell, three text lines; outputs refreshed on 3.31.0.",
+   "dropped": [
+    "Maven/git build of NeqSim master, JAR class-location assertion and `java -version` subprocess output",
+    "neqsim==3.20.0 pin"
+   ]
+  },
+  {
+   "path": "notebooks/production/produced_water_sand_chemicals_management.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T04:30:31Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 22 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment: every stored text output identical, except open-DARTS wall-clock times and its temporary output-folder name",
+   "code_cells": 22,
+   "markdown_cells": 15,
+   "figures": 9,
+   "acceptance_checks": 28,
+   "key_checks": [
+    "Separator mass balance closes (3.5e-14 relative)",
+    "Produced-water density 978.7 kg/m³ is plausible at 76 °C",
+    "CO₂ is more soluble than methane: more CO₂ than CH₄ dissolved despite 10x less in the feed",
+    "Grade efficiency is 50 % at d50 (the model uses 0.693 for ln 2)",
+    "NeqSim DSD efficiency 93.1 % matches the NumPy integral 93.2 %",
+    "Water duty is inside the liner bank's operating window",
+    "Treatment-train outlet equals the product of stage penetrations",
+    "Dispersed-oil mass / water volume equals the flow-weighted OIW",
+    "Flow-weighted OIW 5.5 mg/L meets the 30 mg/L screen",
+    "Barite SI peaks at an intermediate mix (80 % seawater)",
+    "Sulphate SI from the screener and from the fixed-pH calculator agree within 0.1",
+    "Calcite SI with an explicit carbonate-equilibrium pH is physical (|SI| < 3)",
+    "Carbonate-equilibrium pH stays between 4.5 and 8 for all mixes",
+    "Corrosion baseline equals de Waard-Milliams by hand (<1 %)",
+    "Analyzer pCO2 is within 15 % of y_CO2·P (fugacity/water effects only)",
+    "In-situ pH 3.72 is typical of CO₂-saturated condensed water",
+    "Corrected corrosion rate falls monotonically with inhibitor efficiency",
+    "Erosional velocity equals API RP 14E (C = 100) by hand",
+    "Sand erosion is proportional to sand rate and zero without sand",
+    "HydrateRiskMapper equals a direct hydrateFormationTemperature flash",
+    "Hydrate temperature rises with pressure",
+    "NeqSim MEG depression agrees with Hammerschmidt within 1.5 K up to 30 wt%",
+    "Gas holds less water at the cold point: water condenses along the line",
+    "Chemical make-up never exceeds circulation",
+    "Methane released (22.4 kg/h) is >90 % of, and not more than, the dissolved amount",
+    "Most methane flashes in the first (degasser) stage",
+    "CO₂ balance over the degassing train: vented + remaining = dissolved (<0.1 %)",
+    "GHG inventory rows add up to the flash-train total",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (source build replaced by PyPI neqsim; three wrong screening results corrected)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemSrkCPAstatoil, ThreePhaseSeparator, Hydrocyclone, ProducedWaterTreatmentTrain, WaterCompatibilityScreener, CO2CorrosionAnalyzer, HydrateRiskMapper, ErosionPredictionCalculator, ProducedWaterDegassingSystem) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran but fell short: 13 code cells, 5 figures, ~9 inline asserts, no objectives/dashboard; degassing emissions 995 t CO2e/d from ProducedWaterDegassingSystem (#345; NeqSim flash gives 17 t/d), calcite/siderite SI -51 for every mix (auto-pH Henry-constant bug, #503 filed), CO2 corrosion 56 mm/y because the analyzer's default CO2+water gas was left (pCO2 ~ total P), MEG basis of 20 wt% on all produced water.",
+   "summary": "Parts A-H: A NeqSim CPA three-phase separation with dissolved CH4/CO2; B hydrocyclone grade efficiency, NumPy DSD integral check (93.1 vs 93.2 %), cut-size flow trend flagged (#344); C treatment train product check and flow-weighted OSPAR screen; D sulphate scale from the screener plus carbonate SI at an explicit Plummer-Busenberg pH (#503); E CO2 corrosion with the full gas specified, de Waard-Milliams hand check, inhibitor and temperature sweeps, API RP 14E erosion check; F sII-aware hydrate profile, NeqSim MEG bisection (43 wt%) vs Hammerschmidt, condensed-water MEG rate, chemical make-up; G staged degasser/CFU flash emissions (17 t CO2e/d vented) with component balance, legacy class shown for comparison; H dashboard, 28 checks.",
+   "dropped": [
+    "Maven/git build of NeqSim master and source-JAR provenance table",
+    "ProducedWaterDegassingSystem as the emission source (#345; kept only as a comparison bar)",
+    "auto-pH carbonate saturation indices from WaterCompatibilityScreener (#503; kept as a column)",
+    "CO2CorrosionAnalyzer run with only the CO2 fraction set (now methane and water set explicitly)",
+    "MEG planning basis 200 000 ppm on all produced water with 95 % recovery (replaced by NeqSim-sized MEG for the wet-gas line)",
+    "small hazard/NeqSim-output/chemical-input table for hydrate and wax (wax inhibitor kept in the chemical consumption table)"
+   ]
+  },
+  {
+   "path": "notebooks/well/integrated_wells_drilling_completion_lift_injection_intervention.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T04:30:31Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 21 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment: every stored text output identical, except open-DARTS wall-clock times and its temporary output-folder name",
+   "code_cells": 21,
+   "markdown_cells": 14,
+   "figures": 8,
+   "acceptance_checks": 29,
+   "key_checks": [
+    "TVD increases monotonically and max DLS 1.02°/30 m < 3°/30 m",
+    "Vertical top section: TVD equals MD down to the kick-off point",
+    "Minimum curvature agrees with the average-angle method on the low-dogleg last section (<0.5 m)",
+    "Total well cost exceeds the drilling cost, which is positive",
+    "SubseaWell carries the survey MD and TVD (MD > TVD for a deviated well)",
+    "Reservoir oil is undersaturated (p_b 158 < p_r 245 bara)",
+    "Bo 1.35 and GOR 119 Sm³/Sm³ are consistent black-oil values",
+    "IPR is continuous at the bubble point",
+    "Productivity index rises as skin falls; stimulation (s = -1) beats the base completion",
+    "Low-rate tubing gradient ≈ 625 kg/m³ lies between gas and water hydrostatics",
+    "Operating point satisfies the wellhead-pressure constraint within 0.5 bar",
+    "Operating point lies on the IPR",
+    "At the highest rate 3.5-in tubing needs >30 % more bottom-hole pressure than 4.5-in (friction dominates)",
+    "The first lift-gas increment raises the oil rate",
+    "Diminishing returns: the incremental oil per kSm³ of lift gas falls along the curve",
+    "Two-stage 18→145 bara compression needs 3767 kW per MSm³/d (typical range)",
+    "The screener finds at least one feasible lift method",
+    "InjectionWellModel injectivity equals radial Darcy by hand (<1 %)",
+    "Bottom-hole pressure never exceeds the cap, which is below fracture pressure",
+    "Pressure-limited rate equals II·(p_max − p_r) = 3893 Sm³/d",
+    "At 1000 Sm³/d the physical WHP is negative (gravity injection); the model reports its 10 bara floor",
+    "At the pressure-limited rate the hand WHP (14.2) and model WHP (11.8 bara) agree within 5 bar",
+    "Annulus A rebuild is classified as sustained casing pressure and triggers intervention",
+    "Acid job evaluated; dissolution within 0-100 %",
+    "CO₂ generated matches the carbonate stoichiometry (<2 %)",
+    "Spent-acid pH matches the excess-HCl hand estimate within 0.3",
+    "Stimulation increases the natural-flow rate in the nodal analysis",
+    "Gas lift never reduces the rate in the forecast",
+    "Natural-flow rate declines with depletion and water cut",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short; source build replaced by PyPI neqsim; all original screens kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SubseaWell, WellCostEstimator, SubseaCostEstimator.Region, ArtificialLiftScreener, InjectionWellModel, WellIntegrityScreening, AcidTreatmentSimulator, SystemSrkEos, Stream) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran but was short: 9 code cells, 3 figures, 6 asserts, no inflow/outflow physics (fixed PI of 10 Sm3/d/bar), the screener's 18 MW gas-lift power shown as a result (#504 filed: ~5x too high), the injection model's 10 bara WHP floor shown as physical.",
+   "summary": "Parts A-H: A minimum-curvature survey with average-angle check, SubseaWell and WellCostEstimator; B NeqSim PR live-oil PVT (Pb 158 bara, Bo 1.35, GOR 119) in a Darcy PI and composite Vogel IPR with skin cases; C NeqSim Beggs & Brill tubing VLP (4.5 vs 3.5 in) and nodal operating point by Brent root; D NeqSim gas-lift curve and two-stage lift-gas compression vs ArtificialLiftScreener (#504); E InjectionWellModel vs radial Darcy and hydrostatic/friction WHP with NeqSim water (gravity injection); F integrity screen and acid job with stoichiometry and pH checks, stimulation gain in the nodal analysis; G 8-year forecast with lift timing; H dashboard, 29 checks.",
+   "dropped": [
+    "Maven/git build of NeqSim master and source-JAR provenance table",
+    "fixed-PI skin table (PI = 10 Sm3/d/bar scaled by ln terms), replaced by Darcy PI with NeqSim PVT",
+    "screener inputs 33 API / 4 cP / GOR 135 / 48 % water cut (now NeqSim PVT values and 60 % water cut)"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  },
+  {
+   "path": "notebooks/maintenance_ledger/wells_operations_produced_water_20260806.json",
+   "change": "removed: its last two entries (produced water, integrated wells) moved to this shard after #502 moved the operations entry out"
+  },
+  {
+   "path": "notebooks/maintenance_ledger/low_gor_pvt_4528_20261024.json, open_darts_waterflood_20260911.json, rock_flow_pore_to_field_20260806.json",
+   "change": "removed: their single entries moved to this shard (kept under previous_entries)"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 503,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/503",
+   "summary": "ScalePredictionCalculator auto-pH uses a wrong CO2 Henry constant (log KH ~ +48.7); calcite/siderite SI ~ -50 in WaterCompatibilityScreener"
+  },
+  {
+   "number": 504,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/504",
+   "summary": "ArtificialLiftScreener/GasLiftCalculator gas-lift compression power ~5x too high (suction pressure x standard volume flow)"
+  }
+ ],
+ "issues_commented": [
+  {
+   "number": 483,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/483",
+   "summary": "getVolume('m3') uncorrected vs Peneloux-corrected ConstantMassExpansion volumes break a CCE cross-check (3.6 % at 20 bara)"
+  }
+ ],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/PVT/low_gor_oil_pseudofraction_paper_4528.ipynb",
+   "version": "1.0.0",
+   "execution_status": "passed",
+   "code_cells": 13,
+   "updated_at": "2026-10-24",
+   "neqsim_source_commit": "98d185ded48c5c0c12b2faec374544b6b6b043b1",
+   "source_base_commit": "6b176739c91a25c03d42cf12066c036001b06357",
+   "source_jar_sha256": "e7fa319e5274e6f872becaf8ffcb05a4f8bf3c08e9c78bf36a694206f876133a",
+   "provenance": "Source-built runtime, audited master-equivalent src tree f3c6fd255e5cdf46e842df3ae3735a835b363038. GitHub connector compare: no src/pom changes between source-base and inspected master. Runtime verifies source/POM/JAR hashes and class location. Default Colab path checks out and builds the pinned master commit.",
+   "validation": "Fresh isolated Python 3.12.14 and Java 17.0.20; 13/13 code cells in order with retained rich outputs; zero stored errors/stderr; 14 checks including CCE independent-volume and component inventories, DLE component ledger and monotonic Rs, Gamma moments, composition and bounded Pb fit. Pedersen moment defect is a separate retained diagnostic, excluded from passing conservation gates.",
+   "rendered_visual_validation": "nbconvert 7.17.2 classic HTML plus MathJax 3 SVG; all 4 display equations and 8 inline occurrences, all tables, all 4 figures and all 24 cells visually inspected through WeasyPrint/PyMuPDF rendering. No malformed math or clipped plots. Catalog is Markdown-only and preserves existing links/content. Final notebook: 13 rendered pages; complete Markdown-only catalog: 16 rendered pages, all inspected.",
+   "experimental_provenance": "Kadhim & Al-Ameri 2026, DOI 10.31699/IJCPE.2026.1.9, CC BY 4.0, Tables 1/2/3 and explicitly qualified single-property text anchors. Full curves are not digitized or fabricated.",
+   "limitations": "Unreported PVTp BIPs, volume shifts and LBC tuning; ambiguous density/critical-pressure labels; Table 2 composition inconsistency. Untuned and Pb-only-fit results are capability/comparison studies, not reproduction or qualification of the published full model.",
+   "documentation_impact": "New tutorial, README featured link, PVT catalog entry, dedicated ledger shard; reconciled current-master additions and counted all 66 upstream shards (323 entries) before setting the final index to 324.",
+   "neqsim_improvements": [
+    {
+     "issue": 4547,
+     "scope": "phase-named CCE oil arrays; additive implementation PR accompanies notebook",
+     "pull_request": "https://github.com/equinor/neqsim/pull/4556"
+    },
+    {
+     "issue": 4548,
+     "scope": "general PR persistent OmegaB override"
+    },
+    {
+     "issue": 4549,
+     "scope": "Pedersen plus-fraction first-moment preservation"
+    },
+    {
+     "issue": 4528,
+     "scope": "parent published benchmark qualification remains open"
+    }
+   ],
+   "moved_from": "low_gor_pvt_4528_20261024.json"
+  },
+  {
+   "path": "notebooks/reservoir/open_darts_waterflood_to_neqsim.ipynb",
+   "verified_date": "2026-09-11",
+   "verified_at_utc": "2026-09-11T07:27:57.087044Z",
+   "execution_status": "passed",
+   "execution_method": "New isolated Python 3.12 environment; fresh-process, ordered IPython execution with repository execute_notebook_inprocess.py; every code cell retained with outputs.",
+   "code_cells": 19,
+   "substantive_code_cells": 19,
+   "markdown_cells": 19,
+   "neqsim_version": "3.20.0 Python bridge; Java built from current master",
+   "neqsim_commit": "71835e21ef7e9c7b5a0ba809126c17b99aa864d8",
+   "neqsim_jar_sha256": "6fd4ef0b4384d65c004ca9a5c1e1497a00fa752ff623b11ca0a3ce878c655ef6",
+   "python_version": "3.12.14",
+   "runtime_versions": {
+    "open-darts": "1.5.0",
+    "open-darts-flash": "0.14.0",
+    "neqsim": "3.20.0",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1"
+   },
+   "open_darts_commit": "bab04c2d3f13e3b2c05798a41c2db2fe714635f8",
+   "open_darts_scope": "PyPI 1.5.0; 2.0 tag acknowledged, compatibility not claimed",
+   "git_blob_sha1": "f16ac60dace1e10335e870a8e3e0bcbb56727fa3",
+   "notebook_bytes": 662551,
+   "capabilities_demonstrated": [
+    "DartsModel, StructReservoir, custom immiscible property container and Compositional engine",
+    "Rate and BHP controls, feasible BHP initialization, schedule continuation",
+    "Signed well rates, field pressure and saturation, HDF5 and CSV output",
+    "Buckley-Leverett shock and profile validation; separate grid/time/OBL refinements",
+    "Component inventory audit and a mole-conserving NeqSim process handoff",
+    "Catalog relationship to SimpleReservoir, OPM Flow, RMS, ERT, wells and facilities"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 47,
+    "assertions_failed": 0,
+    "reservoir_cases": 6,
+    "neqsim_surface_cases": 3,
+    "retained_png_figures": 5,
+    "result_summary": {
+     "checks_passed": 47,
+     "checks_failed": 0,
+     "analytical_breakthrough_day": 111.24611797498102,
+     "darts_breakthrough_50_percent_day": 107.97765830896886,
+     "maximum_inventory_error_percent": 0.007369202749841404,
+     "oil_rate_day_240_m3_day": 2.0815285433259443,
+     "water_rate_day_240_m3_day": 17.91847145667627,
+     "water_cut_day_240": 0.8959235728337143,
+     "neqsim_commit": "71835e21ef7e9c7b5a0ba809126c17b99aa864d8",
+     "neqsim_jar_sha256": "6fd4ef0b4384d65c004ca9a5c1e1497a00fa752ff623b11ca0a3ce878c655ef6",
+     "runtime_versions": {
+      "open-darts": "1.5.0",
+      "open-darts-flash": "0.14.0",
+      "neqsim": "3.20.0",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scipy": "1.18.1"
+     },
+     "python_version": "3.12.14"
+    }
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 classic HTML, MathJax 3.2.2 SVG for every source expression, WeasyPrint 70.0 HTML layout, PDF pages rasterized with PyMuPDF",
+    "notebook_pages_inspected": 30,
+    "catalog_pages_inspected": 18,
+    "markdown_cells_inspected": 19,
+    "code_cells_inspected": 19,
+    "display_equations_inspected": 7,
+    "inline_math_occurrences_inspected": 18,
+    "figures_inspected": 5,
+    "result": "passed",
+    "notes": "All Markdown/result cells, equations, tables, native-diagnostic excerpts and five full-resolution figures inspected. No malformed math, clipped labels, blank results or stored errors. Native iterative logs remain in per-case files; all warning lines and final convergence diagnostics retained inline."
+   },
+   "documentation_impact": "Added tutorial, reservoir catalog entry and README feature; existing notebook numerical content preserved.",
+   "known_upstream_issue": null,
+   "issue_handling": "No NeqSim defect found. Input alias n-decane resolves to canonical nC10 and is handled by indexed component lookup. DARTS low-permeability case initialized with feasible BHP control.",
+   "limitations": [
+    "Synthetic incompressible immiscible water/decane model, not calibrated live oil",
+    "NeqSim surface phase partitioning is not an experimental EOS benchmark",
+    "One-way component transfer with imposed surface conditions; no coupled wellbore model",
+    "No executed ERT, real-grid, chemistry, thermal, GPU or DARTS 2.0 case"
+   ],
+   "repository_validation": {
+    "checker_unit_tests": {
+     "command": "python -m unittest discover -s scripts -p 'test_check_notebook.py'",
+     "exit_code": 0,
+     "passed": 6
+    },
+    "strict_notebook_check": {
+     "command": "python scripts/check_notebook.py notebooks/reservoir/open_darts_waterflood_to_neqsim.ipynb --require-main-source",
+     "exit_code": 0,
+     "errors": 0,
+     "warnings": 0
+    },
+    "repository_check": {
+     "command": "python scripts/check_notebook.py --all --quiet-warnings",
+     "exit_code": 0,
+     "notebooks": 344,
+     "errors": 0,
+     "warnings": 45,
+     "warning_scope": "Existing notebooks outside this change; new notebook has zero warnings."
+    },
+    "diff_check": {
+     "command": "git diff --check",
+     "exit_code": 0
+    },
+    "ledger_index": "Recounted all shards: existing index said 298 but contained 299 entries; adding this notebook gives 300.",
+    "java_build": "Source-built NeqSim 71835e21 with Maven package; test execution skipped for runtime build. No NeqSim Java source edits."
+   },
+   "moved_from": "open_darts_waterflood_20260911.json"
+  },
+  {
+   "path": "notebooks/reservoir/rock_flow_pore_to_field_neqsim.ipynb",
+   "verified_date": "2026-08-06",
+   "verified_at_utc": "2026-08-06T10:55:00Z",
+   "neqsim_version": "3.16.0 source build",
+   "neqsim_java_commit": "df68ad7295b9dae6a324d941761a303d9f301fb5",
+   "neqsim_jar_sha256": "091465d928d7935a7197482b3b5aa41fecdd3535af7562893cc863c5026654fc",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "openpnm_version": "3.6.4",
+   "porespy_version": "3.0.4",
+   "gstools_version": "1.7.0",
+   "numpy_version": "2.4.6",
+   "scipy_version": "1.18.0",
+   "execution_status": "passed",
+   "execution_method": "Executed all 25 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py and a source-built current NeqSim Java master JAR. The final clean run completed in 33.8 seconds, retained every result-bearing output, stored nine PNG figures, and produced zero error outputs or stderr.",
+   "code_cells": 25,
+   "substantive_code_cells": 25,
+   "markdown_cells": 16,
+   "git_blob_sha1": "19d0fd4b22c197bd2cdb20f43d9eda28ce3c5c24",
+   "notebook_bytes": 1350552,
+   "publication": {
+    "branch": "agent/rock-flow-pore-to-field-neqsim",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/reservoir/rock_flow_pore_to_field_neqsim.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/rock_flow_pore_to_field_20260806.json"
+    ]
+   },
+   "python_capabilities_demonstrated": [
+    "PoreSpy synthetic three-dimensional voxel rock, inlet connectivity, capillary transform, trapped drainage, and capillary-pressure curve",
+    "PoreSpy SNOW pore-network extraction and OpenPNM Stokes-flow absolute permeability with two independent probe fluids",
+    "GSTools anisotropic seeded log-permeability field with an explicit baffle and transmissive window",
+    "SciPy sparse two-point finite-volume pressure solution and explicit upwind two-phase transport",
+    "OPM Flow PERMX, PORO, and SWOF handoff generation"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "source-built current NeqSim Java master loaded directly with JPype and verified through HostFacility class provenance",
+    "SystemSrkCPAstatoil characterization with C10 and C20 TBP fractions, classic CPA mixing rule, and multiphase TP flash",
+    "pressure-dependent oil density, oil viscosity, and gas-phase diagnostics plus reservoir-water density and viscosity",
+    "composable Stream, ThreePhaseSeparator, and ProcessSystem hydrocarbon surface-flash snapshots",
+    "reservoir-rate to facility-mass handoff with independent produced-water load conservation"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 13,
+    "assertions_failed": 0,
+    "checks": [
+     "initial reservoir state is a single oil phase and source classes resolve to the source-built master JAR",
+     "three-dimensional inlet-connected pore space reaches the outlet",
+     "extracted pore network has no disconnected pores after cleanup",
+     "oil and water Stokes probes recover absolute permeability within 4.694e-14 relative difference",
+     "relative-permeability tables stay inside physical bounds",
+     "base and accelerated finite-volume water balances close below 4.1e-14 relative residual",
+     "higher rate raises injector pressure and advances water breakthrough",
+     "half-size saturation-step sensitivity changes final recovery by 9.216e-05 and water cut by 2.002e-05",
+     "NeqSim hydrocarbon separator mass closure remains below 9.619e-13 relative residual",
+     "OPM rock and SCAL handoff files are generated"
+    ]
+   },
+   "result_summary": {
+    "connected_porosity": 0.24416097005208334,
+    "pore_network_permeability_md": 404.3615729593747,
+    "oil_viscosity_cp_at_250_bara": 0.41329432087860074,
+    "water_viscosity_cp_at_250_bara": 0.3229778560693428,
+    "buckley_leverett_breakthrough_pv": 0.5475376846271035,
+    "base_breakthrough_year": 7.498676394725971,
+    "accelerated_breakthrough_year": 4.686672746703733,
+    "base_final_recovery_fraction": 0.5492596853735274,
+    "accelerated_final_recovery_fraction": 0.6615794050227499,
+    "base_max_injector_pressure_bara": 216.03154142732154,
+    "accelerated_max_injector_pressure_bara": 258.5217186154662
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 16,
+    "figures_inspected": 9,
+    "result": "passed",
+    "notes": "All equations rendered with correct fractions, Greek symbols, subscripts, superscripts, operators, and delimiters. All nine retained figures were inspected at original resolution for labels, units, legends, color contrast, scales, clipping, overlap, and agreement with stored numerical tables."
+   },
+   "known_upstream_issue": "https://github.com/equinor/neqsim/issues/2856",
+   "issue_handling": "The high-water-fraction CPA gas-phase discontinuity was reproduced on current master, excluded from the notebook result path, documented in the limitations section, and replaced by a stable hydrocarbon flash plus independently conserved produced-water load.",
+   "moved_from": "rock_flow_pore_to_field_20260806.json"
+  },
+  {
+   "path": "notebooks/well/integrated_wells_drilling_completion_lift_injection_intervention.ipynb",
+   "verified_date": "2026-08-06",
+   "verified_at_utc": "2026-08-06T12:40:00Z",
+   "neqsim_version": "3.16.0 source build",
+   "neqsim_java_commit": "df68ad7295b9dae6a324d941761a303d9f301fb5",
+   "neqsim_jar_sha256": "45180d03ae275a12bc50342a098c50dae93fe544b69686cf3c588880fe67c58c",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "numpy_version": "2.5.1",
+   "pandas_version": "3.0.5",
+   "scipy_version": "1.18.0",
+   "matplotlib_version": "3.11.1",
+   "jpype_version": "1.7.1",
+   "execution_status": "passed",
+   "execution_method": "Executed all 9 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py and the compiled current NeqSim Java master classes. The final clean run completed in 3.1 seconds, retained every result-bearing output, stored three PNG figures, and produced zero error outputs or captured stderr.",
+   "code_cells": 9,
+   "substantive_code_cells": 9,
+   "markdown_cells": 9,
+   "git_blob_sha1": "8b87b9d5a3592e7908b7d811e2df318d7dcf3d89",
+   "notebook_bytes": 217490,
+   "publication": {
+    "branch": "agent/integrated-operations-water-value-chain",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/well/integrated_wells_drilling_completion_lift_injection_intervention.ipynb",
+     "notebooks/operations/operations_asset_management_with_neqsim.ipynb",
+     "notebooks/production/produced_water_sand_chemicals_management.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/wells_operations_produced_water_20260806.json"
+    ]
+   },
+   "python_capabilities_demonstrated": [
+    "minimum-curvature trajectory calculation and spatial visualization",
+    "completion-skin productivity sensitivity and engineering-validity screening",
+    "lifecycle tables, operating-envelope plots, and controlled handoffs"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "source-built SubseaWell class provenance",
+    "WellCostEstimator drilling and completion cost breakdown",
+    "ArtificialLiftScreener method ranking",
+    "InjectionWellModel rate, pressure limit, and pump screen",
+    "WellIntegrityScreening and AcidTreatmentSimulator intervention evidence"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 6,
+    "assertions_failed": 0,
+    "checks": [
+     "trajectory TVD is monotonic and dogleg severity remains below 3 deg/30 m",
+     "well cost components are positive and close inside total cost",
+     "reported-feasible lift results receive independent non-negative rate and power validation",
+     "injection rate respects target and maximum-BHP constraints",
+     "acid dissolution remains bounded from 0 to 100 percent",
+     "main-only source class resolves to the exact built master JAR"
+    ]
+   },
+   "result_summary": {
+    "measured_depth_m": 3400.0,
+    "true_vertical_depth_m": 2738.0,
+    "screening_well_cost_musd": 77.52,
+    "recommended_lift": "GAS_LIFT",
+    "recommended_lift_rate_sm3d": 2067.0,
+    "maximum_achievable_water_injection_sm3d": 3893.0,
+    "integrity_disposition": "INTERVENTION_REQUIRED",
+    "acid_scale_dissolved_kg": 1570.0
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 2,
+    "figures_inspected": 3,
+    "result": "passed",
+    "notes": "All equations and retained figures were inspected at original resolution for symbols, labels, units, scales, legends, clipping, contrast, and consistency with stored tables."
+   },
+   "known_upstream_issues": [
+    "https://github.com/equinor/neqsim/issues/2858",
+    "https://github.com/equinor/neqsim/issues/2860"
+   ],
+   "issue_handling": "A Python validity overlay excludes the negative feasible rod-pump result from decision plots, duplicate integrity findings are deduplicated for display, and both upstream defects are linked in the notebook.",
+   "moved_from": "wells_operations_produced_water_20260806.json"
+  },
+  {
+   "path": "notebooks/production/produced_water_sand_chemicals_management.ipynb",
+   "verified_date": "2026-08-06",
+   "verified_at_utc": "2026-08-06T12:40:00Z",
+   "neqsim_version": "3.16.0 source build",
+   "neqsim_java_commit": "df68ad7295b9dae6a324d941761a303d9f301fb5",
+   "neqsim_jar_sha256": "45180d03ae275a12bc50342a098c50dae93fe544b69686cf3c588880fe67c58c",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "numpy_version": "2.5.1",
+   "pandas_version": "3.0.5",
+   "scipy_version": "1.18.0",
+   "matplotlib_version": "3.11.1",
+   "jpype_version": "1.7.1",
+   "execution_status": "passed",
+   "execution_method": "Executed all 13 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py and the compiled current NeqSim Java master classes. The final clean run completed in 7.8 seconds, retained every result-bearing output, stored five PNG figures, and produced zero error outputs or captured stderr.",
+   "code_cells": 13,
+   "substantive_code_cells": 13,
+   "markdown_cells": 13,
+   "git_blob_sha1": "6e40f19e02aa5c5d6c0873f63538d2186d908f64",
+   "notebook_bytes": 303736,
+   "publication": {
+    "branch": "agent/integrated-operations-water-value-chain",
+    "mode": "focused draft pull request"
+   },
+   "python_capabilities_demonstrated": [
+    "flow-weighted monthly oil-in-water and dispersed-oil accounting",
+    "treatment, compatibility, hydrate, sand, chemical, and emissions scenario orchestration",
+    "MEG and TEG circulation, recovery, make-up, and explicit-factor inventory balances"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "source-built physics-based produced-water Hydrocyclone class provenance",
+    "SRK-CPA ThreePhaseSeparator phase split and produced-water properties",
+    "ProducedWaterTreatmentTrain and hydrocyclone liner, d50, DSD, turndown, and OIW screening",
+    "WaterCompatibilityScreener, CO2CorrosionAnalyzer, HydrateRiskMapper, and ErosionPredictionCalculator",
+    "ProducedWaterDegassingSystem methane, CO2, and CO2e inventory"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 9,
+    "assertions_failed": 0,
+    "checks": [
+     "three-phase outlet mass closes within two percent of inlet",
+     "hydrocyclone efficiency is bounded and liner count is positive",
+     "d50 marker and grade-efficiency curve use the same calculated cut size",
+     "monthly dispersed-oil mass closes from flow and concentration",
+     "corrosion and sand-erosion rates are non-negative",
+     "hydrate equilibrium is finite at every profile point",
+     "glycol and chemical make-up does not exceed circulation",
+     "direct and embedded emissions remain finite and non-negative",
+     "main-only hydrocyclone class resolves to the exact built master JAR"
+    ]
+   },
+   "result_summary": {
+    "produced_water_m3_h": 66.61,
+    "hydrocyclone_active_liners": 14,
+    "hydrocyclone_d50_microns": 8.02,
+    "hydrocyclone_dsd_efficiency": 0.9319,
+    "monthly_flow_weighted_oiw_mg_l": 5.395,
+    "worst_scale": "BaSO4",
+    "worst_scale_si": 4.04,
+    "minimum_hydrate_margin_c": -12.18,
+    "maximum_screened_sand_erosion_mm_y": 0.0213,
+    "chemical_makeup_kg_d": 17838.0,
+    "screened_total_emissions_kgco2e_d": 1035896.0
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 1,
+    "figures_inspected": 5,
+    "result": "passed",
+    "notes": "The retained figures were inspected at original resolution. The d50 curve consistency and scale-plot range were corrected before the final render; equations, units, legends, limits, and compliance line were verified."
+   },
+   "regulatory_basis": [
+    "https://www.ospar.org/documents?v=32591",
+    "https://www.ospar.org/documents?v=43939"
+   ],
+   "moved_from": "wells_operations_produced_water_20260806.json"
+  }
+ ]
+}

@@ -1,0 +1,593 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-safety-risk-dexpi",
+ "updated_at": "2026-12-16T19:07:19Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/HIPPS_Safety_Simulations.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:07:19Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 25 code cells, zero errors); re-executed in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 25,
+   "markdown_cells": 26,
+   "figures": 7,
+   "acceptance_checks": 24,
+   "key_checks": [
+    "all 24 original engineering checks pass",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version line; outputs refreshed)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 24 engineering checks passed, 7 figures (HIPPS/PSV schematic, native 2oo3 voting truth table, blocked-outlet pressure response for HIPPS+PSV / PSV only / no protection, vote and final-element travel, partial-stroke test, PFD contributions with SIL 3 band, closure-time/rise-rate heat map). The setup cell printed the first line of 'java -version' (shows the JVM option banner where JAVA_TOOL_OPTIONS is set).",
+   "summary": "Meets the bar, not rebuilt: intended audience and learning objectives, 14 numbered sections (setup, architecture with the original text diagrams, SRK fluid and HIPPSValve process with mass/enthalpy audit, native AlarmConfig/PressureTransmitter/HIPPSValve, exhaustive 2oo3 voting, blocked-outlet transient with native SafetyValve, diagnostics/partial-stroke/proof test, 2oo3 PFD, defense in depth, closure-time sensitivity with analytical cross-check, reusable design function, 24-check audit, standards context and limitations, troubleshooting, exercises and references). Gaps left: numbered sections instead of Parts A-H and no single summary dashboard. Minimal fix applied: Java version read from the running JVM.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/process/bowtie_lopa_sif_risk_analysis.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:07:19Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 21 code cells, zero errors); re-executed in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 21,
+   "markdown_cells": 34,
+   "figures": 5,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "all 18 original engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version line; outputs refreshed)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 18 validation checks plus inline asserts passed, 6 figures (workflow schematic, separator product rates, native NeqSim bow-tie SVG from BowTieSvgExporter, LOPA frequency waterfall, 1oo1/1oo2/2oo3 proof-test sensitivity with SIL bands, combined process-capacity and LOPA screen). The runtime table printed the first line of 'java -version'.",
+   "summary": "Meets the bar, not rebuilt: audience, learning objectives, scope and units, LOPA and simplified SIF PFD theory, reusable SRK cooler/separator process, native SafetyInstrumentedFunction and SILVerificationResult, BowTieAnalyzer.autoGenerateFromProcess with SVG export, LOPAResult, native PFD architecture sweep checked against the analytic 1oo1 formula, practical throughput x proof-test application, 18 validation checks, limitations, troubleshooting, exercises and references. Gaps left: section titles instead of Parts A-H, no single dashboard. Minimal fix applied: Java version read from the running JVM.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/process/barrier_performance_and_esd_response_time.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:07:19Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 17 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 17,
+   "markdown_cells": 19,
+   "figures": 7,
+   "acceptance_checks": 32,
+   "key_checks": [
+    "A1 the separator gas is single phase at 55 bara and 30 °C",
+    "A2 NeqSim Z factor 0.883 is in the expected 0.80-0.95 range for lean gas at 55 bara",
+    "A3 the gas composition sums to one",
+    "A4 hand-screen available time equals (MAWP - trip) / rise rate",
+    "B1 the initial NeqSim vessel state reproduces 55 bara",
+    "B2 NeqSim isothermal initial rise rate 0.260 bar/s is within 15 % of the hand screen 0.291 bar/s",
+    "B3 adiabatic filling gives a higher pressure than isothermal filling at every added mass",
+    "B4 the gas heats up during adiabatic filling (flow work of the incoming gas)",
+    "B5 the adiabatic model gives the shortest available response time",
+    "C1 every cause in the C&E matrix closes ESDV-101",
+    "C2 every cause in the C&E matrix trips K-101",
+    "D1 NeqSim total response time equals the sum of detection, logic, solenoid and stroke",
+    "D2 the as-designed response is accepted",
+    "D3 the unacceptable response is rejected",
+    "D4 NeqSim margin = allowable - total for all cases",
+    "E1 native simulator margins match the heat-map margins at three spot checks",
+    "E2 the available time decreases monotonically with inflow",
+    "E3 the as-designed response tolerates more than the 20 kg/s design inflow (63.8 kg/s)",
+    "F1 the barrier register validates with no findings",
+    "F2 every credited barrier has traceable evidence",
+    "F3 barrier RRF = 1/PFD for every barrier",
+    "F4 NeqSim flags the unverified barrier (4 findings)",
+    "F5 the performance standard carries the NeqSim-based response-time requirement",
+    "G1 NeqSim counts 0, 1, 1 and 2 impaired barriers in the four scenarios",
+    "G2 all-available residual frequency = 0.1 x 1e-3 x 1e-2 = 1e-6 /yr",
+    "G3 losing the SIF hurts more than losing the PSV, and losing both is worst",
+    "G4 the allowed bypass time puts the average frequency on the tolerable line",
+    "H1 every acceptance-record requirement passes",
+    "H2 the NeqSim adiabatic window is shorter than the hand-screen window (hand screen is not conservative)",
+    "H3 the NeqSim window is within a factor two of the hand screen (consistent magnitude)",
+    "H4 adiabatic filling heats the gas by more than 5 K before MAWP",
+    "H5 at least 15 acceptance checks were evaluated",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (all original content kept; NeqSim real-gas vessel filling added)",
+   "status_before": "Pinned to neqsim==3.16.0 with a '%pip install' line and a 'Pinned NeqSim release == 3.16.0' validation check: on the latest PyPI neqsim 3.31.0 (pin line removed in a throwaway venv) the validation cell fails on that check; with the pin it ran only on 3.16.0. 7 checks, 4 figures, 14 short sections, no schematic; the process safety time came only from a frozen-Z hand screen.",
+   "summary": "Parts A-H: A scenario, SRK gas and the original frozen-Z hand screen plus protected-system schematic; B real-gas vessel filling with NeqSim TV (isothermal) and VU (adiabatic, inflow enthalpy) flashes - the adiabatic window (36.4 s) is shorter than the hand screen (44.7 s), which lies between the two thermal limits; C original cause-and-effect matrix with a heat-map figure; D original three EsdResponseTimeSimulator cases against the NeqSim window, checked against hand sums; E detection/stroke margin map (spot-checked with the native simulator) and inflow tolerance (63.8 kg/s as designed, 27.3 kg/s degraded); F original evidence-linked barrier register plus a NeqSim validation of an unverified barrier (4 findings); G original impairment scenarios now driven by BarrierStatus and getImpairedBarriers, plus allowable SIF bypass time (79 h/yr for 1e-5/yr); H original acceptance record, dashboard and 32 checks. Unpinned (latest PyPI).",
+   "dropped": [
+    "the '%pip install neqsim==3.16.0' pin and the 'Pinned NeqSim release == 3.16.0' validation row (replaced by the latest-PyPI install cell)"
+   ]
+  },
+  {
+   "path": "notebooks/process/dexpi_demo.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:07:19Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 21 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values: the DEXPI XML export carries a generation timestamp, so the exported file size (74 037 versus 74 038 bytes), its SHA-256 and the pyDEXPI JSON SHA-256 differ between runs; in the first environment pyDEXPI was installed by the notebook's own install cell (pip log, now silenced with -q)",
+   "code_cells": 21,
+   "markdown_cells": 25,
+   "figures": 5,
+   "acceptance_checks": 29,
+   "key_checks": [
+    "all 29 original engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "repaired (failed on pyDEXPI 2.x) + small upgrade (application-graph figure, 4 checks), content kept",
+   "status_before": "Failed on the latest PyPI stack (neqsim 3.31.0, pyDEXPI 2.3.0) in a fresh throwaway venv: ImportError 'cannot import name ProteusSerializer from pydexpi.loaders' (pyDEXPI 2.x moved it to pydexpi.loaders.proteus_serializer). With only that import patched it ran cleanly: 25 checks, 4 figures. The runtime cell printed the first line of 'java -version'; the XML summary listed 17 un-classed shape-catalogue <Equipment> elements as plant items; text referred to NeqSim 3.16 and pyDEXPI 1.2.",
+   "summary": "Meets the bar after repair: 13 numbered sections (runtime, workflow schematic, DEXPI metadata on DexpiStream/DexpiProcessUnit, writeForPyDexpi export, defusedxml inspection, ProteusSerializer import, structural validation, JSON and NeqSim-reader round trips, GraphLoader connectivity, connected cooler-separator-valve application with mass/component closure, cooling/throughput sensitivity, 29 checks, reuse/limitations/exercises/references). Changes: ProteusSerializer import works on pyDEXPI 1.x and 2.x; Java version read from the running JVM; plant-item XML filter (ComponentClass); new Figure 5 (pyDEXPI graph and class counts of the instrumented application export); 4 new checks; version text updated; quiet pip. Gaps left: numbered sections instead of Parts A-H, no single dashboard.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/risk/neqsim_risk_framework_complete.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:07:19Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 15 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 15,
+   "markdown_cells": 17,
+   "figures": 8,
+   "acceptance_checks": 31,
+   "key_checks": [
+    "A1 the process mass balance closes (feed = export + liquid)",
+    "A2 export pressure is 120 bara",
+    "A3 NeqSim compressor power 3773 kW is within 15 % of the hand estimate 3779 kW",
+    "A4 the gas leaves the compressor hot (>80 °C) and the cooler brings it back to 35 °C",
+    "B1 NeqSim flags the default compressor-trip consequence as unresolved",
+    "B2 with a 100 bara export spec a compressor trip loses 100 % of saleable gas",
+    "B3 a separator bypass on this dry feed has no export consequence",
+    "B4 a cooler trip sends gas above the 50 °C export limit (100 % loss)",
+    "C1 at 100 % power the solver recovers the baseline feed rate",
+    "C2 production increases monotonically with available power",
+    "C3 at fixed pressures the compressor power is close to proportional to throughput (70 % power -> about 70 % gas)",
+    "C4 lowering the export pressure to the spec minimum recovers production at reduced power",
+    "D1 NeqSim mean availability is a valid percentage",
+    "D2 NeqSim mean failure count 0.496/yr is within 3 standard errors of sum(8760/MTBF) = 0.555/yr",
+    "D3 Monte Carlo downtime matches the analytic value within 5 %",
+    "D4 Monte Carlo production loss matches the analytic value within 5 %",
+    "D5 with real consequences the production efficiency is below the native simulator's 100 % (issue linked)",
+    "E1 NeqSim LOPA mitigated frequency equals f_IE x PFD_BPCS x PFD_SIF",
+    "E2 total RRF = 1/(PFD_BPCS x PFD_SIF) = 2000",
+    "E3 required SIL from NeqSim matches the SIL band of the required PFD (target / intermediate frequency)",
+    "E4 frequency x RRF = initiating frequency across the sweep",
+    "F1 the settle-out pressure 76.1 bara lies between design and test pressure for the base volumes",
+    "F2 STS0131 classifies the event as above design to test pressure (target 1e-3 /yr)",
+    "F3 NeqSim settle-out is within 5 % of the volume-weighted estimate and gives the mixed temperature (67 °C)",
+    "F4 settle-out pressure rises monotonically with trapped discharge volume",
+    "F5 adding the SIF of the required SIL meets the STS0131 target",
+    "F6 initiating frequency equals 8760/MTBF of the compressor record",
+    "G1 compressor power rises with feed rate",
+    "G2 settle-out pressure rises with export pressure",
+    "G3 a higher export pressure never lowers the required SIL, and 180 bara export raises it",
+    "H1 at least 15 acceptance checks were evaluated",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short notebook expanded; all original content kept; issue #465 filed)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway venv but was short (8 sections, 2 figures, 4 asserts) and physically misleading: compressor left at NeqSim's default 100 % isentropic efficiency (2861 kW instead of about 3770 kW at 78 % polytropic), ProductionImpactAnalyzer reported 0 % loss for every unit including the export compressor (unresolved consequence, not explained), DegradedOperationOptimizer reported 100 % capacity with the compressor down, and OperationalRiskSimulator reported 100 % production efficiency with 99.7 % availability (issue #465). No ledger entry existed.",
+   "summary": "Parts A-H: A export train with polytropic efficiency, power cross-checked with a hand polytropic formula (3773 vs 3779 kW) and workflow schematic; B ProductionImpactAnalyzer default vs setMinimumProductPressure(100 bara) plus a cooler export-temperature consequence, criticality figure; C original DegradedOperationOptimizer and recovery plan plus NeqSim power-limited throughput at 120 bara and at the 100 bara spec; D ReliabilityDataSource records (IOGP/SINTEF), original OperationalRiskSimulator (limitation, #465) and a Python Monte Carlo with NeqSim consequences checked against analytic downtime/loss; E original SISIntegratedRiskModel LOPA and SIF builder with required SIL and SIL-band sensitivity; F compressor-trip settle-out pressure by NeqSim VU flash, STS0131 target from LOPAResult, initiating frequency from 8760/MTBF, required SIL; G original agentic-workflow section made executable (assess() re-run on feed and export-pressure changes; 180 bara export raises the required SIL to 2); H dashboard and 31 checks.",
+   "dropped": []
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/process/ESD_Fire_Alarm_System_Tutorial.ipynb",
+   "date": "2026-12-16",
+   "neqsim_version": "3.31.0",
+   "change": "JAVA VERSION LINE fix only: the setup cell no longer runs 'java -version' in a subprocess (which printed the JVM option banner, including proxy settings, where JAVA_TOOL_OPTIONS is set); it reads java.lang.System.getProperty('java.version') from the running JVM. Notebook re-executed top to bottom on neqsim 3.31.0 in a fresh Python 3.13 venv and again in a second fresh venv (all text outputs identical); stored outputs refreshed (they were from NeqSim 3.16.0).",
+   "acceptance_checks": 26,
+   "figures": 8,
+   "note": "The active ledger entry for this notebook is not duplicated here: it is in colab_batch_20261216_process_safety_blowdown.json (PR #464, verified, meets bar). No content changes."
+  },
+  {
+   "path": "notebooks/process/Alarm_Handling_NeqSim.ipynb",
+   "date": "2026-12-16",
+   "neqsim_version": "3.31.0",
+   "change": "JAVA VERSION LINE fix only: the setup cell no longer runs 'java -version' in a subprocess (which printed the JVM option banner, including proxy settings, where JAVA_TOOL_OPTIONS is set); it reads java.lang.System.getProperty('java.version') from the running JVM. Notebook re-executed top to bottom on neqsim 3.31.0 in a fresh Python 3.13 venv and again in a second fresh venv (all text outputs identical); stored outputs refreshed (they were from NeqSim 3.16.0).",
+   "acceptance_checks": 39,
+   "figures": 6,
+   "note": "The active ledger entry for this notebook is not duplicated here: it is in colab_batch_20261216_process_safety_blowdown.json (PR #464, verified, meets bar). No content changes."
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 465,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/465",
+   "title": "OperationalRiskSimulator and DegradedOperationOptimizer count a tripped export compressor as full production (no product spec, unresolved consequence used) – NeqSim 3.31",
+   "notebook": "notebooks/risk/neqsim_risk_framework_complete.ipynb"
+  }
+ ],
+ "issues_commented": [],
+ "skipped": [
+  {
+   "path": "notebooks/process/dexpi_safety_study_workflow.ipynb",
+   "reason": "setup cell clones equinor/neqsim and builds the Java runtime from source with Maven (NEQSIM_SOURCE_REF=master); Maven/NeqSim source builds are not reachable in this sandbox. Not modified; left for a batch with Maven access."
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/process/HIPPS_Safety_Simulations.ipynb",
+   "verified_date": "2026-07-24",
+   "verified_at_utc": "2026-07-24T07:44:30Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 25 code cells were executed sequentially in one clean shared namespace with execution counts 1 through 25 in an isolated Python 3.12 environment containing the public PyPI NeqSim 3.16.0 package. The in-process executor was used because the automation sandbox blocks local TCP kernel connections; it preserved normal counts, stdout, HTML tables, and PNG outputs and failed on cell exceptions.",
+   "code_cells": 25,
+   "markdown_cells": 26,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 10,
+   "preservation_note": "All ten original teaching intentions were retained: SRK gas and protected-vessel setup; HIPPS-versus-PSV architecture; three transmitters with 2oo3 voting and SIL metadata; blocked-outlet dynamics; pressure and release interpretation; diagnostics, partial-stroke testing, proof testing, and reset; HIPPS failure with PSV backup; failed-high and two-high sensor cases; standards-oriented checks; and a reusable final status report. Unexecutable Java/Jython fragments were translated to current supported Python/JPype calls and integrated into a progressive workflow.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "The original notebook contained no stored technical plot output. All four substantive text diagrams—the HIPPS architecture, PSV sequence, HIPPS sequence, and defense-in-depth overview—were preserved. Seven new numerically generated technical figures were added and retained.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK fluid construction with classic mixing and multiphase checking",
+    "Stream, Separator, and ProcessSystem composition and execution",
+    "PressureTransmitter measurement and AlarmConfig alarm-state handling",
+    "HIPPSValve native 2oo3 voting, trip state, diagnostics, partial-stroke testing, proof testing, and reset",
+    "SafetyValve transient opening and hysteresis with steady-state calculation disabled",
+    "blocked-outlet pressure-rise scenarios with HIPPS, PSV-only, and no-protection cases",
+    "mass and isenthalpic throttling audits",
+    "fresh-object closure-time and pressure-rise-rate sensitivity analysis",
+    "illustrative PFD decomposition with explicit non-certification limitations"
+   ],
+   "practical_application": "A reusable end-to-end protected-vessel workflow constructs and solves an SRK feed, composes the stream, separator, three pressure transmitters, native HIPPS valve, and PSV, evaluates blocked-outlet scenarios, retrieves trip and valve diagnostics, checks mass and enthalpy consistency, performs partial-stroke and proof-test sequences, screens sensor-fault cases, maps a closure-time/rise-rate operating envelope, and produces a governed status report suitable for adaptation to engineering studies.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 0,
+    "new_count": 7,
+    "numerically_refreshed_previous_count": 0,
+    "historical_previous_count": 0,
+    "purposes": [
+     "protected-process, HIPPS, and PSV workflow overview",
+     "native three-transmitter 2oo3 voting truth table",
+     "blocked-outlet pressure comparison for three protection strategies",
+     "HIPPS vote and explicitly modeled final-element travel",
+     "native partial-stroke test sequence",
+     "illustrative HIPPS PFD contribution comparison",
+     "closure-time and pressure-rise-rate sensitivity heatmap"
+    ],
+    "visual_inspection": "Passed after the final full execution. All seven stored PNG figures were extracted and inspected for descriptive titles, readable labels, explicit units, legends or color scales, accessible colors, correct scales, clipping, overlap, and consistency with the stored tables and nearby engineering interpretation."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 25 executed code cells and 26 Markdown cells",
+    "all cells executed in order with counts 1 through 25, zero exceptions, zero error outputs, and zero stored stderr",
+    "all ten original teaching intentions and all four substantive text diagrams were preserved and integrated",
+    "feed mass flow was 3342232.769 kg/h and the relative mass residual was 3.00e-30",
+    "isenthalpic throttling residual was below 1e-4 kJ/kg",
+    "all eight input patterns matched native 2oo3 voting behavior",
+    "native HIPPS trip occurred at 17.5 s and the HIPPS strategy held maximum pressure to 91.25 bara",
+    "the PSV-only strategy opened and stabilized near 107.5 bara while the no-protection case reached about 116 bara",
+    "the native partial-stroke test reached 85 percent open and returned to 100 percent open",
+    "the native proof-test timer reset to zero",
+    "illustrative total PFDavg was 7.57e-4 and was explicitly marked as non-certification screening",
+    "dynamic and analytical base-case maximum pressures differed by 0.35 bar",
+    "all 24 engineering assertions passed, including conservation, voting, trip, relief, test, sensitivity, and limiting-case checks",
+    "maximum Python code line length was 79 characters with no semicolon-compressed or one-line compound teaching code",
+    "eight display equations and representative inline expressions used Colab-safe delimiters and single-backslash LaTeX and passed MathJax visual inspection",
+    "all seven technical figures passed final visual and numerical-context review",
+    "the Colab badge, unique active-catalog link, notebook JSON, catalog JSON, ledger JSON, and introduced official documentation links were checked on 2026-07-24"
+   ],
+   "summary": "Repaired an unexecuted Java-in-Python HIPPS draft into a production-quality safety tutorial using released NeqSim 3.16.0 APIs. Obsolete namespaces, nonexistent alarm and bypass helpers, stale setup, stored SyntaxError output, and missing validation were replaced with native HIPPSValve, PressureTransmitter, AlarmConfig, SafetyValve, ProcessSystem, transient protection scenarios, diagnostics, testing, conservation audits, sensitivity analysis, and explicit design-certification limitations."
+  },
+  {
+   "path": "notebooks/process/barrier_performance_and_esd_response_time.ipynb",
+   "verified_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T15:00:06.003Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "Executed all 14 code cells sequentially from an empty in-process Python namespace because the sandbox blocks ZeroMQ socket creation. Tables, diagnostics, and four PNG figures are retained; zero error outputs and zero stderr streams.",
+   "code_cells": 14,
+   "markdown_cells": 15,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the direct master commit containing this ledger entry",
+    "files": [
+     "notebooks/process/hazop_workshop_with_neqsim.ipynb",
+     "notebooks/process/loss_of_containment_consequence_analysis.ipynb",
+     "notebooks/process/barrier_performance_and_esd_response_time.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "real-gas process safety time calculation",
+    "native EsdResponseTimeSimulator timing budgets",
+    "cause-and-effect matrix construction",
+    "evidence-linked performance standards",
+    "SafetyCriticalElement and SafetyBarrier objects",
+    "validated barrier register and impairment screening"
+   ],
+   "engineering_validation": {
+    "focused_checks_passed": 7,
+    "focused_checks_failed": 0,
+    "key_results": {
+     "pressure_rise_rate_bar_per_s": 0.291,
+     "time_to_pshh_s": 24.048,
+     "time_to_mawp_s": 68.709,
+     "available_response_time_s": 44.661,
+     "as_designed_total_response_s": 11.4,
+     "degraded_total_response_s": 26.6,
+     "unacceptable_total_response_s": 60,
+     "barrier_register_findings": 0
+    }
+   },
+   "figures": {
+    "total_retained_figures": 4,
+    "visual_inspection": "Passed after expanding the final-element sensitivity range. Process safety time, timing budgets, zero-margin response surface, and barrier register views are readable and correctly distinguish accepted from exceeded cases."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "expressions_verified": 2,
+    "renderer": "MathJax SVG rendering followed by PNG inspection",
+    "visual_inspection": "End-to-end timing inequality and multiplicative residual-frequency relation rendered correctly."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 29,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "catalog_target_occurrences": 1,
+    "sha256": "01d3633ab986911d9f871e2e67ad06dbb55ede70344a1ec6a0a97452de04bf0b"
+   },
+   "neqsim_improvements": {
+    "issues_created": 0,
+    "status": "No new reproducible NeqSim defect was found."
+   },
+   "limitations": "The timing screen verifies an illustrative SIF response budget; real projects require approved trip settings, certified subsystem data, proof-test assumptions, independence review, and lifecycle governance.",
+   "summary": "Barrier-management tutorial deriving available response time, verifying native ESD timing cases, linking cause-and-effect and evidence to performance standards and SCEs, and validating a barrier register."
+  },
+  {
+   "path": "notebooks/process/bowtie_lopa_sif_risk_analysis.ipynb",
+   "verified_date": "2026-07-24",
+   "verified_at_utc": "2026-07-24T07:15:45Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 21 code cells were executed sequentially in one clean shared namespace with execution counts 1 through 21 in an isolated Python 3.12 environment containing the public PyPI NeqSim 3.16.0 package. The in-process executor was used because the automation sandbox blocks local TCP kernel connections; it preserved normal counts, stdout, tables, SVG, and PNG outputs and failed on cell exceptions.",
+   "code_cells": 21,
+   "markdown_cells": 34,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 0,
+   "preservation_note": "This is a new notebook, so there were no pre-existing examples to preserve. The catalog and recent additions were inspected to confirm that bow-tie, LOPA, and SIL-verification teaching coverage was absent.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "This is a new notebook with no pre-existing visuals. Six new technical figures were generated from the executed workflow.",
+   "neqsim_capabilities_demonstrated": [
+    "SRK fluid construction with classic mixing and multiphase checking",
+    "Stream, Cooler, Separator, and ProcessSystem composition and execution",
+    "process-topology-backed BowTieAnalyzer hazard discovery",
+    "native BowTieModel threat, consequence, prevention-barrier, and mitigation-barrier linkage",
+    "native BowTieSvgExporter rendering",
+    "SafetyInstrumentedFunction PFD calculations for 1oo1, 1oo2, and 2oo3 architectures",
+    "SILVerificationResult assessment with retained diagnostic-coverage warnings",
+    "LOPAResult layer construction, frequency reduction, target comparison, and independent multiplication check",
+    "fresh-object throughput and proof-test scenarios with conservation and capacity gates"
+   ],
+   "practical_application": "A reusable end-to-end gas-inlet safety workflow builds and runs an SRK feed, inlet cooler, and HP separator; retrieves phase products, gas density, inventory, and pressure margin; discovers the separator overpressure bow-tie; attaches a released 1oo2 SIF and PSV-to-flare mitigation barrier; verifies the SIF; performs a three-layer LOPA; varies architecture and proof-test interval; rebuilds six process-and-safeguard scenarios; and combines residual frequency with a stated relief-capacity screening gate.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "historical_previous_count": 0,
+    "purposes": [
+     "process-to-bow-tie-to-LOPA workflow overview",
+     "HP-separator gas and liquid product mass rates",
+     "native NeqSim bow-tie with threats, linked prevention barriers, hazard, mitigation barriers, and consequences",
+     "logarithmic LOPA frequency reduction through credited layers",
+     "native 1oo1, 1oo2, and 2oo3 proof-test interval sensitivity",
+     "combined process-capacity and residual-frequency scenario screen"
+    ],
+    "visual_inspection": "Passed after the final full execution. Five stored PNG figures and the native SVG were extracted; the SVG was rasterized on a white background; all six were inspected for descriptive titles, readable labels, explicit units, legends or color scales, accessible colors, correct logarithmic scales, clipping, overlap, and consistency with the stored tables and interpretation."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 21 executed code cells and 34 Markdown cells",
+    "all cells executed in order with counts 1 through 21, zero exceptions, zero error outputs, and zero stored stderr",
+    "composition normalized to unity and base total mass residual was -5.57e-12 kg/h",
+    "base products were 14559.766 kg/h gas and 440.234 kg/h liquid",
+    "gas density was 79.370 kg/m3 and screened separator gas inventory was 1587.403 kg",
+    "one separator overpressure bow-tie, three native threats, two native consequences, one prevention barrier, and one mitigation barrier were retained",
+    "all threats were linked to the SIF and all consequences were linked to PSV-to-flare mitigation",
+    "native mitigated top-event frequency was 1.637e-5 /yr and screened consequence frequency was 3.274e-7 /yr",
+    "1oo2 annual PFDavg was 1.023168e-4; claimed and achieved SIL were both 3 with zero verification errors and one retained diagnostic-coverage warning",
+    "three-layer LOPA residual frequency was 1.023168e-7 /yr and independently matched direct frequency multiplication",
+    "all six fresh process-and-safeguard scenarios had finite outputs and mass residuals below 1e-6 kg/h",
+    "all 18 final engineering assertions passed, including conservation, topology, barrier linkage, SIL, LOPA, sensitivity, finiteness, and pass/fail limiting cases",
+    "maximum Python code line length was 90 characters with no semicolon-compressed or one-line compound teaching code",
+    "three display equations and representative inline expressions used Colab-safe delimiters and single-backslash LaTeX; five expressions rendered through MathJax and passed visual inspection",
+    "all six technical figures passed final visual and numerical-context review",
+    "the Colab badge, unique active-catalog link, notebook JSON, catalog JSON, ledger JSON, and introduced official documentation links were checked on 2026-07-24"
+   ],
+   "summary": "Created a new process-backed bow-tie, LOPA, and SIF risk-analysis tutorial using released NeqSim 3.16.0 APIs. The notebook links a solved SRK inlet-separation ProcessSystem to native hazard discovery, barrier diagrams, SIL/PFD verification, frequency reduction, proof-test sensitivity, conservation checks, and a reusable risk-and-capacity application without proprietary data or design-certification claims."
+  },
+  {
+   "path": "notebooks/process/dexpi_demo.ipynb",
+   "verified_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T22:23:01Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "additional_packages": {
+    "pyDEXPI": "1.2.0"
+   },
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-dexpi-demo-final-20260729t0025 --neqsim-version latest --refresh --extra-package pyDEXPI --extra-package defusedxml --extra-package lxml --extra-package nbclient --extra-package ipykernel --extra-package nbconvert",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260728T222119Z-691bec5c1191",
+    "verified_public_pypi_wheels": 75,
+    "manifest_created_at_utc": "2026-07-28T22:21:19Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 20 code cells sequentially from an empty in-process Python namespace because the sandbox blocks Jupyter transport sockets. Stored tables and four PNG figures; zero error outputs and zero stderr streams. Exported the complete notebook through nbconvert HTML and rendered every display equation separately.",
+   "code_cells": 20,
+   "markdown_cells": 23,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit",
+    "commit": "the direct master commit containing this ledger entry",
+    "files": [
+     "notebooks/process/dexpi_demo.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_repair_cells": 23,
+    "cells_preserved": 23,
+    "pre_repair_code_cells": 12,
+    "code_cells_preserved": 12,
+    "pre_repair_markdown_cells": 11,
+    "markdown_cells_preserved": 11,
+    "substantive_examples_preserved": 8,
+    "examples": [
+     "public-PyPI DEXPI and NeqSim toolchain setup",
+     "DEXPI-aware stream and plate-heat-exchanger construction",
+     "thermodynamic TP-flash property calculation",
+     "stream and equipment metadata collection",
+     "NeqSim DEXPI XML export and safe XML inspection",
+     "pyDEXPI Proteus import and structural validation",
+     "pyDEXPI JSON and NeqSim XML-reader round trips",
+     "pyDEXPI connectivity graph visualization"
+    ],
+    "integration": "All original cells and examples retain their IDs and intent. The unavailable repository-local XML dependency is replaced by a generated public example, and the examples now progress from metadata fundamentals to a connected engineering process."
+   },
+   "repairs_made": [
+    "replaced unconditional notebook pip magic with conditional public-PyPI setup",
+    "removed the unavailable NeqSim source-tree XML and pom.xml assumptions",
+    "updated legacy DEXPI imports to neqsim.process.processmodel.dexpi",
+    "replaced removed pyDEXPI MLGraphLoader with GraphLoader",
+    "replaced an unsupported graph drawing helper with explicit NetworkX plotting",
+    "used defusedxml for safe XML inspection",
+    "documented pyDEXPI 1.2 proteusId loss and validated the remaining semantic JSON model",
+    "corrected component closure to use total molar flow, composition, and molecular weight",
+    "added a connected cooler, separator, and gas-pressure-valve application",
+    "added throughput and cooling-temperature sensitivity with debottlenecking context",
+    "added compact equations, units, assumptions, validation, limitations, and exercises"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "SRK thermodynamic-system creation and TP flash",
+    "current DexpiStream and DexpiProcessUnit metadata APIs",
+    "DexpiXmlWriter.writeForPyDexpi",
+    "DexpiXmlReader.read",
+    "connected ProcessSystem execution",
+    "Cooler duty and outlet-temperature calculation",
+    "two-phase Separator gas and liquid product retrieval",
+    "ThrottlingValve pressure reduction",
+    "stream and component material-closure calculations",
+    "automatic DEXPI instrumentation synthesis"
+   ],
+   "practical_application": "Builds and solves a rich-gas feed, cooler, two-phase separator, and gas pressure valve; retrieves duties, pressures, temperatures, and phase products; verifies total and component closure; exports the solved process to DEXPI; imports it with pyDEXPI; and screens twelve temperature-throughput cases for liquid load and cooling duty.",
+   "engineering_validation": {
+    "assertions_passed": 25,
+    "assertions_failed": 0,
+    "checks": [
+     "runtime versions recorded",
+     "substantial XML with equipment and piping",
+     "typed pyDEXPI equipment and segment import",
+     "semantic JSON round trip",
+     "NeqSim XML-reader stream recovery",
+     "non-empty metadata and application graphs",
+     "positive feed, gas, and liquid flows",
+     "total and per-component material closure",
+     "30 bara valve outlet target",
+     "negative cooling duty",
+     "finite twelve-case sensitivity grid",
+     "greater liquid recovery at colder temperatures",
+     "greater cooling duty at higher feed rates",
+     "connected application equipment export"
+    ],
+    "key_results": {
+     "base_feed_mass_kg_per_h": 50832.087736,
+     "base_gas_mass_kg_per_h": 34355.998285,
+     "base_liquid_mass_kg_per_h": 16476.089451,
+     "base_liquid_mass_fraction": 0.324128,
+     "base_cooler_duty_kW": -1383.71384,
+     "base_valve_outlet_temperature_C": -0.966286,
+     "base_valve_outlet_pressure_bara": 30,
+     "base_total_mass_residual": 0,
+     "base_maximum_component_residual": 0,
+     "metadata_xml_bytes": 70488,
+     "application_xml_bytes": 139169,
+     "application_tagged_items": 2,
+     "application_graph_nodes": 47,
+     "application_graph_edges": 71,
+     "application_instrumentation_loops": 4
+    }
+   },
+   "figures": {
+    "previous_figures": 1,
+    "previous_figures_preserved": 1,
+    "numerically_refreshed_previous_figures": 1,
+    "new_figures": 3,
+    "total_retained_figures": 4,
+    "purposes": [
+     "NeqSim-to-DEXPI-to-pyDEXPI workflow overview",
+     "preserved and refreshed DEXPI object connectivity graph",
+     "calculated pressure and temperature process profile",
+     "liquid-recovery envelope and cooling-duty sensitivity"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All four figures have descriptive titles, readable labels, explicit units, suitable legends, accessible colors, and no clipping, overlap, blank panels, stale values, or misleading scales."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 3,
+    "inline_expressions": 1,
+    "expressions_verified": 4,
+    "renderer": "Google Colab-compatible compact $$expression$$ blocks with no whitespace touching either delimiter and single-backslash LaTeX rendered through Matplotlib MathText; the complete executed notebook was also exported through nbconvert HTML.",
+    "visual_inspection": "Mass balance, relative residual, and liquid-recovery equations rendered cleanly with fractions, absolute-value bars, dotted mass flows, roman subscripts, and symbols."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 43,
+    "maximum_code_line_length": 90,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "wildcard_imports": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "catalog_target_occurrences": 1,
+    "notebook_sha256": "993ddfe0c99cfba14547264e65dd9c0017920dc33d4b409c35bb469ba14ddf83",
+    "notebook_bytes": 474251
+   },
+   "links": {
+    "status": "passed",
+    "checked": [
+     "Google Colab badge target",
+     "NeqSim public-PyPI package",
+     "NeqSim current DEXPI source package",
+     "pyDEXPI documentation",
+     "DEXPI initiative",
+     "front-page catalog target"
+    ]
+   },
+   "limitations": "The synthetic fluid, process conditions, and generated exchange metadata are educational. Real handover requires governed tags, schema and conformance validation, project unit conventions, equipment sizing, control and safety review, and owner approval.",
+   "neqsim_library_issue_detected": false,
+   "summary": "Repaired the DEXPI interoperability tutorial into a self-contained current-API workflow with all original cells, eight examples, and the original connectivity figure preserved. Added a connected conditioning application, four inspected figures, compact equations, semantic round-trip checks, 25 engineering assertions, and explicit pyDEXPI identifier and graph-semantics limitations."
+  }
+ ]
+}
