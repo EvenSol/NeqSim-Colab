@@ -38,7 +38,7 @@ jobs:
             ipykernel==7.2.0 \
             matplotlib \
             numpy \
-            pandas \
+            "pandas==2.3.3" \
             scipy \
             xtgeo==4.25.1 \
             segyio==1.9.14 \
