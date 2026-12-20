@@ -5,20 +5,20 @@
   "notebooks": [
     {
       "path": "notebooks/fluidflow/asgard_transport_restart.ipynb",
-      "verified_date": "2026-12-20",
+      "verified_date": "2026-12-21",
       "neqsim_version": "3.32.0",
       "python_version": "3.12.16",
       "java_version": "OpenJDK 21",
       "execution_status": "passed",
-      "execution_method": "Clean in-process Jupyter execution with 3.32.0. TP calculations plus verified replay of independently executed TwoFluidPipe histories. Also cold-tested Fresh and cached equilibrium results at five cells.",
-      "code_cells": 35,
-      "markdown_cells": 30,
-      "figures": 23,
+      "execution_method": "Three complete 25-section, 60 s runs plus 22 smaller cases, PyPI NeqSim 3.32.0. Clean in-process replay in 22.9 s using local checksum-verified archives. Separate cold execution and reuse check of five-section equilibrium case.",
+      "code_cells": 37,
+      "markdown_cells": 32,
+      "figures": 25,
       "key_checks": [
         "SRK, PR and UMR-PRU envelopes and direct dew checks",
-        "22 completed full-line scenarios including five and ten sections, rate and ramp changes, component and integral checks",
-        "Five-cell film closure has four failed film solves near clearance. Peak inventory fails 2% mesh criterion.",
-        "HTML rendered, figure inspection, strict notebook validation and 6 integrity-checker tests"
+        "25-section 48 h restart completed for all three closures. Summed section load agrees with total oil. Mass and component checks passed.",
+        "190 failed solves in film case and 107 with droplets. Model clearance order differs from report. Mesh convergence not established.",
+        "HTML rendered, all 25 figures inspected, ZIP integrity and strict execution validation passed."
       ]
     }
   ]
