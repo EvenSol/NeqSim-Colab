@@ -9,6 +9,9 @@ Advanced notebooks use JPype directly or through the Python distribution. They c
 
 ## Featured notebooks
 
+* [Onshore pipeline engineering judgment](notebooks/fluidflow/onshore_pipeline_engineering_judgment.ipynb) — Version 1.1.0. Preserves the independent 60 km route, 17/7/5/3 hydrotest comparison and four figures. Detects explicit legacy test/bend/stress bases and executes installed native class-location, hydrotest, restraint, B31 design, decompression/fracture and route-screening APIs. Runs on PyPI 3.32.0 with honest unavailable-native statuses; numerical screening retains code-table and engineering review.
+
+
 * [Solving volume roots in cubic equations of state](notebooks/thermodynamics/CubicEOSVolumeRoots.ipynb) – Version 1.1.0. Follow liquid and vapour roots from the pressure equation to NeqSim’s reduced-density iteration, analytical fallback and TP flash. Includes PR and SRK spinodals, low-pressure precision and an interactive propane isotherm. The notebook builds one pinned NeqSim revision with Git and JDK 17 or later. For offline use set `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR` to the matching clean checkout and its built runtime JAR.
 * [High-pressure subsea separation and dense-gas reinjection](notebooks/subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb) — HISEP-inspired open-literature study: synthetic CO₂-rich oil, native separation/compression/pumping, conserved components and energy, pressure/temperature and EOS sensitivity, and conditional facility throughput. Version 1.0.0; 11 executed code cells and six saved figures.
 
@@ -76,3 +79,4 @@ Repository-wide notebook integrity is checked with `python scripts/check_noteboo
 ## Offshore process reports and professional flow diagrams
 
 [Offshore process simulation, professional reports and PFDs](notebooks/process/offshore_process_professional_report.ipynb) demonstrates a complete main processing train, two operating cases, a traceable Word report, all-stream tables, A3 PFDs and a presentation overview. Synthetic inputs and the dryer performance assumption are explicit.
+
