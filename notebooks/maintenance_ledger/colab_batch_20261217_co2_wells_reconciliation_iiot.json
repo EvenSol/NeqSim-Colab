@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-co2-wells-reconciliation-iiot",
- "updated_at": "2026-12-17T06:54:04Z",
+ "updated_at": "2026-12-20T08:30:00Z",
  "notebooks": [
   {
    "path": "notebooks/reservoir/co2_injection_interface_paper_3959.ipynb",
@@ -105,28 +105,29 @@
   },
   {
    "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T06:54:04Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-20",
+   "verified_at_utc": "2026-12-20T08:30:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 13 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
-   "code_cells": 13,
-   "markdown_cells": 19,
-   "figures": 5,
-   "acceptance_checks": 18,
+   "execution_method": "daily notebook improvement run: latest PyPI neqsim 3.32.0; triage run of the old version passed (13 code cells, zero errors); rebuilt notebook executed top to bottom with nbconvert, zero errors, about 80 s; sandbox JVM stderr stripped from stored outputs",
+   "code_cells": 21,
+   "markdown_cells": 21,
+   "figures": 10,
+   "acceptance_checks": 24,
    "key_checks": [
-    "18/18 engineering checks (composition, mass closure, pressure target, telemetry, events, heater step and duty cut, valve dip, residual/persistence alert, heater first law, monotone map, cp estimate within 10 %, transient = steady map, payload)",
-    "all 5 figures visually reviewed"
+    "24/24 engineering checks (composition, cricondentherm, hydrate curve monotone, JT coefficient, mass closure 2e-15, saturated export gas vs HCDP analyser, monotone operating map, safe window, sensor lag/dead time/bias/stuck/saturation models, heater-trip response, valve backpressure, LO and LOLO alarms activate and clear, drift visible only against the twin, quality gate flags stuck/missing/spike/range/physics, CUSUM vs rolling mean, flow computer, ISO 6976 GCV, payload contract)",
+    "all 10 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (checks 13 -> 18, heater energy-balance soft-sensor section and figure, java version from the JVM, LaTeX fix)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv but was short of the bar on checks: 13 engineering checks, 4 figures (1 schematic); runtime cell stored `java -version` stderr; intro still said NeqSim 3.16.0; the transient-model equation had a corrupted '\\right' (carriage return).",
-   "summary": "Meets the bar after a top-up (numbered sections): IIoT architecture schematic, NeqSim heater/valve/separator twin with transmitters, deterministic transient with heater and valve events, rolling KPIs and persistence alert, JSON payload, new Section 6 heater soft-sensor check (first law closes to 7e-9 W, transient settles on the steady map to 2e-12 K, Q/(m cp) estimate +6 % explained by water evaporation 1120 -> 1976 ppm), use cases, checklist, anomaly interpretation, 18 checks, limitations. Interpretation text now states that the valve trim only dips the outlet pressure for one sample before the transient separator restores ~45.1 bara.",
+   "maintenance_action": "rebuilt into Parts A-K (daily improvement; previous top-up kept as the core: architecture, transmitter twin, transient events, residual alerts, JSON payload)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.32.0 (13 code cells, 5 figures, 18 checks) but thin for the topic: one generic architecture diagram, no thermodynamics behind the soft sensors, no use of NeqSim sensor fault/noise/lag models, alarms or analysers, and the transient separator had no outlet valves (pressure jumped back to the separator inventory pressure).",
+   "summary": "Parts A-K: A Purdue/ISA-95 layers with edge/cloud NeqSim twin + digital-twin maturity ladder; B SRK envelope, vdWP hydrate curve and isenthalpic heater-choke path, JT cooling curves; C ProcessSystem twin (heater, choke, separator, gas/liquid valves) with 11 tagged instruments (INPUT/BENCHMARK/VIRTUAL roles, hydrate/HC dew point/water dew point/molar mass analysers) and live-value PFD; D 104-case soft-sensor operating map (outlet T, hydrate and dew-point margins, condensate) with minimum-duty lines; E 3x3 gallery of NeqSim transmitter noise/lag/dead time and SensorFaultType faults; F dynamic run (runTransient with outlet valves) with heater trip, backpressure step, field-vs-twin TT-201 drift and AlarmConfig LO/LOLO events; G 24 h historian re-solved from input tags with a 5-check quality gate (stuck, gap, spikes, range, physics); H rolling mean/EWMA/CUSUM Monte Carlo trade-off; I virtual flow computer (NeqSim Z, ISO 6976 GCV, fixed-Z and ideal-gas error maps, MWh/day); J report-by-exception bandwidth vs error and Sparkplug-style payload; K 24 checks, summary, exercises.",
    "dropped": [
-    "subprocess `java -version` call",
-    "'NeqSim 3.16.0' wording in the introduction"
-   ]
+    "separate heater first-law/cp section (energy balance now covered by the map and transient checks)",
+    "rolling-KPI temperature/pressure figure (replaced by the quality-gate and detector figures)"
+   ],
+   "neqsim_notes": "3.32.0: LO alarm does not escalate to LOLO within one AlarmConfig (HI -> HIHI does), so LO and LOLO use two holders; VolumeFlowTransmitter ignores setNoiseStdDev; HydrateEquilibriumTemperatureAnalyser getUnit says K but getMeasuredValue('C') is in C; setDelaySteps buffer starts empty (prefill n+1 reads); STUCK_AT_VALUE still adds configured noise."
   }
  ],
  "supplementary_changes": [
@@ -626,6 +627,31 @@
     ]
    },
    "moved_from": "part-006.json"
+  },
+  {
+   "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 13 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 13,
+   "markdown_cells": 19,
+   "figures": 5,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 engineering checks (composition, mass closure, pressure target, telemetry, events, heater step and duty cut, valve dip, residual/persistence alert, heater first law, monotone map, cp estimate within 10 %, transient = steady map, payload)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (checks 13 -> 18, heater energy-balance soft-sensor section and figure, java version from the JVM, LaTeX fix)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv but was short of the bar on checks: 13 engineering checks, 4 figures (1 schematic); runtime cell stored `java -version` stderr; intro still said NeqSim 3.16.0; the transient-model equation had a corrupted '\\right' (carriage return).",
+   "summary": "Meets the bar after a top-up (numbered sections): IIoT architecture schematic, NeqSim heater/valve/separator twin with transmitters, deterministic transient with heater and valve events, rolling KPIs and persistence alert, JSON payload, new Section 6 heater soft-sensor check (first law closes to 7e-9 W, transient settles on the steady map to 2e-12 K, Q/(m cp) estimate +6 % explained by water evaporation 1120 -> 1976 ppm), use cases, checklist, anomaly interpretation, 18 checks, limitations. Interpretation text now states that the valve trim only dips the outlet pressure for one sample before the transient separator restores ~45.1 bara.",
+   "dropped": [
+    "subprocess `java -version` call",
+    "'NeqSim 3.16.0' wording in the introduction"
+   ]
   }
  ]
 }
