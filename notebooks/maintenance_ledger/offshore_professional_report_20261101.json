@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "notebooks": [
+    {
+      "path": "notebooks/process/offshore_process_professional_report.ipynb",
+      "execution_status": "passed",
+      "code_cells": 31,
+      "last_validated": "2026-12-14",
+      "notebook_sha256": "507cb0c316f74274ac19fc6cc9dcf79dbfd00ab7d0f5ac95077a63aac714f270",
+      "source_provenance": {
+        "neqsim": "3.31.0 (PyPI)",
+        "report_toolkit_commit": "0ed75c2f10d9030ec8d9270c51e4ade28f5603f8",
+        "python": "3.12.16",
+        "java": "21.0.13.1"
+      },
+      "execution": {
+        "method": "Fresh IPython process with inline backend, verified Python report module cache",
+        "result": "31/31 cells in order, 19 inline figures. Separate offline test completed with core results only.",
+        "cases": 2,
+        "areas": 7,
+        "equipment": 41,
+        "streams": 56,
+        "components": 8
+      },
+      "validation": {
+        "validated": "2026-12-14",
+        "report_checks": {
+          "PASS": 36,
+          "WARN": 3
+        },
+        "balance_checks": {
+          "PASS": 272,
+          "NOTE": 6
+        },
+        "energy_reconciliation": {
+          "corrected_residual_kw": {
+            "A": 0.008563,
+            "B": -0.003296
+          }
+        },
+        "overview_validation": "PASS",
+        "issued_overviews": [
+          "A3 colour",
+          "A3 monochrome",
+          "16:9 colour",
+          "16:9 monochrome"
+        ],
+        "report_drawing_review": "BFD plus 11 detailed A3 PFD sheets: PASS",
+        "overview_detail_review": "BFD plus six collapsed-area A3 detail sheets: PASS",
+        "catalog_links": 376,
+        "catalog_missing_targets": [],
+        "repository_focused_check": "PASS: strict execution, PyPI runtime",
+        "repository_checker_unit_tests": "6 passed",
+        "repository_wide_integrity": "Not run against the partial local checkout; draft PR CI tracked separately",
+        "static_checks": "Ordered execution counts, valid nbformat, no stored errors or stderr"
+      },
+      "visual_review": {
+        "renderer": "nbconvert classic HTML",
+        "coverage": "Four charts, report drawing sheets and overview previews"
+      },
+      "documentation_impact": [
+        "Updated the existing offshore tutorial in place. The catalog entry remains valid."
+      ],
+      "issues": [
+        "https://github.com/equinor/neqsim/issues/4793",
+        "https://github.com/equinor/neqsim/issues/4794",
+        "https://github.com/equinor/neqsim/issues/4795"
+      ],
+      "limitations": [
+        "Synthetic SRK/classic fluid; no measured PVT or plant/vendor validation.",
+        "Dryer is an explicit 99.9% component water-removal assumption, with reconciled implied heat; no TEG/bed/regeneration simulation.",
+        "Fixed efficiencies and specifications; no equipment maps/ratings or capacity certification.",
+        "Wells/subsea hydraulics, utility generation, flare hydraulics, safety design and product-quality qualification excluded.",
+        "Standards catalog status checked; full standard text not assessed and conformance not claimed.",
+        "Native report retains draft-basis, phase-beta-normalization and dryer-bookkeeping warnings.",
+        "Optional supporting presentation detail slides excluded; complete A3 detail drawings issued."
+      ]
+    }
+  ]
+}

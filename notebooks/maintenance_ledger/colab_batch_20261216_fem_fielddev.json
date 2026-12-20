@@ -1,0 +1,195 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-fem-fielddev",
+ "updated_at": "2026-12-16T12:00:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fluidflow/finite_element_methods_oil_gas_neqsim.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T12:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 and scikit-fem 12.0.2 installed by the notebook's own setup cell in a fresh virtual environment; all 18 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (only run-time values and venv paths in pip messages differ)",
+   "code_cells": 18,
+   "markdown_cells": 15,
+   "figures": 9,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "The 45 °C / 75 bara example gas is a single gas phase",
+    "EOS density equals P·M/(Z·R·T); the volume-shifted density differs by < 2 %",
+    "Flow is fully turbulent and Pr is in the normal gas range (Gnielinski valid)",
+    "Density rises and the CO₂ diffusion coefficient falls monotonically with pressure",
+    "ρ·D stays within 50 % over 10–150 bara (kinetic-theory scaling)",
+    "1-D FEM heat loss equals the resistance-network value (P1 is nodally exact here)",
+    "The insulation layer carries more than 90 % of the thermal resistance",
+    "Measured convergence rates match theory (P1 ≈ 2, P2 ≈ 3)",
+    "2-D energy balance closes: inner-wall heat input = outer heat loss (0.1 %)",
+    "Far from the defect the 2-D wall temperature equals the 1-D result",
+    "The defect increases heat loss and cools the wall locally",
+    "Coldest-wall temperature changes < 0.05 K when the mesh is refined by 2x in each direction",
+    "Transient FEM matches the erfc solution within 0.02 (6 h steps)",
+    "Backward Euler respects the maximum principle (0 ≤ c ≤ 1)",
+    "Backward-Euler error grows with the time step (first-order scheme)",
+    "Crank–Nicolson needs damped start-up steps after a step change; then it beats backward Euler",
+    "Mid-depth radial profile agrees with the 1-D log solution within 0.3 K",
+    "Formation temperatures stay between the far-field and fluid temperatures",
+    "NeqSim seawater density (S = 35 g/kg, 4 °C, 300 m) is in the oceanographic range 1025–1035 kg/m3",
+    "P2 FEM hoop stress matches the Lamé solution within 1 % everywhere",
+    "FEM radial stress matches Lamé within 2 % of the internal pressure",
+    "Thin-wall Barlow formula is within 10 % of the thick-wall hoop stress (D/t = 20)",
+    "P1 manufactured-solution rates are 2 (L2) and 1 (H1)",
+    "P2 manufactured-solution rates are 3 (L2) and 2 (H1)",
+    "P2 reaches L2 error 0.001 with fewer unknowns than P1 for a smooth solution",
+    "At least 20 physics and verification checks were made before the summary",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "failed in a throwaway venv (Python 3.13, neqsim 3.31.0): the single setup cell requires FEniCSx from fem-on-colab.github.io (host blocked here; FEniCSx has no pip wheel) and a git clone + Maven build of NeqSim master; also short: 13 cells / 77 code lines, 4 asserts, 4 examples, no learning objectives, exercises or references",
+   "summary": "Rebuilt in Parts A-H on PyPI NeqSim + scikit-fem (pure Python), keeping the four original examples and their data (SRK gas 45 °C/75 bara, Gnielinski h_i, radial insulated pipe vs resistance network, damaged-insulation notch geometry, NeqSim Fuller-Schettler-Giddings D_eff for porous-rock CO2 diffusion, wellbore-to-formation conduction): workflow schematic; NeqSim property/diffusivity sweep with 1/P check; 1-D weak form with P1/P2 convergence rates; 2-D axisymmetric notch via remove_elements with energy balance and mesh check; transient diffusion vs erfc with backward Euler, Crank-Nicolson and Rannacher start-up; graded-mesh wellbore model vs 1-D log solution; new plane-strain elasticity of the wall (P2) vs Lamé with NeqSim SystemSeawater external pressure; manufactured-solution convergence P1/P2; dashboard; limitations, exercises, references.",
+   "dropped": [
+    "FEniCSx, Gmsh and PyVista execution (FEniCSx not installable here; Gmsh geometry replaced by a structured mesh with the notch removed; PyVista renders replaced by Matplotlib triangulation plots); FEniCSx/Gmsh/PyVista kept as further-reading pointers",
+    "NeqSim master source build / JAR identity assertion (PyPI release used)"
+   ],
+   "neqsim_findings": [
+    "No NeqSim defect found. Noted: SystemElectrolyteCPAstatoil gives 1008.7 kg/m3 for 3.5 wt% NaCl at 4 °C (seawater about 1028); SystemSeawater gives 1027.7 kg/m3 and is used instead (model choice, not filed)."
+   ]
+  },
+  {
+   "path": "notebooks/fluidflow/neqsim_fenicsx_fem_pipeline.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T12:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 and scikit-fem 12.0.2 installed by the notebook's own setup cell in a fresh virtual environment; all 15 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical (only run-time values and venv paths in pip messages differ)",
+   "code_cells": 15,
+   "markdown_cells": 17,
+   "figures": 8,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "The 200 ppm wet gas is a single gas phase at the 60 °C / 80 bara inlet",
+    "Both hydrate curves rise monotonically with pressure",
+    "Free water gives a higher hydrate temperature than 200 ppm water at every pressure",
+    "NeqSim Joule–Thomson coefficient of the gas is in the normal 0.2–0.7 K/bar range",
+    "NeqSim pipe temperatures match the energy balance with JT cooling within 0.5 K",
+    "Ignoring Joule–Thomson cooling over-predicts the outlet temperature",
+    "Temperature and pressure fall monotonically and stay above seabed temperature",
+    "Local steady model: inner heat input equals outer heat loss within 0.2 %",
+    "Coldest inner-wall temperature is mesh independent within 0.02 K",
+    "The wet patch increases heat loss and cools the wall locally",
+    "Hand calculation reproduces NeqSim's lumped time constant within 1 %",
+    "Hand exponential reproduces NeqSim's lumped no-touch time within 5 %",
+    "Resolving wall conduction gives a shorter no-touch time than lumping all insulation at gas T",
+    "The wet patch makes the local wall reach the hydrate margin before the bulk gas",
+    "FEM gas temperature decays monotonically and stays above seabed temperature",
+    "No-touch time increases monotonically with insulation thickness in every model",
+    "A free-water hydrate basis gives a shorter no-touch time than the 200 ppm basis",
+    "The resolved FEM model requires thicker insulation than the lumped screen to reach 12 h",
+    "NeqSim SystemSeawater density at 4 °C, 35 g/kg and 300 m is 1025–1035 kg/m3",
+    "Free-end axisymmetric FEM reproduces Lamé hoop stress (1 %) with σzz ≈ 0",
+    "Restrained-pipe axial stress matches ν(σr+σθ) − EαΔT within 2 %",
+    "Combined von Mises stress is below 72 % of SMYS (X65) in this screening case",
+    "The wet patch changes the wall stress by less than 1 MPa (steel through-wall ΔT is tiny)",
+    "Longer wet patches give shorter (or equal) wall no-touch times",
+    "2-D wall no-touch times lie between the dry and fully wet 1-D limits",
+    "All no-touch times are finite within the 48 h simulation window",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "failed in a throwaway venv (Python 3.13, neqsim 3.31.0): needs FEniCSx from fem-on-colab.github.io (blocked) and a NeqSim master Maven build; short: 11 cells / 85 code lines, 2 asserts",
+   "summary": "Rebuilt in Parts A-H on PyPI NeqSim + scikit-fem, keeping the original case (wet gas with 200 ppm water, SRK-CPA, 20 km 10-inch line, 60 °C/80 bara, 50 mm PP, 1 m degraded-insulation patch k = 0.70, hydrate no-touch with 3 K margin, SurfCooldownAnalyzer, thermo-elastic stress): nested-model schematic; hydrate curves 200 ppm vs free water; NeqSim PipeBeggsAndBrills profile verified by an energy balance with NeqSim JT coefficient; local axisymmetric FEM with energy balance and mesh check; coupled gas-node + wall transient (Churchill-Chu shut-in h with NeqSim beta) vs SurfCooldownAnalyzer and a hand reproduction of its lumped model; insulation thickness design for 12 h; axisymmetric P2 thermo-elasticity verified against Lamé and the restrained-pipe formula; patch-length sweep between dry and wet 1-D limits; FEniCSx UFL listing of the same weak form; dashboard.",
+   "dropped": [
+    "FEniCSx execution (replaced by scikit-fem; the UFL form is kept as a listing in Part G)",
+    "NeqSim master source build / JAR identity assertion (PyPI release used)",
+    "Original 1-D pipeline march with an imposed linear pressure profile (replaced by NeqSim PipeBeggsAndBrills plus an energy-balance check)",
+    "Cooldown with the flowing inside HTC (replaced by a natural-convection shut-in coefficient)"
+   ],
+   "neqsim_findings": [
+    "No defect. Documented model behaviour: SurfCooldownAnalyzer lumps gas, steel and the whole insulation at gas temperature (no inside film), giving 8.5 h no-touch vs 5.6 h from the resolved FEM for the same case; reproduced by hand within 1 %."
+   ]
+  },
+  {
+   "path": "notebooks/fielddevelopment/ncs_area_opening_licensing_exploration_to_discovery.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T12:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "minimal-fix version executed top to bottom with nbconvert in a fresh virtual environment with latest PyPI neqsim 3.31.0, zero errors, stderr stripped; re-executed independently in a second fresh virtual environment: every stored text output identical (only run-time values and venv paths in pip messages differ)",
+   "code_cells": 38,
+   "markdown_cells": 28,
+   "figures": 11,
+   "maintenance_action": "meets bar, minimal fix (not rebuilt)",
+   "status_before": "failed on latest neqsim only because of an exact version gate: named check 'runtime uses validated NeqSim version' required version == 3.16.0 (all other 20 checks passed on 3.31.0 once relaxed)",
+   "summary": "Meets the bar with small gaps; minimal fix only, not rebuilt: Colab install pin neqsim==3.16.0 -> latest, version check relaxed to >= 3.16 and setup note updated; outputs refreshed on 3.31.0. Ten parts (opening, licensing, evidence chain, play-fairway screen, prospect chance with calibration, Monte Carlo volumes, drill screen, NeqSim PR discovery fluid with Bo/GOR, hand-off, validation), 11 labelled figures incl. process schematic and Gantt, 21 named checks, limitations, exercises, references. Gaps left: parts numbered I-X rather than A-H, NeqSim used in one part only (topic is exploration).",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/fielddevelopment/segyio_to_field_development_workflow.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T12:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "minimal-fix version executed top to bottom with nbconvert in a fresh virtual environment with latest PyPI neqsim 3.31.0, zero errors, stderr stripped; re-executed independently in a second fresh virtual environment: every stored text output identical (only run-time values and venv paths in pip messages differ)",
+   "code_cells": 15,
+   "markdown_cells": 17,
+   "figures": 5,
+   "maintenance_action": "meets bar, minimal fix (not rebuilt)",
+   "status_before": "ran cleanly but force-installed neqsim==3.17.0 (downgrade from latest) and had 11 validation checks",
+   "summary": "Meets the bar with small gaps; minimal fix only, not rebuilt: neqsim pin removed (installs latest PyPI when missing), five physics checks added to the existing validation table (recoverable <= STOIIP, oil plateau within capacity, positive NeqSim product streams, compressor power bounds, oil-dominant black-oil split) -> 16 checks; outputs refreshed on 3.31.0. Ten sections (synthetic SEG-Y create/read/write, attribute and fault mask, interpretation, STOIIP uncertainty, NeqSim three-phase separation and export compression, decision gates), 5 multi-panel labelled figures. Gaps left: numbered sections instead of Parts A-H, no separate schematic figure (a model-responsibility table instead).",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/fluidflow/tonal_aeroacoustic_root_cause_gate.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T12:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert in a fresh virtual environment with latest PyPI neqsim 3.31.0, zero errors; re-executed in a second fresh virtual environment with identical text outputs. Stored outputs (NeqSim 3.18.0) left unchanged.",
+   "code_cells": 15,
+   "markdown_cells": 18,
+   "figures": 4,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on 3.31.0 (15 code cells, 15 assertions, 4 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on 3.31.0 (15 code cells, 15 named assertions, identical text outputs in two fresh venvs); NeqSim SRK gas with TP/PH flash letdown, valve-noise and AIV screening sensitivities, 1-D compressible finite-volume CAA verification with virtual-sensor spectra, side-branch mode map, evidence synthesis and PEPR stop gate; 4 labelled multi-panel figures. Gaps left: 13 numbered sections instead of Parts A-H, no schematic/dashboard figure, the valve-noise curve shows a regime dip at 30 bar that the text does not explain."
+  }
+ ],
+ "skipped_not_validated": [
+  {
+   "path": "notebooks/fluidflow/neqsim_openfoam_cfd.ipynb",
+   "reason": "needs OpenFOAM 14 from dl.openfoam.org (host blocked in the validation sandbox)"
+  },
+  {
+   "path": "notebooks/fluidflow/neqsim_cadquery_gmsh_openfoam_workflow.ipynb",
+   "reason": "needs OpenFOAM 14 from dl.openfoam.org (blocked)"
+  },
+  {
+   "path": "notebooks/fluidflow/pid_datasheet_to_cad_cfd_neqsim.ipynb",
+   "reason": "needs OpenFOAM 14 from dl.openfoam.org (blocked)"
+  },
+  {
+   "path": "notebooks/fluidflow/neqsim_openfoam_compressor_inlet_wet_gas.ipynb",
+   "reason": "needs OpenFOAM 14 from dl.openfoam.org (blocked)"
+  },
+  {
+   "path": "notebooks/fluidflow/neqsim_openfoam_flashing_valve.ipynb",
+   "reason": "needs OpenFOAM 14 from dl.openfoam.org (blocked)"
+  },
+  {
+   "path": "notebooks/fielddevelopment/ncs_spatial_history_discoveries_and_future_potential.ipynb",
+   "reason": "live Sodir FactMaps data (factmaps.sodir.no) with no offline fallback plus a NeqSim master clone/Maven build; both unreachable"
+  },
+  {
+   "path": "notebooks/fielddevelopment/ncs_resource_classification_with_neqsim.ipynb",
+   "reason": "live Sodir FactMaps data (factmaps.sodir.no) and a NeqSim master build; unreachable"
+  }
+ ]
+}

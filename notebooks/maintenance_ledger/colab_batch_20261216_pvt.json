@@ -1,0 +1,236 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-pvt",
+ "updated_at": "2026-12-16T03:24:16Z",
+ "notebooks": [
+  {
+   "path": "notebooks/PVT/GammaModel.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T18:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 16 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times (TP-flash timing column of the lumping study)",
+   "code_cells": 16,
+   "markdown_cells": 12,
+   "figures": 8,
+   "acceptance_checks": 22,
+   "key_checks": [
+    "The feed amounts add up to the 100 mol basis",
+    "The analytical gamma density integrates to 1 and reproduces the measured 230 g/mol mean",
+    "The detailed slate has ≥ 50 cuts and no cut above the 1120 g/mol Pedersen limit",
+    "The C7+ mole fraction and mean molar mass are conserved to machine precision",
+    "Søreide densities reconstruct the bulk C7+ SG within 1 %, and the Watson K factor is 10–14 (paraffinic-naphthenic oil)",
+    "NeqSim's split follows the analytical gamma CDF within 0.01 at every cut boundary",
+    "The heavy tail above 400 g/mol carries a much larger share of the mass than of the moles",
+    "Six lumped groups conserve the C7+ amount and mean molar mass",
+    "Capping the detailed split at 60 cuts changes the six-group bubble pressure by < 0.05 bar",
+    "The 100 bara base case has a gas and an oil phase, and the oil is more than five times denser",
+    "Flash closure: component, molar-mass and phase-fraction residuals are at machine precision",
+    "The bubble pressure lies above the 100 bara base case and above the depletion grid",
+    "On depletion gas evolves monotonically while the residual oil becomes heavier and denser",
+    "NeqSim's 90th-percentile molar mass matches the analytical gamma quantile within 5 % for every α",
+    "A larger α shortens the heavy tail (lower M90) and lowers the oil density at the same mean molar mass",
+    "The shape parameter alone moves the bubble pressure (by more than 0.1 bar)",
+    "The automatically estimated α lies in the physically plausible range 0.3–5",
+    "All three heavy-end models honour the measured C7+ mean molar mass",
+    "The three heavy-end models agree on the bubble pressure within 10 bar for this assay",
+    "Six groups reproduce the 20-group bubble pressure within 2 % and the oil density within 1 %",
+    "Two groups are clearly worse than six for the gas fraction (lumping too coarse)",
+    "All sensitivity, lumping and depletion results are finite",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "failed on 3.31.0 in a throwaway venv at the first characterization: UnsupportedOperationException, the default Whitson gamma split reaches C80 (1133 g/mol) and NeqSim now rejects Pedersen TBP properties above 1120 g/mol; also 4 figures, no schematic, no Parts A-H",
+   "summary": "Rebuilt in Parts A-H with the original synthetic volatile oil (C7+ 41 mol %, 230 g/mol, SG 0.86, PR, alpha 1.5, eta 90): workflow schematic and analytical gamma pdfs (scipy) with normalisation/mean checks; detailed split capped at 60 cuts via setLastPlusFractionNumber (explained, and shown not to change the lumped result), target reconstruction kept, new check of NeqSim's split against the analytical CDF (max deviation 0.003); six-group lumping figure; flash closure and depletion kept (with oil viscosity); alpha sensitivity kept with analytical M90 check; new auto-estimated alpha and Pedersen exponential comparison; lumping design study kept and extended (2-12 groups, flash time); dashboard; interpretation, limitations, exercises and references kept.",
+   "dropped": [
+    "Java runtime printout",
+    "The uncapped C80 detailed split (no longer accepted by NeqSim 3.31.0 PedersenPR; capped at 60 cuts)",
+    "result_summary table (replaced by the summary dashboard)"
+   ],
+   "neqsim_findings": [
+    "No new issue: the C80/1120 g/mol rejection is the intended guard from EvenSol/NeqSim-Colab#263 (closed). Noted in the notebook: generated cut names start at C1-1_PC instead of C7 in 3.31.0 (fixed in core per #263 comments)."
+   ]
+  },
+  {
+   "path": "notebooks/PVT/oilassay.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T18:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 17 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner of the validation sandbox only); re-executed independently in a second fresh virtual environment: every stored text output identical except measured run times",
+   "code_cells": 17,
+   "markdown_cells": 12,
+   "figures": 7,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "Mass fractions sum to 1 and the API ↔ density conversion round-trips exactly",
+    "Assay QC: boiling point rises and API gravity falls from light naphtha to residue",
+    "Resolved density, boiling point, molar mass and Tc all rise monotonically across the assay",
+    "Exactly one pseudo-component is created per assay cut",
+    "NeqSim molar masses agree with Riazi–Daubert within 5 % inside its validity range (M < 350 g/mol)",
+    "Watson K of every cut is 10.5–13 (a typical paraffinic–naphthenic crude)",
+    "Pseudo-component moles × molar mass reproduce the 1 kg assay and every cut mass fraction exactly",
+    "Volume-additive density is plausible and below the (incorrect) mass-weighted arithmetic mean",
+    "PR density of the dead oil at 60 °F reproduces the volume-additive assay density within 2 %",
+    "NeqSim's bulk API gravity matches the hand volume-additive API within 0.5°",
+    "PR and SRK both give one dense phase at 50 °C / 10 bara within 5 % of the volume-additive density, mass conserved",
+    "Density falls monotonically with temperature and the expansion coefficient grows with temperature",
+    "PR thermal expansion at 60 °F is of the right order but below the API MPMS 11.1 value (known cubic-EOS weakness)",
+    "Density rises monotonically with pressure and mass is conserved in the sweep",
+    "Apparent compressibility is 1e-11–5e-9 1/Pa and the local value falls as pressure rises (liquid stiffens)",
+    "Merging to four volume-preserving cuts conserves mass and changes the dense-oil density by < 1 %",
+    "A higher API gravity lowers the EOS density monotonically, with mass conserved",
+    "The EOS density sensitivity to API matches the hand volume-additive slope within 15 %",
+    "Recombined live crude has light ends + 8 cuts, a bubble pressure of 10–200 bara at 80 °C that rises with temperature",
+    "Flashing the live crude to stock tank gives gas and an oil about as dense as the dead assay (within 3 %)",
+    "EFV curve rises monotonically from 0 to > 95 % vaporized between 50 and 650 °C",
+    "Four-cut and eight-cut representations give EFV 50 % temperatures within 40 °C",
+    "All displayed numerical results are finite",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt",
+   "status_before": "ran cleanly on 3.31.0 (25 checks) but below the bar: 3 figures, no schematic, no Parts A-H structure",
+   "summary": "Rebuilt in Parts A-H keeping the original eight-cut synthetic assay, API conversions, AssayCut/OilAssayCharacterisation workflow, mass closure, volume-additive density, PR/SRK benchmark, pressure sweep, cut merging and API-shift scenario: workflow schematic and assay figure; resolved cut properties with new Riazi-Daubert molar-mass and Watson-K hand checks and an EOS-parameter figure; EOS density at 60 °F vs volume-additive and NeqSim bulk API; new temperature sweep with thermal expansion vs the API MPMS 11.1 value; local compressibility; API-shift slope vs hand volume-additive slope; new Part G recombining the dead oil with light ends (bubble-point line) and an equilibrium-flash-vaporization curve vs the assay boiling curve; dashboard; troubleshooting, exercises and references kept.",
+   "dropped": [
+    "Java/Python runtime printout",
+    "PASS/FAIL validation DataFrame (checks are now named acceptance checks)",
+    "Mislabelled units of the old inventory/resolved tables ('kmol', 'kg/kmol' for values that are mol and kg/mol) - corrected"
+   ],
+   "neqsim_findings": [
+    "No NeqSim defect. Documented model behaviour: PR with constant Peneloux shift gives about half the API MPMS 11.1 thermal expansion at 60 °F."
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/seismic_to_rms_input_workflow.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T18:00:00Z",
+   "neqsim_version": "not applicable; upstream geophysics companion notebook",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "xtgeo_version": "4.25.1",
+   "segyio_version": "1.9.14",
+   "lasio_version": "0.32",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert in a fresh Python 3.13 virtual environment, zero errors and no stderr; re-executed in a second fresh virtual environment with identical text outputs except the package ZIP SHA-256",
+   "code_cells": 35,
+   "markdown_cells": 22,
+   "figures": 15,
+   "acceptance_checks": 34,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on Python 3.13 (35 code cells, 34 named checks, 15 figures)",
+   "summary": "Meets the bar with a gap, not rebuilt: runs cleanly with no errors and no stderr in two fresh Python 3.13 venvs with the pinned xtgeo 4.25.1 / segyio 1.9.14 / lasio 0.32 (35 code cells, 34 named validation checks all passing, 15 labelled figures incl. an architecture schematic); only the package ZIP SHA-256 (timestamps) differs between runs. 14 sections from CMP/NMO stack via SEG-Y and well QC, ties, horizon tracking, faults, depth conversion, structural uncertainty and attribute gating to an RMS-ready package with round-trip validation. Gaps left: numbered sections instead of Parts A-H, and no NeqSim calls (by design an upstream geophysics companion of the RMS -> OPM -> ERT -> NeqSim notebook; its CI workflow seismic-to-rms-notebook-validation.yml pins exactly 35 code cells and 15 figures and installs no neqsim, so adding NeqSim content would require a CI change - left for the owner to decide). Stored outputs (Python 3.12 run) left unchanged."
+  }
+ ],
+ "issues_filed": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/414",
+  "https://github.com/EvenSol/NeqSim-Colab/issues/415"
+ ],
+ "issues_commented": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/350"
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/reservoir/seismic_to_rms_input_workflow.ipynb",
+   "verified_date": "2026-09-01",
+   "verified_at_utc": "2026-09-01T06:41:37Z",
+   "neqsim_version": "not applicable; upstream geophysics companion notebook",
+   "python_version": "3.12.13",
+   "numpy_version": "2.3.5",
+   "pandas_version": "2.2.3",
+   "matplotlib_version": "3.10.8",
+   "scipy_version": "1.17.0",
+   "xtgeo_version": "4.25.1",
+   "segyio_version": "1.9.14",
+   "lasio_version": "0.32",
+   "execution_status": "passed",
+   "execution_method": "Clean isolated Python 3.12 process; all 35 code cells executed top-to-bottom with retained stdout, rich displays, tables, and inline figures.",
+   "code_cells": 35,
+   "substantive_code_cells": 35,
+   "markdown_cells": 22,
+   "git_blob_sha1": "30aeace5216c1ce5406be09d30e67d276c923794",
+   "notebook_bytes": 6396233,
+   "publication": {
+    "branch": "codex/seismic-to-rms-input-notebook",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/reservoir/seismic_to_rms_input_workflow.ipynb",
+     "scripts/generate_seismic_to_rms_notebook.py",
+     ".github/workflows/seismic-to-rms-notebook-validation.yml",
+     "notebooks/maintenance_ledger/seismic_to_rms_inputs_20260901.json",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "README.md"
+    ]
+   },
+   "open_data": {
+    "repository": "equinor/xtgeo-testdata",
+    "commit": "cad17f24e22c19c6cefe6f647185395cc0a11add",
+    "license": "LGPL-3.0",
+    "dataset": "Public synthetic Reek depth-stack SEG-Y, RMS surfaces, fault polygons, and wells",
+    "integrity": "Thirteen immutable public inputs verified by embedded SHA-256 digests and byte counts."
+   },
+   "capabilities_demonstrated": [
+    "fully calculated synthetic common-midpoint gather, normal-moveout correction, and stack",
+    "SEG-Y geometry, amplitude, footprint, dead-trace, and outlier QC",
+    "RMS well and log ingestion, marker extraction, and well-to-seismic event-phase ties",
+    "sparse-control top/base horizon tracking with withheld-reference validation",
+    "fault support from a calculated lateral-discontinuity proxy",
+    "illustrative checkshot-calibrated time-to-depth conversion",
+    "residual-scaled structural realizations and gross-rock-volume calculation",
+    "interval attributes with blind-well porosity acceptance gating",
+    "RMS-ready SEG-Y, IRAP ASCII, polygon, RMS well, LAS, JSON, and CSV export",
+    "independent readback, manifest hashing, ZIP integrity, and licensed-worker contract"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 34,
+    "assertions_failed": 0,
+    "repository_checker_errors": 0,
+    "repository_checker_warnings": 0,
+    "retained_png_figures": 15,
+    "display_equations": 7
+   },
+   "result_summary": {
+    "public_input_files": 13,
+    "cube_dimensions": [
+     408,
+     280,
+     70
+    ],
+    "seismic_traces": 114240,
+    "seismic_sample_interval_m": 5.0,
+    "zero_energy_traces": 8634,
+    "outlier_traces_repaired": 6,
+    "property_wells": 8,
+    "top_phase_shift_m": 10.0,
+    "base_phase_shift_m": -10.0,
+    "top_horizon_rmse_m": 14.243662,
+    "base_horizon_rmse_m": 14.062305,
+    "fault_support_ratio": 2.160662,
+    "illustrative_depth_conversion_rmse_m": 1.1165,
+    "structural_realizations": 6,
+    "grv_p50_million_m3": 3005.382,
+    "baseline_porosity_loo_rmse": 0.02745,
+    "best_seismic_porosity_loo_rmse": 0.02773,
+    "porosity_trend_accepted": false,
+    "package_files": 47,
+    "package_zip_mb": 30.811374,
+    "validation_checks_passed": 34,
+    "validation_checks_total": 34
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 HTML with MathJax source and 15 retained Matplotlib PNG outputs",
+    "display_equations_inspected": 7,
+    "figures_inspected": 15,
+    "result": "passed",
+    "notes": "Every retained figure was inspected at original resolution for titles, units, legends, color scales, clipping, overlap, masking, and consistency with stored numerical tables. Visual QA caught and corrected masked-array fill values that initially broke the interpreted seismic-section axis. All display equations use Colab-safe compact dollar delimiters."
+   },
+   "documentation_impact": "Adds the missing upstream seismic-to-RMS companion to README.md and the notebook catalog; the downstream RMS-to-OPM-Flow-to-ERT-to-NeqSim notebook remains unchanged.",
+   "known_upstream_issue": null,
+   "issue_handling": "No actionable NeqSim defect was found. The notebook explicitly separates public teaching calculations from licensed RMS work and decision-grade interpretation."
+  }
+ ]
+}

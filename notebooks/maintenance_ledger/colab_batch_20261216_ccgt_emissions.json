@@ -1,0 +1,673 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-ccgt-emissions",
+ "updated_at": "2026-12-16T21:00:30Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T21:00:30Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 25 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 25,
+   "markdown_cells": 25,
+   "figures": 9,
+   "acceptance_checks": 46,
+   "key_checks": [
+    "fuel and air compositions are normalized",
+    "LHV/HHV ratio of the methane-rich fuel between 0.88 and 0.92",
+    "superior Wobbe index inside the H-gas band 46-55 MJ/Sm3",
+    "CombustionEmissionsCalculator agrees with the carbon balance for pure methane (within 1 %)",
+    "carbon-balance CO2 factor of the fuel 2.5-2.8 kg CO2 per kg",
+    "CO2 per LHV energy 53-60 kg/GJ (natural gas range)",
+    "isentropic-mode compressor reproduces its efficiency in an independent PS-flash check",
+    "ideal-gas isentropic outlet temperature (gamma at the mean temperature) within 0.5 % of the NeqSim PS flash",
+    "compressor power equals m*(h2 - h1)",
+    "entropy production is positive for eta < 1 and zero for the reversible (eta_p = 1) compressor",
+    "equivalent isentropic efficiency is below eta_p and falls monotonically with pressure ratio",
+    "NeqSim equivalent eta_s within 0.01 of the ideal-gas formula for air",
+    "adiabatic flame temperature falls with increasing air ratio",
+    "Gibbs reactor conserves C, H and O within 0.1 %",
+    "Gibbs flame temperature within 2 % of the mean-cp hand estimate (points <= 1500 K)",
+    "excess O2 in the flue gas rises with air ratio",
+    "fuel flow solved to the design TIT within 0.05 K",
+    "Gibbs combustor conserves mass within 1e-5",
+    "CO2 leaving the Gibbs combustor matches the fuel carbon balance within 0.5 % (complete combustion)",
+    "enthalpy rise across the adiabatic Gibbs reactor equals m_f * LHV within 1 % (ISO 6976 and NeqSim consistent)",
+    "simple-cycle efficiency 30-45 % and exhaust 400-650 C at PR 18, TIT 1450 K",
+    "real flue gas gives more turbine work and a hotter exhaust than the air-standard model",
+    "HRSG section duties add up to the gas-side duty",
+    "HeatExchanger UA solved to the design steam temperature within 0.1 K",
+    "HeatExchanger duty and stack temperature reproduce the pinch analysis (0.5 %, 1 K)",
+    "feedwater pump power within 5 % of the v*dP/eta hand estimate",
+    "steam loop energy balance closes: Q_HRSG + W_pump = W_ST + Q_condenser within 0.5 %",
+    "steam-turbine exhaust is wet but quality >= 0.85 (blade erosion limit)",
+    "SteamTurbine unit power equals the Expander power within 0.1 %",
+    "no temperature cross in the HRSG: minimum gas-water difference >= pinch - 0.5 K",
+    "larger UA gives hotter steam and a colder stack",
+    "the bottoming cycle raises efficiency by more than 10 percentage points",
+    "combined-cycle CO2 intensity 330-450 kg/MWh (typical CCGT range)",
+    "plant first-law balance closes within 2 % of the fuel input",
+    "Gouy-Stodola: T0 x S_gen from the streams equals the exergy balance of every non-reacting unit (0.01 MW)",
+    "Compressor, Expander and Pump getEntropyProduction agree with the stream entropies within 0.1 %",
+    "plant exergy balance closes",
+    "combustion is the largest single exergy destruction",
+    "every unit destroys exergy (second law)",
+    "map reproduces the design point",
+    "pinch-model bottoming cycle reproduces the HeatExchanger-based design point within 1 %",
+    "combined cycle optimum pressure ratio is at or below the simple-cycle optimum for every TIT",
+    "exhaust temperature falls as pressure ratio rises",
+    "combined-cycle efficiency rises with TIT at every pressure ratio",
+    "fixed-volume derating between -1.0 and -0.4 %/K (rule of thumb about -0.7 %/K)",
+    "a fixed-volume compressor derates at least 1.5 times faster than the fixed-mass assumption",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (failed on 3.31 at the HRSG HeatExchanger; topics kept, physics corrected; #469, #471-#474)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 'Failed to run unit operation HRSG' (HeatExchanger with UA 500 000 W/K, pure air hot side, 100 t/h water at 5 bara). 17 cells, 8 numbered sections, 4 figures, no acceptance checks, no ledger entry. Physics errors in the stored outputs: ISO 6976 values in kJ/Nm3 printed as MJ/Sm3 (factor 1000); compressor switched to polytropic mode with the default eta_p = 1 (reversible, entropy production 0) after setting eta_s = 0.88; combustor modelled as a Heater on pure air; fuel assumed 2.5 % of the air flow; TIT 1300-1500 C, outside the reliable Cp range (#469); steam power as 0.33 x HRSG duty; exergy rates labelled MJ; ambient derating at fixed mass flow (-0.34 %/K).",
+   "summary": "Parts A-H: design basis and plant schematic built from NeqSim process units (A); ISO 6976 fuel quality in MJ/Sm3 and kJ/kg, carbon-balance CO2 factor versus CombustionEmissionsCalculator (B); Compressor in isentropic and polytropic mode, equivalent eta_s from a PS flash, gamma hand check, eta_s versus pressure ratio (C); GibbsReactor flame temperature versus excess air with element balance and mean-cp hand check, a Mixer-GibbsReactor-Expander gas turbine with the fuel flow solved for TIT 1450 K, station property table, combustor mass/carbon/enthalpy-versus-LHV balances, air-standard Heater comparison and T-s diagram (D); single-pressure HRSG pinch analysis, HeatExchanger UA solved for 480 C steam, Pump, Expander steam turbine with SteamTurbine cross-check, condenser, steam-loop and T-Q checks, section versus lumped UA (E); combined performance, CO2 intensity, plant first-law closure and an exergy balance from stream entropies (F); pressure-ratio/TIT map with GT and CC optima and ambient derating at fixed volume versus fixed mass flow (G); dashboard, checks, class table, limitations, exercises, further reading (H). 9 figures, 46 acceptance checks; Java version read from the JVM; gas temperatures <= 1500 K.",
+   "dropped": [
+    "Heater on pure air as the main combustor model (kept as the air-standard comparison in D.4)",
+    "fuel flow estimate of 2.5 % of the air flow and the fixed Rankine efficiency of 0.33 for steam power",
+    "the combined-cycle shortcut in simulate_brayton (Q_exhaust x (T_exh - 100)/(T_exh - 15) x 0.33)",
+    "TIT levels of 1300, 1400 and 1500 C (replaced by 1250-1500 K, #469)",
+    "HRSG on a pure-air hot side with 100 t/h of water at 5 bara and a fixed UA of 500 000 W/K (failed; replaced by a solved UA)",
+    "CombustionEmissionsCalculator as the CO2 basis (still shown; carbon balance used, #471)",
+    "three-unit irreversibility pie of compressor, Heater combustor and turbine (replaced by the whole-plant exergy balance)",
+    "try/except-pass wrappers around NeqSim getters"
+   ]
+  },
+  {
+   "path": "notebooks/power/gas_turbine_emissions_and_process_power.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T21:00:30Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 28 code cells, zero errors); after the minimal fix re-executed top to bottom in a fresh virtual environment (stored outputs, stderr stripped) and again in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 28,
+   "markdown_cells": 30,
+   "figures": 6,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "all 26 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version line, stale 3.16.0 text; outputs refreshed)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (28 code cells, zero errors): 26 engineering assertions plus an 8-row validation table, 6 figures including a workflow schematic. Stored outputs were from NeqSim 3.16.0, and the setup cell fell back to the first line of 'java -version' (platform.java_ver is deprecated and empty), which in this environment is the JVM option banner with proxy settings.",
+   "summary": "Meets the bar, not rebuilt: audience, learning objectives, preservation checklist, workflow schematic, governing equations, assumptions, SRK gas assay, ideal and 78 % compressor with mass/energy residuals, constant-factor emissions screen and efficiency figure, GasTurbineCatalog table and figure, GasTurbineUnit part-load curves, ambient and degradation effects, screen versus native comparison, integrated compressor-to-turbine application, validation summary, troubleshooting, summary, exercises, references. Fix: Java version read from the running JVM; '3.16.0' wording made version-neutral; outputs refreshed on 3.31.0. Gaps left: numbered sections instead of Parts A-H, no single summary dashboard.",
+   "dropped": [
+    "printing of the 'java -version' fallback line (replaced by the JVM property)"
+   ]
+  },
+  {
+   "path": "notebooks/process/weatherandprocess.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T21:00:30Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 25 code cells, zero errors); after the minimal fix re-executed top to bottom in a fresh virtual environment (stored outputs, stderr stripped) and again in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 25,
+   "markdown_cells": 23,
+   "figures": 6,
+   "acceptance_checks": 19,
+   "key_checks": [
+    "all 19 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: stale 3.16.0 text; outputs refreshed)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (25 code cells, zero errors, deterministic weather fallback, meteostat 2.3.2, metno-locationforecast 2.1.0): 19 engineering assertions, 6 figures including a workflow schematic. Stored outputs and one learning objective still referred to NeqSim 3.16.0. No java -version line.",
+   "summary": "Meets the bar, not rebuilt: audience, learning objectives, daily/hourly/station/forecast weather workflows with live switch and deterministic fallback, governing relationships, SRK dry-air density envelope versus ideal gas, export compressor with balances, CENTAUR 50 GasTurbineUnit ambient temperature and pressure screen, daily weather-to-fuel-and-emissions application with capacity margin, verification, troubleshooting, limitations, summary, exercises, references. Fix: version-neutral learning objective; outputs refreshed on 3.31.0. Gaps left: preserved sections precede the numbered ones (no Parts A-H), no single summary dashboard.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/emissions/Hydrocarbon_emissions.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T21:00:30Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 17 code cells, zero errors); re-executed top to bottom in two further fresh virtual environments: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values. No content change, so the stored outputs were left as they are.",
+   "code_cells": 17,
+   "markdown_cells": 22,
+   "figures": 5,
+   "acceptance_checks": 16,
+   "key_checks": [
+    "all 16 original engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content change)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (17 code cells, zero errors): 16-row engineering check table all passing, 5 figures including a process schematic. Java version already read from the JVM; no hydt, electrolyte or high-temperature use.",
+   "summary": "Meets the bar, not rebuilt: produced-water flash emissions with CPA, high-pressure separator, letdown valve and low-pressure separator; stream diagnostics; methane/VOC/CO2/water accounting; total and component mass closure; discharge-pressure sensitivity; temperature-pressure methane map; mitigation screening; reusable screening function; 16 engineering checks; troubleshooting, limitations, exercises, references. Gaps left: numbered sections instead of Parts A-H, no summary dashboard; stored outputs are from 3.16.0; the 3.31.0 run gives the same values to within the last printed digit (flash gas 152.861 versus 152.862 kg/h) and the same check results.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/emissions/CO2emsissionsinthevaluechain.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T21:00:30Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 28 code cells, zero errors); re-executed top to bottom in two further fresh virtual environments: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values. No content change, so the stored outputs were left as they are.",
+   "code_cells": 28,
+   "markdown_cells": 40,
+   "figures": 5,
+   "acceptance_checks": 19,
+   "key_checks": [
+    "all 19 original engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content change)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv (28 code cells, zero errors): 19 engineering checks all passing, 5 figures including a workflow schematic. Java version already read from the JVM.",
+   "summary": "Meets the bar, not rebuilt: scope and equations, assumptions, design basis, SRK offshore separation/compression/cooling and onshore receiving/recompression process models with mass balances, ISO 6976:2016 gas quality, composition-derived CO2 factor, four power-supply scenarios, use-phase CO2, scope intensities, export pressure x electrification map, avoided-cost screen, 19 checks, troubleshooting, summary, exercises, references. Gaps left: numbered sections instead of Parts A-H, no summary dashboard; stored outputs are from 3.16.0; the 3.31.0 run gives the same values to within 0.01 % (e.g. simple-cycle CO2e 6702.13 versus 6702.15 kg/h) and the same check results.",
+   "dropped": []
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated (CCGT description rewritten; check counts added for the four verified notebooks)"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 471,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/471",
+   "notebook": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "summary": "CombustionEmissionsCalculator uses fixed per-component factors: right for methane (2.75 vs 2.74 kg/kg) but ethane 3.75, propane 5.5, butanes 6.5 kg CO2/kg against 2.93, 2.99, 3.03 from the carbon balance; fuel CO2 counted as zero. +9 % for the notebook fuel. Notebook uses the carbon balance, confirmed by the Gibbs combustor outlet CO2."
+  },
+  {
+   "number": 472,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/472",
+   "notebook": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "summary": "HeatExchanger in UA mode throws a PHflash ConvergenceException whenever the water outlet would be two-phase (stand-alone PHflash of the same water converges); setThermalEffectiveness() is ignored in both design modes. Comment added: getEntropyProduction() returns 132.6 kW/K where the stream entropies give 18.1 kW/K. Notebook solves the UA in the superheated range and uses stream entropies."
+  },
+  {
+   "number": 473,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/473",
+   "notebook": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "summary": "GibbsReactor (adiabatic combustion) returns 0.0 for getEntropyProduction, getExergyChange and getExergyDestruction, so ProcessSystem.getEntropyProduction omits the combustor. Notebook finds the combustor exergy destruction by balance with a fuel chemical exergy of 1.04 x LHV (textbook value, from memory)."
+  },
+  {
+   "number": 474,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/474",
+   "notebook": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "summary": "SteamTurbine gives the correct power for a condensing expansion but its outlet stream has a wrong enthalpy (single phase, -2303 kJ/kg instead of -124 kJ/kg in the reproduction; 69.7 instead of -124.3 kJ/kg in the notebook) and zero entropy production. Notebook uses Expander for the steam turbine and keeps SteamTurbine as a power cross-check."
+  }
+ ],
+ "issues_commented": [
+  {
+   "number": 472,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/472#issuecomment-7785459659",
+   "notebook": "notebooks/process/CombinedCycle_GasTurbine.ipynb",
+   "summary": "HeatExchanger.getEntropyProduction() about 7 times the entropy generation from its four streams."
+  }
+ ],
+ "skipped": [
+  {
+   "path": "notebooks/power/ncs_wind_battery_gas_electrification.ipynb",
+   "reason": "setup cell clones equinor/neqsim and builds it from source with Maven; Maven/NeqSim source builds are not reachable in this sandbox. Not modified; left for a batch with Maven access."
+  },
+  {
+   "path": "notebooks/power/process_coupled_offshore_electrification_study.ipynb",
+   "reason": "setup cell clones a pinned equinor/neqsim revision and builds it with Maven; not reachable in this sandbox. Not modified; left for a batch with Maven access."
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/emissions/CO2emsissionsinthevaluechain.ipynb",
+   "verified_date": "2026-07-27",
+   "verified_at_utc": "2026-07-27T11:03:52Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-co2-value-chain-20260727-1248 --neqsim-version latest --refresh --extra-package nbclient --extra-package ipykernel",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260727T105212Z-2a43135dcd73",
+    "verified_public_pypi_wheels": 57,
+    "manifest_created_at_utc": "2026-07-27T10:52:12Z",
+    "integrity": "Complete public-PyPI inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before fresh-environment installation."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 28 code cells sequentially from an empty in-process IPython state with execution counts 1 through 28, zero error outputs, and zero stored stderr. Standard Jupyter execution was attempted first, but the automation sandbox blocked local TCP kernel startup; the permitted shared-namespace executor retained stdout, tables, diagnostics, and five generated PNG figures.",
+   "code_cells": 28,
+   "substantive_code_cells": 28,
+   "markdown_cells": 40,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/emissions/CO2emsissionsinthevaluechain.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 14,
+    "preserved_cells": 14,
+    "pre_existing_substantive_examples": 6,
+    "preserved_substantive_examples": 6,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "repairs": "Preserved all 14 original cells in order and all six intended workflows: offshore process power, power generation alternatives, power emissions, onshore process power, total intensity, and downstream-use/cost screening. Replaced the obsolete NeqSim 2.5.35 pin, converted six comment-only code cells into executable teaching workflows, corrected headings and units, and added balances, gas quality, scenarios, interpretation, limitations, and checks. No original cell, section, example intent, or functionality was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK fluid construction and mixing-rule selection",
+    "unit-aware Stream creation at standard flow",
+    "connected ProcessSystem execution",
+    "equilibrium Separator and scrubber operations",
+    "enthalpy-based Compressor power with isentropic efficiency",
+    "Cooler outlet-temperature specification and duty retrieval",
+    "Valve isenthalpic pressure reduction",
+    "named intermediate and product stream retrieval",
+    "ISO 6976:2016 mass-basis LCV, GCV, density, and molar mass",
+    "component molar and mass-flow reconstruction",
+    "independent export-pressure sensitivity cases"
+   ],
+   "practical_application": "Builds a synthetic 5.0 MSm3/day gas value chain from a 70-bara offshore feed through inlet separation, 140-bara export compression, aftercooling, export scrubbing, receiving-pressure letdown, onshore separation, and 100-bara transmission recompression. The application closes mass, retrieves power and duty, derives gas-specific fuel carbon and ISO 6976 energy, evaluates four power supplies, separates operational and potential use-phase emissions, screens CO2 removal and storage, reports kg CO2e/boe, and maps export pressure against electrification.",
+   "engineering_validation": {
+    "assertions_passed": 19,
+    "assertions_failed": 0,
+    "checks": [
+     "input and NeqSim-normalized compositions sum to one",
+     "offshore and onshore total mass balances close below 1e-8 relative",
+     "offshore export and transmission pressures are achieved",
+     "both compressor powers are positive",
+     "ISO 6976 LCV and composition-derived carbon factor are plausible",
+     "combined-cycle factor is below simple-cycle factor",
+     "shore power lowers operational emissions",
+     "potential use-phase CO2 exceeds operational CO2e",
+     "removed CO2 storage-plus-vent split closes",
+     "product carbon allocation closes",
+     "all five pressure cases close total mass",
+     "compressor power increases monotonically with export pressure",
+     "electrification lowers every pressure-case emission result",
+     "all reported arrays and avoided-cost results are finite",
+     "all three lower-carbon options avoid positive operational tonnes",
+     "valid nbformat JSON and sequential execution",
+     "Colab badge, changed links, readability, equations, and stored outputs verified"
+    ],
+    "key_results": {
+     "feed_rate_kg_h": 173596.3237,
+     "export_gas_rate_kg_h": 173596.3237,
+     "offshore_export_compressor_power_mw": 5.2598,
+     "offshore_total_power_mw": 6.606,
+     "onshore_total_power_mw": 4.6535,
+     "simple_cycle_operational_co2e_kg_h": 6702.1332,
+     "shore_power_operational_co2e_kg_h": 377.1681,
+     "potential_sales_gas_use_co2_kg_h": 468808.2997,
+     "co2_sent_to_storage_kg_h": 3315.4316,
+     "baseline_operational_intensity_kg_co2e_boe": 5.0348
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 5,
+    "total_retained_figures": 5,
+    "purposes": [
+     "NeqSim process and emissions-accounting workflow overview",
+     "offshore electrical-load and thermal-duty breakdown",
+     "operational emissions for four power-supply scenarios",
+     "operational versus potential downstream-use boundary comparison",
+     "export-pressure duty and electrification operating map"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution: all five figures have descriptive titles, explicit units, readable labels, accessible colors, appropriate legends or color scales, and nearby interpretation. No clipping, overlap, stale values, misleading scales, or unit inconsistencies were found.",
+    "numerical_refresh": "The placeholder contained no previous figures. All five new figures use values produced by the validated NeqSim 3.16.0 execution and its documented accounting inputs."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 5,
+    "unique_inline_expressions": 9,
+    "renderer": "Jupyter/Colab-compatible MathJax SVG path",
+    "visual_inspection": "Mass-flow overdots, summation indices, CO2 subscripts, efficiency, calorific value, balance residual, capital recovery, and avoided-emissions notation rendered correctly with readable contrast. Delimiters are balanced and LaTeX commands use single backslashes."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "maximum_code_line_length": 67,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "changed_links_checked": true,
+    "catalog_target_occurrences": 1
+   },
+   "summary": "Expanded a 14-cell, comment-only CO2 value-chain placeholder into an executed, self-contained tutorial while preserving every original cell and intended topic. Added current SRK and process APIs, ISO 6976 fuel quality, composition-based carbon accounting, offshore/onshore power, scope boundaries, electrification and capture scenarios, pressure sensitivity, avoided-cost screening, figures, balances, troubleshooting, limitations, exercises, and authoritative references."
+  },
+  {
+   "path": "notebooks/emissions/Hydrocarbon_emissions.ipynb",
+   "verified_date": "2026-07-27",
+   "verified_at_utc": "2026-07-27T08:00:12Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-hydrocarbon-emissions-retry2-20260727 --neqsim-version latest --refresh --extra-package nbclient --extra-package ipykernel",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260727T075503Z-410cabd59f3b",
+    "verified_public_pypi_wheels": 57,
+    "manifest_created_at_utc": "2026-07-27T07:55:03Z",
+    "integrity": "Complete public-PyPI inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before fresh-environment installation."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 17 code cells sequentially from an empty in-process IPython state with execution counts 1 through 17, zero error outputs, and zero stored stderr. The standard Jupyter kernel was attempted first but the automation sandbox prohibited local TCP startup; the permitted shared-namespace executor retained stdout, tables, and PNG figures.",
+   "code_cells": 17,
+   "substantive_code_cells": 17,
+   "markdown_cells": 22,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/emissions/Hydrocarbon_emissions.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 6,
+    "preserved_cells": 6,
+    "pre_existing_substantive_examples": 1,
+    "preserved_substantive_examples": 1,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "repairs": "Preserved the Colab badge, emissions context, PetroWiki reference, NeqSim calculation heading, setup cell, and produced-water depressurization workflow. Replaced the obsolete neqsim==2.5.35 pin, duplicate/unused imports, manual unit-operation execution, brittle gas-phase access, and unlabeled single-number output with current guarded APIs, SI tables, and validation. No original cell, example, reference, or engineering intent was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "CPA fluid construction with water, methane, VOCs, and carbon dioxide",
+    "CPA mixing rule and multiphase checking",
+    "Stream, high-pressure Separator, ThrottlingValve, low-pressure Separator, and ProcessSystem composition",
+    "phase-aware gas and liquid outlet retrieval",
+    "component-resolved molar-to-mass emission accounting",
+    "total and component material-balance closure",
+    "six-case separator-pressure sensitivity",
+    "temperature-pressure operating map",
+    "capture and enclosed-flare mitigation accounting",
+    "reusable end-to-end produced-water flash-emission screening function"
+   ],
+   "practical_application": "Runs 100,000 kg/h of synthetic produced water at 70 bara and 60 degC through high-pressure gas removal, isenthalpic letdown to 1.5 bara, and low-pressure separation. It quantifies potential methane and VOC release, maps temperature and pressure effects, and compares open venting, vapor recovery, and enclosed flaring.",
+   "engineering_validation": {
+    "assertions_passed": 16,
+    "assertions_failed": 0,
+    "checks": [
+     "NeqSim runtime version reported",
+     "finite positive flash-gas and treated-water flows",
+     "total mass balance below 1e-10 normalized residual",
+     "all component balances below 1e-10 normalized residual",
+     "component rates reproduce flash-gas mass",
+     "methane is the largest hydrocarbon contributor",
+     "methane and VOC release decrease as discharge pressure rises",
+     "temperature-pressure map is finite and positive",
+     "mitigation arithmetic is nonnegative and reduces methane release",
+     "reusable practical case closes its mass balance"
+    ],
+    "key_results": {
+     "base_flash_gas_kg_h": 152.861695,
+     "base_methane_kg_h": 74.832243,
+     "base_voc_kg_h": 29.992555,
+     "base_total_hydrocarbon_kg_h": 104.824798,
+     "maximum_component_normalized_residual": 6.214037e-14,
+     "pressure_range_bara": [
+      1.2,
+      6
+     ],
+     "methane_range_kg_h": [
+      69.387455,
+      75.628
+     ]
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 5,
+    "total_retained_figures": 5,
+    "purposes": [
+     "NeqSim produced-water flash-emission workflow",
+     "base-case low-pressure flash-gas component breakdown",
+     "methane and VOC sensitivity to discharge pressure",
+     "methane temperature-pressure operating map",
+     "open-vent, vapor-recovery, and enclosed-flare comparison"
+    ],
+    "visual_inspection": "Passed at original resolution: all five figures have descriptive titles, explicit units, readable labels, accessible colors, legends or a color scale where applicable, and nearby interpretation. No clipping, overlap, unreadable text, stale values, or misleading axes were found.",
+    "numerical_refresh": "The original notebook had no figures. All five visuals were generated from the validated NeqSim 3.16.0 execution."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 4,
+    "unique_inline_expressions": 15,
+    "renderer": "Jupyter/Colab-compatible MathJax SVG path",
+    "visual_inspection": "Enthalpy, fugacity, component-rate, and release-factor equations rendered correctly, including fractions, dotted rates, subscripts, superscripts, Greek symbols, and units. Delimiters are balanced and commands use single backslashes."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "maximum_code_line_length": 66,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "changed_links_checked": true
+   },
+   "summary": "Expanded the six-cell hydrocarbon-emissions note into an executed, self-contained produced-water flash-emission tutorial while preserving every original cell and the depressurization objective. Added current NeqSim process APIs, CPA theory, component accounting, balances, sensitivities, mitigation scenarios, retained figures, interpretation, troubleshooting, limitations, exercises, and authoritative references."
+  },
+  {
+   "path": "notebooks/power/gas_turbine_emissions_and_process_power.ipynb",
+   "verified_date": "2026-07-23",
+   "verified_at_utc": "2026-07-23T14:07:20Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean sequential in-process execution in an isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 28 code cells executed in order after final readability, equation-rendering, link, preservation, numerical, and visual checks",
+   "code_cells": 28,
+   "markdown_cells": 30,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 4,
+   "preservation_note": "Preserved and integrated all four substantive legacy examples: the exact six-component SRK gas; the 10000 kg/h compressor from 55 to 120 bara; the 0.32 thermal-efficiency, 48 MJ/kg LHV, 2.75 kg CO2/kg fuel, and 8000 h/year emissions screen; and the shaft-power, fuel-rate, and annual-CO2 results table. The implicit ideal compressor efficiency is now explicit, and a realistic 0.78 case is added without removing the original limiting case.",
+   "pre_existing_figures_preserved": 1,
+   "figure_preservation_note": "Preserved the original four-point 0.28, 0.32, 0.36, and 0.40 efficiency-versus-annual-CO2 line figure in recognizable form. All plotted values were recomputed with NeqSim 3.16.0 compressor power; title, units, accessible color, legend, table, and interpretation were refreshed. Five new technical figures were added and none replaces the previous visual.",
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos natural-gas fluid with classic mixing rule, multiphase checking, TP flash, physical-property initialization, and named Stream objects",
+    "Compressor outlet-pressure and explicit isentropic-efficiency configuration with power, discharge-temperature, mass, and enthalpy-rate retrieval",
+    "ProcessSystem assembly and staged steady-state execution for calculated power-consumer integration",
+    "GasTurbineCatalog access to 17 generic aeroderivative and industrial specifications with rated power, heat rate, efficiency, exhaust, and NOx fields",
+    "GasTurbineUnit native power demand, load, available power, heat rate, thermal efficiency, fuel flow, CO2, NOx, methane-slip-ready emissions, and exhaust-result APIs",
+    "ambient-temperature correction and GasTurbineDegradation effects on capacity, efficiency, and emissions intensity",
+    "native Compressor power-consumer connection to GasTurbineUnit in a reusable end-to-end workflow"
+   ],
+   "practical_application": "A reusable end-to-end workflow builds and flashes an 80000 kg/h SRK export gas, compresses it from 55 to 120 bara at 0.78 isentropic efficiency, creates a separate fuel-gas stream, connects the compressor as a native GasTurbineUnit power consumer, runs the shared ProcessSystem, retrieves power, load, fuel, CO2, NOx, and exhaust KPIs, and validates mass, energy, capacity, minimum-load, overload, and shortfall conditions.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 1,
+    "new_count": 5,
+    "numerically_refreshed_previous_count": 1,
+    "purposes": [
+     "NeqSim process-power, fuel-gas, turbine, and emissions workflow overview",
+     "preserved turbine-efficiency versus annual direct-CO2 sensitivity with refreshed values",
+     "NeqSim turbine catalog rated-power, ISO-efficiency, and heat-rate comparison",
+     "CENTAUR 50 part-load efficiency and direct-CO2-intensity curves",
+     "ambient-temperature and degradation effects on available power and emissions intensity",
+     "integrated application compressor demand, turbine capacity, fuel rate, and direct CO2"
+    ],
+    "visual_inspection": "passed; all six stored outputs were extracted and checked at original resolution for descriptive titles, readable labels, explicit units, legends, accessible colors, clipping, overlap, scales, and consistency with tables and nearby engineering interpretation"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 28 code cells and 30 Markdown cells",
+    "all 28 code cells executed sequentially with execution counts 1 through 28, meaningful stored outputs, zero exceptions, zero error outputs, and zero stderr",
+    "all eight final composition, compressor, conservation, sensitivity, ambient, capacity, and integration checks passed",
+    "all four substantive pre-existing examples and the one pre-existing figure were preserved, repaired, documented, and integrated",
+    "the preserved ideal compressor power was 276.889606 kW and reproduced 64.896001 kg/h fuel and 1427.712032 t/year direct CO2",
+    "the realistic 0.78 compressor power was 354.986674 kW with zero stored mass and energy residuals",
+    "the native 3 MW turbine case used a 2.6685 kg CO2/kg fuel composition factor and demonstrated part-load behavior",
+    "the integrated 80000 kg/h case demanded 2.839893 MW, had 4.600000 MW available, consumed 780.258 kg/h fuel, emitted 2082.110 kg/h direct CO2, and had zero power shortfall",
+    "readability passed with one statement per line, conventional indentation, no semicolons, wildcard imports, magics, compressed compound bodies, or code lines over 86 characters",
+    "four display equations and 11 inline expressions use Colab-safe delimiters and single-backslash LaTeX",
+    "all four display equations rendered through a Jupyter-compatible MathJax path and passed visual inspection after correcting a generated fraction escape",
+    "all six stored technical figures passed visual and numerical inspection",
+    "the Colab badge, official NeqSim documentation, process documentation, source APIs, PyPI 3.16.0 release, and all introduced links were checked",
+    "the catalog description was updated and its target path occurs exactly once"
+   ],
+   "summary": "Expanded the minimal gas-turbine emissions notebook into a current NeqSim power-generation tutorial without deleting examples or figures. Repaired stale setup, implicit ideal compressor efficiency, constant-only turbine treatment, sparse explanation, and weak validation; added native turbine catalog, performance-map, emissions, ambient, degradation, and compressor-consumer functionality, six inspected figures, rendered equations, balances, limitations, troubleshooting, references, and exercises."
+  },
+  {
+   "path": "notebooks/process/weatherandprocess.ipynb",
+   "verified_date": "2026-07-29",
+   "verified_at_utc": "2026-07-29T16:25:05Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "meteostat_version": "2.1.4",
+   "metno_locationforecast_version": "2.1.0",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-weather-process-release-20260729t1827 --neqsim-version latest --extra-package meteostat --extra-package metno-locationforecast --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260729T162301Z-9fce8a99c435",
+    "verified_public_pypi_wheels": 58,
+    "manifest_created_at_utc": "2026-07-29T16:23:01Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested weather toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 25 code cells sequentially from an empty in-process Python namespace in the final fresh bootstrap environment. Stored tables and six PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 25,
+   "substantive_code_cells": 25,
+   "markdown_cells": 23,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "the direct master commit containing this ledger entry",
+    "files": [
+     "notebooks/process/weatherandprocess.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "source_basis": {
+    "neqsim_repository": "https://github.com/equinor/neqsim",
+    "neqsim_javadoc": "https://equinor.github.io/neqsim/javadoc/index.html",
+    "neqsim_pypi": "https://pypi.org/project/neqsim/",
+    "meteostat_python": "https://dev.meteostat.net/python",
+    "meteostat_daily_api": "https://dev.meteostat.net/python/api/meteostat.daily",
+    "met_norway_locationforecast": "https://docs.api.met.no/doc/locationforecast/datamodel"
+   },
+   "existing_content_preservation": {
+    "pre_existing_cells": 18,
+    "pre_existing_code_cells": 11,
+    "pre_existing_markdown_cells": 7,
+    "pre_existing_examples": 7,
+    "pre_existing_figures": 1,
+    "preserved_examples": [
+     "Trondheim daily average, minimum, and maximum temperature retrieval and plot",
+     "daily weather-data table and summary",
+     "nearby weather-station search and WMO identifier extraction",
+     "hourly weather retrieval and tabular inspection",
+     "NeqSim ambient-air thermodynamic-property calculation",
+     "MET Norway Locationforecast client configuration and update",
+     "first forecast-interval inspection"
+    ],
+    "repairs": "Preserved all 18 original cells, seven example purposes, and the original temperature figure. Replaced the obsolete NeqSim 2.5.35 pin, Meteostat 1.x class API, hidden live-network dependency, inaccurate 72/28 air composition, missing power calculation, and unvalidated forecast path with current public-PyPI setup, Meteostat 2.1 functions, deterministic documented fallbacks, dry-air composition, and real NeqSim process-power integration."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK dry-air thermodynamic-system construction and TP flashes",
+    "near-ambient density and ideal-gas limiting comparison",
+    "SRK natural-gas fluid with classic mixing rule and multiphase check",
+    "unit-aware Stream construction and mass-flow specification",
+    "Compressor outlet-pressure and isentropic-efficiency calculation",
+    "ProcessSystem connected steady-state execution",
+    "GasTurbineCatalog CENTAUR_50 specification",
+    "GasTurbineUnit ambient temperature and pressure corrections",
+    "turbine available power, load, efficiency, fuel, CO2, NOx, and shortfall results",
+    "136-point weather-to-process application screen"
+   ],
+   "practical_application": "Builds a natural-gas export compressor, converts its calculated shaft power into GasTurbineUnit demand, evaluates every daily temperature and pressure boundary, checks capacity and emissions, identifies minimum and maximum capacity-margin days, and provides a reusable live-weather interface with deterministic fallback.",
+   "engineering_validation": {
+    "assertions_passed": 20,
+    "assertions_failed": 0,
+    "checks": [
+     "dry-air composition and finite SRK reference properties",
+     "maximum SRK versus ideal air-density difference below one percent",
+     "air density decreases with temperature and increases with atmospheric pressure",
+     "compressor mass and steady-flow enthalpy balances close",
+     "compressor outlet temperature and power direction are physical",
+     "turbine available power decreases with ambient temperature",
+     "turbine available power increases with atmospheric pressure",
+     "all 136 daily turbine results are finite with positive fuel and direct CO2",
+     "no daily point is below minimum load, overloaded, or power-short",
+     "minimum daily turbine capacity margin remains positive",
+     "valid notebook JSON, sequential execution, readable code, stored figures, equations, badge, and unique catalog link"
+    ],
+    "key_results": {
+     "daily_weather_points": 136,
+     "compressor_power_mw": 2.982955,
+     "compressor_outlet_temperature_deg_c": 96.019219,
+     "maximum_compressor_mass_residual_kg_h": 0,
+     "maximum_compressor_energy_residual_w": 0,
+     "maximum_srk_ideal_air_density_difference_percent": 0.072625,
+     "minimum_daily_capacity_margin_mw": 1.595265,
+     "maximum_daily_capacity_margin_mw": 2.11546,
+     "limiting_day_available_power_mw": 4.57822,
+     "limiting_day_temperature_deg_c": 14.61712,
+     "limiting_day_pressure_hpa": 1006.52549
+    }
+   },
+   "figures": {
+    "previous_figures_preserved": 1,
+    "previous_figures_numerically_refreshed": 1,
+    "new_figures": 5,
+    "total_retained_figures": 6,
+    "purposes": [
+     "refreshed original Trondheim daily minimum, average, and maximum temperature history",
+     "hourly temperature and atmospheric-pressure operating boundaries",
+     "weather-to-NeqSim process and turbine workflow overview",
+     "SRK dry-air density sensitivity to temperature and pressure",
+     "turbine available-power and direct-CO2-intensity sensitivity",
+     "daily integrated capacity margin, fuel use, and direct CO2 rate"
+    ],
+    "visual_inspection": "Passed at original resolution after final execution. All six figures have descriptive titles, explicit units, readable labels and legends, accessible colors, and no clipping, overlap, stale values, mixed-unit axes, or misleading scales. Final figure PNG hashes matched the inspected pre-release render exactly."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_expressions_verified": 3,
+    "inline_expressions_verified": 11,
+    "renderer": "Jupyter-compatible single-backslash math source rendered through Matplotlib MathText in the final fresh environment because a local MathJax runtime was unavailable.",
+    "visual_inspection": "Density, pressure, molar mass, compressibility, enthalpy-rate, mass-flow over-dots, fractions, subscripts, superscripts, and CO2 notation rendered correctly."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 48,
+    "maximum_code_line_length": 89,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "sequential_execution_counts": true,
+    "catalog_target_occurrences": 1,
+    "notebook_checker": "passed",
+    "original_cells_preserved": 18,
+    "original_cell_ids_preserved": 18
+   },
+   "documentation_impact": "The notebook is the documentation update. No NeqSim public API, default, or separate documentation page required a change.",
+   "summary": "Modernized the weather/process tutorial on current NeqSim and Meteostat while preserving every original cell, example purpose, and figure. Added reproducible weather fallbacks, current APIs, air-property theory, compressor and native gas-turbine integration, weather sensitivity, a 136-point practical application, interpretations, limits, troubleshooting, references, exercises, equations, six figures, and focused assertions."
+  }
+ ]
+}
