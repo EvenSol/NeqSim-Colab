@@ -1,17 +1,18 @@
 {
   "schema_version": 1,
   "shard": "onshore-pipeline-engineering-judgment-20261220",
-  "updated_at": "2026-12-20T14:23:53Z",
+  "updated_at": "2026-12-20T18:05:21Z",
   "notebooks": [
     {
       "path": "notebooks/fluidflow/onshore_pipeline_engineering_judgment.ipynb",
       "verified_date": "2026-12-20",
+      "notebook_version": "1.1.0",
       "execution_status": "passed",
-      "execution_method": "Fresh Python process using scripts/execute_notebook_inprocess.py because kernel sockets were unavailable. Ran every cell in order after clearing outputs. Retained the resulting outputs.",
-      "execution_seconds": 5.5,
-      "code_cells": 20,
-      "markdown_cells": 21,
-      "neqsim_version": "3.32.0 (PyPI)",
+      "execution_method": "Each full run used a freshly recreated no-index Python environment from the same hash-verified public-PyPI snapshot and a fresh process running scripts/execute_notebook_inprocess.py. Published notebook outputs are the released-runtime run. A separate local validation-only runner preloaded the reviewed Java class overlays for the candidate cross-check; that bootstrap is not in the student notebook.",
+      "execution_seconds": 4.9,
+      "code_cells": 28,
+      "markdown_cells": 28,
+      "neqsim_version": "3.32.0 (PyPI; published retained outputs)",
       "runtime_versions": {
         "neqsim": "3.32.0",
         "python": "3.12.16",
@@ -21,40 +22,241 @@
         "pandas": "3.1.2",
         "matplotlib": "3.11.2"
       },
+      "notebook_cell_source_sha256": "270e78cac4a79e118d6a41e934b02a7b355f3e0164407d10841d68eb747d431e",
+      "released_runtime_provenance": {
+        "python_distribution": "3.32.0",
+        "python": "3.12.16",
+        "java": "21.0.13.1",
+        "jvm_preloaded_before_notebook": false,
+        "calculator": {
+          "location": "file:/tmp/neqsim-onshore-notebook-e0fa550bf9a1/release-env/lib/python3.12/site-packages/neqsim/lib/neqsim-3.32.0.jar",
+          "class_resource": "jar:file:/tmp/neqsim-onshore-notebook-e0fa550bf9a1/release-env/lib/python3.12/site-packages/neqsim/lib/neqsim-3.32.0.jar!/neqsim/process/mechanicaldesign/pipeline/PipeMechanicalDesignCalculator.class",
+          "jar_sha256": "2c81591cf332bafdd21459e2398699986467769e398623d8b005273fd41de29c"
+        },
+        "explicit_legacy_bases": {
+          "test_pressure": false,
+          "bend_radius": false,
+          "stress_limits": false
+        }
+      },
       "capabilities_demonstrated": [
-        "SystemSrkEos export gas and a 12-segment PipeBeggsAndBrills model following the elevation profile, with heat loss to the ground: pressure and temperature profile as the load basis for the mechanical checks",
-        "PipeMechanicalDesignCalculator (ASME_B31_8): minimum wall thickness by location class, MAOP, hoop stress, test pressure, restrained longitudinal stress, von Mises stress and minimum bend radius, each compared with a hand calculation",
-        "Class location study in Python: sliding-mile building count along a synthetic route, class segments, wall selection from standard walls, steel tonnage and a zoned-development scenario",
-        "Static hydrotest planning in Python with constant grade and water density, straight spans and unrestricted section breaks at survey stations. Both pipe ends at each transition constrain the pressure window.",
-        "Buried-to-above-ground transition in Python: restrained stresses with B31.8 section 833 limits, anchor force, soil friction, virtual anchor length and free-end movement, with gas density and temperature rise taken from NeqSim",
-        "Isentropic decompression path with ThermodynamicOperations.PSflash from the shut-in state, reporting where liquid first forms, as a fracture-control referral trigger",
-        "Specialist-referral trigger table, verification ledger of NeqSim against independent values, and a calculation record with status CALCULATED_REVIEW_REQUIRED"
+        "Existing SRK export-gas and 12-segment Beggs-and-Brill pressure/temperature profile, four figures, independent wall/class/hydrotest/transition calculations, physical decompression referral, and unsigned calculation record.",
+        "Capability-detected legacy test-pressure, bend-method and stress-limit setters with explicit project source and illustrative 2025 edition label; released 3.32 comparisons remain runnable and honestly different where its historical formulas/defaults differ.",
+        "All six native families have explicit availability/execution statuses. Released 3.32 marks them unavailable. The candidate run executes real typed/JSON Java APIs for exact class geometry, B31.4/B31.8 design, hydrotest endpoint/thermal evidence, buried restraint, decompression/fracture, and crossing/buoyancy/upheaval.",
+        "Independent thin-wall Tresca comparisons retain the zero radial principal stress, and the hydrotest friction-weight case uses water density."
       ],
-      "summary": "The hydrotest comparison checks both ends of each span at class and wall changes. It reports feasible start pressures, stress extrema, margins, section savings and nominal water volumes. The examples catalog link is unchanged.",
+      "summary": "The same 56-cell source passes on released and candidate runtimes. Released outputs retain 24/24 checks and 5/10 legacy comparisons; candidate 49/49 checks and 10/10 comparisons. Native numerical calls preserve failing design checks and review/referral boundaries instead of claiming overall engineering approval.",
       "validation": {
         "stored_errors": 0,
         "stored_stderr_outputs": 0,
         "figures": 4,
-        "acceptance_checks_passed": 23,
-        "acceptance_checks_total": 23,
-        "figure_review": "All four stored figures of the final execution (operating profile, class location, hydrotest sections, anchor force and end movement) were inspected as PNG.",
-        "html_mathjax_review": "Inspected the Jupyter classic HTML export with local MathJax in Chromium. All 26 expressions rendered without MathJax errors. Checked the pressure inequality and all four plots. The existing wide transition stress table exceeds the classic column width.",
-        "colab_execution": "Executed locally with NeqSim preinstalled. Hosted Colab and the setup cell's optional pip installation were not exercised.",
-        "source_build_cross_check": "Historical evidence from the initial notebook. The PipeMechanicalDesignCalculator results quoted in issues 586 to 593 were reproduced with identical numbers on a source build of NeqSim master (commit b28c52b0 of the EvenSol/neqsim fork). The notebook itself was executed on PyPI 3.32.0 only. No new source-build comparison in this revision.",
-        "bootstrap": "New public PyPI snapshot with 65 verified wheel hashes. Installed offline without the pip cache in a fresh environment.",
-        "hydrotest_regression": "At 2cdd5579 the 16-section plan violated incoming span limits at KP 17.6 and 43.2. The corrected plan covers all 600 spans once. A separate backward dynamic program confirmed minima of 17, 7, 5 and 3 for Class 1 walls of 9.53, 10.31, 11.13 and 11.91 mm. Independent segment volumes agree to 1e-12 relative tolerance. Exhaustive partitioning of 800 small interval sequences (seed 595) agreed with the greedy scan. An infeasible 200 m rise in one span raises ValueError.",
-        "repository_checks": "Focused checker clean, all 383 notebooks checked with zero errors and six warnings elsewhere. Six checker unit tests, Ruff and git diff --check passed."
+        "acceptance_checks_passed": 24,
+        "acceptance_checks_total": 24,
+        "figure_review": "All four final PNG figures were visually inspected. Candidate and released figures are byte-identical. Operating profile, class geometry, hydrotest partitions and force/movement labels are visible.",
+        "html_mathjax_review": "Both final classic HTML exports reviewed in headless Chromium 158 with local MathJax 2 assets from nbclassic 1.3.3. Each renders 26 expressions without MathJax or page errors. Released 17 tables and candidate 26 tables have no column overflow; both six-family status tables inspected.",
+        "colab_execution": "Executed locally. Hosted Colab and the setup cell optional pip installation were not exercised.",
+        "bootstrap": "63 wheels from an immutable public-PyPI snapshot, each SHA256 verified. Environments recreated and installed with no index/cache for the candidate and final released runs. Wheel manifest SHA256 5405d6e5f3e5df899fbc5a617d2200435d186f87d51a4791a4e30de973658652",
+        "hydrotest_regression": "Independent notebook and native planner both reproduce minimum section counts 17/7/5/3 for 9.53/10.31/11.13/11.91 mm Class 1 wall with Class 2=11.91 mm and Class 3=14.27 mm on the unchanged 60 km/100 m route. Native water volumes agree to 1e-12 relative tolerance. All 1200 span-end records in the selected seven-section plan satisfy their own pressure/hoop limits.",
+        "repository_checks": "Complete authoritative tree: 383 notebooks checked, zero errors, six pre-existing math-delimiter warnings in unrelated notebooks. Six checker unit tests pass. Isolated Ruff 0.17.8 critical-error rules E9/F63/F7/F82 pass on the concatenated code cells. Both executed notebooks pass nbformat validation; git diff --check passes."
+      },
+      "candidate_source_overlay_validation": {
+        "execution_status": "passed",
+        "execution_seconds": 5.6,
+        "code_cells": 28,
+        "acceptance_checks_passed": 49,
+        "acceptance_checks_total": 49,
+        "legacy_comparisons_agree": 10,
+        "legacy_comparisons_total": 10,
+        "native_source": {
+          "pull_request": "https://github.com/equinor/neqsim/pull/6178",
+          "calculation_source_commit": "f1d09e6a84d5296641fe036fe7474129bb54d549",
+          "observed_branch_head": "917793904a09763a431e492d5b8241f4580a0e9a",
+          "additional_commit_scope": "Generated engineering-coverage.json only; no Java source change"
+        },
+        "legacy_source": {
+          "pull_request": "https://github.com/equinor/neqsim/pull/6176",
+          "calculation_source_commit": "66aa5063fb4c30b4527e380246255cb5168ab191",
+          "tree": "880295735282f4ad411d0fe447684063e5f248d6"
+        },
+        "scope": "Exact reviewed calculation sources compiled into bounded overlays ahead of cached NeqSim 3.32.0 Maven module dependencies and the Python bridge. This is not a full current-master artifact, a released package, a hosted-Colab execution, or a full repository CI qualification.",
+        "runtime_provenance": {
+          "python_distribution": "3.32.0",
+          "python": "3.12.16",
+          "java": "21.0.13.1",
+          "jvm_preloaded_before_notebook": true,
+          "calculator": {
+            "location": "file:/tmp/neqsim-pipe-freshness-e0fa550bf9a1/.git/final-candidate-classes/",
+            "class_resource": "file:/tmp/neqsim-pipe-freshness-e0fa550bf9a1/.git/final-candidate-classes/neqsim/process/mechanicaldesign/pipeline/PipeMechanicalDesignCalculator.class",
+            "jar_sha256": null
+          },
+          "explicit_legacy_bases": {
+            "test_pressure": true,
+            "bend_radius": true,
+            "stress_limits": true
+          },
+          "native_class_locations": {
+            "class_location": {
+              "location": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/",
+              "class_resource": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/neqsim/process/mechanicaldesign/pipeline/ClassLocationStudy.class",
+              "jar_sha256": null
+            },
+            "pipeline": {
+              "location": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/",
+              "class_resource": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/neqsim/process/mechanicaldesign/pipeline/OnshorePipelineScreening.class",
+              "jar_sha256": null
+            },
+            "restraint": {
+              "location": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/",
+              "class_resource": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/neqsim/process/mechanicaldesign/pipeline/BuriedPipeRestraintAnalysis.class",
+              "jar_sha256": null
+            },
+            "fracture": {
+              "location": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/",
+              "class_resource": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/neqsim/process/mechanicaldesign/pipeline/PipelineFractureScreening.class",
+              "jar_sha256": null
+            },
+            "route": {
+              "location": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/",
+              "class_resource": "file:/workspace/scratch/e0fa550bf9a1/pipeline_capabilities/.git/pipeline-harness/target/classes/neqsim/process/mechanicaldesign/pipeline/OnshoreRouteScreening.class",
+              "jar_sha256": null
+            }
+          }
+        },
+        "primary_loaded_class_sha256": {
+          "neqsim/process/mechanicaldesign/pipeline/BuriedPipeRestraintAnalysis.class": "7c7a8f21c17ee74f335bca0521a3d32a65dfdd1c5594e82a7ad2245129e3ebc6",
+          "neqsim/process/mechanicaldesign/pipeline/ClassLocationStudy.class": "a4470fefb3fbfe4f597060f550ecfc447855055f51cbfe78362870e7f9ca0588",
+          "neqsim/process/mechanicaldesign/pipeline/OnshorePipelineScreening.class": "85b6a29ec99d75925dadf8a37e6c82302eba65a6479b87989982621051f8914c",
+          "neqsim/process/mechanicaldesign/pipeline/OnshoreRouteScreening.class": "e1d120322875f666516e5a72b77015e372cb5c47894ce4feaf89a1c6bf3aec6f",
+          "neqsim/process/mechanicaldesign/pipeline/PipelineFractureScreening.class": "ff8a2cecaa0476c94ad0902a8e524a754a3c7a5bd41a50b6c2f8fcf1ba6c90fc",
+          "neqsim/process/mechanicaldesign/pipeline/PipeMechanicalDesignCalculator.class": "fd7618692d7e985855e561dce3281541c7564b3e88df0f41e8e20d3b515d795a"
+        },
+        "overlay_class_manifest_sha256": "95431d2941f9596df765b83b0e6d478de78ddc8aa9871b1bbc84fb6675d55419",
+        "native_source_sha256": {
+          "src/main/java/neqsim/process/engineering/calculation/AsmeB314PipelineDesignKernel.java": "462c1a42356ff8dc83edcac0a14e34c6809d2f0961c2fcc20ea67d8e16157815",
+          "src/main/java/neqsim/process/engineering/calculation/AsmeB318PipelineDesignKernel.java": "d7313050a0f224bf948b9a53c30960878bfab59ccd5047235a1558144d6a7e4f",
+          "src/main/java/neqsim/process/engineering/calculation/AsmePipelineDesignKernel.java": "76db31ac11a71e9a59442fbd7ca9c494f016da77685b3ad51d913ec3b8b7dbce",
+          "src/main/java/neqsim/process/engineering/calculation/EquipmentDesignKernelRegistry.java": "d4c610a506fe0d5c51f4bc82b546ddc6579368108b06dec1d0e738ee9e5bf26c",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/AsmePipelineAssessment.java": "1c334af7cda5d89d1acfa37b3d969869020b239e169575b9feffa46b80bd2e93",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/AsmePipelineDesignCalculator.java": "6b8e8ac0fb6523c3b06b0590140d445b1008787a73922bc891dcae0db687fa2e",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/AsmePipelineDesignInput.java": "f2fe54397f6871f087bc7e09cbb21f36ba82de169583722dc959b02524541653",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/BuriedPipeRestraintAnalysis.java": "6b4e0d8c1f53c8d12529968e4a5603cccee7847a1871dd618a2780f72512145f",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/ClassLocationRouteDesign.java": "00d44575abeb06e6f1c72c7c2e647a858b2c0f15c9f893399f0b61a0a449c189",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/ClassLocationScreening.java": "ad4509193877efc867295dc8c5c3defac460d156f2db0526cf363f38b3b8404d",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/ClassLocationStudy.java": "a4222999dc09bb7f3cc14ef4433dffc3679a4c6947a3e12071198d5bd6af2a70",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/DuctileFractureArrestScreening.java": "67fa90eeacd3a66553b59aca69cc9c45b755a90751133d965208d2316f0f630c",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreBuoyancyInput.java": "c020d255bf506c508b10dead59caf30e79109dd716dce25ed245af8965d05c06",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreCrossingInput.java": "0385213901e8bc8635d6b7e378d9fa611c661d082283ac0e96e26d33640c54d4",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshorePipelineScreening.java": "79dbf542721ea309d715bed099ced457e0ffec5636269a5b9c622dd956c9fd0c",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreRouteAssessment.java": "bc6bd1674e7c003cb695241e4c9553ceffc39758cb18f562f9f810bcfd4724d9",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreRouteInputValidation.java": "636c1b4b503b823b33105e0bcf3f35e7e088f323a34fd150aa57f3e28d0da604",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreRouteScreening.java": "c515132d52fefc9048c4b982dbe2ea5824b6dec57e2509b816814d0aeecd76b4",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreRouteScreeningCalculator.java": "52487250cc7da8bd02547397116b9c13d95466973f6a3b3e3116f8a8c53795f7",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/OnshoreUpheavalInput.java": "6205ed6ac2063a45e21924a20ae84960c0fcb6f9cbeeb6c4439cf087343096ca",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineDecompressionCurve.java": "57e9485ab45be83e34a3cb2dce7cdeae4a798da243fcd87787da8e1132cb3b02",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineFractureScreening.java": "69e476fd94038a7ef3ad1e85f288d9b81866b89ae537435d48d1b4827e4ea32d",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineHydrotestPlan.java": "5a6ea7b523aaee5bc3ec123374ce4bfb19cdb51731d8dbd6ce688e529d677f8e",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineJsonInput.java": "9d1002e0eb1053b05c412f39c7b6184d6206acdded6bd16696e05177b951badc",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineScreeningCheck.java": "1d4bfc50286fae407cd3f78900ecf7943d5cf30987f4ea3971e224e2fc3b033e",
+          "src/main/java/neqsim/process/mechanicaldesign/pipeline/PipelineSpecialistReferral.java": "c0d1d2e5e347db841f5c8602d36fde4b06b11ec53e52c35c8716b05ab6a95489"
+        },
+        "core_dependency_jar_sha256": {
+          "neqsim-process-3.32.0.jar": "0f4071ec537210d241394773751541565287c1d48b1118554726bb525014ef06",
+          "neqsim-agentic-3.32.0.jar": "402e527056c0cb8fbfc39d5f1c6f345f1d763d4eec1ba49d7cdfd31662d2251a"
+        },
+        "max_java_heap": "384m",
+        "capability_statuses": [
+          {
+            "capability": "594 class location",
+            "method": "calculate",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "GEOMETRY_SCREENING_REQUIRES_CODE_AND_SURVEY_REVIEW"
+          },
+          {
+            "capability": "595 hydrotest planning",
+            "method": "calculateHydrotestJson",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "CALCULATED_REVIEW_REQUIRED"
+          },
+          {
+            "capability": "596 buried restraint",
+            "method": "calculateJson",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "CALCULATED_REVIEW_REQUIRED"
+          },
+          {
+            "capability": "597 typed B31 design",
+            "method": "calculateB318Json",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "CALCULATED_REVIEW_REQUIRED"
+          },
+          {
+            "capability": "598 decompression/fracture",
+            "method": "calculateFractureArrestJson",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "CALCULATED; NUMERICAL_SCREENING_ONLY"
+          },
+          {
+            "capability": "599 route screens",
+            "method": "calculateCrossingJson",
+            "runtime_status": "EXECUTED_REVIEW_REQUIRED",
+            "returned_statuses": "CALCULATED_REVIEW_REQUIRED"
+          }
+        ],
+        "numerical_findings": {
+          "class_development_changed_length_m": 3661.1834168557543,
+          "hydrotest_section_counts": {
+            "9.53": 17,
+            "10.31": 7,
+            "11.13": 5,
+            "11.91": 3
+          },
+          "sealed_hold_1K": {
+            "pressureRiseMPaPerK": 0.3050016385779678,
+            "finalPumpPressureMPa": 14.692536451360121,
+            "minimumAllowedMPa": 14.378954140000001,
+            "maximumAllowedMPa": 14.396115485564303,
+            "withinTestWindow": false,
+            "references": [
+              "Illustrative liquid/steel property basis; uniform 1 K hold; verify project properties"
+            ],
+            "status": "CALCULATED_REVIEW_REQUIRED",
+            "engineeringApprovalRequired": true,
+            "applicability": "Uniform small temperature change; fully liquid sealed elastic pipe; fixed initial hydrostatic gradient; no gas pockets, phase change or relief response"
+          },
+          "decompression_statuses": {
+            "598_decompression_operating_inlet": "CALCULATED",
+            "598_decompression_operating_outlet": "CALCULATED",
+            "598_decompression_shut_in_cooled": "CALCULATED"
+          },
+          "fracture_demonstration": {
+            "status": "NUMERICAL_SCREENING_ONLY",
+            "charpy_input_J": 40.0,
+            "minimum_raw_charpy_J": 43.430971074185244,
+            "minimum_velocity_margin_m_per_s": -18.54221543394597,
+            "qualification": "Synthetic material inputs only; negative velocity margin is retained and no project arrest qualification is claimed"
+          },
+          "route_check_outcomes": {
+            "599_crossing": true,
+            "599_buoyancy": false,
+            "599_upheaval": true
+          }
+        }
+      },
+      "historical_evidence": {
+        "previous_revision": "Version 1.0.0: 20 cells, 23/23 checks, released 3.32.0 only; historical calculator issues 586–593 were documented before the new reviewed-input APIs.",
+        "independent_partition_oracles": "At 2cdd5579 the 16-section plan violated incoming span limits at KP 17.6 and 43.2. The corrected plan covers all 600 spans once. A separate backward dynamic program confirmed minima of 17, 7, 5 and 3 for Class 1 walls of 9.53, 10.31, 11.13 and 11.91 mm. Independent segment volumes agree to 1e-12 relative tolerance. Exhaustive partitioning of 800 small interval sequences (seed 595) agreed with the greedy scan. An infeasible 200 m rise in one span raises ValueError.",
+        "partition_oracle_scope": "The dynamic-programming/exhaustive-sequence evidence above belongs to the preceding hydrotest correction and native PR #6178 tests. This migration reran the notebook/native four-wall comparison and all selected-plan endpoints; it did not rerun the 800-sequence Python proof."
       },
       "limitations": [
-        "Synthetic route, elevation profile, building positions and zoned development.",
-        "ASME B31.8 design factors, test factors, stress limits and clause numbers are quoted without access to a licensed copy and are marked in the notebook as to be verified against the project edition.",
-        "Five of the ten ledger comparisons differ because of defects in PipeMechanicalDesignCalculator (issues 586, 587, 589, 591); the notebook uses its hand calculations for those quantities and calls setFabricationTolerance(1.0) to obtain the code-nominal wall.",
-        "Class location, hydrotest planning and the transition analysis are plain Python in the notebook; NeqSim has no implementation (issues 594 to 596).",
-        "The soil friction model is a common sizing simplification; bends, soil springs and station piping flexibility are not modelled.",
-        "The sliding-mile maximum is used for class boundaries; the cluster boundary rule, places of public assembly, Class 1 Division 1 and facility design factors are not applied.",
-        "The decompression check reports liquid formation only; no wave-speed curve or arrest toughness is calculated (issue 598).",
-        "Specialist-trigger thresholds are illustrative project choices.",
-        "The hydrotest screen omits shut-in thermal pressurization, test-head access constraints and temporary equipment. Issue 595 remains open for the NeqSim planner."
+        "Synthetic route, buildings, elevations, development, crossing control and geotechnical inputs. No project survey or jurisdictional class has been approved.",
+        "The 2025 edition identifier is an explicit illustrative adapter selection. All code/project factors and acceptance thresholds remain unverified against licensed project editions; source labels do not establish conformity.",
+        "Published outputs use released 3.32.0: 5/10 historical legacy comparisons agree, and six new native families are unavailable. Core drafts #6176/#6178 are not merged/released availability claims.",
+        "Exact native class boundaries and the 50 m sampled teaching class calculation differ. The 17/7/5/3 hydrotest regression deliberately freezes the original class/wall assignment rather than silently changing its scenario.",
+        "Hydrotest optimality assumes candidate heads at the supplied station grid, linear elevations and homogeneous spans. Sealed-hold response is first order with illustrative properties and no gas pockets, phase changes or relief-system model.",
+        "Restraint is a straight elastic constant-friction screen with an explicit soil envelope; station flexibility, nonlinear soil response and bends remain specialist tasks.",
+        "Decompression and fracture use three separate physical starting states, named SRK components and a bounded 16-interval static route. Synthetic 40 J material data fail the numerical velocity-margin screen; larger-grid/material/project qualification remains open.",
+        "Crossing factors belong to the separate 12.75-inch reference case and cannot be transferred to the NPS 24 route. Buoyancy ignores soil contribution; upheaval is the declared half-sine elastic control, not a qualified DNV global-buckling assessment.",
+        "Candidate overlay validation is bounded integration evidence. Full core CI, upstream community publication, merges, releases and engineering approval remain separate."
       ],
       "related_issues": [
         586,
@@ -71,6 +273,12 @@
         597,
         598,
         599
+      ],
+      "related_pull_requests": [
+        "https://github.com/equinor/neqsim/pull/6176",
+        "https://github.com/equinor/neqsim/pull/6178",
+        "https://github.com/EvenSol/neqsim-community-skills/pull/11",
+        "https://github.com/EvenSol/neqsim-community-agents/pull/7"
       ]
     }
   ]
