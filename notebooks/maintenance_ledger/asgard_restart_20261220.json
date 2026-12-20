@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "shard": "asgard-restart-20261220",
+  "updated_at": "2026-12-20",
+  "notebooks": [
+    {
+      "path": "notebooks/fluidflow/asgard_transport_restart.ipynb",
+      "verified_date": "2026-12-20",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.12.16",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "Fresh IPython process via scripts/execute_notebook_inprocess.py, bundled PyPI runtime, 21.1 s",
+      "code_cells": 9,
+      "markdown_cells": 7,
+      "figures": 5,
+      "key_checks": [
+        "SRK and PR dropout maxima",
+        "Three segment runs with total mass checks and zero reported film failures",
+        "Report table reconstruction only for 707 km",
+        "HTML rendered and five plots inspected"
+      ]
+    }
+  ]
+}
