@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "shard": "onshore-pipeline-engineering-judgment-20261220",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "notebooks": [
+    {
+      "path": "notebooks/fluidflow/onshore_pipeline_engineering_judgment.ipynb",
+      "verified_date": "2026-12-20",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --to notebook --execute in a new virtual environment with neqsim installed from PyPI; MATPLOTLIBRC, JAVA_TOOL_OPTIONS and _JAVA_OPTIONS unset; all cells executed in order; outputs retained. The committed file is the direct output of that execution; no cell was edited afterwards.",
+      "execution_seconds": 5,
+      "code_cells": 20,
+      "markdown_cells": 21,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.12.3",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "SystemSrkEos export gas and a 12-segment PipeBeggsAndBrills model following the elevation profile, with heat loss to the ground: pressure and temperature profile as the load basis for the mechanical checks",
+        "PipeMechanicalDesignCalculator (ASME_B31_8): minimum wall thickness by location class, MAOP, hoop stress, test pressure, restrained longitudinal stress, von Mises stress and minimum bend radius, each compared with a hand calculation",
+        "Class location study in Python: sliding-mile building count along a synthetic route, class segments, wall selection from standard walls, steel tonnage and a zoned-development scenario",
+        "Hydrotest planning in Python: pressure window per station, single-section stress, smallest number of test sections for the elevation profile, and the trade between test sections and Class 1 wall thickness",
+        "Buried-to-above-ground transition in Python: restrained stresses with B31.8 section 833 limits, anchor force, soil friction, virtual anchor length and free-end movement, with gas density and temperature rise taken from NeqSim",
+        "Isentropic decompression path with ThermodynamicOperations.PSflash from the shut-in state, reporting where liquid first forms, as a fracture-control referral trigger",
+        "Specialist-referral trigger table, verification ledger of NeqSim against independent values, and a calculation record with status CALCULATED_REVIEW_REQUIRED"
+      ],
+      "summary": "2026-12-20 new notebook: onshore gas pipeline design to ASME B31.8 organised around four judgment questions (class location, hydrotest, anchor force at the buried-to-above-ground transition, when to call a specialist), with every NeqSim number repeated by a hand calculation. Linked from section 9.1 of the examples catalog.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 4,
+        "acceptance_checks_passed": 19,
+        "acceptance_checks_total": 19,
+        "figure_review": "All four stored figures of the final execution (operating profile, class location, hydrotest sections, anchor force and end movement) were inspected as PNG.",
+        "html_mathjax_review": "Not performed.",
+        "colab_execution": "Not executed in Google Colab; the pip-install branch of the setup cell was not exercised because neqsim was already installed.",
+        "source_build_cross_check": "The PipeMechanicalDesignCalculator results quoted in issues 586 to 593 were reproduced with identical numbers on a source build of NeqSim master (commit b28c52b0 of the EvenSol/neqsim fork). The notebook itself was executed on PyPI 3.32.0 only."
+      },
+      "limitations": [
+        "Synthetic route, elevation profile, building positions and zoned development.",
+        "ASME B31.8 design factors, test factors, stress limits and clause numbers are quoted without access to a licensed copy and are marked in the notebook as to be verified against the project edition.",
+        "Five of the ten ledger comparisons differ because of defects in PipeMechanicalDesignCalculator (issues 586, 587, 589, 591); the notebook uses its hand calculations for those quantities and calls setFabricationTolerance(1.0) to obtain the code-nominal wall.",
+        "Class location, hydrotest planning and the transition analysis are plain Python in the notebook; NeqSim has no implementation (issues 594 to 596).",
+        "The soil friction model is a common sizing simplification; bends, soil springs and station piping flexibility are not modelled.",
+        "The sliding-mile maximum is used for class boundaries; the cluster boundary rule, places of public assembly, Class 1 Division 1 and facility design factors are not applied.",
+        "The decompression check reports liquid formation only; no wave-speed curve or arrest toughness is calculated (issue 598).",
+        "Specialist-trigger thresholds are illustrative project choices."
+      ],
+      "related_issues": [
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599
+      ]
+    }
+  ]
+}
