@@ -10,15 +10,15 @@
       "python_version": "3.12.16",
       "java_version": "OpenJDK 21",
       "execution_status": "passed",
-      "execution_method": "Fresh IPython process via scripts/execute_notebook_inprocess.py, bundled PyPI runtime, 21.1 s",
-      "code_cells": 9,
-      "markdown_cells": 7,
-      "figures": 5,
+      "execution_method": "Clean in-process Jupyter execution with 3.32.0. TP calculations plus verified replay of independently executed TwoFluidPipe histories. Also cold-tested Fresh and cached equilibrium results at five cells.",
+      "code_cells": 35,
+      "markdown_cells": 30,
+      "figures": 23,
       "key_checks": [
-        "SRK and PR dropout maxima",
-        "Three segment runs with total mass checks and zero reported film failures",
-        "Report table reconstruction only for 707 km",
-        "HTML rendered and five plots inspected"
+        "SRK, PR and UMR-PRU envelopes and direct dew checks",
+        "22 completed full-line scenarios including five and ten sections, rate and ramp changes, component and integral checks",
+        "Five-cell film closure has four failed film solves near clearance. Peak inventory fails 2% mesh criterion.",
+        "HTML rendered, figure inspection, strict notebook validation and 6 integrity-checker tests"
       ]
     }
   ]
