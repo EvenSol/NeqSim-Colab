@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "shard": "production-optimization-field-lifetime-20261220",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "notebooks": [
+    {
+      "path": "notebooks/production/production_optimization_field_lifetime.ipynb",
+      "verified_date": "2026-12-20",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --to notebook --execute in a new virtual environment with neqsim installed from PyPI; MATPLOTLIBRC, JAVA_TOOL_OPTIONS and _JAVA_OPTIONS unset; all cells executed in order; outputs retained. The committed file is the direct output of that execution; no cell was edited afterwards.",
+      "execution_seconds": 351,
+      "code_cells": 35,
+      "markdown_cells": 34,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "SystemSrkEos with TBP cuts and a C10+ plus fraction (PVTlumpingModel, five lumped components): one characterization recombined to three formation fluids of GOR 60, 130 and 250 Sm3/Sm3; bubble points, formation volume factors, viscosities and liberation curves on Peneloux-corrected volumes",
+        "Tank reservoir per formation as an implicit material balance on NeqSim TP flashes (hydrocarbon moles and net water influx as state; rock, connate water and aquifer support), with fractional-flow water cut and free gas, water injection and gas injection",
+        "PipeBeggsAndBrills tubing and flowline-plus-riser models sampled into four-dimensional lift tables (1 836 pipe calculations in parallel threads), checked against direct calculations; SURF layout, hydrate temperature (hydrateFormationTemperature) and API RP 14E erosional velocity screen",
+        "A 48-unit ProcessSystem: topside chokes, HP/MP/LP ThreePhaseSeparator train, recompression, dehydration split, two-stage gas compression to a header, gas lift, export and injection, produced water and water injection pumps, three Recycle loops",
+        "Equipment sizing with NeqSim capacity constraints (separator K value and retention times, scrubber gas load factor, pump and exchanger autoSize), CompressorChartGenerator maps with solved speed, driver ratings, plant rating by feed scaling and capacities derived from utilizations",
+        "Life-of-field simulator coupling tanks, inflow (PI and Vogel), lift tables, gathering network, capacity-constrained allocation, gas and water balance, power, fuel, CO2 and discounted cash flow; verification of selected years with the full process model including compressor operating points on the maps",
+        "Optimization methods: nodal analysis, gas lift allocation, rate allocation by uniform cut-back, GOR and water cut ranking and linear programming (scipy HiGHS) with shadow prices, compared with NeqSim GasLiftNetworkOptimizer and ChokeAndGasLiftAllocationOptimizer; setpoint optimization on response surfaces of the process model with confirmation; HP pressure and gas export timing scenarios; Latin hypercube and response surface strategy optimization; debottlenecking from shadow prices against re-simulation",
+        "Rich gas export quality with Standard_ISO6976 and calcPTphaseEnvelope (cricondenbar against the pipeline operating path), and a calculation record with status CALCULATED_REVIEW_REQUIRED"
+      ],
+      "summary": "2026-12-20 new notebook: production optimization of a synthetic three-formation subsea oil field over 25 years, from fluid characterization through reservoirs, wells, SURF and a fully sized topside process to six optimization methods and the rich gas export phase. Linked from the suggested learning paths and sections 8.4 and 13.2 of the examples catalog and from the README featured list.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 17,
+        "acceptance_checks_passed": 31,
+        "acceptance_checks_total": 31,
+        "figure_review": "All 17 figures were inspected as PNG during development, and the field layout, compressor operating points and export panel again from the stored outputs of the first full execution. The final execution changed only the compressor map titles and one table format; the compressor map figure was inspected again from its stored outputs.",
+        "html_mathjax_review": "Not performed. The notebook has two display equations with $$ delimiters.",
+        "colab_execution": "Not executed in Google Colab; the pip-install branch of the setup cell was not exercised because neqsim was already installed. Run time was 351 s on four cores; a two-core Colab runtime will take longer.",
+        "process_solutions_repeated": "One of the process solutions in the final execution failed the overall mass balance check (1.3 %) and was solved again automatically (issue 603)."
+      },
+      "limitations": [
+        "Synthetic field, fluid, well and cost data.",
+        "Tank reservoirs with tank-average fractional flow: recovery factors of 52 to 58 % are higher than a grid model would give; injected gas mixes with the whole tank at once.",
+        "Steady-state hydraulics from lift tables (mean absolute error 2.9 bar for tubing and 1.5 bar for flowlines against direct calculations); no slugging or transient flow assurance.",
+        "Lift gas and free gas in the lift tables have the composition of the separator gas building block.",
+        "TEG dehydration is a water split; the LP let-down valve and heater are one unit with outlet temperature and pressure because a separate valve fails in a PH flash (issue 604).",
+        "Compressor anti-surge recycle power is estimated from the distance to surge, not solved; gas turbines are a constant efficiency.",
+        "Recycle tolerance 0.1 on the liquid return streams (export oil within 0.01 % of the 0.001 result in a test).",
+        "The daily allocation is myopic; NPV is before investment and tax, with single values for prices and discount rate.",
+        "NeqSim's SimpleReservoir is not used for the field life (issue 607); GasLiftNetworkOptimizer returns no lift gas for the kick-off wells of the lift gas example (issue 605)."
+      ],
+      "related_issues": [
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610
+      ]
+    }
+  ]
+}
