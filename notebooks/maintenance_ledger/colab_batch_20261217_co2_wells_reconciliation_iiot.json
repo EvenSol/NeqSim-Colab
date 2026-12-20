@@ -1,0 +1,657 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-co2-wells-reconciliation-iiot",
+ "updated_at": "2026-12-20T08:30:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/reservoir/co2_injection_interface_paper_3959.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 19,
+   "markdown_cells": 19,
+   "figures": 8,
+   "acceptance_checks": 20,
+   "key_checks": [
+    "20/20 acceptance checks (single-phase states, density/viscosity trends, PR within 5 % of Span-Wagner, hand pressure gain within 2 %, analyzer = pipe, #3964 alarm, shutdown analytical < 1e-6 K, BHP trends with inlet T and N2, U-sensitivity ordering, handoff files)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (setup switched from pinned NeqSim source build to PyPI; all previous sections kept)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim at pinned commit de26ac5 and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos, ThermodynamicOperations, Stream, PipeBeggsAndBrills, TransientWellbore, CO2InjectionWellAnalyzer) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (bundled JAR located from the JVM class path). With the PyPI setup it ran cleanly but fell short of the bar: 7 numbered sections, 5 figures, no schematic or dashboard, no acceptance-check table (only inline asserts), no exercises; Section 3 text still claimed isSafeToOperate() ignores registered impurity thresholds (#3964), which is no longer true on 3.31.0.",
+   "summary": "Parts A-H: A CO2 properties at 200 bara with Span-Wagner cross-check (PR density -1.6/-2.4 %); B Beggs-Brill flowing well with hand hydrostatic-minus-Haaland-friction check (0.38 %); C analyzer vs direct pipe plus a tight 0.5 mol% N2 alarm showing the repaired #3964 flag; D fluid-formation mismatch; E TransientWellbore shutdown with analytical relaxation check (6e-14 K) and initialisation offset; F Hosking & Zhou published results; G inlet-temperature/N2 sweep and inner-h vs specified-U study (mismatch 0.4 K vs -24..-36 K); H handoff export, dashboard, 20 checks; limitations, exercises, further reading.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim commit de26ac5, JPype1==1.7.1 pin, jpype.startJVM(-Xmx2g) and class-origin assertions against the source JAR",
+    "statement that isSafeToOperate() ignores a registered impurity threshold (#3964 repaired; text and a demonstration replace it)"
+   ]
+  },
+  {
+   "path": "notebooks/reservoir/co2_injection_well_integrity_paper_4509.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 18 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 18,
+   "markdown_cells": 19,
+   "figures": 8,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "23/23 acceptance checks (90 single-phase benchmark states, PR better than SRK, mass closure, BHP trends, hand pressure gain within 2 %, mesh, analyzer, lever rule, PR Psat within 1 %, bubble point brackets scan, dew < bubble, shutdown analytical and timestep, elastic 96 MPa, cricondenbar rises with N2, >10 bar margin, archive)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (setup switched from pinned NeqSim source build to PyPI; all previous sections kept)",
+   "status_before": "Old version could not run in this sandbox: its setup cloned equinor/neqsim at pinned commit cb94f1d and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemPrEos, SystemSrkEos, ThermodynamicOperations, Stream, ProcessSystem, PipeBeggsAndBrills, TransientWellbore, CO2InjectionWellAnalyzer, ImpurityMonitor) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim` (bundled JAR located from the JVM class path). With the PyPI setup it ran cleanly (needed a missing `import zipfile` restored with the new setup) but fell short of the bar: 9 numbered sections, 5 figures, no schematic or dashboard, no acceptance-check table (inline asserts and a validation JSON), Colab link pointed at a feature branch. Results identical to the stored source-build run (PR max density error 12.86 %, BHP 180.9-200.1 bara).",
+   "summary": "Parts A-H: A PR/SRK vs Span-Wagner over 90 states; B ProcessSystem injection well with hand pressure-gain check (0.09 %); C mesh and analyzer checks; D N2 partitioning with ImpurityMonitor plus NeqSim bubble/dew-point flashes (49.54/45.70 bara at 10 C, brackets the scanned window) and PR vs Span-Wagner vapour pressure (-0.14 %); E TransientWellbore analytical check; F elastic thermal-stress bound; G new CO2-N2 phase envelopes (1/3/5 mol%) with the flowing paths and margin to the bubble curve; H export, dashboard, 23 checks; limitations, research gaps, exercises, references.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim commit cb94f1d, JPype1==1.7.1/CoolProp==7.2.0 pins, source-tree cleanliness and class-origin assertions",
+    "links to the pinned cb94f1d documentation/source (replaced by master links, original commit named in the references)",
+    "Colab link to the colab/co2-well-integrity-4509 branch (now master)"
+   ]
+  },
+  {
+   "path": "notebooks/process/data_reconciliation_bayesian_digital_twin.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 27 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical; run 1 also exercised the optional NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route with a stand-in JAR (27/27 passed)",
+   "code_cells": 27,
+   "markdown_cells": 30,
+   "figures": 9,
+   "acceptance_checks": 27,
+   "key_checks": [
+    "27/27 named validation checks (steady-state gate, WLS closure and native = NumPy, gross-error localisation, virtual meter, batch estimator recovery, surrogate accuracy, posterior contains truth, holdout RMSE, power monotonicity, flow scaling)",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI with the optional NEQSIM_SOURCE_* route kept for its workflow)",
+   "status_before": "Old version could not run in this sandbox: without NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR it cloned equinor/neqsim master and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every class it uses (DataReconciliationEngine, ReconciliationVariable, SteadyStateDetector, SteadyStateVariable, BatchParameterEstimator, SystemSrkEos, ProcessSystem, Stream, ThrottlingValve, Cooler, Separator, Compressor) exists and works in PyPI neqsim 3.31.0. With the PyPI default it ran cleanly: 17 sections, 9 figures (incl. meter-topology schematic), 27/27 validation checks; results match the stored fdf6b22 source-build run to <0.01 K (posterior mean 0.780598 identical).",
+   "summary": "Meets the bar with a small gap (numbered sections instead of Part letters): mathematical foundation, steady-state gate, native WLS reconciliation vs NumPy, gross-error isolation, native BatchParameterEstimator calibration, NeqSim response surface, Bayesian posterior, holdout, power uncertainty, repeatability, 27 checks, JSON handoff, limitations, exercises, references. Changes are in scripts/generate_data_reconciliation_bayesian_twin_notebook.py (the workflow regenerates the notebook): PyPI default setup, source route only when NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR are both set (tested with a stand-in JAR), runtime/provenance text, one check renamed, validation date; still 27 code cells and 27 checks as the workflow asserts. New on 3.31.0 with nbconvert: BatchParameterEstimator prints debug lines to stdout (#512, cosmetic).",
+   "dropped": [
+    "neqsim==3.18.0 pin and the in-notebook git clone/mvnw build of master when no JAR is supplied",
+    "check name 'source_built_reconciliation_class_loaded' (now 'neqsim_reconciliation_class_loaded_from_runtime_jar', same test)"
+   ]
+  },
+  {
+   "path": "notebooks/AI/NeqSim_and_Seeq.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 14 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the wall-clock runtime_s field of the live-model table (0.052 vs 0.036 s)",
+   "code_cells": 14,
+   "markdown_cells": 23,
+   "figures": 4,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 checks (timestamps, finiteness, mass residual < 1e-8, positive products, export T/P, residual growth, power and density rise with pressure, push completeness)",
+    "all 4 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 18/18 checks passed, 4 figures; the runtime cell stored the `java -version` stderr line (which in this sandbox carried proxy/JVM options).",
+   "summary": "Meets the bar with small gaps (16 sections, 3 data figures + workflow schematic): Seeq search/pull/push contract with a local validation adapter, historian-driven three-stage NeqSim process, measured-vs-modelled power residual, bounded live model and scheduling, export-pressure sensitivity, 18 checks (mass closure 6e-14, monotone power/density, push completeness), deployment checklist, limitations, exercises, references. Only change: Java version read from the running JVM; outputs refreshed.",
+   "dropped": [
+    "subprocess `java -version` call in the runtime cell"
+   ]
+  },
+  {
+   "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+   "verified_date": "2026-12-20",
+   "verified_at_utc": "2026-12-20T08:30:00Z",
+   "neqsim_version": "3.32.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "daily notebook improvement run: latest PyPI neqsim 3.32.0; triage run of the old version passed (13 code cells, zero errors); rebuilt notebook executed top to bottom with nbconvert, zero errors, about 80 s; sandbox JVM stderr stripped from stored outputs",
+   "code_cells": 21,
+   "markdown_cells": 21,
+   "figures": 10,
+   "acceptance_checks": 24,
+   "key_checks": [
+    "24/24 engineering checks (composition, cricondentherm, hydrate curve monotone, JT coefficient, mass closure 2e-15, saturated export gas vs HCDP analyser, monotone operating map, safe window, sensor lag/dead time/bias/stuck/saturation models, heater-trip response, valve backpressure, LO and LOLO alarms activate and clear, drift visible only against the twin, quality gate flags stuck/missing/spike/range/physics, CUSUM vs rolling mean, flow computer, ISO 6976 GCV, payload contract)",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-K (daily improvement; previous top-up kept as the core: architecture, transmitter twin, transient events, residual alerts, JSON payload)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.32.0 (13 code cells, 5 figures, 18 checks) but thin for the topic: one generic architecture diagram, no thermodynamics behind the soft sensors, no use of NeqSim sensor fault/noise/lag models, alarms or analysers, and the transient separator had no outlet valves (pressure jumped back to the separator inventory pressure).",
+   "summary": "Parts A-K: A Purdue/ISA-95 layers with edge/cloud NeqSim twin + digital-twin maturity ladder; B SRK envelope, vdWP hydrate curve and isenthalpic heater-choke path, JT cooling curves; C ProcessSystem twin (heater, choke, separator, gas/liquid valves) with 11 tagged instruments (INPUT/BENCHMARK/VIRTUAL roles, hydrate/HC dew point/water dew point/molar mass analysers) and live-value PFD; D 104-case soft-sensor operating map (outlet T, hydrate and dew-point margins, condensate) with minimum-duty lines; E 3x3 gallery of NeqSim transmitter noise/lag/dead time and SensorFaultType faults; F dynamic run (runTransient with outlet valves) with heater trip, backpressure step, field-vs-twin TT-201 drift and AlarmConfig LO/LOLO events; G 24 h historian re-solved from input tags with a 5-check quality gate (stuck, gap, spikes, range, physics); H rolling mean/EWMA/CUSUM Monte Carlo trade-off; I virtual flow computer (NeqSim Z, ISO 6976 GCV, fixed-Z and ideal-gas error maps, MWh/day); J report-by-exception bandwidth vs error and Sparkplug-style payload; K 24 checks, summary, exercises.",
+   "dropped": [
+    "separate heater first-law/cp section (energy balance now covered by the map and transient checks)",
+    "rolling-KPI temperature/pressure figure (replaced by the quality-gate and detector figures)"
+   ],
+   "neqsim_notes": "3.32.0: LO alarm does not escalate to LOLO within one AlarmConfig (HI -> HIHI does), so LO and LOLO use two holders; VolumeFlowTransmitter ignores setNoiseStdDev; HydrateEquilibriumTemperatureAnalyser getUnit says K but getMeasuredValue('C') is in C; setDelaySteps buffer starts empty (prefill n+1 reads); STUCK_AT_VALUE still adds configured noise."
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "scripts/generate_data_reconciliation_bayesian_twin_notebook.py",
+   "change": "PyPI default setup; optional NEQSIM_SOURCE_* route kept for the reconciliation workflow (workflow file unchanged)"
+  },
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "README.md",
+   "change": "lines for the two CO2 well notebooks say they run on PyPI NeqSim (Parts A-H)"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries (unchanged at 375; file not modified)"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 512,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/512",
+   "title": "NeqSim 3.31: BatchParameterEstimator.solve() prints debug lines to stdout (still on equinor/neqsim master 96f2d82)"
+  }
+ ],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/reservoir/co2_injection_interface_paper_3959.ipynb",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 11,
+   "validation_date": "2026-09-24",
+   "notebook_sha256": "794d0ee71cb60ffab5f443fe448a9e3eb8d948b09892d73b29a88dbb254c82d5",
+   "notebook_git_blob_sha1": "22bee8f074d05221a4986cd1a6dca575e765feb9",
+   "source_commit": "de26ac5eb57d8981de98d6c26b3c810367f5d6c8",
+   "source_jar_sha256": "5d382156b138c4529a61e087999a42b33991d3423c58e86de172b4de775e81c0",
+   "execution": {
+    "method": "Fresh in-process Python/IPython runtime, sequential cells; pinned master source-built JAR supplied by NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR",
+    "all_code_cells_executed_in_order": true,
+    "stored_error_count": 0,
+    "static_figures": 5,
+    "colab_bootstrap_tested": false
+   },
+   "visual_validation": {
+    "renderer": "nbconvert classic HTML; embedded PNGs extracted and visually inspected; equation separately rendered with Matplotlib MathText",
+    "markdown_cells_inspected": 10,
+    "code_cells_inspected": 11,
+    "figures_inspected": 5,
+    "equations_inspected": 1,
+    "result": "All figures legible; equation and source syntax inspected; browser MathJax pass unavailable in restricted runtime"
+   },
+   "engineering_validation": {
+    "fluid_system": "PR classic, pure CO2 and 1 mol% N2",
+    "steady_injection_cases": 2,
+    "design_case_crosscheck": "Analyzer BHP/BHT agree with direct PipeBeggsAndBrills profile to 1e-5",
+    "phase_status": "single phase for all plotted states and shutdown samples",
+    "paper_comparison": "paper-reported values labelled, no THM or leakage prediction",
+    "known_issue": "https://github.com/equinor/neqsim/issues/3964"
+   },
+   "documentation_impact": {
+    "assessment": "New educational fluid-to-THM boundary workflow; no Java library changes",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/reservoir/co2_injection_interface_paper_3959.ipynb"
+    ]
+   },
+   "related_issue": "https://github.com/equinor/neqsim/issues/3959",
+   "moved_from": "co2_injection_interface_paper_20260924.json"
+  },
+  {
+   "path": "notebooks/reservoir/co2_injection_well_integrity_paper_4509.ipynb",
+   "version": "1.0.0",
+   "status": "validated",
+   "execution_status": "passed",
+   "code_cells": 12,
+   "validation_date": "2026-10-22",
+   "notebook_sha256": "60debfd0b2fe45dfd3d97b5b074efe226ce40f4eb1080be66f0315ca7e9f1dca",
+   "notebook_git_blob_sha1": "7bb2d569620cf75ab35a6dff8895ef593ab98add",
+   "source_commit": "cb94f1d10cbc12f5aa6452c095fe58c8ff44f3ae",
+   "source_jar_sha256": "0c6b07476954a54417276cda91d2603ea42fe37adb399715ab428561afb848a8",
+   "runtime": {
+    "neqsim_source_repository": "https://github.com/equinor/neqsim",
+    "neqsim_source_ref": "cb94f1d10cbc12f5aa6452c095fe58c8ff44f3ae",
+    "jar_sha256": "0c6b07476954a54417276cda91d2603ea42fe37adb399715ab428561afb848a8",
+    "java": "17.0.20",
+    "python": "3.12.14",
+    "packages": {
+     "JPype1": "1.7.1",
+     "numpy": "2.5.4",
+     "pandas": "3.1.0",
+     "matplotlib": "3.11.2",
+     "CoolProp": "7.2.0"
+    },
+    "class_origin_verified": true
+   },
+   "execution": {
+    "method": "New isolated Python venv; fresh in-process IPython process, sequential code cells; source-built shaded JAR from clean pinned master worktree",
+    "all_code_cells_executed_in_order": true,
+    "stored_error_count": 0,
+    "stderr_output_count": 0,
+    "static_figures": 5,
+    "colab_network_bootstrap_tested": false,
+    "commands": [
+     "bash mvnw -q -DskipTests -Dmaven.test.skip=true -Dcheckstyle.skip -Dspotless.skip=true -Dmaven.javadoc.skip=true package (exit 0; Maven prepared with work-with-neqsim prepare_maven.py)",
+     "NEQSIM_SOURCE_ROOT=<clean-source> NEQSIM_SOURCE_JAR=<source-built-jar> python scripts/execute_notebook_inprocess.py notebooks/reservoir/co2_injection_well_integrity_paper_4509.ipynb (exit 0)",
+     "python -m unittest discover -s scripts -p 'test_check_notebook.py' (exit 0; 6 tests)",
+     "scripts/check_notebook.py validate_notebook(strict_execution=True, expected_code_cells=12, require_main_source=True): 0 errors, 0 warnings",
+     "Catalog link audit against GitHub-plugin default-branch tree: all local notebook links valid; only catalog cell 3 changed"
+    ],
+    "repository_wide_integrity": "Delegated to existing notebook-integrity GitHub Actions workflow; not run locally on a partial checkout"
+   },
+   "visual_validation": {
+    "renderer": "nbconvert 7.17.2 classic HTML; Chromium 134 headless via Playwright; MathJax 3.2.2 SVG-full",
+    "markdown_cells_inspected": 10,
+    "code_cells_inspected": 12,
+    "math_expressions_inspected": 25,
+    "display_equations_inspected": 4,
+    "figures_inspected": 5,
+    "result_tables_inspected": 8,
+    "math_render_errors": 0,
+    "result": "All 22 rendered cells visually inspected; all math, figures and tables legible, no clipped output, no truncated table columns; independent static PNG figures retained"
+   },
+   "engineering_validation": {
+    "relative_mass_error_max": 0.0,
+    "component_mole_fraction_residual_max": 1.1275702593849246e-16,
+    "mesh_40_to_80_abs_changes": {
+     "BHP_bara": 0.07168886694850585,
+     "BHT_C": 0.04376870676588851
+    },
+    "analyzer_direct_abs_difference_max": 0.0,
+    "shutdown_analytical_error_K": 5.684341886080802e-14,
+    "shutdown_timestep_endpoint_error_K": 1.1368683772161603e-13,
+    "shutdown_assumed_minus_flowing_initial_BHT_K": 12.233166566371665,
+    "paper_numerical_reproduction": false,
+    "integrity_qualification": false
+   },
+   "documentation_impact": {
+    "assessment": "New educational CO2 well/thermal-loading companion; no Java API changes. Adds assumptions, units, limits, source provenance and reusable outputs.",
+    "updated": [
+     "README.md",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/reservoir/co2_injection_well_integrity_paper_4509.ipynb"
+    ]
+   },
+   "related_issues": [
+    "https://github.com/equinor/neqsim/issues/4509",
+    "https://github.com/equinor/neqsim/issues/2911",
+    "https://github.com/equinor/neqsim/issues/4228",
+    "https://github.com/equinor/neqsim/issues/3964"
+   ],
+   "limitations": [
+    "Synthetic inputs; full SPE-229116-MS numerical cases unavailable; no paper reproduction claimed",
+    "PR/SRK density errors reported against independent pure-CO2 Span-Wagner HEOS; no reference-mixture validation",
+    "Native TransientWellbore uses assumed initial temperature and fixed-density hydrostatics; current results not a conservative closed-inventory transient",
+    "Elastic axial thermal loading only; wall temperature and restraint are assumed; no integrity, fatigue, leakage, solid-CO2 or safety-factor qualification"
+   ],
+   "moved_from": "co2_well_integrity_4509_20261022.json"
+  },
+  {
+   "path": "notebooks/process/data_reconciliation_bayesian_digital_twin.ipynb",
+   "verified_date": "2026-09-01",
+   "verified_at_utc": "2026-09-01T15:17:29Z",
+   "neqsim_version": "Python bridge 3.18.0 with Java runtime built from equinor/neqsim master commit fdf6b227b4240589ebbfb900527b37e667f3efc8",
+   "neqsim_commit": "fdf6b227b4240589ebbfb900527b37e667f3efc8",
+   "neqsim_jar_sha256": "070494e0b9488e1c2d1f2ba75c212466346ee6c07eed950001fa5360daecfbd0",
+   "python_version": "3.12.13",
+   "java_version": "17.0.20",
+   "numpy_version": "2.5.2",
+   "pandas_version": "3.0.5",
+   "matplotlib_version": "3.10.8",
+   "scipy_version": "1.17.0",
+   "nbformat_version": "5.11.1",
+   "nbconvert_version": "7.17.1",
+   "execution_status": "passed",
+   "execution_method": "Clean isolated Python 3.12 process; all 27 code cells executed top-to-bottom against the source-built NeqSim master JAR with retained stdout, tables, JSON, and inline figures.",
+   "code_cells": 27,
+   "substantive_code_cells": 27,
+   "markdown_cells": 30,
+   "git_blob_sha1": "6f117a2f7911311568114264114d8e3c4c9d25ca",
+   "notebook_bytes": 1039574,
+   "publication": {
+    "branch": "codex/data-reconciliation-bayesian-digital-twin",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/process/data_reconciliation_bayesian_digital_twin.ipynb",
+     "scripts/generate_data_reconciliation_bayesian_twin_notebook.py",
+     ".github/workflows/data-reconciliation-bayesian-twin-validation.yml",
+     "notebooks/maintenance_ledger/data_reconciliation_bayesian_twin_20260901.json",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "README.md"
+    ]
+   },
+   "data_scope": {
+    "type": "deterministic synthetic teaching data",
+    "base_seed": 20260901,
+    "derived_seeds": "Base seed plus one for calibration noise and plus two for posterior sampling.",
+    "model_basis": "SRK with classic mixing rule",
+    "integrity": "Synthetic truth, measurement uncertainties, random seed, resolved NeqSim commit, and source-JAR SHA-256 are retained in the notebook outputs."
+   },
+   "capabilities_demonstrated": [
+    "native Cao-Rhinehart steady-state qualification for historian-style signals",
+    "native uncertainty-weighted linear data reconciliation with an independent NumPy cross-check",
+    "global chi-square testing, normalized-residual ranking, and gross-error isolation",
+    "virtual-meter reconstruction after exclusion of a demonstrably suspect measurement",
+    "native NeqSim batch calibration of compressor polytropic efficiency",
+    "NeqSim-generated response surfaces with off-grid emulator validation",
+    "sequential Bayesian inference with prior, posterior, and credible interval",
+    "held-out posterior-predictive validation",
+    "propagation of parameter uncertainty to compressor-power decisions",
+    "machine-readable JSON handoff with provenance, validation, and limitations"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 27,
+    "assertions_failed": 0,
+    "repository_checker_errors": 0,
+    "repository_checker_warnings": 0,
+    "retained_png_figures": 9,
+    "display_equations": 5,
+    "stderr_streams": 0,
+    "execution_errors": 0
+   },
+   "result_summary": {
+    "first_all_tag_steady_sample": 46,
+    "normal_chi_square": 0.2904018361751536,
+    "maximum_post_balance_residual_kg_h": 7.275957614183426e-12,
+    "gross_error_candidate": "separator_gas",
+    "raw_candidate_error_kg_h": 565.0,
+    "virtual_meter_error_kg_h": 34.38566047148197,
+    "synthetic_efficiency_truth": 0.78,
+    "native_batch_efficiency": 0.7806156712444108,
+    "bayesian_posterior_mean": 0.780598291398739,
+    "bayesian_95_interval": [
+     0.7777569776605775,
+     0.7833774383972046
+    ],
+    "holdout_rmse_K": 0.36818662979379674,
+    "holdout_interval_coverage": 1.0,
+    "probability_below_1_70_MW": 0.7652397196576916,
+    "validation_checks_passed": 27,
+    "validation_checks_total": 27
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 HTML with MathJax source and nine retained Matplotlib PNG outputs",
+    "display_equations_inspected": 5,
+    "figures_inspected": 9,
+    "result": "passed",
+    "notes": "Every retained figure was inspected at original resolution for titles, units, legends, thresholds, uncertainty bands, clipping, overlap, and consistency with stored numerical results. All display equations use Colab-safe compact dollar delimiters."
+   },
+   "documentation_impact": "Adds the planned replacement for the retired synthetic-data-generation notebook to the AI/digital-twin catalog and README featured list. It complements the existing online-simulation, model-versus-measurement, IoT, and machine-learning notebooks with measurement trust, inference, and uncertainty governance.",
+   "known_upstream_issue": {
+    "repository": "equinor/neqsim",
+    "number": 3393,
+    "url": "https://github.com/equinor/neqsim/issues/3393",
+    "impact": "The core data-reconciliation example uses obsolete API calls; this notebook uses and validates the current signatures."
+   },
+   "issue_handling": "Opened equinor/neqsim issue #3393 with the failing calls, current replacements, environment, and acceptance criteria. The new notebook links the issue and independently validates the corrected API usage.",
+   "moved_from": "data_reconciliation_bayesian_twin_20260901.json"
+  },
+  {
+   "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+   "verified_date": "2026-07-31",
+   "verified_at_utc": "2026-07-31T08:15:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-iot-industry4-final3-20260731-0959 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260731T081336Z-ca19f7dad53b",
+    "verified_public_pypi_wheels": 48,
+    "manifest_created_at_utc": "2026-07-31T08:13:36Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and default validation-toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 12,
+    "markdown": 17,
+    "total": 29
+   },
+   "preservation": {
+    "original_cells": 23,
+    "original_cells_preserved": 23,
+    "pre_existing_examples": 7,
+    "pre_existing_examples_preserved": 7,
+    "pre_existing_figure_cells": 3,
+    "pre_existing_figure_cells_preserved": 3,
+    "pre_existing_stored_figures": 0,
+    "details": "Preserved and integrated the architecture diagram, NeqSim process and transmitters, baseline snapshot, transient heater and valve events, telemetry plot, rolling-KPI plot, and JSON payload example."
+   },
+   "repairs": [
+    "replaced the unpublished GitHub installation with a public-PyPI-compatible conditional setup",
+    "corrected the syntactically invalid architecture plotting cell and malformed multiline strings",
+    "initialized the process at steady state before enabling separator inventory dynamics",
+    "bounded the valve disturbance with an explicit 42 bara target after an initial open-loop formulation produced nonphysical late-time pressure",
+    "standardized pressure, temperature, flow, duty, and time field names with explicit units",
+    "added deterministic noise and drift, persistence-qualified alerts, payload quality fields, and focused engineering assertions"
+   ],
+   "neqsim_capabilities": [
+    "SRK rich-gas fluid construction with classic mixing rule and multiphase checking",
+    "Stream, Heater, ThrottlingValve, Separator, and ProcessSystem composition",
+    "steady-state initialization followed by separator transient inventory behavior",
+    "TemperatureTransmitter, PressureTransmitter, and VolumeFlowTransmitter measurements",
+    "heater-duty and valve-pressure disturbances with timestamped process telemetry",
+    "gas and liquid outlet retrieval with process mass-balance validation"
+   ],
+   "practical_application": "An end-to-end physics-informed IIoT workflow builds and initializes a rich-gas process, attaches unit-explicit transmitters, executes a 360-second disturbance scenario, creates soft-sensor residuals and persistence-qualified alerts, validates physical and data-contract behavior, and serializes a local historian or message-broker payload.",
+   "figures": {
+    "previous_figure_cells_preserved": 3,
+    "previous_figures_numerically_refreshed": 3,
+    "new_figures": 1,
+    "total_retained_figures": 4,
+    "purposes": [
+     "edge-to-enterprise physics-informed IIoT architecture",
+     "transient temperature, pressure, and actual-volume-flow response",
+     "rolling temperature and pressure KPIs",
+     "soft-sensor residual and persistence-qualified drift alert"
+    ],
+    "visual_inspection": "Passed at original resolution and in a four-panel contact sheet. Titles, labels, units, legends, accessible colors, event markers, limits, scales, clipping, overlap, and numerical interpretation were verified."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 3,
+    "inline_expressions": 7,
+    "source_check": "Standalone display delimiters, balanced inline delimiters, single-backslash commands, and absence of obsolete or doubled delimiters verified.",
+    "visual_preview": "State-transition, model-residual, moving-average fraction, summation, subscripts, bold vectors, and delta symbols rendered correctly."
+   },
+   "key_checks": [
+    "12/12 code cells executed sequentially with zero errors or stderr",
+    "13/13 named engineering assertions passed",
+    "all 180 transient telemetry rows are finite and strictly time ordered",
+    "feed composition closes to 1.0",
+    "initial process relative mass residual is 1.516e-16",
+    "initial downstream pressure equals the 45 bara target",
+    "heater duty increase raises the modeled outlet temperature",
+    "valve event reaches the bounded 42 bara target without nonphysical pressure",
+    "pre-drift rolling residual remains below the 1 degree C threshold",
+    "first persistence-qualified drift alert occurs at 280 seconds",
+    "five-record JSON payload has the complete schema and quality flag",
+    "all four retained figures passed visual and numerical inspection",
+    "nbformat, JSON, code readability, equations, Colab badge, catalog occurrence, and changed links passed",
+    "maximum code-line length is 77 characters"
+   ],
+   "results": {
+    "initial_heater_outlet_temperature_C": 45.485278,
+    "initial_downstream_pressure_bara": 45,
+    "initial_gas_flow_actual_m3_h": 1357.37552,
+    "initial_relative_mass_residual": 1.516e-16,
+    "minimum_event_pressure_bara": 42,
+    "first_persistent_temperature_alert_s": 280,
+    "telemetry_rows": 180
+   },
+   "summary": "Modernized a broken, unexecuted IoT tutorial into a reproducible NeqSim digital-twin workflow with current public APIs, bounded process disturbances, real virtual instruments, engineering validation, anomaly detection, retained figures, equations, deployment boundaries, and a reusable IIoT payload contract.",
+   "documentation_impact": "The executed notebook is the user-facing documentation update. No NeqSim public API, default, or numerical implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-iot-industry4-notebook",
+    "files": [
+     "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "moved_from": "part-006.json"
+  },
+  {
+   "path": "notebooks/AI/NeqSim_and_Seeq.ipynb",
+   "verified_date": "2026-08-01",
+   "verified_at_utc": "2026-08-01T02:18:50Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-seeq-integration-final-20260801-0354 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260801T021533Z-0d682dd77f56",
+    "verified_public_pypi_wheels": 48,
+    "manifest_created_at_utc": "2026-08-01T02:15:33Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested validation-toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 14,
+    "markdown": 23,
+    "total": 37
+   },
+   "preservation": {
+    "original_cells": 22,
+    "original_cells_preserved": 22,
+    "pre_existing_examples": 9,
+    "pre_existing_examples_preserved": 9,
+    "pre_existing_figures": 1,
+    "pre_existing_figures_preserved": 1,
+    "pre_existing_figures_numerically_refreshed": 0,
+    "details": "Preserved all original cells and workflows: PyPI/Java setup intent, Seeq search and pull, field-data mapping, multistage process construction, simulation result packaging, historical push, live model execution, and scheduled push. Retained the original NeqSim-Seeq illustration and process-comparison link; replaced unsafe or non-executable fragments with credential-free, bounded equivalents."
+   },
+   "repairs": [
+    "replaced unconditional pip and in-notebook JDK installation with a public-PyPI-compatible conditional NeqSim setup and runtime-version reporting",
+    "replaced the undefined wellfluid, commented NeqSim import, outdated process calls, and placeholder multistage model with a current executable SRK process",
+    "repaired invalid ellipses, duplicate mapping keys, undefined row variables, and inconsistent field names with a typed unit-explicit data contract",
+    "replaced credential-dependent repository execution with a LocalSeeqAdapter that preserves search, pull, and push semantics without external credentials",
+    "replaced the unbounded live scheduler with a bounded three-job demonstration and explicit deployment guidance",
+    "added hourly timezone-aware historian data, output quality gates, process mass closure, residual monitoring, and export-pressure sensitivity"
+   ],
+   "neqsim_capabilities": [
+    "SRK fluid construction with classic mixing rule and multiphase checking",
+    "Stream, Heater, Valve, two- and three-phase Separator, Mixer, Compressor, Cooler, Splitter, Pump, and ProcessSystem composition",
+    "threaded ProcessSystem execution with a bounded timeout",
+    "unit-aware process input updates and gas, oil, water, power, density, and temperature retrieval",
+    "three-stage separation with LP/MP gas recompression, export compression, fuel split, and oil export pumping",
+    "historian batch evaluation, live single-point evaluation, mass-balance validation, and export-pressure sensitivity"
+   ],
+   "practical_application": "A credential-free Seeq-style workflow searches and pulls 24 hourly operating points, validates and maps the signals into a reusable multistage NeqSim flowsheet, runs each case, retrieves and quality-checks products and compressor duty, compares modeled and illustrative measured power, pushes modeled signals locally, executes three bounded live jobs, and evaluates 90-to-150 bara export-pressure scenarios.",
+   "figures": {
+    "previous_figures_preserved": 1,
+    "previous_figures_numerically_refreshed": 0,
+    "external_visuals_preserved": 1,
+    "new_figures": 4,
+    "total_retained_figures": 5,
+    "purposes": [
+     "original NeqSim-Colab and Seeq integration illustration",
+     "search-pull-validation-simulation-quality-gate-push workflow",
+     "hourly historian feed-rate and pressure inputs",
+     "modeled-versus-illustrative measured compressor power and residual",
+     "export-pressure compressor-power and gas-density sensitivity"
+    ],
+    "visual_inspection": "Passed at original resolution. Titles, labels, units, legends, accessible colors, scales, clipping, overlap, timestamps, dual axes, and numerical interpretation were verified. The external original illustration was preserved and its repository provenance verified."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 2,
+    "inline_expressions": 3,
+    "source_check": "Standalone display delimiters with surrounding blank lines, balanced inline delimiters, single-backslash commands, and absence of obsolete or doubled delimiters verified.",
+    "visual_preview": "Residual, fraction, absolute-value, summation, dotted mass-flow, subscript, hat, and unit expressions rendered correctly in a Jupyter-compatible mathematical preview."
+   },
+   "key_checks": [
+    "14/14 code cells executed sequentially with zero errors or stderr",
+    "18/18 named engineering assertions passed",
+    "all 22 original cells and nine original code workflows were preserved and integrated",
+    "the 24 historian timestamps are unique, ordered, timezone-aware, and exactly hourly",
+    "all field inputs and modeled outputs are finite",
+    "base and sensitivity process cases close mass balance below 1e-8 relative residual",
+    "maximum relative process mass residual is 2.151e-13",
+    "sales gas, export oil, and compressor power remain positive",
+    "export temperature equals the 35 degree C target and export pressure matches each input",
+    "compressor power and gas density increase monotonically with export pressure",
+    "historical push returns all rows and each of three live jobs pushes one row",
+    "all five retained figures passed visual inspection",
+    "nbformat, JSON, code readability, equations, Colab badge, catalog occurrence, preserved links, and changed links passed",
+    "maximum code-line length is 87 characters"
+   ],
+   "results": {
+    "historian_rows": 24,
+    "initial_compressor_power_kW": 179.357829,
+    "live_compressor_power_kW": [
+     178.118502,
+     182.751051,
+     187.784035
+    ],
+    "export_pressure_sensitivity_bara": [
+     90,
+     105,
+     120,
+     135,
+     150
+    ],
+    "sensitivity_compressor_power_kW": [
+     130.540869,
+     161.080566,
+     188.626694,
+     213.849474,
+     237.214009
+    ],
+    "sensitivity_export_gas_density_kg_m3": [
+     102.129848,
+     123.26093,
+     144.046742,
+     163.764213,
+     181.942718
+    ],
+    "maximum_relative_process_mass_residual": 2.151e-13
+   },
+   "summary": "Modernized a broken, unexecuted Seeq integration notebook into a reproducible NeqSim process-data tutorial that preserves every original cell and workflow while adding a realistic multistage processing model, credential-free historian adapter, bounded live execution, quality gates, technical graphics, equations, and deployment guidance.",
+   "documentation_impact": "The executed notebook is the user-facing integration documentation update. No NeqSim public API, default, or numerical implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-neqsim-seeq",
+    "files": [
+     "notebooks/AI/NeqSim_and_Seeq.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "moved_from": "part-006.json"
+  },
+  {
+   "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T06:54:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 13 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 13,
+   "markdown_cells": 19,
+   "figures": 5,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 engineering checks (composition, mass closure, pressure target, telemetry, events, heater step and duty cut, valve dip, residual/persistence alert, heater first law, monotone map, cp estimate within 10 %, transient = steady map, payload)",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (checks 13 -> 18, heater energy-balance soft-sensor section and figure, java version from the JVM, LaTeX fix)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv but was short of the bar on checks: 13 engineering checks, 4 figures (1 schematic); runtime cell stored `java -version` stderr; intro still said NeqSim 3.16.0; the transient-model equation had a corrupted '\\right' (carriage return).",
+   "summary": "Meets the bar after a top-up (numbered sections): IIoT architecture schematic, NeqSim heater/valve/separator twin with transmitters, deterministic transient with heater and valve events, rolling KPIs and persistence alert, JSON payload, new Section 6 heater soft-sensor check (first law closes to 7e-9 W, transient settles on the steady map to 2e-12 K, Q/(m cp) estimate +6 % explained by water evaporation 1120 -> 1976 ppm), use cases, checklist, anomaly interpretation, 18 checks, limitations. Interpretation text now states that the valve trim only dips the outlet pressure for one sample before the transient separator restores ~45.1 bara.",
+   "dropped": [
+    "subprocess `java -version` call",
+    "'NeqSim 3.16.0' wording in the introduction"
+   ]
+  }
+ ]
+}

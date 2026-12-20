@@ -1,0 +1,666 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-fielddevelopment-ao",
+ "updated_at": "2026-12-17T08:43:12Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fielddevelopment/npv.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:43:12Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 15 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical (only the integer wall-clock run time may differ)",
+   "code_cells": 15,
+   "markdown_cells": 21,
+   "figures": 8,
+   "acceptance_checks": 22,
+   "key_checks": [
+    "22/22 checks (composition, convergence, finite results, rate cap, arrival >= 29.98 bara, constrained years on the limit, rate non-increasing, delivery 110 bara, positive power, monotone depletion, mass residual, CAPEX and NPV identities, break-even, emissions, LHV, sensitivity signs)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (failed on 3.31: Adjuster stuck at its bound, #517 -> bracketed rate solve; java version from JVM; checks 20 -> 22)",
+   "status_before": "Run of the old version in its own fresh venv FAILED on PyPI 3.31.0 at forecast year 19: PipeBeggsAndBrills HydraulicDomainException 'Non-positive pipeline pressure: -8.04 bara'. Cause: the Adjuster on producer flow in MSm3/day steps up from the 10 MSm3/d cap (assumes positive gain), stays on the bound and reports solved() (error 0.9*tolerance), so arrival fell to 26 and 15 bara in years 17-18 before the pipe failed. Same behaviour with neqsim 3.16.0 in an isolated repro, unchanged on equinor/neqsim master 96f2d82; filed as #517. Also stored `java -version` stderr.",
+   "summary": "All sections kept (tax/tariff context, fluid, DCF model, NeqSim reservoir-well-flowline-host-compressor-cooler-valve network, 25-year forecast, OPEX/CAPEX, economics, uncertainty, emissions, validation, limitations, exercises, references). The Adjuster was replaced by a visible bisection on producer rate that runs the full ProcessSystem per trial (infeasible trials = non-positive pressure exceptions), with an explanatory note linking #517. Results reproduce the stored 3.16 run within 0.5 % (year-17 rate 9.794 vs 9.792 MSm3/d, recovery 58.69 %, NPV after tax 4.91 bn NOK, break-even 0.651 NOK/Sm3). Two checks added: constrained years sit on the 30 bara limit (0.05 bar), rate never rises during depletion. Meets the bar with small gaps (sectioned, not lettered Parts).",
+   "dropped": [
+    "Adjuster 'Arrival pressure controller' object (replaced by the bisection rate solve, see #517)",
+    "subprocess `java -version` call"
+   ]
+  },
+  {
+   "path": "notebooks/fielddevelopment/process_cost_estimation_and_economics.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:43:12Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 17 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical (only the integer wall-clock run time may differ)",
+   "code_cells": 17,
+   "markdown_cells": 19,
+   "figures": 6,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "17-check validation gate (composition, separator balance, power, export pressure, weights, impeller sizing issues empty, tip speed, skid weight, CAPEX scope order, PEC/OPEX reconciliation, location/material/capacity/CEPCI trends, NPV, JSON sections) plus 6 option assertions",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (compressor impeller sizing speed set, #518; checks 14 -> 17 in the validation gate)",
+   "status_before": "Ran cleanly on PyPI 3.31.0 in its own fresh venv. NeqSim 3.31 changes vs the stored 3.16 run: compressor PEC 210 k -> 418 k USD (3.31 cost includes the driver), total PEC 266,870 -> 478,173 USD, GRC scale exponent 0.642 -> 0.326, NPV 9.30 -> 7.32 MUSD; the final concept choice (North Sea 10 kt/h) is unchanged and the narrative has no hard-coded numbers. Total mechanical weight jumped 1.3 t -> 61.8 t because CompressorMechanicalDesign now sizes impellers at the compressor speed, default 3000 rpm (1.52 m impeller, 61 t skid; getImpellerSizingIssues non-empty but not surfaced) - filed as #518.",
+   "summary": "Content kept. The compressor shaft speed is set to 20,000 rpm (study-basis row added, markdown note on the 3.31 sizing basis and #518); power and outlet temperature are unchanged, the skid weight is 0.71 t (5 stages, 177 mm impellers, 185 m/s tip speed). A compressor-design table and three gate checks were added (no impeller sizing issues, tip speed < 350 m/s, skid 0.2-20 t). 17-check validation gate plus 6 option-level assertions; 6 figures incl. process-boundary schematic.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/fielddevelopment/offshore_facility_concept_selection_with_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:43:12Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 30 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical (only the integer wall-clock run time may differ)",
+   "code_cells": 30,
+   "markdown_cells": 22,
+   "figures": 11,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 validation checks (composition, metocean, return levels, dispersion, separator balance, tie-back pressure, power/duty finite, compressor and cooler first-law closure 0.5 %, isenthalpic valve, hand discharge T 15 %, single-phase outlets, topsides limits, MCDA vs TOPSIS, robust winner, concept counts, Monte Carlo)",
+    "all 11 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (install unpinned from neqsim==3.16.0; first-law and hand checks; checks 10 -> 18)",
+   "status_before": "Ran cleanly on PyPI 3.31.0 in its own fresh venv and reproduced the stored 3.16 results within 0.03 % (compressor 3.897 MW, same rankings and Monte Carlo statistics). Gaps: only 10 validation checks; the install cell pinned neqsim==3.16.0, so a fresh Colab would install the old release; a pandas 4 deprecation warning (DatetimeIndex.dayofyear).",
+   "summary": "All 52 cells kept. Eight checks added to the validation table: compressor power = NeqSim enthalpy rise (0.5 %), aftercooler duty = enthalpy drop (0.5 %), inlet valve isenthalpic with JT cooling, discharge temperature within 15 % of an ideal-gas isentropic hand estimate (201.5 vs 191.2 C), single-phase separator outlets, feasible concepts within topsides limit, MCDA and TOPSIS agree, robust Monte Carlo winner = base winner. day_of_year fix; '3.16.0' text references made release-neutral.",
+   "dropped": [
+    "neqsim==3.16.0 pin in the install cell",
+    "reference link to the 3.16.0 PyPI page (now the unversioned project page)"
+   ]
+  },
+  {
+   "path": "notebooks/fielddevelopment/metocean_and_field_development.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:43:12Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "old version not runnable here (Maven download blocked); triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 27 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical (only the integer wall-clock run time may differ)",
+   "code_cells": 27,
+   "markdown_cells": 26,
+   "figures": 12,
+   "acceptance_checks": 38,
+   "key_checks": [
+    "38/38 checks (provenance hash, data quality, climate seasonality, tables, weather-window cross-check, season, GEV cross-check, contour, spectral moment, tide, NeqSim flow/pressure, NTU hand check, monotone sweeps, sII hydrate, Hammerschmidt, MEG range, compression Z*T scaling, hot day, cooler duty)",
+    "all 12 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (Maven source build -> PyPI; three new NeqSim parts; checks 13 asserts -> 38)",
+   "status_before": "Old setup pinned neqsim==3.16.0, git-cloned equinor/neqsim master and built it with mvnw, then loaded that JAR before JVM start (probe class EngineeringDesignLoop). In this sandbox the old version cannot run: the Maven wrapper download from repo.maven.apache.org is blocked (HTTP 403). Per the source-build rule every class it uses (SystemSrkEos, Stream, PipeBeggsAndBrills) exists in PyPI neqsim 3.31.0, so the setup was switched to pip and the notebook proceeded normally; no CI workflow or scripts/ generator references it. With PyPI it ran cleanly, but it fell short of the bar: NeqSim was used in one section only (two seawater cases), 7 figures, 13 bare asserts, no learning-objective/Parts structure, no summary dashboard or schematic.",
+   "summary": "Every metocean section kept and grouped into Parts A-D (snapshot and xarray climate; metocean-stats tables, weather windows and the installation-season cost screen; pyextremes GEV with SciPy cross-check; virocon IFORM contour, wavespectra JONSWAP and UTide), with new cross-checks (winter/summer Hs ratio, Spearman agreement of own waits with metocean-stats 0.99, trapezoidal Hm0 = 4 sqrt(m0), recovered M2 amplitude). New NeqSim parts: E tie-back thermal sweep (seabed 2-14 C x U 0.6/1.2/2.2) with an NTU hand check within 0.74 K and temperature profiles; F CPA sI/sII hydrate curve (sII 22.8 C at 165 bara), monthly arrival vs hydrate margin for bare and insulated lines with an explicit assumed seabed-temperature model, MEG demand (~46 wt%) with a Hammerschmidt (K=1297) check within 1.5 K; G air-cooled export compression by month and on a P99 hot day with Z*T scaling check. H dashboard and 38-check table; boundary-chain schematic; limitations, exercises, further reading.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim master, neqsim==3.16.0 pin, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route and EngineeringDesignLoop class-location assertion",
+    "closing 'Decision, limitations, and next work' paragraph (its points moved into the new Limitations section)",
+    "exercise 3 'sweep seawater temperature and U' (now done in Part E; replaced by an insulation-for-3-K-margin exercise)"
+   ]
+  },
+  {
+   "path": "notebooks/fielddevelopment/earth_tools_and_field_development.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:43:12Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "old version not runnable here (Maven download blocked); triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 23 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical (only the integer wall-clock run time may differ)",
+   "code_cells": 23,
+   "markdown_cells": 22,
+   "figures": 10,
+   "acceptance_checks": 30,
+   "key_checks": [
+    "30/30 checks (CRS, haversine, raster area, depth range, graph, routes, exclusion, weight sensitivity, sII hydrate, envelope, wellhead state, flow conservation, cooling, segmented vs single, hand dP 15 %, bore trends, erosion, feasible bore, pressure margin, NPV, annuity)",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (Maven source build -> PyPI; NeqSim fluid, profile and line-sizing parts; checks 13 asserts -> 30)",
+   "status_before": "Old setup pinned neqsim==3.16.0, git-cloned equinor/neqsim master and built it with mvnw, then loaded that JAR before JVM start (probe class EngineeringDesignLoop). In this sandbox the old version cannot run: the Maven wrapper download from repo.maven.apache.org is blocked (HTTP 403). Per the source-build rule every class it uses (SystemSrkEos, Stream, PipeBeggsAndBrills) exists in PyPI neqsim 3.31.0, so the setup was switched to pip and the notebook proceeded normally; no CI workflow or scripts/ generator references it. With PyPI it ran cleanly, but it fell short of the bar: one NeqSim calculation (one pipe per route), 4 figures, 13 bare asserts, no Parts structure, no hand check, dashboard or schematic. SODIR live refresh stays opt-in (factmaps.sodir.no not needed).",
+   "summary": "All geospatial content kept (vector layers, raster, least-cost routes, NeqSim one-segment hydraulics, host economics, folium map) and grouped into Parts A-C and G with new cross-checks (UTM vs haversine 0.25 %, rasterized vs polygon exclusion area, depth-weight route sensitivity, closed-form annuity). New NeqSim parts: D SRK phase envelope (cricondentherm 15.1 C, cricondenbar 101 bara) and CPA sI/sII hydrate curve (23.1 C at 175 bara); E 12-segment model following the sampled seabed with P/T profiles vs the one-segment model and a Darcy-Weisbach/Haaland hand check (17.0 vs 19.1 bar, 8-inch); F bore sweep 6-16 inch on both routes with API RP 14E erosional ratio and hydrate margin (8 inch is the smallest feasible bore; every bare option needs hydrate control). H dashboard, 30-check table, workflow schematic, limitations, exercises, further reading.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim master, neqsim==3.16.0 pin, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route and EngineeringDesignLoop class-location assertion",
+    "exercise 1 wording 'slope and exclusion weights' (slope term is negligible on this seabed; now depth weights)"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  }
+ ],
+ "issues_filed": [
+  "https://github.com/EvenSol/NeqSim-Colab/issues/517",
+  "https://github.com/EvenSol/NeqSim-Colab/issues/518"
+ ],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/fielddevelopment/earth_tools_and_field_development.ipynb",
+   "verified_date": "2026-08-05",
+   "verified_at_utc": "2026-08-05T07:20:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-earth-metocean-render --neqsim-version 3.16.0 --extra-package geopandas --extra-package shapely --extra-package pyproj --extra-package rasterio --extra-package rioxarray --extra-package scikit-image --extra-package networkx --extra-package folium --extra-package metocean-api --extra-package metocean-stats --extra-package wavespectra --extra-package virocon --extra-package pyextremes --extra-package utide --extra-package nbconvert --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260805T070646Z-7e243889655c",
+    "verified_public_pypi_wheels": 126,
+    "manifest_created_at_utc": "2026-08-05T07:06:46Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested geospatial/rendering toolchain verification passed."
+   },
+   "neqsim_master_source": {
+    "repository": "https://github.com/equinor/neqsim.git",
+    "ref": "master",
+    "commit": "9e8d44a141bba600026d2229969b49af50f34237",
+    "runtime_jar_sha256": "4f65f4a3018c8d4f10b84c367c906de212c52b3dbd7b133f0887550df5d9552e",
+    "class_probe": "neqsim.process.engineering.design.EngineeringDesignLoop",
+    "loaded_class_location": "the locally built neqsim-3.16.0.jar from the recorded source commit",
+    "verification": "The notebook records git rev-parse HEAD, hashes the runtime JAR, sets NEQSIM_JVM_AUTOSTART=0, adds that JAR before JVM startup, and asserts the probe class protection-domain location."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 13 code cells sequentially from an empty in-process IPython namespace in the final fresh bootstrap environment. Retained tables, four PNG figures, and one Folium map; zero error outputs and zero stored stderr.",
+   "code_cells": 13,
+   "substantive_code_cells": 13,
+   "markdown_cells": 12,
+   "publication": {
+    "branch": "agent/earth-tools-field-development",
+    "mode": "pull request",
+    "commit": "the branch commit containing this ledger entry",
+    "files": [
+     "notebooks/fielddevelopment/earth_tools_and_field_development.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/earth_tools_field_development_20260805.json"
+    ]
+   },
+   "packages_demonstrated": {
+    "geopandas": "1.1.4",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.2",
+    "rasterio": "1.5.0",
+    "rioxarray": "0.23.0",
+    "xarray": "2026.7.0",
+    "scikit-image": "0.26.0",
+    "networkx": "3.6.1",
+    "folium": "0.20.0"
+   },
+   "data_provenance": {
+    "executed_case": "Deterministic synthetic discovery, hosts, bathymetry, exclusion, commercial inputs, and fluid; no real asset recommendation is represented.",
+    "public_interface": "Guarded example for the official SODIR FactMaps REST base, with documented pipeline layer 311, discovery layer 504, and current production-licence layer 616.",
+    "crs": "EPSG:4326 exchange geometries reprojected to EPSG:32631 before distance, rasterization, and routing operations."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK gas-condensate and water fluid construction with classic mixing rule and multiphase checking",
+    "unit-aware stream flow, pressure, and temperature specifications",
+    "PipeBeggsAndBrills tie-back length, diameter, roughness, elevation, discretization, seabed temperature, and heat-transfer configuration",
+    "arrival pressure, arrival temperature, and outlet-flow retrieval for host screening"
+   ],
+   "practical_application": "Builds two exclusion-aware least-cost subsea routes in a projected CRS, samples bathymetry along them, converts the route attributes into NeqSim tie-back cases, checks pressure and thermal margins, and ranks the synthetic hosts with a transparent screening NPV.",
+   "engineering_validation": {
+    "assertions_passed": 15,
+    "assertions_failed": 0,
+    "checks": [
+     "projected CRS and valid unique vector geometries",
+     "raster CRS and successful exclusion rasterization",
+     "connected candidate-host graph",
+     "routed length not shorter than straight-line distance",
+     "zero routed exclusion cells for both candidates",
+     "finite positive NeqSim arrival pressures",
+     "relative stream-flow imbalance below 1e-7",
+     "arrival temperature below the specified inlet temperature",
+     "positive 70 bara arrival-pressure margins",
+     "finite screening NPV for both hosts"
+    ],
+    "key_results": {
+     "host_west_route_km": 43.335,
+     "host_east_route_km": 39.616,
+     "host_west_arrival_pressure_bara": 172.553,
+     "host_east_arrival_pressure_bara": 173.229,
+     "host_west_arrival_temperature_c": 10.998,
+     "host_east_arrival_temperature_c": 12.293,
+     "maximum_relative_flow_imbalance": 0.0,
+     "screening_preferred_host": "Host West",
+     "host_west_screening_npv_musd": 254.4,
+     "host_east_screening_npv_musd": 241.68
+    }
+   },
+   "figures": {
+    "retained_png_figures": 4,
+    "interactive_maps": 1,
+    "purposes": [
+     "least-cost route and exclusion map beside the routing cost surface",
+     "bathymetry sampled along both candidate routes",
+     "NeqSim arrival pressure and temperature comparison",
+     "CAPEX, NPV, and arrival-pressure-margin host comparison",
+     "interactive WGS84 Folium route review"
+    ],
+    "visual_inspection": "Passed at original retained-output resolution after final execution. Titles, CRS labels, units, legends, color scales, routes, exclusion geometry, markers, annotations, and bar labels are readable; marker margins were corrected before the final run and no clipping, overlap, stale values, or misleading scales remain."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_expressions_verified": 2,
+    "renderer": "Jupyter nbconvert HTML/MathJax path plus a single-backslash Matplotlib MathText contact sheet",
+    "visual_inspection": "The least-cost objective and discounted NPV expressions rendered with summation limits, gradients, absolute values, fractions, subscripts, and superscripts. Delimiters are balanced and Colab-safe."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 25,
+    "maximum_code_line_length": 99,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "sequential_execution_counts": true,
+    "catalog_target_occurrences": 1,
+    "notebook_checker": "passed",
+    "nbconvert_html": "passed"
+   },
+   "documentation_impact": "Adds the first cataloged Earth-tools tutorial and documents package selection, official SODIR interfaces, CRS discipline, raster/vector routing, NeqSim coupling, decision boundaries, limitations, and extension exercises. No NeqSim API issue or documentation defect was discovered.",
+   "summary": "Introduces a complete Earth-tools and field-development tutorial using modern Python geospatial packages and a current-source NeqSim tie-back model, with retained outputs and numerical, rendering, and visual validation.",
+   "moved_from": "earth_tools_field_development_20260805.json"
+  },
+  {
+   "path": "notebooks/fielddevelopment/metocean_and_field_development.ipynb",
+   "verified_date": "2026-08-05",
+   "verified_at_utc": "2026-08-05T07:25:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-earth-metocean-render --neqsim-version 3.16.0 --extra-package geopandas --extra-package shapely --extra-package pyproj --extra-package rasterio --extra-package rioxarray --extra-package scikit-image --extra-package networkx --extra-package folium --extra-package metocean-api --extra-package metocean-stats --extra-package wavespectra --extra-package virocon --extra-package pyextremes --extra-package utide --extra-package nbconvert --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260805T070646Z-7e243889655c",
+    "verified_public_pypi_wheels": 126,
+    "manifest_created_at_utc": "2026-08-05T07:06:46Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested metocean/rendering toolchain verification passed."
+   },
+   "neqsim_master_source": {
+    "repository": "https://github.com/equinor/neqsim.git",
+    "ref": "master",
+    "commit": "9e8d44a141bba600026d2229969b49af50f34237",
+    "runtime_jar_sha256": "4f65f4a3018c8d4f10b84c367c906de212c52b3dbd7b133f0887550df5d9552e",
+    "class_probe": "neqsim.process.engineering.design.EngineeringDesignLoop",
+    "loaded_class_location": "the locally built neqsim-3.16.0.jar from the recorded source commit",
+    "verification": "The notebook records git rev-parse HEAD, hashes the runtime JAR, sets NEQSIM_JVM_AUTOSTART=0, adds that JAR before JVM startup, and asserts the probe class protection-domain location."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 16 code cells sequentially from an empty in-process IPython namespace in the final fresh bootstrap environment. Retained tables and seven PNG figures; zero error outputs and zero stored stderr.",
+   "code_cells": 16,
+   "substantive_code_cells": 16,
+   "markdown_cells": 15,
+   "publication": {
+    "branch": "agent/metocean-field-development",
+    "mode": "pull request",
+    "commit": "the branch commit containing this ledger entry",
+    "files": [
+     "notebooks/fielddevelopment/metocean_and_field_development.ipynb",
+     "notebooks/fielddevelopment/data/nora10_metocean_stats_1958_1979.csv.gz",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/metocean_field_development_20260805.json"
+    ]
+   },
+   "packages_demonstrated": {
+    "metocean-api": "1.1.14",
+    "metocean-stats": "1.2.0",
+    "xarray": "2026.7.0",
+    "wavespectra": "4.8.0",
+    "pyextremes": "2.5.0",
+    "virocon": "2.4.0",
+    "utide": "0.3.1"
+   },
+   "data_provenance": {
+    "upstream_repository": "https://github.com/MET-OM/metocean-stats",
+    "upstream_commit": "6077d6b256f7574b009778246d90c74bb67915e9",
+    "upstream_file": "tests/data/NORA_test.txt",
+    "upstream_raw_sha256": "14f184062645314b1b3465eba7d64d3f5cc6da0dd583ae723687aad6dc4e9f7e",
+    "snapshot_sha256": "cb6b0585dadcf4c668b421bd994b275a0eb096af99ae2caad269c3039e5818e2",
+    "snapshot_rows": 64280,
+    "coverage": "1958-01-01T00:00:00 through 1979-12-31T21:00:00 at nominal 3-hour intervals",
+    "interpretation": "Public anonymized NORA10 teaching data from the metocean-stats test suite; not site-specific or certified design data.",
+    "optional_live_interface": "Guarded metocean-api NORA3_wave_sub example; disabled for deterministic execution."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK gas-condensate and water fluid construction with classic mixing rule and multiphase checking",
+    "unit-aware stream flow, pressure, and temperature specifications",
+    "PipeBeggsAndBrills tie-back geometry, roughness, discretization, seabed-temperature, and heat-transfer configuration",
+    "controlled cold- and warm-seawater comparison of arrival temperature and pressure"
+   ],
+   "practical_application": "Builds a metocean-to-field-development chain from immutable public teaching data through monthly climate, standard statistics, 24-hour marine weather windows, empirical waiting time, GEV return levels, an IFORM joint contour, a JONSWAP spectrum, tidal harmonics, NeqSim seasonal tie-back response, and an installation-month cost screen.",
+   "engineering_validation": {
+    "assertions_passed": 22,
+    "assertions_failed": 0,
+    "checks": [
+     "snapshot and upstream hashes recorded, with the compact snapshot hash asserted",
+     "monotonic unique timestamps and complete nonnegative wind/wave variables",
+     "monthly non-exceedance and joint occurrence tables have expected coverage",
+     "weather-window probabilities bounded between zero and one",
+     "finite monthly mean waiting time",
+     "at least 20 annual wave-height maxima",
+     "pyextremes and independent SciPy return levels differ by less than 0.05 m",
+     "return level increases with return period",
+     "finite virocon contour outside the 99th historical wave-height percentile",
+     "wavespectra recovers target significant wave height within 0.02 m",
+     "UTide reconstruction RMSE below 0.08 m",
+     "positive NeqSim arrival-pressure margins and conserved outlet flow",
+     "warmer seawater produces the expected higher arrival temperature",
+     "finite nonnegative screening weather cost and a valid preferred month"
+    ],
+    "key_results": {
+     "preferred_screening_month": 8,
+     "month_8_valid_start_probability": 0.801,
+     "month_8_mean_wait_days": 0.246,
+     "month_8_p90_wait_days": 1.0,
+     "ten_year_wave_return_level_m": 11.155,
+     "fifty_year_wave_return_level_m": 12.769,
+     "illustrative_contour_max_hs_m": 14.089,
+     "cold_case_arrival_temperature_c": 5.307,
+     "warm_case_arrival_temperature_c": 11.107,
+     "cold_case_arrival_pressure_bara": 165.328,
+     "warm_case_arrival_pressure_bara": 165.221,
+     "utide_reconstruction_rmse_m": 0.0151
+    }
+   },
+   "figures": {
+    "retained_png_figures": 7,
+    "purposes": [
+     "historical monthly wind, wave, and air-temperature climate",
+     "24-hour vessel-operability and P90 waiting-time seasonality",
+     "annual-maximum GEV extrapolation and plotting positions",
+     "virocon joint environmental contour",
+     "wavespectra JONSWAP design-sea illustration",
+     "UTide harmonic reconstruction",
+     "NeqSim cold- and warm-seawater arrival comparison"
+    ],
+    "visual_inspection": "Passed at original retained-output resolution after final execution. Titles, axes, units, legends, twin-axis colors, logarithmic return-period scale, contour and data layers, spectrum, time labels, and process bars are readable; no clipping, overlap, stale values, or misleading scales remain."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_expressions_verified": 2,
+    "renderer": "Jupyter nbconvert HTML/MathJax path plus a single-backslash Matplotlib MathText contact sheet",
+    "visual_inspection": "The consecutive-window probability and return-level expressions rendered with fractions, summation and intersection limits, indicator notation, inverse distribution, and subscripts. Delimiters are balanced and Colab-safe."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 31,
+    "maximum_code_line_length": 98,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "hidden_local_dependencies": false,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "sequential_execution_counts": true,
+    "catalog_target_occurrences": 1,
+    "notebook_checker": "passed",
+    "nbconvert_html": "passed"
+   },
+   "documentation_impact": "Adds the first cataloged metocean tutorial and documents package selection, immutable data provenance, optional NORA3 acquisition, statistical and process-model boundaries, field-development interpretation, limitations, and exercises. No NeqSim API issue or documentation defect was discovered.",
+   "summary": "Introduces a complete metocean and field-development tutorial using public teaching data, specialist Python packages, and a current-source NeqSim seasonal tie-back model, with retained outputs and numerical, rendering, and visual validation.",
+   "moved_from": "metocean_field_development_20260805.json"
+  },
+  {
+   "path": "notebooks/fielddevelopment/npv.ipynb",
+   "verified_date": "2026-08-05",
+   "verified_at_utc": "2026-08-05T08:09:48Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-npv-20260805-0955 --neqsim-version latest --extra-package openpyxl --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260805T080021Z-c7b1653948bc",
+    "verified_public_pypi_wheels": 50,
+    "manifest_created_at_utc": "2026-08-05T08:00:21Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, Python runtime, Linux platform, and requested execution toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 15,
+    "markdown": 21,
+    "total": 36
+   },
+   "preservation": {
+    "original_cells": 28,
+    "original_cells_preserved": 28,
+    "pre_existing_cells_at_revalidation": 33,
+    "pre_existing_cells_preserved_at_revalidation": 33,
+    "pre_existing_examples": 13,
+    "pre_existing_examples_preserved": 13,
+    "pre_existing_figures_at_revalidation": 6,
+    "pre_existing_figures_preserved_at_revalidation": 6,
+    "details": "Preserved every one of the 33 cells and all six figures present at the start of this revalidation, including all 28 cells and three figures from the original unfinished notebook. The new decision section follows the existing break-even example and reuses the same production and tax models."
+   },
+   "repairs": [
+    "replaced the unconditional installation and Colab-only import with a conditional public-PyPI-compatible setup and recorded runtime versions",
+    "corrected the invalid technical-special-tax assignment, updated the 2026 Norwegian tax basis, implemented six-year ordinary-tax depreciation and immediate special-tax investment deduction, and made consolidation assumptions explicit",
+    "removed duplicated butane component names, normalized the synthetic composition, and replaced wildcard, deprecated, unused, dense, and undefined code",
+    "repaired the pressure-constrained production loop using current SimpleReservoir, WellFlow, PipeBeggsAndBrills, Adjuster, Compressor, Cooler, ThrottlingValve, and ProcessSystem APIs",
+    "captured initial gas in place before depletion, replaced the unstable repeated intra-year process solves with the model's annual screening step, and ensured the compressor only raises pressure",
+    "replaced the side-effecting SciPy root solve with a bounded deterministic break-even calculation and completed the previously empty CO2 section with ISO 6976 fuel and driver scenarios",
+    "added learning objectives, theory, assumptions, explicit units, interpretation, validation, limitations, primary references, reusable functions, and exercises",
+    "parameterized the real discount rate in the reusable economic evaluator without changing existing callers",
+    "added an internally consistent 27-case price-CAPEX-discount screen and deterministic five-driver tornado ranking",
+    "added four reference-case and monotonic-trend assertions and improved the coupled-scenario heat-map accessibility"
+   ],
+   "neqsim_capabilities": [
+    "SRK reservoir-fluid construction with classic mixing, normalized composition, multiphase checking, TPflash, and standard density and molar-mass retrieval",
+    "SimpleReservoir depletion and gas-in-place accounting with an aggregated WellFlow productivity model",
+    "three connected PipeBeggsAndBrills segments for vertical well, subsea gathering, and host transport pressure loss",
+    "Adjuster-based minimum arrival-pressure control with bounded production rate",
+    "Compressor, Cooler, and ThrottlingValve export conditioning composed in a reusable ProcessSystem",
+    "ISO 6976 lower heating value and compression factor combined with composition-aware stoichiometric CO2 accounting",
+    "internally consistent economic scenario evaluation reusing one NeqSim production forecast across price, CAPEX, discount-rate, OPEX, and tariff decisions"
+   ],
+   "practical_application": "A reproducible 25-year six-well subsea tie-back configures a synthetic SRK reservoir gas, connects reservoir, well, vertical pipe, 10 km flowline, 80 km host pipeline, export compressor, aftercooler, delivery valve, and pressure controller, retrieves pressure, production, power, recovery, and delivery results, checks process validity and mass closure, converts sales gas into Norwegian after-tax discounted cash flow, solves gas-price break-even, and ranks coupled price, CAPEX, discount-rate, OPEX, tariff, and driver-emissions scenarios.",
+   "figures": {
+    "previous_figures_preserved": 6,
+    "previous_figures_numerically_refreshed": 6,
+    "new_figures": 2,
+    "total_retained_figures": 8,
+    "purposes": [
+     "NeqSim reservoir-to-market equipment and pressure-feedback workflow overview",
+     "reservoir pressure, constrained production, compressor power, and cumulative-sales forecast",
+     "discounted annual cash flow and cumulative after-tax NPV",
+     "discounted NPV component build-up",
+     "gas-price sensitivity and after-tax break-even comparison",
+     "coupled gas-price and CAPEX scenario heat map",
+     "local deterministic NPV tornado ranking",
+     "gas-turbine and Norwegian-grid export-compression emissions comparison"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All eight stored PNG outputs were inspected at original resolution for titles, readable labels, explicit units, legends, accessible colors, correct scales, clipping, overlap, numerical consistency, and agreement with stored tables and nearby interpretation. The new heat map uses a perceptually uniform sequential scale and contrast-aware annotations."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 5,
+    "inline_expressions": 10,
+    "source_check": "Standalone display delimiters with surrounding blank lines, balanced inline delimiters, single-backslash commands, and absence of obsolete or doubled delimiters verified.",
+    "visual_preview": "Composition normalization, discounted NPV, annual production, fuel demand, and relative mass-residual equations rendered successfully with fractions, summation, dotted rates, Greek symbols, subscripts, and superscripts."
+   },
+   "key_checks": [
+    "valid nbformat 4.5 JSON with 15 code and 21 Markdown cells",
+    "15/15 code cells executed sequentially from cleared outputs with counts 1 through 15, zero exceptions, zero error outputs, and zero stderr",
+    "20/20 named engineering, economic, and decision-trend assertions passed",
+    "all 33 pre-existing cells, 13 substantive examples, and six pre-existing figures were preserved and integrated",
+    "all six pre-existing figures were numerically refreshed and two decision figures were added",
+    "initial gas in place was 137.524 GSm3, produced gas was 80.725 GSm3, and modeled recovery was 58.70%",
+    "gas rate remained positive and within capacity tolerance; host arrival pressure stayed at or above 29.98 bara and delivery stayed within 0.02 bara of 110 bara",
+    "reservoir pressure declined monotonically, cumulative gas increased, compressor power remained positive, and every ProcessSystem solve converged",
+    "maximum relative producer-to-delivery mass-flow residual was 3.135e-5",
+    "CAPEX allocation, discounted component build-up, break-even NPV, and reference decision case closed",
+    "after-tax NPV increased with gas price and decreased with CAPEX and discount rate in every screened grouping",
+    "base after-tax NPV was 4.906 billion NOK and deterministic gas-price break-even was 0.651 NOK/Sm3",
+    "gas-price bounds produced 3.173-6.640 billion NOK and discount-rate bounds produced 3.539-6.807 billion NOK",
+    "maximum code-line length was 86 characters with no semicolon chains or compressed compound bodies",
+    "five display equations and ten inline expressions passed source and visual rendering inspection",
+    "all eight figures passed final visual and numerical inspection",
+    "Colab badge, public-PyPI setup, current NeqSim documentation, official 2026 tax and tariff context, 2024 NVE electricity factor, and unique catalog target were checked"
+   ],
+   "results": {
+    "initial_gas_in_place_gsm3": 137.524,
+    "produced_gas_gsm3": 80.725,
+    "recovery_percent": 58.7,
+    "final_gas_rate_msm3_per_day": 6.666,
+    "npv_before_tax_bn_nok": 22.77,
+    "npv_after_tax_bn_nok": 4.906,
+    "break_even_gas_price_nok_sm3": 0.651,
+    "maximum_relative_process_mass_residual": 3.135e-05,
+    "gas_price_bound_npv_bn_nok": [
+     3.173,
+     6.64
+    ],
+    "discount_rate_bound_npv_bn_nok": [
+     3.539,
+     6.807
+    ],
+    "capex_bound_npv_bn_nok": [
+     4.459,
+     5.353
+    ],
+    "fuel_lhv_mj_sm3": 37.931,
+    "fuel_co2_kg_sm3": 2.157,
+    "gas_turbine_compression_co2_tonnes": 1680360.333,
+    "electric_compression_co2e_tonnes": 34184.778
+   },
+   "summary": "Revalidated and extended the executed NeqSim gas tie-back NPV tutorial while retaining every existing cell, calculation, and figure. The notebook now parameterizes discount rate, evaluates internally consistent coupled decision scenarios, ranks local value drivers, adds four trend assertions, refreshes all outputs, and retains the complete reservoir-to-market, tax, break-even, and emissions workflow.",
+   "documentation_impact": "The notebook and examples-catalog description are the user-facing reservoir-to-market, field-economics, decision-sensitivity, and compression-emissions documentation updates. No NeqSim public API or library implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-fielddevelopment-npv",
+    "files": [
+     "notebooks/fielddevelopment/npv.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/maintenance_ledger/part-006.json"
+    ]
+   },
+   "moved_from": "part-006.json"
+  },
+  {
+   "path": "notebooks/fielddevelopment/process_cost_estimation_and_economics.ipynb",
+   "verified_date": "2026-08-02",
+   "verified_at_utc": "2026-08-02T08:16:40Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-process-cost-20260802 --neqsim-version latest --extra-package nbclient --extra-package nbconvert --extra-package ipykernel --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260802T080710Z-f166c5751e2e",
+    "verified_public_pypi_wheels": 65,
+    "manifest_created_at_utc": "2026-08-02T08:07:10Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, Python runtime, Linux platform, and requested notebook-execution toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 17,
+    "markdown": 19,
+    "total": 36
+   },
+   "preservation": {
+    "original_cells": 31,
+    "original_cells_preserved": 31,
+    "pre_existing_examples": 9,
+    "pre_existing_examples_preserved": 9,
+    "pre_existing_figures": 4,
+    "pre_existing_figures_preserved": 4,
+    "pre_existing_figures_numerically_refreshed": 4,
+    "details": "Preserved all 31 original cell identities and nine substantive examples: process construction and base execution, mechanical design, CAPEX hierarchy and breakdowns, JSON estimate audit, OPEX, simple economics, project-basis scenarios, throughput scaling, and CEPCI sensitivity. All four original plots were recomputed with the tested release and retained."
+   },
+   "repairs": [
+    "recorded the previously unverified catalog notebook after a clean current-release execution",
+    "reformatted seven overlength code lines into teaching-quality Python without changing calculations",
+    "converted all six pre-existing display equations to standalone Colab-safe delimiters and added a seventh mass-closure equation",
+    "added an executable process-boundary diagram tied to the named NeqSim equipment",
+    "added a reusable three-option concept-screening function with fresh process construction, mechanical design, cost basis, OPEX, revenue, NPV, conservation, pressure, power, and finite-value checks",
+    "corrected clipping found during visual inspection and re-executed the complete notebook"
+   ],
+   "neqsim_capabilities": [
+    "SRK fluid construction with classic mixing rule",
+    "named Stream, Separator, Compressor, Cooler, ThrottlingValve, and ProcessSystem composition",
+    "steady-state process execution with phase split, compressor power, outlet temperature, pressure, and mass-flow retrieval",
+    "system mechanical-design execution and equipment weight, design pressure, and required-power retrieval",
+    "equipment-factored CAPEX hierarchy, equipment and discipline breakdowns, machine-readable estimate basis, OPEX, payback, ROI, and NPV",
+    "location, material, complexity, throughput, and CEPCI scenario configuration"
+   ],
+   "practical_application": "A reusable concept-selection workflow evaluates three 8,000-12,000 kg/h development options. Each option creates and connects a fresh NeqSim feed, separator, compressor, aftercooler, and export valve; runs the physical and mechanical calculations; applies location, material, and complexity assumptions; retrieves power, project cost, OPEX, revenue, and NPV; verifies finite values, 95 bara export pressure, positive power, and separator mass closure; and compares capacity duty with screening economics.",
+   "figures": {
+    "previous_figures_preserved": 4,
+    "previous_figures_numerically_refreshed": 4,
+    "new_figures": 2,
+    "total_retained_figures": 6,
+    "purposes": [
+     "refreshed purchased-equipment and discipline cost breakdown",
+     "refreshed location, material, and complexity estimate comparison",
+     "refreshed throughput and economy-of-scale sensitivity",
+     "refreshed CEPCI escalation sensitivity",
+     "new executable NeqSim equipment and material-flow overview",
+     "new development-option compressor-duty and NPV comparison"
+    ],
+    "visual_inspection": "Passed at original PNG resolution and in a six-figure contact sheet. Titles, labels, units, legends, colors, scales, and numerical trends were readable and consistent with retained tables. The initially clipped process-boundary boxes were corrected, the complete notebook was re-executed, and the final figure was re-inspected."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 7,
+    "inline_expressions": 11,
+    "source_check": "Balanced inline delimiters, standalone display blocks with surrounding blank lines, single-backslash commands, and absence of obsolete or doubled delimiters verified.",
+    "visual_preview": "All seven display equations rendered successfully with a Jupyter-compatible Matplotlib MathText path; fractions, summation limits, logarithms, subscripts, superscripts, arrows, epsilon, and mass-flow overdots were visually inspected. A Jupyter nbconvert HTML export with retained outputs also completed successfully."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 17 code and 19 Markdown cells",
+    "17/17 code cells executed sequentially from cleared outputs with counts 1 through 17, zero exceptions, zero error outputs, and zero stderr",
+    "14/14 original named validation checks and 14/14 final-application checks passed",
+    "all 31 original cells and nine substantive original examples were preserved",
+    "all four previous figures were preserved and numerically refreshed; two application figures were added",
+    "base process delivered 10,000 kg/h at 95 bara with 316.417 kW compressor power",
+    "base total project cost was 1,974,477 USD and annual OPEX was 1,891,507 USD/year",
+    "base screening NPV was 9,303,766 USD at the stated 3,000,000 USD/year revenue basis",
+    "all three application options met 95 bara export pressure, positive power, finite results, and relative mass residual of 2.00e-30",
+    "the North Sea 10 kt/h option had the highest application NPV at 6,471,988 USD for the stated 0.035 USD/kg netback",
+    "maximum code-line length was 100 characters or fewer with no chained statements, wildcard imports, or compressed compound bodies",
+    "seven display equations and 11 inline expressions passed Colab-safe source and visual rendering inspection",
+    "all six figures and 16 HTML table outputs passed final numerical and visual review",
+    "the Colab badge, catalog target, and current NeqSim process, cost-estimation, and process-design documentation links were checked"
+   ],
+   "results": {
+    "base_feed_kg_h": 10000,
+    "base_compressor_power_kw": 316.417,
+    "base_export_pressure_bara": 95,
+    "base_total_project_cost_usd": 1974477,
+    "base_annual_opex_usd": 1891507.019,
+    "base_screening_npv_usd": 9303766.276,
+    "capacity_scale_exponent": 0.642,
+    "application_best_option": "North Sea 10 kt/h",
+    "application_best_npv_usd": 6471988,
+    "application_maximum_relative_mass_residual": 2e-30
+   },
+   "summary": "Revalidated and extended the process-cost notebook without removing any cell, example, or visual. The notebook now connects a current NeqSim process model and mechanical design to auditable CAPEX/OPEX/economic calculations and a reusable, conservation-checked development-option selection workflow.",
+   "documentation_impact": "The executed notebook is the user-facing process-cost, mechanical-design, and concept-screening documentation update. No NeqSim public API, default, or library implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-process-cost-economics",
+    "files": [
+     "notebooks/fielddevelopment/process_cost_estimation_and_economics.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "moved_from": "part-006.json"
+  }
+ ]
+}

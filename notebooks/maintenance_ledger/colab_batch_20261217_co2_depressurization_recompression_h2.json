@@ -1,0 +1,632 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-co2-depressurization-recompression-h2",
+ "updated_at": "2026-12-16T23:44:10Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/CO2_Depressurization.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T23:44:10Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 24 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 24,
+   "markdown_cells": 22,
+   "figures": 8,
+   "acceptance_checks": 35,
+   "key_checks": [
+    "setup: base fluid (98 % CO2, 2 % N2) is one dense phase at 150 bara and 40 C (600-900 kg/m3)",
+    "A1 PR vapour pressure of CO2 within 3 % of Span-Wagner from -56 to 28 C",
+    "A2 NeqSim critical constants of CO2 agree with Span-Wagner within 0.5 K and 0.5 bar",
+    "A3 NeqSim solid-CO2 onset at 1 atm within 1.5 K of the -78.46 C sublimation point",
+    "A4 solid onset at the triple-point pressure is within 1.5 K of the triple-point temperature",
+    "B1 NeqSim mu_JT agrees with a PH-flash finite difference within 2 % from 1 to 200 bara at 40 C",
+    "B2 PR mu_JT of pure CO2 at 25 C, 1 atm within 5 % of Span-Wagner (about 1.1 K/bar)",
+    "B3 CO2 cools at least three times more per bar than N2 at 25 C, 1 atm",
+    "C1 ThrottlingValve conserves enthalpy within 50 J/kg along every letdown path",
+    "C2 every 6 bara valve outlet is colder than the -46 C MDMT (letdown needs low-temperature material)",
+    "C3 every 6 bara outlet is two-phase (vapour fraction between 0.3 and 1)",
+    "C4 two-phase outlets at 20 bara lie 0-4 K below the pure-CO2 saturation temperature (N2 lowers the bubble T)",
+    "D1 every isentropic state matches the target entropy within 0.01 J/(mol K)",
+    "D2 NeqSim PSflash agrees with an independent TP-flash bisection within 0.05 K",
+    "D3 isentropic expansion is colder than valve (isenthalpic) expansion at every outlet pressure",
+    "D4 the isentropic temperature falls monotonically as the pressure falls",
+    "D5 real-gas isentrope 40->30 bara is 0-6 K colder than the ideal-gas estimate",
+    "E1 an eight-valve cascade ends within 0.5 K of a single valve (isenthalpic path independence)",
+    "E2 holding each stage until the fluid recovers to 5 C raises the coldest temperature by more than 15 K",
+    "E3 every valve stage cools the CO2 (positive Joule-Thomson effect)",
+    "F1 gas-vessel inventory equals EOS density x volume (0.1 %) and getDensity x volume within 1 % (#483)",
+    "F2 adiabatic VesselDepressurization gas temperature follows the verified isentrope (median |dT| < 1 K)",
+    "F3 heat from the vessel wall does not make the gas colder than the adiabatic case",
+    "F4 the adiabatic gas falls below the -46 C MDMT by 7 bara while the wall stays warmer than the gas",
+    "F5 blowdown time scales with 1/d^2 of the orifice (choked flow, t*d^2 constant within 15 %)",
+    "F6 adiabatic minimum gas temperature is independent of orifice size within 3 K (set by the isentrope)",
+    "F7 the liquid-filled vessel holds more than 8 times the gas inventory (EOS density x volume within 0.1 %)",
+    "F8 the boiling liquid ends within 3 K of the CO2 saturation temperature at 7 bara",
+    "F9 the liquid blowdown takes more than 3 times longer and leaves over 30 % of the mass at 7 bara",
+    "G1 more nitrogen gives a colder 6 bara letdown outlet (0.1 % N2 > 2 % N2 > 5 % N2)",
+    "G2 every impurity letdown path from 150 to 6 bara is computed without a failed flash",
+    "G3 NeqSim predicts solid CO2 at 1 atm just below the sublimation temperature",
+    "G4 releasing dense or liquid CO2 to 1 atm turns 15-45 % of the mass into dry ice",
+    "G5 a gaseous inventory (40 bara, 40 C) forms less dry ice than any dense or liquid inventory",
+    "at least 15 engineering acceptance checks recorded",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short notebook, physics errors; all original examples kept; #448, #483)",
+   "status_before": "Ran on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv without errors but was a short placeholder: 4 code cells, 3 figures, 0 acceptance checks, no ledger entry. Physics problems: every flash wrapped in try/except that silently returned NaN (pure CO2 valve letdown fails on 3.31, #448); the 'staged depressurization' presented a cascade of isenthalpic valves as a way to limit cold temperatures (it ends at the same temperature as one valve); an unverified PSflash isentrope (flat steps at round temperatures when run on 3.17).",
+   "summary": "Parts A-H: A CO2 phase diagram (PR vapour pressure within 1.5 % of Span-Wagner/CoolProp, critical and triple point, NeqSim solid-CO2 sublimation onset -78.2 C at 1 atm); B Joule-Thomson coefficient map with a PH-flash finite-difference check and CO2/CH4/N2/H2 comparison; C original four valve letdowns with ThrottlingValve on the phase diagram (enthalpy conserved, two-phase outlets at saturation); D isentropic vs isenthalpic with PSflash verified by entropy residual and a TP-flash bisection, ideal-gas hand check; E original 8-stage cascade shown equal to one valve, plus holds with re-warming; F VesselDepressurization gas vessel 40 -> 7 bara (follows the verified isentrope within 0.1 K), transient wall, orifice sweep with t*d^2 scaling, liquid-filled vessel; G original impurity sweep (near-pure 0.1 % N2, #448) and dry-ice fraction on release to 1 atm (24-37 %); H dashboard, limitations, exercises, further reading. 8 figures.",
+   "dropped": [
+    "try/except blocks that silently replaced failed flashes with NaN",
+    "the pure-CO2 case of the impurity sweep (PR PH flash does not converge, #448), replaced by 99.9 % CO2 + 0.1 % N2",
+    "plt.savefig of three PNG files into the working directory",
+    "design recommendation '13% Cr or duplex stainless steel for cold sections' (not supported by any calculation)"
+   ],
+   "neqsim_findings": [
+    "#483 VesselDepressurization inventory uses the uncorrected EOS volume (+3.5 % for liquid CO2)",
+    "#448 pure-CO2 PR PH flash from supercritical into two-phase does not converge"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/Co2_recompression.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T23:44:10Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 31 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 31,
+   "markdown_cells": 32,
+   "figures": 7,
+   "acceptance_checks": 31,
+   "key_checks": [
+    "A1 hand stoichiometry: 14.25 ppm O2 consumed, 6 ppm H2SO4 and 5 ppm HNO3 formed (not oxygen-limited)",
+    "A2 the reaction-extent function conserves C, H, O, N and S atoms",
+    "C1 first gas screen matches the hand stoichiometry within 0.01 ppm for every reactive species",
+    "C2 saturated feed water content within 5 % of Raoult's law (about 3.5 mol% at 1.2 bara, 30 C)",
+    "D1 ideal-gas hand estimate of stage-1 power within 5 % of NeqSim",
+    "D2 every intercooler returns the gas to 25 C",
+    "D3 trace reactions change the total train power by less than 0.1 %",
+    "D4 stage 1 (highest pressure ratio, 4.5) has the highest discharge temperature",
+    "E1 the sulfuric-acid potential relative to water rises from stage 1 to stage 3",
+    "E2 most water is knocked out after the first intercooler, less after each later stage",
+    "E3 free water exists after intercooler 1 but not after intercooler 3 (65 bara, 25 C)",
+    "F1 the 65 bara / 25 C scenario reproduces the base-case power exactly",
+    "F2 the corners of the grid (50 bara/15 C vs 80 bara/35 C) differ by more than 5 % of the base power",
+    "G1 dense-CO2 density rises monotonically as the pipeline cools from 25 to -2 C",
+    "G2 no free water at 10 C and above; free water at -2 C (dropout on cooling)",
+    "G3 the colder the pipeline, the larger the share of the water that drops out",
+    "G4 conservative bound: >5 kg H2SO4 per 100 kg of the -2 C free water; CPA (no acid dissociation, #480) gives far less",
+    "H NeqSim version recorded",
+    "H three stages executed",
+    "H positive reacted compressor powers",
+    "H positive baseline compressor powers",
+    "H reacted pressure targets met",
+    "H reacted mass closure",
+    "H baseline mass closure",
+    "H reaction element closure",
+    "H acid results finite",
+    "H power increases with final pressure",
+    "H power increases with cooler temperature",
+    "H seabed densities finite and positive",
+    "H cold-screen phase counts valid",
+    "at least 15 engineering acceptance checks recorded",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (failed on 3.31, #312; all original examples, images and checks kept)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 'reacted mass closure' assertion (residual 9.2e-5 and 0.98 in different runs) because ProcessSystem optimised execution scheduled the Python reaction-screen unitops out of order (#312, nondeterministic, load-dependent). Also short of the bar: 13 checks in one dict assert, no Parts A-H or dashboard, and text stating that no aqueous phase forms at the intercoolers or seabed, which no longer holds on 3.31.",
+   "summary": "Parts A-H: A reaction chemistry and custom unitops with a hand oxygen-demand/stoichiometry check; B wet impurity feed (CPA); C three-stage train with setUseOptimizedExecution(False) (#312), workflow schematic, original result printouts, screen-vs-hand conversion check and Raoult/Antoine water-saturation check; D non-reactive control, power/temperature figures and an ideal-gas stage-1 power check (4.7 %); E trace species and acid potential with knockout water; F final-pressure x intercooler heatmap; G pipeline reaction and seabed cooling: free water below about 5-7 C and acid concentration bounds (CPA partition vs all-acid-in-water, #480); H dashboard and the 13 original checks re-registered. 7 figures.",
+   "dropped": [
+    "text claiming no separate aqueous phase at the intercoolers and seabed (no longer true on 3.31)",
+    "duplicate 'execution_validation' notebook metadata"
+   ],
+   "neqsim_findings": [
+    "#312 Python unitop ordering under optimised execution (comment added)",
+    "#480 CPA leaves H2SO4 in dense CO2 when free water forms (comment added)"
+   ]
+  },
+  {
+   "path": "notebooks/thermodynamics/ThermodynamicsOfHydrogen.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T23:44:10Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 36 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical apart from the object address in the YouTubeVideo repr",
+   "code_cells": 36,
+   "markdown_cells": 37,
+   "figures": 8,
+   "acceptance_checks": 25,
+   "key_checks": [
+    "A1 NeqSim normal boiling point of H2 within 0.10 K of 20.369 K",
+    "A2 the PR state just below the boiling point is more than 20 times denser than the state just above",
+    "A3 Leachman Joule-Thomson coefficient of H2 at 20 C and 20 bara is negative (throttling warms)",
+    "A4 hydrogen at 20 C and 20 bara is close to ideal (Z slightly above 1)",
+    "B1 Leachman density at 1 bara and 20 C within 0.1 % of the ideal-gas density",
+    "B2 density table is finite and positive for all four models from 1 to 1000 bara",
+    "B3 GERG-2008 agrees with Leachman within 0.2 % for pure H2 up to 1000 bara",
+    "B4 cubic PR deviates by more than 1 % from Leachman at 1000 bara (not a reference model)",
+    "C1 every dew point is bracketed by TP flashes (two phases 1 K below, one phase 1 K above)",
+    "C2 cricondentherm of 90 % H2 / 10 % CH4 lies between 115 and 135 K at 50-150 bara",
+    "C3 at 1 bara the dew point is below the methane normal boiling point (111.7 K): hydrogen dilutes methane",
+    "D1 direct SystemLeachmanEos density equals the phase-API Leachman density",
+    "D2 GERG-2008 and Leachman pure-H2 densities at 20 C, 20 bara agree within 0.2 %",
+    "D3 adding 5 % methane and 5 % ethane more than doubles the density of hydrogen at 20 bara",
+    "E1 Muzny_mod viscosity of H2 at 20 C and 20 bara is 8-10 uPa s",
+    "E2 hydrogen viscosity rises monotonically with pressure at 20 C",
+    "E3 GERG-2008-H2 changes H2/methane densities, by less than 1 %",
+    "F1 ideal-gas hand estimate of stage-1 power within 3 % of NeqSim",
+    "F2 product pressure is 100 bara",
+    "F3 process mass residual below 1e-8 kg/h",
+    "F4 both compressor powers equal m*(h_out - h_in) within 1e-8 kW",
+    "G1 every interstage scenario closes the mass balance within 1e-8 kg/h",
+    "G2 the sampled power optimum lies near the equal-ratio pressure sqrt(20 x 100) = 44.7 bara",
+    "H1 Leachman density at 300 K and 10 bara reproduces the reference-test value within 1e-10",
+    "at least 15 engineering acceptance checks recorded",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (failed on 3.31; all original examples kept)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: calcPTphaseEnvelope for 90 % H2 / 10 % methane now raises 'Phase envelope tracing reached its pressure or point limit' (the old stored envelope had a spurious ~1000 bara cricondenbar). Also 14 checks (below 15), 'java -version' printing, numbered sections and no dashboard.",
+   "summary": "Parts A-H: A normal boiling point, PR bracketing and the ambient state (negative Leachman mu_JT); B SRK/PR/GERG-2008/Leachman density comparison with an ideal-gas hand check; C 90 % H2 / 10 % CH4 dew curve traced with dewPointTemperatureFlash and verified by TP-flash bracketing (cricondentherm 125.8 K at 90 bara); D GERG-2008 and Leachman property vectors; E Muzny_mod viscosity and GERG-2008-H2; F two-stage compression with an ideal-gas stage-1 power check (0.6 %); G interstage screening; H dashboard, the Leachman benchmark and 25 checks; video, troubleshooting, exercises and references kept. 8 figures.",
+   "dropped": [
+    "calcPTphaseEnvelope envelope with cricondenbar (replaced by a verified dew curve; the tracer refusal is printed)",
+    "first line of 'java -version' (Java version now read from the running JVM)"
+   ],
+   "neqsim_findings": [
+    "calcPTphaseEnvelope raises an explicit error for 90 % H2 / 10 % CH4 instead of returning an unclosed envelope (behaviour change, not filed)"
+   ]
+  },
+  {
+   "path": "notebooks/fluidflow/CO2pipeline.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T23:44:10Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 22 code cells, zero errors); re-executed in two further fresh virtual environments: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values; no content changes, stored outputs left as they were",
+   "code_cells": 22,
+   "markdown_cells": 32,
+   "figures": 8,
+   "acceptance_checks": 35,
+   "key_checks": [
+    "all 35 original engineering checks pass",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content changes)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 35 engineering checks passed, 8 figures (workflow schematic, pressure/temperature, density, velocity and elevation profiles, diameter and thermal sensitivities, throughput-diameter design map). Stored outputs are from NeqSim 3.16.0; Java version already read from the JVM.",
+   "summary": "Meets the bar with small gaps, not rebuilt: learning objectives, preservation checklist, 19 numbered sections (engineering basis, EOS choice, NeqSim object workflow, hydraulic/thermal equations, base PipeBeggsAndBrills case, CO2FlowCorrections diagnostics, four preserved profile figures, independent Darcy-Haaland and thermal validation within 1 %, diameter and U-value sensitivities, design map, deterministic JSON report), 35 checks, limitations, troubleshooting, exercises. Gaps left: numbered sections instead of Parts A-H, no single summary dashboard, short reference list.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/process/co2_chain_from_compression_to_pipeline.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T23:44:10Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 28 code cells, zero errors); re-executed in two further fresh virtual environments: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values; no content changes, stored outputs left as they were",
+   "code_cells": 28,
+   "markdown_cells": 28,
+   "figures": 7,
+   "acceptance_checks": 37,
+   "key_checks": [
+    "all 37 original engineering checks pass",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content changes)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 37 engineering checks passed, 7 figures (workflow schematic, stage results, compression strategy, pipeline profile, hydraulic validation, PR phase/density map, design map). Stored outputs are from NeqSim 3.16.0; Java version already read from the JVM.",
+   "summary": "Meets the bar with small gaps, not rebuilt: learning objectives, preservation checklist, 16 numbered sections (SRK/PR fluid factory, preserved direct-compression case, four-stage intercooled train connected to an 80 km PipeBeggsAndBrills line, energy-rate residuals, Darcy-Haaland validation, CO2FlowCorrections and a phase-density map, diameter x throughput design study and independent rerun), 37 checks, interpretation, limitations, troubleshooting, exercises and references. Gaps left: numbered sections instead of Parts A-H and no single summary dashboard.",
+   "dropped": []
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated (descriptions rewritten with check counts)"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries (CO2_Depressurization.ipynb was previously unledgered)"
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 483,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/483",
+   "notebook": "notebooks/process/CO2_Depressurization.ipynb",
+   "summary": "VesselDepressurization fills the vessel with the uncorrected cubic-EOS volume while getDensity() is Peneloux-corrected: initial inventory 7035.1 kg vs getDensity x V 6797.8 kg (+3.49 %) for 98 % CO2 / 2 % N2 liquid at 20 C, 100 bara; +0.37 % for the 40 bara gas fill. Also getDensity() of the original fluid returns 0 after the stream/vessel are built and run."
+  }
+ ],
+ "issues_commented": [
+  {
+   "number": 312,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/312#issuecomment-7789510867",
+   "notebook": "notebooks/thermodynamics/Co2_recompression.ipynb",
+   "summary": "Python unitop reaction screens scheduled out of order by optimised ProcessSystem execution: reacted mass closure failed in 3/3 nbconvert runs under load (residual 9.2e-5 and 0.98), 1/6 concurrent script runs; 12/12 deterministic (1.19e-11) with setUseOptimizedExecution(False)."
+  },
+  {
+   "number": 448,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/448#issuecomment-7789511465",
+   "notebook": "notebooks/process/CO2_Depressurization.ipynb",
+   "summary": "Pure-CO2 PR ThrottlingValve/PHflash from 40 C, 150 bara fails for every outlet from 60 to 6 bara (14 of 36 points); 0.1 % N2 converges everywhere."
+  },
+  {
+   "number": 480,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/480#issuecomment-7789512042",
+   "notebook": "notebooks/thermodynamics/Co2_recompression.ipynb",
+   "summary": "CPA leaves 99.99 % of H2SO4 in dense CO2 when 10 % of the water drops out at -2 C, 65 bara (0.002 vs about 15 kg H2SO4 per 100 kg water if all acid went to the water)."
+  }
+ ],
+ "skipped": [
+  {
+   "path": "notebooks/thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb",
+   "reason": "clones equinor/neqsim master and builds it with Maven (mvnw package); repo.maven.apache.org is blocked in the sandbox (verified: the setup cell fails)"
+  },
+  {
+   "path": "notebooks/fluidflow/co2_decompression_fracture_arrest_paper.ipynb",
+   "reason": "setup builds NeqSim from source with mvnw (Maven blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/reservoir/co2_injection_interface_paper_3959.ipynb",
+   "reason": "setup clones NeqSim at a pinned commit and builds it with mvnw (Maven blocked in the sandbox)"
+  },
+  {
+   "path": "notebooks/reservoir/co2_injection_well_integrity_paper_4509.ipynb",
+   "reason": "setup clones NeqSim at a pinned commit and builds it with mvnw (Maven blocked in the sandbox); also touched by open PR #196"
+  },
+  {
+   "path": "notebooks/fielddevelopment/northern_lights/01_northern_lights_open_data_foundation.ipynb",
+   "reason": "setup builds a NeqSim source commit with mvnw (Maven blocked in the sandbox)"
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/fluidflow/CO2pipeline.ipynb",
+   "verified_date": "2026-07-23",
+   "verified_at_utc": "2026-07-23T11:30:07Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean sequential in-process execution in an isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 22 code cells executed in order after the final readability, equation-rendering, documentation-link, and visual checks",
+   "code_cells": 22,
+   "markdown_cells": 32,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "Preserved and integrated all three substantive legacy examples: the original 98.9 mol% CO2, 0.5 mol% nitrogen, 0.5 mol% methane, and 0.1 mol% ethane fluid; the 100000 kg/h stream at 200 bara and 30.15 degrees Celsius in a flat 70 km, 0.40 m pipeline; and the node, friction, outlet-pressure, outlet-temperature, and velocity diagnostics. The original SRK intent remains as an EOS comparison while the engineering workflow uses PR and current composable NeqSim objects.",
+   "pre_existing_figures_preserved": 4,
+   "figure_preservation_note": "Preserved all four previous substantive visuals in recognizable form: combined pressure and temperature profiles, density profile, mixture-velocity profile, and flat-route elevation. Every plotted value was recomputed with NeqSim 3.16.0; titles, SI units, scales, legends, colors, and interpretations were refreshed. Four new figures were added and none replaces an earlier visual.",
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos and SystemPrEos CO2-rich fluids with classic mixing rule, multiphase checking, TP flash, and physical-property initialization",
+    "named Stream and PipeBeggsAndBrills objects assembled and executed through ProcessSystem",
+    "PipeBeggsAndBrills length, inside diameter, roughness, elevation, increment count, non-isothermal heat-transfer, and constant-surroundings configuration",
+    "pressure, temperature, density, mixture-velocity, viscosity, Reynolds-number, elevation, and flow-regime profile retrieval",
+    "CO2FlowCorrections CO2-dominance, mole-fraction, friction-correction, and pure-CO2 supercritical diagnostics",
+    "fresh independent diameter, thermal-coefficient, throughput, and design-grid scenarios",
+    "mass, component, hydraulic, thermal, phase, trend, design-selection, and deterministic-report validation"
+   ],
+   "practical_application": "A reusable pipeline case function constructs fresh PR fluids and process objects, runs the repaired 70 km non-isothermal base case, validates pressure loss against Darcy-Haaland and heat loss against a U-value integral, evaluates five diameters and five thermal coefficients, screens 15 flow-diameter designs, selects and reruns the smallest passing 0.35 m line for 200000 kg/h, and exports fingerprinted JSON.",
+   "retained_figures": {
+    "count": 8,
+    "previous_count": 4,
+    "new_count": 4,
+    "numerically_refreshed_previous_count": 4,
+    "purposes": [
+     "reusable NeqSim fluid-stream-pipeline-workflow topology",
+     "preserved combined pressure and temperature profiles with current values",
+     "preserved density profile with current PR properties",
+     "preserved mixture-velocity profile with current values",
+     "preserved flat-route elevation assumption",
+     "inside-diameter pressure-loss and velocity sensitivity",
+     "overall heat-transfer coefficient temperature and density sensitivity",
+     "arrival-pressure and feasibility design map over 15 flow-diameter cases"
+    ],
+    "visual_inspection": "passed; all eight stored figures were extracted and checked for descriptive titles, readable labels, explicit SI units, legends or color scales, accessible colors, clipping, overlap, annotations, scales, and numerical consistency with the tables and surrounding engineering interpretation"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 22 code cells and 32 Markdown cells",
+    "all 22 code cells executed sequentially with execution counts 1 through 22, meaningful stored outputs, zero exceptions, zero error outputs, and zero stderr",
+    "all 35 focused composition, EOS, profile, hydraulic, thermal, balance, trend, phase, design-selection, and reporting assertions passed",
+    "all three substantive pre-existing examples and all four pre-existing figures were preserved, repaired, documented, and integrated",
+    "base arrival pressure was 199.380096 bara, pressure loss was 0.619904 bar, outlet temperature was 5.009651 degrees Celsius, outlet density was 975.691014 kg/m3, and maximum velocity was 0.261109 m/s",
+    "independent Darcy-Haaland pressure loss differed from NeqSim by -0.005015 percent",
+    "enthalpy-based heat loss was 1498.544461 kW and the independent U-value integral differed by 0.222539 percent",
+    "mass residual was 0 kg/h and maximum component mole-fraction residual was 0",
+    "the 15-case design grid contained finite passing and failing cases with monotonic diameter trends",
+    "the smallest tested passing design at 200000 kg/h was 0.35 m with 195.211975 bara arrival pressure and 0.682080 m/s maximum velocity",
+    "readability passed with one statement per line, conventional indentation, no semicolons, wildcard imports, compressed compound bodies, notebook magics, or code lines over 74 characters",
+    "five display equations and 12 inline expressions use Colab-safe delimiters and single-backslash LaTeX",
+    "all five display equations rendered through a Jupyter-compatible MathJax path and passed visual inspection",
+    "all eight stored technical figures passed visual and numerical inspection",
+    "the Colab badge, current official NeqSim pipeline, pressure-drop, CO2 injection, and PyPI references were checked",
+    "the existing catalog link resolves to the notebook path exactly once and the catalog was left unchanged"
+   ],
+   "summary": "Modernized the legacy CO2 pipeline notebook without deleting examples or figures. Removed the NeqSim 2.5.35 pin, duplicate installation, wildcard imports, obsolete global process helpers, compressed code, stale near-zero-loss outputs, and weak plot labeling. Added current PR/SRK comparison, composable pipeline APIs, CO2-specific diagnostics, non-isothermal profiles, independent hydraulic and thermal validation, sensitivities, a practical design study, troubleshooting, limitations, references, exercises, and deterministic reporting."
+  },
+  {
+   "path": "notebooks/process/co2_chain_from_compression_to_pipeline.ipynb",
+   "verified_date": "2026-07-23",
+   "verified_at_utc": "2026-07-23T11:07:45Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean sequential in-process execution in an isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 28 code cells executed in order after final readability, equation-rendering, documentation-link, and visual corrections",
+   "code_cells": 28,
+   "markdown_cells": 28,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "Preserved and integrated all three substantive placeholder examples: the 96 mol% CO2, 3 mol% methane, and 1 mol% nitrogen SRK fluid at 25 degrees Celsius and 25 bara; the 100000 kg/h direct compression and aftercooling ProcessSystem to 110 bara and 25 degrees Celsius; and the 80 km, 0.08 bar/km arrival-pressure and density screen. The direct SRK chain and transparent legacy gradient now remain as named comparison cases beside the rigorous staged PR and pipeline workflow.",
+   "pre_existing_figures_preserved": 0,
+   "figure_preservation_note": "The original placeholder contained no stored or source-generated figures, plots, diagrams, maps, images, or other substantive visuals. Seven new technical figures were added; none replaces an earlier visual.",
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos and SystemPrEos CO2-rich fluids with classic mixing rule, TPflash, multiphase checking, and physical-property initialization",
+    "named Stream, Compressor, Cooler, and ProcessSystem objects assembled into direct and reusable four-stage intercooled compression flowsheets",
+    "Compressor outlet-pressure and isentropic-efficiency configuration with stage-by-stage pressure, temperature, enthalpy, cooling-duty, and shaft-power retrieval",
+    "PipeBeggsAndBrills geometry, roughness, isothermal mode, incremental solution, outlet state, pressure, density, velocity, and Reynolds profiles",
+    "CO2FlowCorrections CO2-dominance, mole-fraction, dense-phase, reduced-state, and friction-correction diagnostics",
+    "fresh independent PR phase-density state mapping plus mass-flow and inside-diameter scenario design",
+    "mass, component, compressor-energy, cooler-energy, hydraulic, trend, phase, and deterministic-report validation"
+   ],
+   "practical_application": "A reusable end-to-end workflow builds the CO2 fluid, compares the preserved direct SRK chain with PR direct and four-stage intercooled compression, runs an 80 km PipeBeggsAndBrills pipeline, validates pressure loss independently with Darcy-Haaland, maps phase and density, screens 12 flow-diameter designs, selects and reruns a 0.25 m line for 125000 kg/h, audits balances, and exports a fingerprinted JSON engineering report.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 0,
+    "new_count": 7,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "integrated compression-to-pipeline workflow and object topology",
+     "four-stage pressure, discharge-temperature, aftercooling, and shaft-power results",
+     "legacy SRK direct, PR direct, and PR four-stage compression strategy comparison",
+     "NeqSim pressure and density profiles along the 80 km pipeline",
+     "NeqSim, Darcy-Haaland, and preserved legacy-gradient hydraulic comparison",
+     "fresh PR phase-count and density map with the pipeline inlet identified",
+     "arrival-pressure and feasibility map over mass-flow and inside-diameter designs"
+    ],
+    "visual_inspection": "passed after the final base-case annotation adjustment; all seven stored figures were extracted and checked for descriptive titles, readable axes, explicit units, legends or color scales, accessible colors, clipping, overlap, annotations, scales, and consistency with numerical tables and text"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 28 code cells and 28 Markdown cells",
+    "all 28 code cells executed sequentially with execution counts 1 through 28, meaningful stored outputs, zero exceptions, zero error outputs, and zero stderr",
+    "all 37 focused composition, compression, thermodynamic, hydraulic, trend, phase, design, balance, and reporting assertions passed",
+    "all three substantive pre-existing examples were preserved, repaired, documented, and integrated; no pre-existing figures existed",
+    "four-stage PR compressor power was 2039.819991 kW versus 3110.052914 kW direct, a 34.412049 percent reduction",
+    "the 80 km, 0.30 m pipeline arrived at 106.690111 bara with a 3.309889 bar pressure loss, 701.841590 kg/m3 outlet density, and 0.559920 m/s maximum velocity",
+    "independent Darcy-Haaland pressure loss deviated by -0.073908 percent from the NeqSim PipeBeggsAndBrills result",
+    "the selected 0.25 m design passed at 125000 kg/h with 97.160039 bara arrival pressure, 1.048868 m/s maximum velocity, and one phase",
+    "mass, component, maximum compressor-energy, and maximum cooler-energy residuals were exactly zero at stored precision",
+    "readability passed with one statement per line, conventional indentation, no semicolon chains, wildcard imports, compressed compound bodies, or code lines over 77 characters",
+    "five display equations and 11 inline expressions use Colab-safe delimiters and single-backslash LaTeX",
+    "all five display equations rendered through a Jupyter-compatible MathJax path and passed visual inspection",
+    "all seven stored technical figures passed visual and numerical inspection",
+    "the Colab badge, current official NeqSim pipeline, phase-envelope, CO2 injection, process, and PyPI references were checked",
+    "the catalog target occurs exactly once in the CO2 removal and handling section, and every pre-existing unique notebook link target was preserved"
+   ],
+   "summary": "Replaced the explicit compact placeholder with a current, fully executable integrated CO2-chain tutorial while preserving every legacy example. The notebook now teaches real NeqSim compression, intercooling, process assembly, CO2-specific diagnostics, PipeBeggsAndBrills profiles, independent hydraulic validation, phase-density mapping, design screening, balance closure, troubleshooting, limitations, references, and reusable reporting."
+  },
+  {
+   "path": "notebooks/thermodynamics/Co2_recompression.ipynb",
+   "title": "CO2 recompression and reactive-impurity screening",
+   "verification_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T15:05:16.579Z",
+   "status": "passed",
+   "environment": {
+    "neqsim_package_version": "3.16.0",
+    "python_version": "3.12.13",
+    "java_version": "OpenJDK 17.0.19",
+    "resolution_mode": "verified-snapshot-fallback",
+    "bootstrap_command": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-co2-recompression-final5-20260728T1700 --neqsim-version latest --refresh",
+    "public_pypi_attempts": 4,
+    "verified_snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260728T140726Z-203c7558c5d9",
+    "snapshot_manifest_created_at_utc": "2026-07-28T14:07:26Z",
+    "verified_public_pypi_wheels": 49,
+    "integrity": "Manifest inventory, wheel sizes, SHA-256 digests, Python runtime, platform, and complete toolchain verified before offline installation."
+   },
+   "execution": {
+    "status": "passed",
+    "code_cells": 24,
+    "markdown_cells": 26,
+    "code_cells_executed": 24,
+    "unexpected_exceptions": 0,
+    "stored_error_outputs": 0,
+    "stored_stderr_outputs": 0,
+    "execution_order": "All code cells executed sequentially from a clean in-process namespace."
+   },
+   "preservation": {
+    "original_cells": 33,
+    "original_cells_preserved": 33,
+    "original_examples": 3,
+    "original_examples_preserved": 3,
+    "original_figures": 2,
+    "original_figures_preserved": 2,
+    "examples": [
+     "Three-stage reactive CO2 recompression with gas- and liquid-reaction screening",
+     "Equivalent recompression train with chemical reactions disabled",
+     "Downstream pipeline reaction and seabed-cooling calculation"
+    ],
+    "integration": "All original examples remain operational and are connected by a common CPA fluid definition, staged recompression narrative, reaction-screen interpretation, and shared engineering validation.",
+    "figure_refresh": "Both embedded historical visuals were retained byte-for-byte. Their missing original provenance and dates are now disclosed, and they are distinguished from current NeqSim-calculated results."
+   },
+   "repairs": [
+    "Replaced the obsolete Python 3.8 Miniconda/Reaktoro installation path, which has no compatible public-PyPI distribution, with a transparent atom-balanced reaction screen inside the original custom unit-operation interface.",
+    "Modernized imports, removed wildcard and compressed code patterns, and retained a public-PyPI-compatible Colab setup.",
+    "Corrected unit labels, phase-aware property retrieval, reaction accounting, compressor-energy reporting, and numerical validation.",
+    "Added explicit mass and elemental closure, finite-state checks, pressure ordering, sensitivity trends, and reaction-disabled comparison."
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkCPAstatoil CO2-rich fluid construction from a pandas composition table",
+    "classic CPA mixing rule and TP flash",
+    "Stream, Saturator, Compressor, Cooler, Separator, and ProcessSystem",
+    "three-stage recompression with interstage cooling and phase knock-out",
+    "custom Python ProcessEquipmentInterface unit operations",
+    "phase-aware density, phase count, and aqueous-phase retrieval",
+    "compressor power, pressure, temperature, flow, and component retrieval",
+    "final-pressure, cooler-temperature, and seabed-temperature sensitivities"
+   ],
+   "practical_application": "Builds and validates an end-to-end three-stage CO2 recompression workflow, compares reactive and non-reactive cases, screens potential sulfuric and nitric acid formation in condensed water, and evaluates dense-phase pipeline cooling and design sensitivities.",
+   "engineering_validation": {
+    "assertions_passed": 13,
+    "assertions_failed": 0,
+    "checks": [
+     "finite temperatures, pressures, powers, densities, and phase results",
+     "strict stage-pressure ordering and target discharge pressure",
+     "positive compressor duties and physically plausible discharge temperatures",
+     "reactive and non-reactive process mass closure",
+     "carbon, hydrogen, oxygen, nitrogen, and sulfur atom closure",
+     "non-negative reaction extents and available-oxygen constraint",
+     "bounded potential acid-to-water mass fractions",
+     "dense-phase pipeline density range",
+     "increasing final pressure increases compressor power",
+     "warmer intercooling does not reduce compression power",
+     "colder seabed temperature increases dense-phase density",
+     "catalog link uniqueness",
+     "valid practical workflow with retained outputs"
+    ],
+    "key_results": {
+     "total_reaction_screen_power_MW": 3.2105,
+     "total_nonreactive_power_MW": 3.210555,
+     "reacted_discharge_temperatures_degC": [
+      170.316819,
+      135.092932,
+      146.95802
+     ],
+     "reacted_relative_mass_residual": 1.186e-11,
+     "nonreactive_relative_mass_residual": 3.499e-16,
+     "maximum_element_residual": 2.097e-16,
+     "stage_3_potential_h2so4_to_water_weight_percent": 1.542358,
+     "stage_3_potential_hno3_to_water_weight_percent": 0.826551,
+     "pipeline_density_at_65_bara_and_4_degC_kg_per_m3": 816.509878,
+     "screened_power_range_MW": [
+      2.92,
+      3.48
+     ]
+    }
+   },
+   "figures": {
+    "previous_figures": 2,
+    "previous_figures_preserved": 2,
+    "numerically_refreshed_previous_figures": 0,
+    "new_figures": 6,
+    "total_retained_figures": 8,
+    "purposes": [
+     "historical CO2 compression package context",
+     "historical dry-basis impurity context",
+     "three-stage process workflow",
+     "stage pressure, temperature, and compressor duty",
+     "reactive versus non-reactive comparison",
+     "reaction extent and potential acid screen",
+     "final-pressure and cooler-temperature sensitivity",
+     "seabed-temperature pipeline-density sensitivity"
+    ],
+    "provenance": "The two original embedded visuals have no recorded source date or provenance and are explicitly labelled as undated historical context rather than project specifications.",
+    "visual_inspection": "Passed at retained resolution after final execution. All generated figures have readable titles, labels, explicit units, accessible colors, suitable legends, and no material clipping or overlap."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "expressions_verified": 12,
+    "renderer": "Jupyter/Colab-compatible single-backslash math source rendered through Matplotlib MathText in the fresh validation environment",
+    "visual_inspection": "Compression work, reaction balances, mass closure, elemental residuals, acid-to-water ratios, and sensitivity symbols rendered correctly."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "total_cells": 50,
+    "maximum_code_line_length": 88,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "catalog_target_occurrences": 1,
+    "notebook_sha256": "f242a2d3248e4e52a8ea888c42e5f619f0e0d94bf48ae1d20c6b38ef84c97bd1",
+    "notebook_bytes": 1313675
+   },
+   "limitations": "The atom-balanced impurity conversion is a transparent screening calculation, not a kinetic or equilibrium chemistry model. Potential acid values are conservative availability screens. The historical embedded visuals lack traceable provenance.",
+   "neqsim_library_issue_detected": false,
+   "summary": "Repaired and expanded the CO2 recompression tutorial into an executed CPA-based three-stage process with reaction-aware impurity screening, non-reactive comparison, dense-phase pipeline cooling, design sensitivities, complete balances, and visually validated teaching graphics."
+  },
+  {
+   "path": "notebooks/thermodynamics/ThermodynamicsOfHydrogen.ipynb",
+   "verified_date": "2026-07-24",
+   "verified_at_utc": "2026-07-24T09:35:10Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 29 code cells were executed sequentially in one isolated Python 3.12 environment containing the public PyPI NeqSim 3.16.0 package, with execution counts 1 through 29. Package metadata and the current PyPI latest-release page were reverified. The in-process executor was used because the automation sandbox blocks local TCP kernel connections; it preserved stdout, HTML tables, execution results, and inline PNG outputs and failed on cell exceptions.",
+   "code_cells": 29,
+   "markdown_cells": 35,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 9,
+   "preservation_note": "All nine original learning groups were preserved and integrated: the introductory video; pure-H2 normal-boiling-point and density states; SRK/PR density comparison with GERG-2008; the 90/10 H2/methane PR envelope; pure-H2 GERG-2008 properties; the 90/5/5 H2/methane/ethane GERG-2008 properties; the pure-H2 Leachman property vector; direct SystemLeachmanEos use; and the Muzny_mod viscosity/property-frame example. Wildcard imports, state reuse, dense code, and the unsupported pure-H2 bubble/dew flash were repaired without removing their engineering intent.",
+   "pre_existing_figures_preserved": 2,
+   "figure_preservation_note": "Both original numerical figures were preserved in recognizable form and recomputed with NeqSim 3.16.0: the pure-hydrogen density/deviation comparison and the 90 mol% H2 / 10 mol% methane phase envelope. Their values, extrema, labels, units, legends, and interpretations were refreshed. Five new technical figures were added. The external YouTube introduction was also retained with its source identifier and was not counted as a calculated technical figure.",
+   "neqsim_capabilities_demonstrated": [
+    "PR and SRK pure-hydrogen TPflash calculations",
+    "NeqSim hydrogen-component normal-boiling-point data",
+    "GERG-2008 and Leachman phase property vectors",
+    "Leachman reference density and speed-of-sound calculations",
+    "SystemGERG2008Eos standard and hydrogen-enhanced model switching",
+    "PR phase-envelope calculation for a hydrogen/methane blend",
+    "SystemLeachmanEos with Muzny_mod pure-hydrogen viscosity",
+    "Stream, Compressor, Cooler, and ProcessSystem integration",
+    "compressor power and enthalpy-based energy auditing",
+    "fresh-process interstage-pressure scenario analysis"
+   ],
+   "practical_application": "A reusable end-to-end two-stage hydrogen compression workflow builds a 10000 kg/h Leachman feed at 20 bara and 25 degC, connects two Compressor objects around a 30 degC Cooler in a ProcessSystem, runs to 100 bara, retrieves stage power and temperature, audits mass and compressor-energy closure, and rebuilds six independent interstage-pressure cases. The sampled minimum is 45 bara at 8211.426983 kW.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 2,
+    "new_count": 5,
+    "numerically_refreshed_previous_count": 2,
+    "historical_previous_count": 0,
+    "purposes": [
+     "preserved pure-hydrogen density and deviation comparison for SRK, PR, GERG-2008, and Leachman",
+     "preserved 90 mol% H2 / 10 mol% methane PR phase envelope with refreshed cricondenbar and cricondentherm",
+     "new pure-hydrogen Muzny_mod viscosity sensitivity",
+     "new GERG-2008-H2 versus standard GERG mixture-density comparison",
+     "new compression-process workflow overview",
+     "new compressor-train pressure and temperature profile",
+     "new interstage-pressure power and discharge-temperature scenario comparison"
+    ],
+    "visual_inspection": "Passed after the final complete execution. All seven stored PNG figures were extracted and inspected at original resolution for titles, readable labels, explicit units, legends, accessible colors, correct scales, clipping, overlap, and agreement with tables and nearby engineering interpretation. The final scenario legend was moved outside the axes after inspection found an overlap."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 29 executed code cells and 35 Markdown cells",
+    "all cells executed in order with counts 1 through 29, zero exceptions, zero error outputs, and zero stored stderr",
+    "all nine original learning groups preserved and integrated",
+    "both original numerical figures preserved and numerically refreshed; five new figures added",
+    "normal boiling point was 20.400000 K, 0.031000 K above the 20.369 K comparison value",
+    "PR bracketing densities were 71.819238 kg/m3 liquid-like and 1.313695 kg/m3 gas-like",
+    "refreshed phase-envelope cricondenbar was 992.123822 bara and cricondentherm was 125.769061 K",
+    "Leachman density at 20 degC and 20 bara was 1.634669580 kg/m3; Muzny_mod viscosity was 8.778558501346e-06 Pa s",
+    "official Leachman 300 K and 10 bara reference density was reproduced at 0.803472792022 kg/m3",
+    "standard and hydrogen-enhanced GERG density differences were finite and reached 0.249269% in magnitude",
+    "base compressor power was 8211.426983 kW with 125.178362 and 130.390022 degC stage discharge temperatures",
+    "base and all six scenarios had zero mass residual at stored precision; maximum compressor-energy residual was 9.095e-13 kW",
+    "all 14 final engineering assertions passed",
+    "maximum Python code line length was 74 characters with no semicolons or compressed one-line compound teaching code",
+    "four display equations and 11 inline equations used Colab-safe delimiters and single-backslash LaTeX; all 15 rendered successfully through MathJax and were inspected",
+    "the Colab badge, unique catalog link, notebook JSON, ledger JSON, references, and all retained outputs were checked on 2026-07-24"
+   ],
+   "summary": "Modernized the hydrogen thermodynamics and transport notebook for NeqSim 3.16.0 while preserving every original calculation and both original plots. Replaced obsolete thermoTools wildcard imports, stale installation output, hidden state, dense code, unvalidated tables, and a failed/nonphysical pure-hydrogen saturation flash. Added current Leachman, GERG-2008-H2, Muzny_mod, phase-envelope, process-equipment, balance, energy, scenario, visualization, equation, troubleshooting, limitation, reference, and exercise coverage."
+  }
+ ]
+}

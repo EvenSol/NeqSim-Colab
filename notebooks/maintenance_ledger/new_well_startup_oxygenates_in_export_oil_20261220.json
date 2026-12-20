@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "shard": "new-well-startup-oxygenates-in-export-oil-20261220",
+  "updated_at": "2026-12-20T00:00:00Z",
+  "notebooks": [
+    {
+      "path": "notebooks/valuechain/new_well_startup_oxygenates_in_export_oil.ipynb",
+      "verified_date": "2026-12-20",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --to notebook --execute in a new virtual environment with neqsim installed from PyPI; MATPLOTLIBRC, JAVA_TOOL_OPTIONS and _JAVA_OPTIONS unset; all cells executed in order; outputs retained. Markdown cells were edited after execution without changing any code cell (the stored outputs were merged into the rebuilt notebook after a cell-by-cell comparison of the code).",
+      "execution_seconds": 246,
+      "code_cells": 23,
+      "markdown_cells": 28,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "SystemSrkCPAstatoil (mixing rule 10) oil-water-MEG-methanol phase equilibrium, checked against the MEG + condensate and MEG + water + condensate liquid-liquid data of Riaz et al. (2011), 12 points",
+        "Oil/water and gas/water partition coefficients of MEG and methanol at separator conditions; MEG moving into the oil when the aqueous phase evaporates",
+        "SystemElectrolyteCPAstatoil and SystemElectrolyteCPAMM salt effect on MEG and methanol partitioning (model comparison, not used in the process model)",
+        "Seven wells: linear inflow, PipeBeggsAndBrills tubing with heat loss, subsea flowline and riser, chokes, pressure budget",
+        "36-unit ProcessSystem: production and test manifold with Splitter routing, three ThreePhaseSeparator stages and test separator with water carry-over, heater, two Recycle loops (Wegstein) for scrubber liquids, wash water, coalescer, cooler, export pump; compressor power from converged suction streams",
+        "Component balances for MEG and methanol over the process boundary; salt traced with the free aqueous phase",
+        "Export quality against limits: MEG, methanol, salt, BS&W, RVP (Stream.getRVP)",
+        "Export pipeline (PipeBeggsAndBrills, 140 km) and terminal cavern flash",
+        "Sensitivities: wash water, coalescer BS&W, heater temperature, MEG rate (linearity), routing through the test separator",
+        "Quasi-steady-state solutions along a well clean-up and a transfer-factor tracer model checked against 7 rigorous points",
+        "ProcessSystem.runTransient on a three-phase separator with automatic sub-stepping switched off, compared with a mixed-tank response",
+        "Residence-time based guidance on steady-state versus dynamic simulation; pipeline delay and cavern blending; four start-up strategies"
+      ],
+      "summary": "2026-12-20 new notebook: start-up of a new subsea well on a producing oil field, tracing MEG, methanol and completion-brine salt from the reservoir to the refinery feed with CPA, with levers, a tracer model, a transient check and start-up strategies. Linked from sections 9.2 and 13.2 of the examples catalog.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 15,
+        "acceptance_checks_passed": 33,
+        "acceptance_checks_total": 33,
+        "figure_review": "All 15 figures inspected as PNG during development; six stored figures of the final execution (CPA validation, partition coefficients, dry-out, tracer model, transient separator, chain response) were inspected again.",
+        "html_mathjax_review": "Not performed.",
+        "colab_execution": "Not executed in Google Colab; the pip-install branch of the setup cell was not exercised because neqsim was already installed."
+      },
+      "limitations": [
+        "Synthetic field, inventories and specification limits.",
+        "Water carry-over of each separator is an input; emulsions and upsets are not predicted.",
+        "Dissolved MEG is uncertain by about 50 % (one validation condensate, no aromatic split of the field oil, salt effect not applied).",
+        "Salt is traced by bookkeeping and does not affect phase behaviour; complete mixing of wash water is assumed.",
+        "The clean-up (flowback) model is empirical; hydrate formation and water settling in the pipeline are not calculated.",
+        "NeqSim 3.32.0 flash returns an impossible phase split for some oil-with-free-water states (issue 578); the notebook detects it and repeats the flash 0.02 K away (6 flashes repeated in the validated run).",
+        "The transfer-factor model was compared with rigorous solutions for the slow bean-up only (5 points to the production manifold, 2 through the test separator); the fast bean-up and the strategies of Part I rest on its linearity."
+      ],
+      "related_issues": [
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584
+      ]
+    }
+  ]
+}

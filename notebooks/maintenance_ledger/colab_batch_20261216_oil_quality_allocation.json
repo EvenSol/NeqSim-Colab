@@ -1,0 +1,493 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-oil-quality-allocation",
+ "updated_at": "2026-12-16T17:41:42Z",
+ "notebooks": [
+  {
+   "path": "notebooks/gasquality/gas_blending_quality_optimization.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T17:41:42Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 18 code cells, zero errors); re-executed in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 18,
+   "markdown_cells": 19,
+   "figures": 5,
+   "acceptance_checks": 35,
+   "key_checks": [
+    "all 35 original engineering checks pass",
+    "all 5 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content changes)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 35 engineering validation checks passed, 5 figures (feed composition bars, three-panel GCV/Wobbe/dew-point blend envelope, heavy-end sensitivity, pressure path of the dew point, executed blending-station schematic). Stored outputs are from NeqSim 3.16.0.",
+   "summary": "Meets the bar with small gaps, not rebuilt: learning objectives, Colab setup, engineering basis, 10 substantive numbered teaching sections (blending energy quality and dew point, specification window, maximum-rich blend, heavy-end uncertainty, uncertainty-aware blend selection, pressure path and standard edition, delivered energy, metered blending-station application with a NeqSim Mixer and PH flash), automated validation (35 checks), limitations, references and exercises; real NeqSim ISO 6976 and dew-point calculations throughout. Hydrocarbon dew point only; no hydt() use. Gaps left: numbered sections instead of Parts A-H and no single summary dashboard (the station schematic serves as the diagram).",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/gasquality/oilqualityspecifications.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T17:41:42Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 19 code cells, zero errors); re-executed in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 19,
+   "markdown_cells": 25,
+   "figures": 6,
+   "acceptance_checks": 15,
+   "key_checks": [
+    "all 15 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (no content changes)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 15 engineering checks passed, 6 figures (workflow schematic, boiling-range distribution, density/API versus temperature, viscosity versus temperature, RVPE versus light ends, stabilization quality-yield window). Stored outputs are from NeqSim 3.16.0.",
+   "summary": "Meets the bar with small gaps, not rebuilt: quality vocabulary and governing definitions, API gravity interpretation and calculation, NeqSim workflow, composition and boiling-range audit, temperature sensitivity, ASTM D6377 vapour pressure and light-end sensitivity, connected valve-conditioner-separator stabilization application with a pressure-temperature scenario analysis, 15 verification checks, validity limits, troubleshooting, summary, exercises and references. Gaps left: numbered sections instead of Parts A-H, no single summary dashboard, exactly 15 checks.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/process/MultiphaseflowMeasurement.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T17:41:42Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 21 code cells, zero errors); re-executed in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 21,
+   "markdown_cells": 22,
+   "figures": 7,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "all 18 original engineering checks pass",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version printout; outputs refreshed)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 18/18 engineering checks, 7 figures. The setup cell printed the first line of 'java -version', which in environments with JVM options set shows the option string instead of the version; stored outputs were from NeqSim 3.16.0.",
+   "summary": "Meets the bar with small gaps: learning objectives, preservation checklist, measurement context and meter equations, characterized fluid, separator and standard-condition GOR, bounded C10+ tuning to the reference GOR, NeqSim ConstantMassExpansion against preserved CME evidence, phase-aware MPFM property tables and density maps, composition update, gas-leg orifice metering application with a NeqSim process, 18 checks, interpretation, limitations, troubleshooting, exercises and references; evidence-to-rate workflow schematic plus 6 labelled technical figures. Minimal fix only: the Java version is read from java.lang.System inside the running JVM; outputs refreshed on 3.31.0 (all checks pass). Gaps left: numbered sections instead of Parts A-H, no single summary dashboard.",
+   "dropped": [
+    "first line of 'java -version' in the setup printout"
+   ]
+  },
+  {
+   "path": "notebooks/process/TVP_RVP_Study.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T17:41:42Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 23,
+   "markdown_cells": 27,
+   "figures": 9,
+   "acceptance_checks": 41,
+   "key_checks": [
+    "C: independent TP flash at VPCR4 gives a vapour volume fraction of 0.8",
+    "C: V/L falls monotonically as pressure rises towards TVP",
+    "C: V/L tends to zero at TVP",
+    "D: TVP rises with temperature",
+    "D: TVP exceeds VPCR4 at every temperature",
+    "D: ln(TVP) is linear in 1/T (Clausius-Clapeyron, R^2 > 0.995)",
+    "D: apparent heat of vaporisation is a light-end value (15-40 kJ/mol)",
+    "E: TVP rises with light ends",
+    "E: VPCR4 rises with light ends",
+    "E: three-phase TP-flash bubble point equals the standard TVP for the dry oil",
+    "E: with free water present, the three-phase TVP does not depend on the water amount",
+    "E: wet-sample VPCR4 exceeds VPCR4_no_water",
+    "E: VPCR4_no_water is independent of the water added",
+    "E: water uplift on VPCR4 is of the order of the water vapour pressure (0.02-0.1 bar)",
+    "F: every component closes to 100% between gas and oil",
+    "F: stabilization mass balance closes",
+    "F: stabilization lowers TVP",
+    "F: methane is stripped more than n-pentane (volatility order)",
+    "G: product TVP rises with separator pressure",
+    "G: oil yield rises with separator pressure",
+    "G: product RVPE falls as separator temperature rises at every pressure",
+    "G: the RVPE target splits the grid into feasible and infeasible",
+    "G: selected point meets the RVPE target with more than 90 mass% oil yield",
+    "original: composition closes",
+    "original: base oil is single phase",
+    "original: all base pressures are finite",
+    "original: all base pressures are positive",
+    "original: independent TVP agrees",
+    "original: TVP exceeds VPCR4",
+    "original: D6377 implementation is consistent",
+    "original: dry and water-free VPCR4 agree",
+    "original: TVP rises with temperature",
+    "original: TVP rises with light ends",
+    "original: stabilization mass closes",
+    "original: stabilization lowers TVP",
+    "original: product TVP rises with separator pressure",
+    "original: oil yield rises with separator pressure",
+    "H: D323-82 correlation equals 0.752 x VPCR4 + 0.0607 bara",
+    "H: base oil TVP is above 1 atm at 37.8 degC (light ends present)",
+    "H: result object records a lower stabilized TVP than the base case",
+    "H: at least 15 acceptance checks recorded",
+    "all 9 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded and restructured into Parts A-H in place (content kept)",
+   "status_before": "Ran cleanly on neqsim 3.31.0 in a fresh throwaway venv but fell short of the bar: 9 numbered sections, 3 figures, no schematic or dashboard, 14 checks.",
+   "summary": "All original cells kept (synthetic oil basis and fluid factory, Standard_ASTM_D6377 method table, independent bubble-point TVP check, temperature, light-end and stabilization-pressure sensitivities, valve-heater-separator stabilization, the 14 original checks re-registered, JSON result object, limitations, references and exercises). Added: A test-cell and stabilization-chain schematic; B boiling-range figure from NeqSim component data; C independent VPCR4 check (TP flash at VPCR4 gives a volume-corrected vapour fraction of 0.80000) and the V/L expansion curve; D Clausius-Clapeyron fit (R2 0.9999, apparent dH 17.5 kJ/mol); E dissolved-water study with a three-phase TP-flash bubble point (bubble-point flash TVP of wet oil filed as #461); F component split of the stabilizer; G pressure-temperature RVPE/yield operating window with an illustrative 0.80 bara RVPE target; H dashboard; 9 figures, 41 acceptance checks.",
+   "dropped": [
+    "section numbering 1-9 (replaced by Parts A-H)",
+    "the standalone temperature and light-end figures (their curves are now panels of Figures 4 and 5)"
+   ]
+  },
+  {
+   "path": "notebooks/process/allocationoilandgas.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T17:41:42Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 16 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values and the Python object memory address in the YouTubeVideo display repr",
+   "code_cells": 16,
+   "markdown_cells": 18,
+   "figures": 7,
+   "acceptance_checks": 34,
+   "key_checks": [
+    "B: both well compositions are normalised to 100 mol%",
+    "B: Well B is markedly heavier than Well A",
+    "B: Well B arrives with a larger liquid fraction at 90 bara / 5 degC",
+    "C: plant mass balance (wet inlet = oil + gas + water) closes to 1e-5",
+    "C: stable oil TVP at 20 degC is near atmospheric (0.5-1.2 bara)",
+    "C: export gas cricondenbar is a credible pipeline-gas value (< 135 bara)",
+    "C: export gas standard rate is below the well rate (condensate and water removed)",
+    "C: total compression power is positive and credible (< 40 MW)",
+    "C: export compression (75 -> 200 bara) needs more power than LP/MP recompression",
+    "D: ORF + GRF + WRF = 1 for every component",
+    "D: every ORF lies between 0 and 1 (the original phase-0 ORF > 1 artefact is gone)",
+    "D: hydrocarbon ORF increases from methane to C13 (volatility order)",
+    "D: methane goes to gas (> 99%) and C13 to oil (> 99.9%)",
+    "D: the saturation water leaves with the produced water",
+    "E: component-factor oil allocation sums to the fiscal oil",
+    "E: component-factor gas allocation sums to the fiscal gas",
+    "E: the richer Well B is allocated more than twice the oil of Well A",
+    "E: the leaner Well A is allocated more export gas mass",
+    "E: well interaction (stand-alone sum versus commingled) is below 1% of the oil",
+    "E: stand-alone and component-factor allocation agree within 2% for Well A oil",
+    "E: pro-rata by gas rate over-allocates oil to the lean well by more than 40%",
+    "F: stable-oil rate falls as the oil heater gets hotter",
+    "F: stable-oil TVP falls as the oil heater gets hotter",
+    "F: propane ORF falls with heater temperature",
+    "F: stable-oil rate rises with third-stage pressure",
+    "F: the gas-condensate well loses allocated oil when the plant strips harder",
+    "G: reconciled allocations sum exactly to the fiscal oil in every sample",
+    "G: mean reconciliation factor is 1 within 0.5%",
+    "G: the smaller well (A) carries the larger relative allocation uncertainty",
+    "G: Monte Carlo spread for Well A matches the first-order estimate within 10%",
+    "G: an over-measured Well A takes oil from Well B (negative correlation)",
+    "H: commingled plant mass balance closes to 1e-5",
+    "H: commingled oil volume is consistent with the stand-alone runs",
+    "H: at least 15 acceptance checks recorded",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short notebook expanded; original content kept and corrected)",
+   "status_before": "Failed in a fresh throwaway venv: the setup cell starts with a comment line before %%capture (UsageError) and pins neqsim==2.5.35. Content was short (4 headings, no figures, no checks) and the stored results were wrong: ORF above 1 (phase-0 component flows of a two-phase stream), the second well was a duplicate of well A (composition set on the first fluid, first saturator reused), the export cooler bypassed the second export stage and the second-stage gas left the model.",
+   "summary": "Kept: the allocation introduction and Wikipedia link, the YouTube video, the input-data dictionary, the full process (three-stage separation, recompression with scrubbers, LP liquid recycle, dew-point cooler, two-stage export) as a reusable builder, TVP/cricondenbar/export-rate reporting, ORF printout and the add-a-second-well example, all corrected. Added: A terminology table and process/allocation schematic; B TBP well fluids A and B with composition figure; C plant mass balance (2e-7) and compressor powers; D ORF/GRF/WRF closure figure; E component-factor, stand-alone, by-difference and pro-rata allocation compared (pro-rata over-allocates the lean well's oil by 61 %); F heater-temperature and third-stage-pressure sensitivity of the allocation; G 4000-sample Monte Carlo of well-test and fiscal-meter uncertainty with reconciliation and a first-order cross-check; H dashboard; 7 figures, 34 acceptance checks.",
+   "dropped": [
+    "pinned neqsim==2.5.35 install and 'from neqsim.thermo.thermoTools import *'",
+    "unused imports (TEG absorber, distillation column, water stripper, filters, heat exchanger, setpoint, calculator)",
+    "the original ORF printouts (ORF > 1 artefact) and the original two-well results (duplicate well A)"
+   ]
+  }
+ ],
+ "issues_filed": [
+  {
+   "number": 461,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/461",
+   "title": "Bug: bubblePointPressureFlash / ASTM D6377 TVP of oil with free water rises with water amount (2.22 vs 1.83 bara three-phase bubble point) (NeqSim 3.31.0)",
+   "notebook": "notebooks/process/TVP_RVP_Study.ipynb"
+  }
+ ],
+ "issues_commented": [],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/gasquality/oilqualityspecifications.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T05:19:03Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py",
+    "requested_version": "latest",
+    "verified_public_pypi_wheels": 81,
+    "snapshot_manifest_created_at_utc": "2026-07-26T04:22:49Z",
+    "note": "A new isolated environment was created from the compatible immutable public-PyPI wheel snapshot after the bounded online refresh attempt was unavailable. Manifest inventory, file sizes, and SHA-256 hashes passed before installation."
+   },
+   "execution_status": "passed",
+   "execution_method": "All 19 code cells were executed sequentially from an empty namespace with the fresh bootstrap-created Python environment. The executor retained execution counts, stdout, ten result tables, and six PNG figures and failed on any cell exception, error output, or stored stderr.",
+   "code_cells": 19,
+   "markdown_cells": 25,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch fast-forward",
+    "commit": "this atomic publication commit"
+   },
+   "pre_existing_cells_preserved": 6,
+   "pre_existing_examples_preserved": 1,
+   "preservation_note": "All six source cells remain represented with their original cell IDs. The complete 21-component characterized-oil fluid, SRK classic mixing rule, TP flash, full fluid frame, density, API-gravity, and viscosity workflow was retained. The setup pin was modernized, imports and formatting were repaired, API gravity was corrected to the 60 degF reference temperature, and physical properties are explicitly initialized after flashes.",
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 0,
+   "figure_preservation_note": "The source notebook contained no plot, diagram, image, animation, or other substantive visual output. Six reproducible technical figures were added and generated from the final clean execution.",
+   "neqsim_capabilities_demonstrated": [
+    "fluid_df real-component and petroleum pseudo-component characterization",
+    "SRK equation of state with classic mixing rule and multiphase stability checks",
+    "TPflash and explicit physical-property initialization",
+    "oil density, API gravity, dynamic and kinematic viscosity calculations",
+    "normal-boiling-point and cumulative composition interrogation",
+    "Standard_ASTM_D6377 TVP, VPCR4, RVPE, and legacy D323-conversion calculations",
+    "light-end vapor-pressure sensitivity using independent fluid clones",
+    "connected stream, throttling valve, temperature conditioner, separator, and runProcess workflow",
+    "separator pressure-temperature screening with product-stream reuse and mass-balance validation"
+   ],
+   "practical_application": "A documented synthetic live-oil increment is added to the preserved characterized oil and processed at 100000 kg/h through a 10 bara feed stream, pressure-control valve, temperature conditioner, and equilibrium separator. The selected tested case is 2.0 bara and 60 degC, with 97.855 mass% oil yield, 0.5122 bara ASTM D6377 RVPE against a 0.5225 bara design limit, and a maximum grid mass-balance residual of 1.07e-11.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "reusable assay-to-quality NeqSim workflow overview",
+     "component and cumulative boiling-range distribution",
+     "density and apparent API-index temperature sensitivity",
+     "dynamic-viscosity temperature sensitivity",
+     "ASTM D6377 RVPE sensitivity to dissolved C1-C3 light ends",
+     "stabilization quality-yield operating window across pressure and temperature"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All six PNG figures were extracted and inspected at original resolution for descriptive titles, explicit units, readable labels, legends, accessible colors, correct numerical trends and scales, clipping, overlap, and consistency with stored tables and nearby interpretation."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 6,
+    "unique_inline_expressions": 22,
+    "colab_verified_commit": "da30b39d44d1191c28bfc2f05226262a77795f36",
+    "source_rule": "Inline equations use $...$ and each display equation uses standalone $$ delimiter lines with one nonblank equation line; LaTeX commands use one backslash.",
+    "visual_inspection": "The exact staged notebook was opened in Google Colab. API gravity and viscosity, composition closure, phase-fugacity equilibrium, mass balance, and oil-yield equations rendered correctly. Fractions, summation, subscripts, superscripts, Greek symbols, absolute-value bars, units, and dotted mass-flow notation were visually inspected with no raw delimiters, clipping, malformed output, or MathJax errors."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 19 executed code cells and 25 substantive Markdown cells",
+    "all six pre-existing source cell IDs and the complete characterized-oil calculation were preserved",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "maximum Python code-line length was 71 characters with no semicolon chains or compressed compound bodies",
+    "all 15 engineering assertions passed",
+    "normalized composition closed to within 1e-12",
+    "standard oil density was 858.982 kg/m3, API gravity was 33.068 degAPI, and viscosity was 16.112 cP at 15.56 degC",
+    "density and viscosity decreased strictly across the 5 to 60 degC sweep",
+    "ASTM D6377 RVPE increased monotonically with the controlled C1-C3 addition",
+    "all 15 stabilization cases were finite and the maximum relative mass-balance residual was 1.07e-11",
+    "the selected 2.0 bara and 60 degC case passed both the 0.5225 bara RVPE design limit and 97.0 mass% minimum oil-yield criterion",
+    "six figures passed visual and numerical-context inspection",
+    "six display equations and 22 inline expressions passed source checks and live Google Colab rendering",
+    "the Colab badge and active catalog reference the notebook exactly once"
+   ],
+   "summary": "A self-contained oil-quality tutorial covering characterized-fluid construction, API gravity, viscosity, boiling range, ASTM D6377 vapor pressure, light-end sensitivity, a connected stabilization flowsheet, an end-to-end export-quality decision, engineering assertions, limitations, troubleshooting, references, exercises, and six inspected figures."
+  },
+  {
+   "path": "notebooks/process/MultiphaseflowMeasurement.ipynb",
+   "verified_date": "2026-07-23",
+   "verified_at_utc": "2026-07-23T07:37:46Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean sequential in-process execution in the isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 21 code cells executed in order after the final readability, equation-rendering, and visual corrections",
+   "code_cells": 21,
+   "markdown_cells": 22,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 8,
+   "preservation_note": "Preserved and integrated all eight substantive legacy example groups: MPFM definition; continuity, differential-pressure, gamma, EIT, GVF, and OWR theory; public handbook and webinar; original C10+ composition and synthetic CME evidence; characterized-fluid separator and standard GOR calculations; CME simulation; the formerly unfinished tuning section; the original 5-by-5 property table and post-characterization composition update.",
+   "neqsim_capabilities_demonstrated": [
+    "fluid_df heavy-end characterization with lastIsPlusFraction and PR-EOS model assignment",
+    "TPflash, phase identification, and initialized density, viscosity, surface tension, and phase composition",
+    "separator-condition and standard-condition gas-oil-ratio calculations",
+    "bounded C10+ composition tuning against the preserved separator GOR",
+    "direct ConstantMassExpansion PVT simulation and retrieval of saturation pressure and result vectors",
+    "phase-aware 5-by-5 pressure-temperature property-table generation",
+    "setMolarComposition composition-update workflow with regenerated phase-property tables",
+    "Orifice.calculateMassFlowRate differential-pressure sizing and an Orifice inside ProcessSystem"
+   ],
+   "practical_application": "A reusable gas-leg differential-pressure metering workflow extracts the gas phase from the characterized multiphase fluid, creates a stable single-phase PR gas-leg model, calculates orifice mass flow and permanent pressure loss, then cross-checks the equipment inside a NeqSim ProcessSystem over pressure-ratio sensitivities.",
+   "retained_figures": {
+    "count": 7,
+    "purposes": [
+     "evidence-to-rate MPFM workflow overview",
+     "preserved synthetic constant-mass-expansion evidence",
+     "bounded C10+ tuning convergence to separator GOR",
+     "CME reference versus default and tuned NeqSim fluids",
+     "phase-aware gas and oil density maps over the original 5-by-5 grid",
+     "preserved post-characterization composition update",
+     "gas-leg orifice response and application operating point"
+    ],
+    "visual_inspection": "passed; titles, axes, units, legends, accessible colors, clipping, overlap, and scales were checked"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 21 executed code cells, 22 Markdown cells, meaningful stored outputs, and zero exceptions, error outputs, or stderr",
+    "all eight substantive pre-existing example groups were preserved, repaired, documented, and integrated",
+    "all 18 focused composition, PVT, tuning, phase-property, metering, and process checks passed",
+    "tuned C10+ multiplier was 0.803026213 and tuned separator GOR was 58959.000008 Sm3/m3 with a 7.633163e-06 Sm3/m3 residual",
+    "default and tuned CME saturation pressures were 368.2863 and 357.2890 bara",
+    "gas-leg density was 71.027849 kg/m3 and calculated orifice mass flow was 9.498547 kg/s",
+    "readability passed with no semicolon chains, wildcard imports, obsolete magics, compressed compound bodies, or code lines over 85 characters",
+    "seven display equations and 15 inline expressions use Colab-safe delimiters and single-backslash LaTeX",
+    "all seven equations rendered through a Jupyter-compatible MathJax path and passed visual inspection for fractions, subscripts, superscripts, Greek symbols, and units",
+    "all seven retained technical figures passed visual inspection",
+    "the Colab badge and all introduced references were checked, and the target occurs exactly once in the front-page catalog"
+   ],
+   "summary": "Modernized the legacy multiphase-flow-measurement workbook without deleting examples. Replaced NeqSim 2.5.35 setup, wildcard imports, obsolete magics, malformed equations, compressed code, stale outputs, an ignored model-return value, and unfinished tuning. Added current characterization, CME, GOR tuning, phase-aware tables, engineering checks, metering interpretation, limitations, troubleshooting, references, exercises, and a complete NeqSim gas-leg orifice application."
+  },
+  {
+   "path": "notebooks/process/TVP_RVP_Study.ipynb",
+   "verified_date": "2026-07-20",
+   "verified_at_utc": "2026-07-20T11:04:37.235Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "fresh Python process in an isolated environment containing the latest public PyPI neqsim 3.16.0; all code cells executed sequentially in one shared namespace using the documented in-process fallback because a local Jupyter TCP kernel is unavailable",
+   "code_cells": 15,
+   "markdown_cells": 16,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "key_checks": [
+    "replaced the zero-byte TVP_RVP_Study placeholder with a 31-cell executed engineering tutorial and converted the existing unlinked catalog topic into exactly one active link",
+    "all 15 code cells executed in order with sequential counts, zero unexpected exceptions, zero error outputs, and zero stderr",
+    "all 14 composition, phase, finite-value, method-consistency, bubble-point, trend, process-balance, and stabilization assertions passed",
+    "base synthetic oil TVP was 1.777977 bara, VPCR4 was 1.391339 bara, and D6377 RVPE was 1.160377 bara at 37.8 degrees Celsius",
+    "the independent bubble-point calculation reproduced the standard-class TVP within 1e-8 bar",
+    "TVP and VPCR4 rose monotonically from 5 to 50 degrees Celsius, and TVP rose monotonically across five light-end multipliers",
+    "the 1.7 bara and 55 degrees Celsius stabilization case reduced TVP to 1.123382 bara and D6377 RVPE to 0.809329 bara",
+    "stabilization produced 4770.354122 kg/h oil and 229.645878 kg/h flash gas with a relative mass residual magnitude of 9.541e-13",
+    "the five-pressure stabilization study showed the expected monotonic vapour-pressure and oil-yield trade-off",
+    "valid nbformat 4 JSON, 31 unique cell IDs, complete outputs, one Colab badge, balanced single-backslash equations, no obsolete math delimiters, and exactly one catalog link passed",
+    "teaching-readability checks passed with descriptive names, conventional indentation, no wildcard imports or compressed compound statements, and code lines at most 81 characters",
+    "three SI-labelled plots were rendered and visually inspected; nbconvert produced a complete MathJax-compatible HTML rendering",
+    "the NeqSim Standard_ASTM_D6377 implementation and its current test were verified through the connected GitHub source"
+   ],
+   "summary": "Implemented the previously empty oil-vapour-pressure notebook as a self-contained SRK tutorial. It distinguishes TVP, VPCR4, D6377 RVPE, D323-82, and water-free VPCR4; validates TVP with an independent bubble-point flash; studies temperature and light-end sensitivities; connects a composable valve, heater, and separator stabilization process; checks mass balance and product-quality trends; documents method and pressure basis limitations; and emits a reusable JSON result object."
+  },
+  {
+   "path": "notebooks/gasquality/gas_blending_quality_optimization.ipynb",
+   "verified_date": "2026-08-02",
+   "verified_at_utc": "2026-08-02T02:20:42Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-gas-blending-20260802-final3 --neqsim-version latest --extra-package nbclient --extra-package nbconvert --extra-package ipykernel --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260802T021735Z-23308bb3d2b7",
+    "verified_public_pypi_wheels": 65,
+    "manifest_created_at_utc": "2026-08-02T02:17:35Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, Python runtime, Linux platform, and requested notebook-execution toolchain verification passed."
+   },
+   "cell_counts": {
+    "code": 18,
+    "markdown": 19,
+    "total": 37
+   },
+   "preservation": {
+    "original_cells": 33,
+    "original_cells_preserved": 33,
+    "pre_existing_examples": 9,
+    "pre_existing_examples_preserved": 9,
+    "pre_existing_figures": 4,
+    "pre_existing_figures_preserved": 4,
+    "pre_existing_figures_numerically_refreshed": 4,
+    "details": "Preserved all 33 original cells and nine substantive workflows: feed and model definition, ISO 6976 and dew-point helpers, feed/base diagnostics, simultaneous specification screening, nominal maximum selection, heavy-end sensitivity, uncertainty-aware selection, pressure and standard-edition sensitivity, and delivered-energy interpretation. All four original plots were recomputed with the tested NeqSim release and retained with their original engineering message."
+   },
+   "repairs": [
+    "recorded the previously unverified catalog notebook in the maintenance ledger after a clean current-release execution",
+    "closed the application-level teaching gap by adding reusable Stream, Mixer, ProcessSystem, and ThermodynamicOperations objects instead of stopping at isolated quality calculations",
+    "added an explicit adiabatic pressure-enthalpy flash so the process outlet closes energy rather than assuming an unchanged mixing temperature",
+    "added three metered operating cases, total and component mass closure, enthalpy closure, phase-state checks, direct quality reconciliation, and seven new regression assertions",
+    "split the wide final process result into readable operating and scientific-notation balance tables after visual inspection",
+    "extended the learning objectives and interpretation while preserving the existing public-PyPI setup, theory, limitations, references, and exercises"
+   ],
+   "neqsim_capabilities": [
+    "SRK fluid construction with classic mixing rule, normalized dry-gas compositions, and current hydrocarbon dew-point temperature flashes",
+    "ISO 6976:1995 and ISO 6976:2016 GCV, LCV, Wobbe index, relative-density, compressibility-factor, molar-mass, and undefined-component reporting",
+    "named Stream and Mixer equipment composed and executed in a reusable ProcessSystem",
+    "adiabatic PHflash on the mixed outlet with physical-property initialization, phase retrieval, and downstream-reusable outlet stream",
+    "fresh process execution for base, uncertainty-aware, and nominal-rich operating setpoints with quality, phase, mass, component, and energy audits"
+   ],
+   "practical_application": "A reproducible 100 mol/s metered blending station configures lean and conservative high-C6 rich SRK gases, sets stream rates at 70 bara and 15 °C, connects both streams through a NeqSim Mixer in a ProcessSystem, enforces the adiabatic enthalpy target with PHflash, retrieves the mixed stream, checks phase and balances, recalculates ISO 6976 quality and hydrocarbon dew point, and repeats the workflow at 30, 42, and 47 mol% rich gas for reuse in downstream pipeline, separation, compression, or control studies.",
+   "figures": {
+    "previous_figures_preserved": 4,
+    "previous_figures_numerically_refreshed": 4,
+    "new_figures": 1,
+    "total_retained_figures": 5,
+    "purposes": [
+     "refreshed lean, base-blend, and rich-gas component comparison",
+     "refreshed simultaneous GCV, Wobbe, and hydrocarbon-dew-point blend envelope",
+     "refreshed heavy-end uncertainty sensitivity at the nominal blend",
+     "refreshed pressure-path hydrocarbon-dew-point sensitivity",
+     "new executed Stream-Mixer-PHflash blending-station workflow overview"
+    ],
+    "visual_inspection": "Passed after the final clean execution. All five stored PNG outputs were extracted and inspected at original resolution for descriptive titles, readable labels, explicit units, appropriate legends, accessible colors, scales, clipping, overlap, physical trends, and agreement with all 11 retained result tables and nearby interpretation. The new wide process result was split into two readable tables and re-executed before publication."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 4,
+    "inline_expressions": 5,
+    "source_check": "Standalone display delimiters with surrounding blank lines, balanced inline delimiters, single-backslash commands, and absence of obsolete or doubled delimiters verified.",
+    "visual_preview": "Blend composition, ideal and volumetric gross calorific value, Wobbe index, and fugacity-equilibrium expressions rendered correctly with fractions, square roots, summation, subscripts, superscripts, degree symbols, and units. A Jupyter nbconvert HTML/MathJax export completed successfully."
+   },
+   "key_checks": [
+    "valid nbformat 4.5 JSON with 18 code and 19 Markdown cells",
+    "18/18 code cells executed sequentially from cleared outputs with counts 1 through 18, zero exceptions, zero error outputs, and zero stderr",
+    "35/35 named engineering assertions passed",
+    "all 33 original cells and nine substantive original workflows were preserved",
+    "all four previous figures were preserved and numerically refreshed; one process workflow figure was added",
+    "nominal and uncertainty-aware maximum rich-gas fractions were 47 and 42 mol%, respectively",
+    "the uncertainty-aware result was 41.601572 MJ/m3 GCV, 51.447621 MJ/m3 Wobbe, and 4.693335 °C hydrocarbon dew point at 70 bara",
+    "all three process cases remained single phase at 70 bara and closed total mass, every component, and enthalpy",
+    "maximum absolute process mass residual was 6.661e-16 kg/s, maximum component residual was 2.132e-14 mol/s, and maximum enthalpy residual was 2.573e-5 J/s",
+    "the adiabatic uncertainty-aware mixer outlet was 12.879959 °C and reproduced the direct ISO 6976 result",
+    "maximum code-line length was 88 characters with no semicolons, wildcard imports, or compressed one-line compound bodies",
+    "four display equations and five inline expressions passed Colab-safe source and visual rendering inspection",
+    "all five figures and 11 retained tables passed final visual inspection",
+    "the Colab badge, public-PyPI setup, current ISO 6976 documentation, current NeqSim standards, phase-envelope and thermodynamic-model guides, and unique catalog target were checked"
+   ],
+   "results": {
+    "nominal_maximum_rich_gas_mol_percent": 47,
+    "uncertainty_aware_rich_gas_mol_percent": 42,
+    "uncertainty_aware_gcv_mj_m3": 41.601572,
+    "uncertainty_aware_wobbe_mj_m3": 51.447621,
+    "uncertainty_aware_dew_point_c_at_70_bara": 4.693335,
+    "maximum_pressure_path_dew_point_c": 7.802984,
+    "uncertainty_aware_delivered_energy_gwh_day": 115.559922,
+    "uncertainty_aware_mixer_outlet_temperature_c": 12.879959,
+    "maximum_absolute_process_mass_residual_kg_s": 6.661e-16,
+    "maximum_component_residual_mol_s": 2.132e-14,
+    "maximum_enthalpy_residual_j_s": 2.573e-05
+   },
+   "summary": "Revalidated and extended the cataloged gas-blending notebook without removing any cell, calculation, or visual. The executed notebook now connects ISO 6976 energy quality, SRK dew-point constraints, nominal and heavy-end-aware blend optimization, pressure and standard-edition sensitivity, delivered energy, and a reusable metered NeqSim ProcessSystem with conservation and energy validation.",
+   "documentation_impact": "The executed notebook is the user-facing gas-quality, blend-optimization, and process-integration documentation update. No NeqSim public API, default, or library implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-gas-blending-quality",
+    "files": [
+     "notebooks/gasquality/gas_blending_quality_optimization.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   }
+  }
+ ]
+}

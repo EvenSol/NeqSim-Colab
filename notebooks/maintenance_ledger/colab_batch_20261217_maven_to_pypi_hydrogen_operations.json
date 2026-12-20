@@ -1,0 +1,572 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261217-maven-to-pypi-hydrogen-operations",
+ "updated_at": "2026-12-17T03:46:04Z",
+ "notebooks": [
+  {
+   "path": "notebooks/reservoir/hydrogen_brine_pore_network_paper_comparison.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 20 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 20,
+   "markdown_cells": 20,
+   "figures": 7,
+   "acceptance_checks": 23,
+   "key_checks": [
+    "hydrogen solubility in pure water at 100 bara ...",
+    "methane solubility in pure water at 100 bara w...",
+    "salting-out: dissolved gas falls with NaCl mol...",
+    "hydrogen solubility rises with pressure (20-20...",
+    "methane solubility rises with pressure (20-200...",
+    "nitrogen solubility rises with pressure (20-20...",
+    "Setschenow coefficients in the 0.05-0.25 kg/mo...",
+    "pure-water density at 50 C, 100 bar within 3 k...",
+    "pure-water viscosity at 50 C within 0.02 mPa s...",
+    "hydrogen Z at 50 C, 100 bar between 1.04 and 1...",
+    "hydrogen has the lowest density and viscosity ...",
+    "brine density and viscosity increase with NaCl...",
+    "network analytical benchmark and NeqSim flash ...",
+    "uniform network flow matches the analytical se...",
+    "phase-conductance solutions conserve flow (< 1...",
+    "drainage krg rises and krw falls monotonically...",
+    "uniform contact-angle change leaves kr unchang...",
+    "NeqSim Corey fit converged with RMSE below 0.08",
+    "fitted Corey exponents lie in the usual 1-6 range",
+    "velocity ratio equals the inverse NeqSim visco...",
+    "10 m buoyancy pressure is largest for hydrogen...",
+    "krg changes by < 0.05 when pressure sampling i...",
+    "electrolyte CPA phases remain electroneutral",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place into Parts A-H (source build replaced by PyPI neqsim; all original sections kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (SystemSoreideWhitson + BURGOYNE_NIELSEN_2026, SALT_WATER physical properties, electrolyte CPA/Furst, RelativePermeabilityGenerator) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly (15 code cells, 6 figures, ~29 inline asserts) but had no learning objectives, Part structure, dashboard, hand cross-check of the NeqSim solubilities or reference check of transport properties.",
+   "summary": "Parts A-H: A Soreide-Whitson H2/CH4/N2 solubility in brine (45 flashes) with a Henry's-law + Poynting hand check (ratio 1.05 H2, 1.00 CH4) and Setschenow coefficients; B dry-gas/brine density and viscosity vs IAPWS/NIST-type references and H2 Z factor, electrolyte audit; C synthetic pore network with analytical benchmark; D wettability, IFT and connectivity; E native NeqSim Corey fit; F mobility and Darcy velocity; G size/sampling sensitivity and abstract-level paper comparison; H dashboard, 23 recorded checks plus the original inline asserts, exercises, further reading, CSV/JSON exports. Dissolved-gas values ~5 % lower than the 3.20-era source-built run.",
+   "dropped": [
+    "Maven/git source-build setup, NEQSIM_VALIDATED_RUNTIME manifest route and JAR class-location assertion against a source JAR (replaced by PyPI install and JAR provenance from the wheel)"
+   ]
+  },
+  {
+   "path": "notebooks/hydrogen/lithium_perovskite_hydrides_ase_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 17 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 17,
+   "markdown_cells": 18,
+   "figures": 8,
+   "acceptance_checks": 28,
+   "key_checks": [
+    "Leachman H2 density at 700 bar, 15 C within 2 % of ~40.2 kg/m3",
+    "GERG-2008 and Leachman agree within 0.5 % for pure H2 (1-900 bar)",
+    "H2 compressibility factor rises with pressure above 1 and exceeds 1.4 at 900 bar",
+    "SRK under-predicts high-pressure H2 density by more than 2 % at 900 bar",
+    "NeqSim gravimetric capacities match the paper within rounding (0.06 wt%)",
+    "NeqSim crystal H2 densities match the paper within rounding (0.7 g/L)",
+    "NeqSim screening utility equals the hand formulas (1e-4 relative)",
+    "every crystal stores more than twice the H2 per litre of 700 bar gas",
+    "system derating reduces both capacities for every material",
+    "after derating LiBH3 meets the DOE 2025 system targets, LiCuH3 does not",
+    "PBE/cc-pVTZ H2 bond length within 0.015 Å of experiment",
+    "PBE/cc-pVTZ H2 frequency within 5 % of experiment",
+    "PBE/cc-pVTZ dissociation energy within 8 % of experiment",
+    "minimal STO-3G basis misses D_e by more than 20 % (basis-set lesson)",
+    "SRK phi of H2 at 300 K, 10 bar within 0.002 of the virial estimate",
+    "H2 fugacity coefficient exceeds 1 at all T and P (repulsive gas)",
+    "at 700 bar the H2 fugacity coefficient falls with temperature",
+    "all desorption Gibbs residuals below 1e-3 J/mol H2",
+    "1-bar equilibrium reproduces the anchored Table 5 temperatures (0.5 K)",
+    "equilibrium temperature rises monotonically with hydrogen pressure",
+    "real-gas fugacity raises T_eq at >= 100 bar but changes it < 0.5 K at <= 1 bar",
+    "all four hydrides need > 100 K more than PEM waste heat to release H2 at 1 bar",
+    "NeqSim multistage compression work exceeds the ideal isothermal minimum",
+    "compression work is 1.3-2.2 times the isothermal minimum (eta 0.75, real gas)",
+    "compressor train first-law balance (work + cooling = gas enthalpy rise) closes within 1 %",
+    "isothermal H2 enthalpy rises with pressure (above JT inversion temperature)",
+    "desorption heat of every hydride exceeds the 700 bar compression work per kg H2",
+    "all three PySCF basis-set scans finished with finite results",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (short; source build replaced by PyPI neqsim; all original calculations kept)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (neqsim.thermo.util.hydrogen.HydrideStorageScreening (built from equinor/neqsim PR #4042), SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. Content was short: 6 code cells, 1 figure, 9 asserts, no Part structure, exercises or dashboard; pinned ase 3.26.0/pyscf 2.11.0/neqsim 3.20.0.",
+   "summary": "Parts A-H: A compressed/liquid H2 benchmark (SRK vs GERG-2008 vs Leachman; 40.2 kg/m3 at 700 bar); B ASE cells, NeqSim capacity utility vs paper and hand formulas, CIF export, unit-cell figure; C capacity map vs DOE targets with system derating; D PySCF H2 scan in three basis sets (r_e, frequency, ZPE, D_e vs experiment); E NeqSim fugacity coefficients vs virial estimate; F real-gas vs ideal desorption equilibrium, van 't Hoff plot; G desorption heat vs NeqSim 5-stage 700 bar compression work with first-law check; H dashboard, 28 checks.",
+   "dropped": [
+    "Maven source build of NeqSim PR #4042 and source-JAR hash/class-location checks (class now in PyPI)",
+    "exact version pins ase==3.26.0, pyscf==2.11.0, neqsim==3.20.0 (now latest, installed only when missing)",
+    "single PBE/STO-3G 5-point H2 scan (now 11 points in three basis sets; STO-3G kept)"
+   ]
+  },
+  {
+   "path": "notebooks/bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 38 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 38,
+   "markdown_cells": 43,
+   "figures": 10,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "all 17 stored validation/engineering checks pass",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; java version from the JVM)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (DynamicCapabilityReport, Standard_ASTM_D86/D4052/D445/D1322, Compressor, Cooler, Stream, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 38 code cells, 10 figures (route map, atomic ratios, ASF distribution, D86 curves, cross-route comparison, LCA, logistics, MSP, Monte Carlo, decision matrix), a 17-check validation table, learning outcomes, conclusions and extensions.",
+   "summary": "Meets the bar with a small gap (numbered sections 1-26 instead of Part letters): six SAF routes with mass/carbon/energy balances, NeqSim three-phase flashes of upgrading effluents, staged syngas compression, ASTM oil-quality standards, CORSIA LCA, logistics, TEA, uncertainty and MCDA. Changes: setup cell (PyPI neqsim, JAR located from the wheel for the section-8 Java runner, Java version via System.getProperty), source-register text and provenance row; outputs refreshed on 3.31.0 (oil-phase densities 4-8 kg/m3 lower, other values unchanged).",
+   "dropped": [
+    "git clone/mvnw build of NeqSim master and the javac provenance probe",
+    "`java -version` subprocess call"
+   ]
+  },
+  {
+   "path": "notebooks/operations/operations_asset_management_with_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 14 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 14,
+   "markdown_cells": 14,
+   "figures": 7,
+   "acceptance_checks": 26,
+   "key_checks": [
+    "train mass balance closes (export = feed, single-phase gas)",
+    "NeqSim compressor power within 10 % of the ideal-gas hand estimate",
+    "compressor discharge at least 40 K hotter than suction",
+    "real-gas Cp/Cv used as isentropic exponent over-predicts power by > 50 %",
+    "default rate-only consequence is 0 % and flagged unresolved (#2859, #465)",
+    "with a 95 bara product specification NeqSim gives 100 % loss for a compressor trip",
+    "NeqSim power-limited capacity within 2 % of the linear m/eta scaling",
+    "lower efficiency raises compressor power and discharge temperature",
+    "throughput is lost only once efficiency falls below 0.682 (=0.75/1.10)",
+    "censored Weibull fit converged with wear-out shape 1 < beta < 4",
+    "ignoring censored units under-estimates the characteristic life",
+    "MLE lies inside its profile-likelihood interval",
+    "vibration trend crosses the alert limit within the next 60 days (actionable warning)",
+    "robust (Theil-Sen) and OLS trend slopes agree within 25 %",
+    "postponing intervention monotonically increases deferred production",
+    "simulated five-year availability between 97 % and 100 % for every policy",
+    "event simulation matches renewal-reward availability within 0.05 percentage points",
+    "an interior optimum preventive-replacement age exists for the wear-out compressor",
+    "preventive replacement barely helps the near-random (beta = 1.25) separator",
+    "native NeqSim availability within 0.15 percentage points of the analytical MTBF/MTTR value",
+    "native NeqSim failure count within 15 % of 8760/MTBF",
+    "ISO 6976 lower heating value of the lean gas between 45 and 52 MJ/kg",
+    "reconciled meters close the mass balance to 1e-8 t",
+    "global test flags the injected 4 % export-meter bias on day 20",
+    "no more than 3 false alarms on the 29 clean days (expected ~1.5)",
+    "reconciled fuel share stays within 0.2 percentage points of the NeqSim fuel-gas fraction",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (source build replaced by PyPI neqsim; RAM simulation bug and inconsistent inputs corrected)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (OperationalRiskSimulator, ProductionImpactAnalyzer, Stream, Separator, Compressor, ProcessSystem, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. Content fell short: 10 code cells, 4 figures, 6 asserts, no hand checks; the compressor used NeqSim's default isentropic efficiency 1.0 (262 kW instead of 350 kW); the shared-crew RAM simulation processed the two assets one after the other with a common crew clock, so separator repairs waited for crew time later in the year (corrective looked best, calendar PM 89.8 % availability); the Weibull scale was passed to OperationalRiskSimulator as MTBF; fuel gas was an assumed 1.8 %.",
+   "summary": "Parts A-H: A NeqSim train with eta 0.75, Z-corrected ideal-gas power check (and the real-gas Cp/Cv pitfall), schematic, ProductionImpactAnalyzer default vs 95 bara spec (#465, #2859) plus topology rule; B power-limited capacity vs efficiency (NeqSim root search vs m/eta scaling); C censored vs naive Weibull, profile-likelihood interval, hazard; D Theil-Sen trend, warning window and cost of postponing via Part B; E chronological shared-crew event simulation (5 years) validated against renewal-reward age-replacement availability, optimum PM age; F OperationalRiskSimulator with MTTF vs analytical MTBF/MTTR; G ISO 6976 fuel gas, WLS reconciliation, global chi-square gross-error test; H decision board, dashboard, 26 checks.",
+   "dropped": [
+    "Maven source build of NeqSim master and source-JAR provenance table",
+    "sequential per-asset RAM loop (replaced by a chronological event simulation; old availabilities 94.9/93.3/89.8 % were artefacts)",
+    "assumed 1.8 % fuel fraction (replaced by NeqSim compressor power / gas-turbine efficiency / ISO 6976 LHV: 0.85 %)",
+    "Weibull scale used as MTBF in OperationalRiskSimulator (now MTTF = eta*Gamma(1+1/beta))"
+   ]
+  },
+  {
+   "path": "notebooks/process/digital_twin_model_vs_measurement.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 25 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 25,
+   "markdown_cells": 37,
+   "figures": 7,
+   "acceptance_checks": 24,
+   "key_checks": [
+    "all 24 stored validation/engineering checks pass",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (only the java -version fallback replaced)",
+   "status_before": "Ran cleanly on neqsim 3.31.0 in a fresh throwaway venv: 25 code cells, 7 figures (twin workflow schematic, comparison, parity, residuals, efficiency sensitivity, native estimator, 24-hour monitoring), a 24-check engineering gate, learning objectives, troubleshooting, summary, exercises and references. Its Java line fell back to `java -version`, which stored the JVM option banner.",
+   "summary": "Meets the bar with a small gap (numbered sections 1-20 instead of Part letters): NeqSim compressor evaluator, package-boundary calibration with train/validation split, native batch parameter estimation, 24-hour model-in-the-loop monitoring and drift detection, conservation checks. Only change: Java version read from the running JVM; stored outputs refreshed on 3.31.0 (were from 3.16.0; numbers agree to ~1e-5 relative; the native estimator now prints its iteration log).",
+   "dropped": [
+    "`java -version` subprocess fallback (replaced by java.lang.System.getProperty)"
+   ]
+  }
+ ],
+ "supplementary_changes": [
+  {
+   "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+   "change": "start-page lines of the five notebooks updated"
+  },
+  {
+   "path": "notebooks/notebook_maintenance_ledger.json",
+   "change": "active_notebook_count recomputed from unique loaded entries"
+  },
+  {
+   "path": "notebooks/maintenance_ledger/part-002.json, part-004.json, part-005.json",
+   "change": "separate bookkeeping commit: nine stale duplicates of newer batch-shard entries (re-added by merges) removed; active_notebook_count 370 -> 375"
+  }
+ ],
+ "issues_filed": [],
+ "issues_commented": [
+  {
+   "number": 465,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/465",
+   "summary": "same unresolved ProductionImpactAnalyzer consequence seen in operations_asset_management_with_neqsim; setMinimumProductPressure workaround used"
+  }
+ ],
+ "skipped": [],
+ "previous_entries": [
+  {
+   "path": "notebooks/bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
+   "verified_date": "2026-08-20",
+   "verified_at_utc": "2026-08-20T14:35:58Z",
+   "neqsim_version": "3.18.0 Python bridge target with Java runtime compiled from current equinor/neqsim master",
+   "neqsim_java_commit": "4a8eb2ae725acd6727098e62b07abaadb74ddeeb",
+   "neqsim_jar_sha256": "2d15c411bab7f97a25c419b9bb256fb3fdcac226b8c5b5ad2da1d28a239e6004",
+   "neqsim_source_build_method": "Offline javac source overlay on the v3.18.0 release dependency bundle; all master Java sources compiled except two unchanged Colt-dependent parameter-fitting sources, and the only production-code delta after v3.18.0 was included.",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "pandas_version": "2.2.3",
+   "numpy_version": "2.3.5",
+   "matplotlib_version": "3.10.8",
+   "execution_status": "passed",
+   "execution_method": "Executed all 38 code cells sequentially from an empty Python namespace with a clean local sequential executor, NEQSIM_SOURCE_ROOT fixed to the recorded master commit, and NEQSIM_SOURCE_JAR fixed to the recorded source-overlay runtime. The run retained all result-bearing outputs and ten PNG figures and produced zero stored errors and zero stderr streams.",
+   "code_cells": 38,
+   "substantive_code_cells": 38,
+   "markdown_cells": 43,
+   "stored_outputs": 45,
+   "stored_png_figures": 10,
+   "display_equations": 17,
+   "git_blob_sha1": "60c8a850ff20938d51b1a8734b2e84b812c35444",
+   "notebook_bytes": 803567,
+   "publication": {
+    "branch": "codex/biomass-to-saf-neqsim",
+    "base_branch": "master",
+    "mode": "focused draft pull request",
+    "files": [
+     "notebooks/bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json",
+     "notebooks/maintenance_ledger/biomass_to_saf_20260820.json"
+    ]
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SRK three-phase flashes for HEFA, ATJ, upgraded fast-pyrolysis oil, and upgraded HTL biocrude surrogates",
+    "wet-syngas condensation and one-stage versus three-stage compression with intercooling",
+    "ASTM D86, D4052, D445, and D1322 oil-quality calculations for upgraded-oil TBP surrogates"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 17,
+    "assertions_failed": 0,
+    "checks": [
+     "feedstock compositions and route mass balances close",
+     "HEFA, ATJ, pyrolysis, and HTL surrogate flashes produce expected phases",
+     "wet syngas condenses an aqueous phase",
+     "three-stage compression uses less power than one-stage compression",
+     "core oil-quality outputs are finite and D86 curves are monotonic",
+     "carbon and energy efficiencies are physical",
+     "Monte Carlo outputs are finite"
+    ]
+   },
+   "result_summary": {
+    "three_stage_syngas_compression_power_kW_per_1000_kg_h": 151.2,
+    "compression_power_reduction_percent": 21.4,
+    "fast_pyrolysis_primary_bio_oil_wt_percent_dry_feed": 65.0,
+    "fast_pyrolysis_finished_fuel_kg_per_t_dry_feed": 268.3,
+    "fast_pyrolysis_scenario_saf_kg_per_t_dry_feed": 147.57,
+    "htl_primary_biocrude_wt_percent_afdw": 34.0,
+    "htl_finished_fuel_kg_per_t_afdw": 410.16,
+    "htl_scenario_saf_kg_per_t_afdw": 225.59,
+    "pyrolysis_upgraded_surrogate_density_kg_m3": 804.32,
+    "pyrolysis_upgraded_surrogate_D86_T50_C": 199.41,
+    "htl_upgraded_surrogate_density_kg_m3": 822.69,
+    "htl_upgraded_surrogate_D86_T50_C": 227.79
+   },
+   "rendered_visual_validation": {
+    "renderer": "Pandoc 3.1.3 standalone HTML with MathML plus pdfLaTeX display-equation rendering and original-resolution PNG inspection",
+    "display_equations_inspected": 17,
+    "figures_inspected": 10,
+    "result": "passed",
+    "notes": "Every retained figure was inspected at original resolution for labels, units, legends, contrast, clipping, and consistency with stored results. All display equations were rendered and inspected across two pages."
+   },
+   "documentation_impact": "The main NeqSim-Colab examples catalog is updated with a direct relative link and a concise scope description. No public NeqSim API, default, or installation interface is changed.",
+   "issue_handling": "No NeqSim defect invalidating the study was found. ASTM D445 returns non-finite viscosity for the deliberately sparse teaching TBP surrogates; the notebook converts this to a documented missing assay requirement rather than presenting a false viscosity result.",
+   "moved_from": "biomass_to_saf_20260820.json"
+  },
+  {
+   "path": "notebooks/reservoir/hydrogen_brine_pore_network_paper_comparison.ipynb",
+   "execution_status": "passed",
+   "code_cells": 15,
+   "validation_date": "2026-09-16",
+   "notebook_purpose": "Compare NeqSim-coupled synthetic hydrogen–brine network drainage with source-bounded paper findings.",
+   "source_provenance": {
+    "neqsim_source_commit": "87f3c41266ed6ce6dc4ec3879411ae7da59b5eca",
+    "jar_sha256": "5a81a8bc6e035898acf28c53a9fc12147dfa8b33efa92ae964e57cd1743e34dc",
+    "loaded_java_class": "neqsim.thermo.mixingrule.SoreideWhitsonParameterization",
+    "loaded_uri": "file:/workspace/scratch/ae2708680125/runtime/neqsim-source/target/neqsim-verified.jar",
+    "python": "3.12.14",
+    "java": "17.0.20",
+    "python_bridge": "3.20.0",
+    "setup_route": "Audited source build; manifest/hash/class-location checks",
+    "paper_comparison": "Qualitative abstract-level; no numerical reproduction",
+    "synthetic_corey_rmse": 0.0418872079722524,
+    "pressure_sampling_max_krg_difference": 0.014310969152466518
+   },
+   "validation": {
+    "clean_runtime": {
+     "status": "passed",
+     "fresh_environment": true,
+     "execution_method": "scripts/execute_notebook_inprocess.py",
+     "execution_time_seconds": 6.2,
+     "python": "3.12.14",
+     "java": "17.0.20",
+     "bridge_release": "3.20.0",
+     "build": "All main Java source compiled with JDK ToolProvider --release 8; 3506 base blobs and 2 additions verified against connector evidence"
+    },
+    "retained_outputs": {
+     "executed_code_cells": "15/15",
+     "stored_errors": 0,
+     "stored_stderr": 0,
+     "figures": 6,
+     "notebook_sha256": "86c00951858d28c1278abf2c572f49f7474d8c37ea0b4bdf510af4c3e3f13188"
+    },
+    "engineering_checks": [
+     {
+      "check": "Uniform cubic network vs analytical flow",
+      "error": 3.3306690738754696e-16,
+      "limit": 1e-12,
+      "pass": true
+     },
+     {
+      "check": "Worst phase network flow balance",
+      "error": 7.121781462499132e-14,
+      "limit": 1e-09,
+      "pass": true
+     },
+     {
+      "check": "NeqSim component balance (45 flashes)",
+      "error": 2.379962893428456e-12,
+      "limit": 1e-08,
+      "pass": true
+     },
+     {
+      "check": "NeqSim log-fugacity residual (45 flashes)",
+      "error": 2.859490422220465e-12,
+      "limit": 1e-06,
+      "pass": true
+     }
+    ],
+    "additional_checks": [
+     "monotone and bounded relative permeability",
+     "phase endpoints",
+     "inverse viscosity scaling",
+     "uniform-angle invariance",
+     "interfacial-tension scaling",
+     "nine size/realization cases",
+     "61/241 pressure samples"
+    ],
+    "renderer": "nbconvert classic Jupyter HTML + MathJax 3 SVG; WeasyPrint raster inspection",
+    "visual_inspection": "All 13 Markdown cells, all result tables, 6 figures, 23 math expressions including 5 display equations inspected over 9 rendered pages; no broken math, clipped plots or omitted columns.",
+    "teaching_readability": "All code lines <=100 characters; no compressed compound statements",
+    "paper_comparison": "Qualitative abstract-level only; full paper/PDF inaccessible (HTTP 403), no reference curve data or numerical error metric claimed",
+    "repository_checker": "PASS: strict main-source check, 1 notebook, 0 errors and 0 warnings",
+    "repository_wide_checker": "PASS: 355 notebooks, 0 errors and 45 existing warnings",
+    "checker_unit_tests": "PASS: 6 tests",
+    "catalog": "Full Jupyter HTML rendered; new relative link and repository catalog targets validated"
+   },
+   "documentation_impact": "New notebook, Hydrogen examples-catalog entry, README feature link and dedicated maintenance evidence. No NeqSim Java API or calibrated parameters changed.",
+   "neqsim_improvement_issues": [
+    "https://github.com/equinor/neqsim/issues/3736"
+   ],
+   "related_issue": "https://github.com/equinor/neqsim/issues/3734",
+   "moved_from": "hydrogen_brine_pore_network_paper_comparison.json"
+  },
+  {
+   "path": "notebooks/process/digital_twin_model_vs_measurement.ipynb",
+   "verified_date": "2026-07-23",
+   "verified_at_utc": "2026-07-23T13:07:45Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "clean sequential in-process execution in an isolated Python 3.12 environment created with python -m pip install --upgrade --no-cache-dir neqsim; all 25 code cells executed in order after final readability, equation-rendering, link, numerical, preservation, and visual checks",
+   "code_cells": 25,
+   "markdown_cells": 37,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic direct-to-default-branch commit",
+    "commit": "this atomic commit"
+   },
+   "pre_existing_examples_preserved": 4,
+   "preservation_note": "Preserved and integrated all four substantive legacy examples: the original six-component SRK natural gas; the exact four-row synthetic flow, suction-pressure, discharge-pressure, and package-power table; one independently constructed NeqSim compressor process per row; and the measured-versus-simulated power comparison. Obsolete setup and fallback imports were repaired, compressor efficiency was made explicit, and no useful calculation or learning objective was removed.",
+   "pre_existing_figures_preserved": 1,
+   "figure_preservation_note": "Preserved the original measured-versus-simulated compressor-power line chart in recognizable form and recomputed every model value with NeqSim 3.16.0. Titles, units, legend, colors, and interpretation were refreshed. Six new technical figures were added; none replaces the previous visual.",
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos natural-gas fluid with classic mixing rule, TP flash, and physical-property initialization",
+    "fresh named Stream, Compressor, and ProcessSystem objects for every operating point",
+    "explicit compressor outlet pressure and isentropic efficiency with shaft-power, outlet-temperature, mass, component, and energy retrieval",
+    "native BatchParameterEstimator calibration of compressor isentropic efficiency from multiple operating conditions",
+    "package-boundary affine calibration with separate training and validation data",
+    "24-hour model-versus-measurement monitoring with rolling residuals, thresholding, drift detection, and a reusable JSON snapshot",
+    "mass, component, energy, trend, calibration, preservation, and deterministic-report validation"
+   ],
+   "practical_application": "A reusable end-to-end compressor digital-twin workflow creates fresh NeqSim cases for 24 hourly operating points, converts compressor physics to a calibrated package-power baseline, compares it with deterministic synthetic measurements, detects sustained drift at hour 20, audits the process calculations, and exports a governed JSON snapshot. A separate native BatchParameterEstimator example recovers a known 0.76 isentropic efficiency from four outlet-temperature data points.",
+   "retained_figures": {
+    "count": 7,
+    "previous_count": 1,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 1,
+    "purposes": [
+     "measurement-to-model-to-calibration-to-monitoring workflow overview",
+     "preserved measured package power versus refreshed NeqSim compressor power",
+     "raw and calibrated parity with training and validation points distinguished",
+     "raw versus calibrated residuals for all four preserved operating points",
+     "compressor efficiency sensitivity of power and discharge temperature",
+     "native BatchParameterEstimator temperature fit across four pressures",
+     "24-hour baseline, measurement, rolling-residual, threshold, and first-alert monitoring view"
+    ],
+    "visual_inspection": "passed; all seven stored figures were extracted and checked at original resolution for descriptive titles, readable labels, explicit units, legends, accessible colors, clipping, overlap, scales, threshold annotations, and consistency with tables and text"
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 25 code cells and 37 Markdown cells",
+    "all 25 code cells executed sequentially with counts 1 through 25, meaningful stored outputs, zero exceptions, zero error outputs, and zero stderr",
+    "all 24 focused composition, data-quality, process, calibration, estimator, monitoring, conservation, trend, and reporting assertions passed",
+    "all four substantive pre-existing examples and the one pre-existing figure were preserved, repaired, documented, and integrated",
+    "raw package-boundary comparison RMSE was 792.957875 kW; the notebook explicitly explains why compressor-only shaft power and package measurement boundaries differ",
+    "three-point affine training RMSE was 5.829039 kW and the held-out validation residual magnitude was 16.384446 kW",
+    "native BatchParameterEstimator recovered the known 0.76 isentropic efficiency from an initial 0.65 guess with 0.001651 uncertainty, 0.000078 K RMSE, R-squared 1.0, and successful convergence",
+    "the 24-hour monitor used a 21.417256 kW rolling-residual threshold and first alerted at hour 20 after deterministic drift",
+    "maximum model-row mass residual was 0 kg/h, maximum component residual was 0 mol/s, and maximum compressor-energy residual was 5.820766e-11 W",
+    "readability passed with one statement per line, conventional indentation, no semicolons, wildcard imports, compressed compound bodies, or code lines over 81 characters",
+    "four display equations and six inline expressions use Colab-safe delimiters and single-backslash LaTeX",
+    "all four display equations rendered through a Jupyter-compatible MathJax path and passed visual inspection",
+    "all seven stored technical figures passed visual and numerical inspection",
+    "the Colab badge, current official NeqSim documentation, process and calibration documentation, PyPI 3.16.0 release, and all introduced links were checked",
+    "the catalog description was updated and its target path occurs exactly once"
+   ],
+   "summary": "Expanded the placeholder digital-twin notebook into a current, self-contained NeqSim compressor tutorial without deleting examples or figures. Added explicit model boundaries, fresh process construction, residual diagnostics, train/validation calibration, native parameter estimation, sensitivity analysis, 24-hour monitoring, conservation audits, troubleshooting, limitations, references, exercises, rendered equations, and seven inspected figures.",
+   "moved_from": "part-003.json"
+  },
+  {
+   "path": "notebooks/hydrogen/lithium_perovskite_hydrides_ase_neqsim.ipynb",
+   "verified_date": "2026-09-27",
+   "verified_at_utc": "2026-09-27T08:55:11Z",
+   "execution_status": "passed",
+   "execution_method": "Clean Python 3.12 process, sequential code-cell execution with stored Jupyter outputs; nbconvert HTML/MathJax rendering. ZMQ kernel unavailable in sandbox.",
+   "code_cells": 6,
+   "markdown_cells": 7,
+   "python_version": "3.12.14",
+   "java_version": "OpenJDK 17.0.20",
+   "neqsim_version": "3.22.0 source commit 809c7b21f6d7985df1b5cc896c7e2c3a285510fe",
+   "dependency_versions": {
+    "ase": "3.26.0",
+    "pyscf": "2.11.0",
+    "neqsim_python": "3.20.0"
+   },
+   "source_provenance": {
+    "repository": "equinor/neqsim",
+    "commit": "809c7b21f6d7985df1b5cc896c7e2c3a285510fe",
+    "source_jar_sha256": "d0b19dbc024b9e5691da0ba5cc814203618b4319e278cb94d28e5940c99731aa",
+    "loaded_class": "neqsim.thermo.util.hydrogen.HydrideStorageScreening"
+   },
+   "validation": [
+    "all 6 code cells executed from a clean process, with counts and outputs saved",
+    "four material capacity and crystal-density values agree with published Table 5 within rounding",
+    "PySCF H2 PBE/STO-3G sampled energy minimum at 0.74 angstrom",
+    "12 NeqSim-fugacity Gibbs roots below 1e-3 J/mol H2; equilibrium temperatures rise with pressure",
+    "every equation, result table and one two-panel figure inspected in nbconvert HTML and PNG"
+   ],
+   "documentation_impact": "New notebook linked from the Colab catalog and repository README. Native model documented in equinor/neqsim PR #4042.",
+   "limitations": "Paper abstract and Table 5 conflict for LiCuH3; bulk DFT was not rerun; reaction enthalpies are inferred from reported reference temperatures, and solid product phases, kinetics and experimental reversibility remain unverified.",
+   "related_issues": [
+    "https://github.com/equinor/neqsim/issues/4036"
+   ],
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "feat/4036-ase-neqsim-hydride-colab"
+   },
+   "moved_from": "part-007.json"
+  },
+  {
+   "path": "notebooks/operations/operations_asset_management_with_neqsim.ipynb",
+   "verified_date": "2026-08-06",
+   "verified_at_utc": "2026-08-06T12:40:00Z",
+   "neqsim_version": "3.16.0 source build",
+   "neqsim_java_commit": "df68ad7295b9dae6a324d941761a303d9f301fb5",
+   "neqsim_jar_sha256": "45180d03ae275a12bc50342a098c50dae93fe544b69686cf3c588880fe67c58c",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "numpy_version": "2.5.1",
+   "pandas_version": "3.0.5",
+   "scipy_version": "1.18.0",
+   "matplotlib_version": "3.11.1",
+   "jpype_version": "1.7.1",
+   "execution_status": "passed",
+   "execution_method": "Executed all 10 code cells sequentially from an empty in-process IPython namespace with scripts/execute_notebook_inprocess.py and the compiled current NeqSim Java master classes. The final clean run completed in 4.0 seconds, retained every result-bearing output, stored four PNG figures, and produced zero error outputs or captured stderr.",
+   "code_cells": 10,
+   "substantive_code_cells": 10,
+   "markdown_cells": 10,
+   "git_blob_sha1": "5d0d3f39f8d8498670a76deb9032114678d51b0d",
+   "notebook_bytes": 216877,
+   "publication": {
+    "branch": "agent/integrated-operations-water-value-chain",
+    "mode": "focused draft pull request"
+   },
+   "python_capabilities_demonstrated": [
+    "right-censored Weibull maximum-likelihood fitting with SciPy",
+    "condition trend and threshold projection",
+    "shared-crew event simulation for corrective, calendar, and condition-based policies",
+    "uncertainty-weighted daily mass-balance reconciliation"
+   ],
+   "neqsim_capabilities_demonstrated": [
+    "source-built OperationalRiskSimulator class provenance",
+    "SRK separator and compressor physical baseline",
+    "ProductionImpactAnalyzer raw equipment-trip consequences",
+    "native operational-risk Monte Carlo cross-check"
+   ],
+   "engineering_validation": {
+    "named_assertions_passed": 6,
+    "assertions_failed": 0,
+    "checks": [
+     "process export rate and compressor power are finite and positive",
+     "raw NeqSim rate consequence remains visible while pressure/specification and topology gates define saleable-production loss",
+     "censored Weibull fit converges to positive parameters",
+     "simulated policy availability remains between zero and one",
+     "native NeqSim availability remains between zero and 100 percent",
+     "daily reconciled meter balance closes below 1e-8 tonnes"
+    ]
+   },
+   "result_summary": {
+    "baseline_export_kg_h": 10000.0,
+    "baseline_compressor_power_kw": 262.3,
+    "weibull_shape": 2.17,
+    "weibull_scale_h": 10836.0,
+    "highest_mean_policy_availability": 0.9494,
+    "native_mean_availability_percent": 99.44,
+    "reconciled_30_day_deferred_tonnes": 353.0
+   },
+   "rendered_visual_validation": {
+    "renderer": "nbconvert 7.17.1 Jupyter HTML with MathJax source plus Matplotlib MathText equation audit",
+    "display_equations_inspected": 2,
+    "figures_inspected": 4,
+    "result": "passed",
+    "notes": "All equations and four retained figures were inspected at original resolution; the availability axis and accounting labels were corrected before the final render."
+   },
+   "known_upstream_issue": "https://github.com/equinor/neqsim/issues/2859",
+   "issue_handling": "The notebook keeps the raw zero-rate-loss result visible, adds explicit saleable-product pressure/specification and no-bypass topology gates, and links the upstream issue.",
+   "moved_from": "wells_operations_produced_water_20260806.json"
+  }
+ ]
+}

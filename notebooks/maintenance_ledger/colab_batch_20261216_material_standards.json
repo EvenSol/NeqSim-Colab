@@ -1,0 +1,765 @@
+{
+ "schema_version": 1,
+ "shard": "colab-batch-20261216-material-standards",
+ "updated_at": "2026-12-16T19:41:03Z",
+ "notebooks": [
+  {
+   "path": "notebooks/material/corrosionandthermo.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:41:03Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 22 code cells, zero errors); after the minimal fix re-executed top to bottom in a fresh virtual environment (stored outputs, stderr stripped) and again in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 22,
+   "markdown_cells": 22,
+   "figures": 6,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "all 18 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (repaired: molal carbonate chemistry for a consistent speciation on 3.31, #385; Java version line; outputs refreshed)",
+   "status_before": "Ran top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 18 engineering checks passed, 6 figures. But the stored outputs were from NeqSim 3.16.0, and on 3.31.0 the Electrolyte-CPA flash with the default mole-fraction carbonate basis gave an inconsistent speciation (HCO3- 4.9e-7 and CO3-- 0.0996 mmol/kg at a reported pH 5.18; H3O+ 0.40 mmol/kg implies pH 3.4; FeCO3 relative solubility 442), which Figure 2 displayed. The setup cell printed the first line of 'java -version', which in this environment is the JVM option banner with proxy settings.",
+   "summary": "Meets the bar, not rebuilt: audience, 9 learning objectives, engineering workflow schematic, design basis and validity, electrochemical reactions and inhibitor families, Electrolyte-CPA reactive TP flash with ion and scale tables, CO2CorrosionAnalyzer with free-water applicability gate, NORSOK M-506 with correction factors, temperature/velocity/CO2 sensitivities, mechanistic mixed-control model with Langmuir inhibitor, material and sour-service screen, 20 km Beggs-Brill flowline coupled to segment corrosion, 18-check verification table, troubleshooting, limitations, summary, exercises, references. Repairs: setUseMolalCarbonateChemistry(True) on the electrolyte system (pH 4.61, HCO3- 0.23 mmol/kg, CO3-- 1.1e-6; NORSOK base corrected rate 22.1 mm/yr instead of 14.0) with a sentence linking #385; Java version read from the running JVM. Gaps left: numbered section titles instead of Parts A-H, no single summary dashboard (the 2x2 flowline profile figure serves as the final overview).",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/material/elemental_sulfur.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:41:03Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 23 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 23,
+   "markdown_cells": 21,
+   "figures": 7,
+   "acceptance_checks": 30,
+   "key_checks": [
+    "B: phase fractions of the reference flash sum to 1",
+    "B: solid sulfur 14.570 ppm matches the hand mass balance 14.577 ppm within 0.1 %",
+    "B: deposited solid never exceeds the S8 assay",
+    "B: TPflash with solid check equals TPSolidflash (difference < 1e-6 ppm) where TPSolidflash converges",
+    "C: S8 saturation content increases with temperature on every isobar",
+    "C: solubility at 60 °C has an interior minimum with pressure (35 bara)",
+    "C: low-pressure limit is near-ideal (x*P changes < 10 % between 1 and 2 bara)",
+    "C: dense gas at 300 bara enhances S8 solubility more than tenfold",
+    "D: solid sulfur never increases with temperature at fixed pressure",
+    "D: whole assay solid at -20 °C and fully dissolved at 140 °C (70 bara)",
+    "D: dissolution temperature rises with the sulfur assay at every pressure",
+    "D: bisection T_d agrees with the saturation curve (x_sat(T_d) = assay within 0.02%)",
+    "E: every valve path cools monotonically as pressure falls (Joule-Thomson)",
+    "E: 70 -> 20 bara letdown at 20 °C cools the gas by 26.5 K (10-40 K expected)",
+    "E: the sulfur-free gas is above its cricondentherm (-52.7 °C) at the 20 °C station inlet",
+    "E: map is fully solid at -120 °C and sulfur-free at 130 °C on every isobar",
+    "F: replacing methane by H2S or CO2 increases S8 solubility monotonically",
+    "F: H2S is the stronger physical solvent for S8 than CO2 (SRK)",
+    "F: SRK and CPA agree within 10 % for this non-associating gas (max deviation 3.3%)",
+    "G: no negative amounts in the oxidation balances",
+    "G: H, S and O element balances close for every oxidation case",
+    "G: S8 per kg O2 from NeqSim molar masses equals the hand value within 0.1 %",
+    "G: Claus reaction conserves mass with NeqSim molar masses (within 0.1 %)",
+    "G: heater-valve process conserves mass in every scenario",
+    "G: heater duty and valve outlet temperature rise with the preheat target",
+    "G: minimum preheat 113.6 °C removes the solid; 1 K less leaves 0.270 kg/day",
+    "G: valve outlet at minimum preheat (100.7 °C) equals the Part D dissolution temperature at 20 bara (100.7 °C) within 1 K",
+    "G: at every outlet pressure the minimum preheat brings the valve outlet to the Part D dissolution temperature (within 1 K)",
+    "G: required preheat exceeds the dissolution temperature (the heater must also cover J-T cooling)",
+    "H: summary table holds all six headline results",
+    "all 7 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (failed on 3.31: TPSolidflash exception, #388; all original content kept)",
+   "status_before": "Failed on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: the temperature sweep (cell 14) raised java.lang.IllegalStateException 'Single-fluid solid equilibrium is not bracketed on a gas or liquid carrier root' from TPSolidflash near 100 °C. Before that: 5 numbered sections, 17 inline asserts, 5 figures (solid vs temperature, envelope with sulfur contours, isenthalp overlay, workflow boxes, heater-valve sensitivity).",
+   "summary": "Parts A-H: A chemistry (oxidation, selective oxidation, Claus), risks, literature, deposition-point and mitigation schematic; B sour gas with 1 mol ppm S8, solid-fluid flash via TPflash + setSolidPhaseCheck (TPSolidflash cross-checked where it converges), hand mass-balance check; C S8 solubility from the solid-fluid fugacity balance: isobars, isotherms with the solubility minimum (35 bara at 60 °C), enhancement factor, mg/Sm3 table; D solid vs temperature at 20/70/120 bara and dissolution temperature by bisection for three assays, cross-checked against the saturation curve; E original phase envelope with sulfur contours and isenthalps, plus NeqSim PHflash valve paths; F H2S and CO2 in the carrier gas, SRK versus CPA; G original oxidation balances, catalyst/temperature/pathway text, species screen and O2-to-S8 mass (cross-checked with NeqSim molar masses, Claus mass balance), original heater-valve ProcessSystem study extended with a minimum-preheat bisection for four outlet pressures (113.6 °C at 20 bara; non-monotonic with outlet pressure); H dashboard, 30 acceptance checks, limitations, exercises, further reading.",
+   "dropped": [
+    "Separate 'Colab setup' wording about installing numpy/pandas/matplotlib (the setup now installs neqsim only when missing; the others ship with Colab)",
+    "the seaborn-v0_8-whitegrid style (common campaign figure style instead)",
+    "the separate three-box mitigation workflow figure (its boxes are now the lower row of the Figure 1 schematic)"
+   ]
+  },
+  {
+   "path": "notebooks/standards/norsokP0002.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:41:03Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 29 code cells executed top to bottom with nbconvert, zero errors, stderr stripped (JVM option banner only); re-executed independently in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 29,
+   "markdown_cells": 25,
+   "figures": 8,
+   "acceptance_checks": 35,
+   "key_checks": [
+    "A: feed composition sums to 100 mol",
+    "A: process mass balance closes (relative residual < 1e-5)",
+    "A: compressor consumes power and the aftercooler removes heat",
+    "A: separator removes a free-water stream",
+    "A: energy balance closes - compressor power plus cooler duty equals the gas enthalpy change",
+    "B: design-pressure rule reproduces the retained table at 10, 45, 100 and 220 barg",
+    "B: design pressure exceeds maximum operating pressure by at least 3.5 bar over 0-250 barg",
+    "B: 70-200 barg band keeps the allowance between 7 and 10 bar",
+    "B: isenthalpic letdown to flare pressure cools every inventory (Joule-Thomson)",
+    "B: compressor discharge sets the maximum design temperature (predicted, no margin added)",
+    "B: minimum design temperature is set by letdown, below -5 °C",
+    "C: hand Darcy-Weisbach agrees with NeqSim PipeBeggsAndBrills within 5 % for D >= 0.2 m (3.0%)",
+    "C: corroded roughness (0.5 mm) increases the pressure loss at every diameter",
+    "C: gas velocity falls with increasing diameter",
+    "C: a candidate gas line (0.30 m) meets < 25 m/s and < 0.5 bar per 500 m",
+    "D: NeqSim GVF classifies the header as multiphase (0.917) and the feed as gas (0.9993)",
+    "D: no-slip mixture density lies between the gas and liquid densities",
+    "D: a candidate header diameter (0.25 m) keeps the mixture velocity below 10 m/s",
+    "D: NeqSim header pressure loss falls with diameter",
+    "D: separator water outlet is governed by the DN 50 minimum size (velocity < 1 m/s)",
+    "E: ρv² scales as D^-4 at fixed mass flow (fitted exponent -4.000)",
+    "E: NeqSim speed of sound 408 m/s is within 10 % of the ideal-gas estimate 417 m/s (k = 1.3)",
+    "E: selected flare header (0.25 m) meets both the ρv² value and the Mach screen",
+    "F: gas capacity controls the horizontal separator diameter",
+    "F: Souders-Brown allowable velocity reproduces the hand formula",
+    "F: a mesh-pad scrubber (K = 0.10 m/s) is smaller than the K = 0.07 m/s separator",
+    "F: aftercooler duty scales with rate (120 % rate gives 1.200 x duty)",
+    "G: compressor power rises with flow at every export pressure",
+    "G: compressor power rises with export pressure at every flow",
+    "G: discharge temperature is independent of rate at fixed pressure ratio (spread 0.000 K)",
+    "G: export gas at 35 °C is above both its water dew point (32.0 °C) and HC cricondentherm (19.4 °C)",
+    "G: fuel gas let down to 25 bara falls below its HC dew point and needs 69 kW of heating",
+    "G: all 24 retained system notes are listed",
+    "H: export design pressure exceeds the maximum operating pressure",
+    "H: every selected line passes its screening limit (utilisation < 1)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "rebuilt into Parts A-H (retained notes and executable study kept; 11 -> 35 checks)",
+   "status_before": "Ran cleanly on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv, but fell short of the bar: 11 engineering checks, 6 figures; 58 of 98 cells were the retained P-002 notes as a long topic list before the study, many of them empty headings or '....' placeholders; no Parts A-H, no dashboard; line sizing used only hand formulas (no NeqSim pipe model cross-check); multiphase, liquid, design temperature and fuel-gas notes had no calculation.",
+   "summary": "Parts A-H, every retained note placed beside its calculation: A SRK wet-gas fluid and the original valve/three-phase separator/compressor/aftercooler process with a P-002 screen schematic, mass and energy balance (power + cooler duty = NeqSim enthalpy change); B original design-pressure rule and figure, new design-temperature screen from NeqSim isenthalpic letdown to flare pressure; C original Darcy-Weisbach gas-line screen cross-checked with NeqSim PipeBeggsAndBrills (within 3 % for D >= 0.2 m), clean versus corroded roughness; D production-header multiphase line: NeqSim GVF, no-slip density, 10 m/s trigger, API RP 14E comparison, Beggs-Brill pressure loss, liquid-line DN 50 check; E original flare rho v^2 screen plus Mach number from NeqSim speed of sound; F original Souders-Brown separator, vertical scrubber, aftercooler duty margin, isolation/insulation notes; G original export-pressure and rate scenarios, water dew point, dry-gas cricondentherm, fuel-gas letdown and heater for superheat, table of all 24 retained system notes; H original decision table extended, dashboard, 35 acceptance checks, verification, limitations, troubleshooting, exercises, references.",
+   "dropped": [
+    "Empty or placeholder note cells ('#Process Safety ....', '## Sizing of liquid line...', '## Sizing of gas lines ...', '## Sizing of two phase/multiphase lines ...', separate '....' cells, empty markdown cells, and headings with no text for atmospheric tank, pig launcher/receiver, filters, crude handling, gas compression, gas treatment; the headings survive as 'headings only' entries in the Part F text or the Part G system table)",
+    "The separate '# Litterature' heading (the NORSOK P-002 link is kept in the introduction and references)",
+    "The stand-alone validation_checks dictionary cell (its 11 checks are kept as acceptance checks in Parts A, B, C, E and G)"
+   ]
+  },
+  {
+   "path": "notebooks/standards/technicalsafetyP0001.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:41:03Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 21 code cells, zero errors); after the minimal fix re-executed top to bottom in a fresh virtual environment (stored outputs, stderr stripped) and again in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 21,
+   "markdown_cells": 24,
+   "figures": 6,
+   "acceptance_checks": 20,
+   "key_checks": [
+    "all 20 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version line, stale 3.16.0 text; outputs refreshed)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 20 engineering checks plus inline asserts passed, 6 figures (workflow schematic, pressure-boundary hierarchy, 4-panel 35 mm blowdown, BDV-bore sensitivity, normal versus pool-fire depressurisation, integrated screening dashboard). Stored outputs were from NeqSim 3.16.0 (time to 7 bara 658 s, now 628 s); the runtime table printed the first line of 'java -version'.",
+   "summary": "Meets the bar, not rebuilt: audience, learning objectives, scope and assumptions, pressure-boundary logic, SRK stream, native S001SecondaryPressureProtectionCriteria screen, VesselDepressurization theory and base case, blowdown-orifice sensitivity, normal versus API pool-fire application, integrated decision dashboard, 20-check audit, troubleshooting and validity limits, summary, exercises, references. Minimal fixes: Java version read from the running JVM, 'NeqSim 3.16.0 exposes' text updated. Gaps left: numbered sections instead of Parts A-H; a stray '# Litterature' heading before the title.",
+   "dropped": []
+  },
+  {
+   "path": "notebooks/standards/API521_thermal_expansion.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T19:41:03Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 23 code cells, zero errors); after the minimal fix re-executed top to bottom in a fresh virtual environment (stored outputs, stderr stripped) and again in a second fresh virtual environment: every stored text output identical (stdout and text/plain of all code cells) apart from run-time values",
+   "code_cells": 23,
+   "markdown_cells": 25,
+   "figures": 6,
+   "acceptance_checks": 16,
+   "key_checks": [
+    "all 16 original engineering checks pass",
+    "all 6 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (minimal fix: Java version line, stale 3.16.0 text; outputs refreshed)",
+   "status_before": "Ran cleanly top to bottom on neqsim 3.31.0 in a fresh throwaway Python 3.13 venv: 16-item final engineering audit plus 27 inline section assertions passed, 6 figures (workflow schematic, PR property sensitivity, linear versus nonlinear blocked-liquid pressure, relief load and diameter versus heat duty, native SafetyValve opening/blowdown, material and wall-thickness heat map). Stored outputs were from NeqSim 3.16.0 (numbers unchanged to the printed precision); the version cell printed the first line of 'java -version'.",
+   "summary": "Meets the bar, not rebuilt: audience and 6 learning objectives, 14 numbered sections (context, governing balance, original PR fluid, property sensitivity, preserved original linear calculation, nonlinear NeqSim density closure, heat-input to relief load, native Stream and SafetyValve, integrated blocked-segment application, troubleshooting, validity limits, summary, exercises, references). Minimal fixes: Java version read from the running JVM, 'NeqSim 3.16.0 predicts' summary line updated. Gaps left: numbered sections instead of Parts A-H; no single summary dashboard.",
+   "dropped": []
+  }
+ ],
+ "supplementary_changes": [],
+ "issues_filed": [],
+ "issues_commented": [
+  {
+   "number": 388,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/388#issuecomment-7783356182",
+   "notebook": "notebooks/material/elemental_sulfur.ipynb",
+   "summary": "Same TPSolidflash 'not bracketed' exception for 1 mol ppm S8 in a sour gas near the dissolution temperature (100 °C at 20 and 70 bara); TPflash with setSolidPhaseCheck('S8') solves every state and equals TPSolidflash where both converge; fluid phase labelled OIL and getDensity('kg/m3') = 0 after init(2) noted."
+  },
+  {
+   "number": 385,
+   "url": "https://github.com/EvenSol/NeqSim-Colab/issues/385#issuecomment-7783357319",
+   "notebook": "notebooks/material/corrosionandthermo.ipynb",
+   "summary": "Default (mole-fraction) carbonate basis gives an inconsistent HCO3-/CO3--/OH- speciation for a brine with Ca++, Fe++ and OH- (CO3--/HCO3- about 1e5 at reported pH 5.2; H3O+ implies pH 3.4); setUseMolalCarbonateChemistry(True) gives a consistent result (pH 4.61, HCO3- 0.23 mmol/kg)."
+  }
+ ],
+ "skipped": [
+  {
+   "path": "notebooks/safety/neqsim_live_safety_source_terms.ipynb",
+   "reason": "setup cell clones equinor/neqsim and builds the Java runtime from source with Maven (NEQSIM_SOURCE_REF=master, validated commit pinned); Maven/NeqSim source builds are not reachable in this sandbox. Not modified; left for a batch with Maven access."
+  },
+  {
+   "path": "notebooks/safety/separator_release_openfoam_dispersion.ipynb",
+   "reason": "needs a NeqSim master source build with Maven and an OpenFOAM v1912 install via apt (rhoReactingBuoyantFoam); neither is reachable in this sandbox. Not modified."
+  }
+ ],
+ "previous_entries": [
+  {
+   "path": "notebooks/material/corrosionandthermo.ipynb",
+   "verified_date": "2026-07-25",
+   "verified_at_utc": "2026-07-25T16:16:21Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "openjdk 17.0.19",
+   "execution_status": "passed",
+   "execution_method": "All 22 code cells were executed sequentially from an empty namespace in a newly created Python 3.12 virtual environment after python -m pip install --upgrade --no-cache-dir neqsim resolved public PyPI NeqSim 3.16.0. The clean in-process executor retained sequential execution counts, engineering tables, diagnostics, and six PNG figures and failed on any exception or stored stderr.",
+   "code_cells": 22,
+   "markdown_cells": 22,
+   "publication": {
+    "branch": "master",
+    "mode": "atomic connector-backed fast-forward commit to the default branch",
+    "commit": "the commit containing this ledger entry",
+    "colab_validation_commit": "812fcbd4cfa0c1fea688de976f080983638dbe4a"
+   },
+   "pre_existing_examples_preserved": 3,
+   "preservation_note": "All three original learning blocks remain: the four corrosion inhibitor families and corrosion-scale video, the five electrochemical and chemical reaction examples, and the Electrolyte-CPA gas-water-ion flash with aqueous pH, ion composition, relative salt solubility, and phase results. They are integrated into the progression from thermodynamics to integrity assessment.",
+   "repairs_made": [
+    "used the current public PyPI package and supported Electrolyte-CPA, reactive TP flash, corrosion, material, sour-service, Stream, and PipeBeggsAndBrills APIs",
+    "made temperature, pressure, flow, concentration, rate, density, viscosity, and corrosion-loss units explicit",
+    "reformatted every reaction and governing equation for Google Colab MathJax and removed code-fenced equations",
+    "added free-water applicability gating, model-factor diagnostics, physical trend checks, and a connected flowline-to-integrity application"
+   ],
+   "pre_existing_figures_preserved": 0,
+   "pre_existing_visuals_preserved": 0,
+   "figure_preservation_note": "The original notebook contained no figure, image, diagram, map, animation, or other substantive visual. Six reproducible technical figures were generated from the final calculation state.",
+   "neqsim_capabilities_demonstrated": [
+    "Electrolyte-CPA fluid construction, chemical reaction initialization, electrolyte mixing rule 10, multiphase TP flash, physical-property initialization, and aqueous pH",
+    "aqueous ion composition and thermodynamic relative salt solubility retrieval",
+    "CO2CorrosionAnalyzer free-water, pH, CO₂ partitioning, de Waard-Milliams rate, severity, and phase diagnostics",
+    "NorsokM506CorrosionRate baseline, pH, FeCO₃ scale, flow, glycol, inhibitor, fugacity, and wall-shear calculations",
+    "MechanisticCorrosionModel kinetic, mass-transfer, mixed control, Reynolds, Schmidt, Sherwood, and Langmuir inhibitor calculations",
+    "NorsokM001MaterialSelection and SourServiceAssessment screening",
+    "CPA Stream and PipeBeggsAndBrills pressure, temperature, velocity, and liquid-holdup profiles"
+   ],
+   "practical_application": "A 20 kg/s wet production fluid enters a 20 km, 0.30 m internal-diameter flowline at 120 bara and 60 degC. PipeBeggsAndBrills predicts 115.085 bara and 6.475 degC at the outlet. Segment-by-segment NORSOK M-506 screening couples the hydraulic temperature, pressure, and mixture-velocity profiles to uninhibited and 90%-inhibited rates. The maximum screened 25-year inhibited uniform loss is 69.079 mm at the inlet, so the material selector recommends 22Cr duplex stainless steel rather than treating the inhibitor assumption as a sufficient carbon-steel design basis.",
+   "retained_figures": {
+    "count": 6,
+    "previous_count": 0,
+    "new_count": 6,
+    "numerically_refreshed_previous_count": 0,
+    "purposes": [
+     "fluid-to-integrity NeqSim calculation workflow and object relationships",
+     "Electrolyte-CPA aqueous ion composition on a log concentration scale",
+     "NORSOK M-506 pH, scale, flow, and glycol correction factors",
+     "temperature, mixture-velocity, and gas-CO₂ corrosion-rate sensitivities",
+     "Langmuir inhibitor dose, temperature, inhibited rate, and surface-coverage response",
+     "coupled 20 km pressure, temperature, liquid-holdup, and inhibited/uninhibited corrosion profiles"
+    ],
+    "visual_inspection": "Passed after final clean execution. All six PNG figures were extracted and inspected at full resolution. Titles, axes, explicit units, legends, accessible colors, scales, and numerical context are readable; no clipping, overlap, stale output, or misleading scale was found."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 11,
+    "unique_inline_expressions": 15,
+    "rendered_math_objects_in_colab": 26,
+    "colab_verified_commit": "812fcbd4cfa0c1fea688de976f080983638dbe4a",
+    "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines without blank lines inside the block; all LaTeX commands use one backslash.",
+    "visual_inspection": "The exact staged revision was opened in Google Colab. All 11 display equations and 15 inline MathJax objects rendered with zero MathJax errors and zero visible raw delimiters. Reaction arrows, charges, fractions, Greek symbols, subscripts, superscripts, mixed-control terms, and adsorption notation were visually confirmed."
+   },
+   "key_checks": [
+    "valid nbformat 4 JSON with 22 executed code cells and 22 substantive Markdown cells",
+    "execution counts are sequential from 1 through 22",
+    "zero exceptions, zero error outputs, and zero stored stderr",
+    "fresh no-cache public-PyPI installation resolved NeqSim 3.16.0",
+    "all 18 focused engineering assertions passed",
+    "Electrolyte-CPA produced gas and aqueous phases with finite pH 4.7937",
+    "the wet thermodynamic case contains free water and the single-phase dry-gas case is applicability-gated",
+    "the mechanistic mixed-control rate is below both limiting rates and inhibitor coverage remains between zero and one",
+    "CO₂ sensitivity increases from the lowest to highest tested concentration",
+    "flowline pressure and temperature decrease along the line and all hydraulic and corrosion arrays align",
+    "specified inhibition reduces every segment rate while all rates remain finite and non-negative",
+    "maximum Python code-line length is 83 characters with no semicolon chains or compressed compound bodies",
+    "11 display equations and 15 inline objects rendered without errors in Google Colab",
+    "six figures passed full-resolution visual and numerical-context inspection",
+    "the Colab badge and active catalog target the notebook exactly once"
+   ],
+   "summary": "A standalone CO₂-corrosion and inhibition tutorial covering Electrolyte-CPA aqueous chemistry, thermodynamic free-water screening, NORSOK M-506 correction factors, mechanistic mixed control, Langmuir inhibitor response, material and sour-service selection, a coupled Beggs-Brill flowline integrity profile, 18 engineering checks, 11 display equations, and six inspected figures."
+  },
+  {
+   "path": "notebooks/standards/API521_thermal_expansion.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T18:19:54Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-api521-1950 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260726T141645Z-e2a34d314199",
+    "verified_public_pypi_wheels": 51,
+    "manifest_created_at_utc": "2026-07-26T14:16:45Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before offline installation into a fresh environment."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 23 code cells sequentially from a clean in-process IPython state with execution counts 1 through 23, zero error outputs, and zero stored stderr streams.",
+   "code_cells": 23,
+   "substantive_code_cells": 23,
+   "markdown_cells": 25,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/standards/API521_thermal_expansion.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 7,
+    "preserved_cells": 7,
+    "pre_existing_substantive_examples": 2,
+    "preserved_substantive_examples": 2,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "original_literature_links_preserved": 2,
+    "repairs": "Preserved all seven original cell identities, the Colab badge, the synthetic Peng-Robinson composition, the 40-bara/-60-degC property workflow, the blocked-pipe calculation, and both references. Repaired the stale neqsim==2.5.35 setup, corrected the obsolete negative expansivity sign, made compressibility units explicit, retained and reproduced the original approximately 760-bar result, and converted the original empty cell into a runtime-version report. No existing cell, example, functionality, link, or figure was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "Peng-Robinson fluid construction, component normalization, and classic mixing rule",
+    "TPflash, phase identification, initProperties, and tabulated fluid properties",
+    "density, isothermal compressibility, isobaric thermal expansivity, and heat capacity",
+    "cloned-state temperature sensitivity and single-liquid phase checks",
+    "nonlinear blocked-liquid density closure using repeated NeqSim flashes",
+    "composable native Stream construction for the relieving state",
+    "native SafetyValve set pressure, full-open pressure, blowdown, and runTransient behavior"
+   ],
+   "practical_application": "A 5-m blocked liquid segment is carried from the original -60 degC, 40-bara state through nonlinear pressure buildup, a 100-bara illustrative set point, 20-80 kW heat-duty response times, thermal-relief mass-flow and preliminary area screening, native valve opening/reseat logic, and pipe-material/compliance sensitivity.",
+   "engineering_validation": {
+    "named_checks_passed": 16,
+    "named_checks_failed": 0,
+    "checks": [
+     "composition closes to unity",
+     "initial state is one liquid phase",
+     "base properties are finite and physically bounded",
+     "compressibility and expansivity are positive with verified units",
+     "original approximately 760-bara result is reproduced",
+     "nonlinear root remains bracketed",
+     "nonlinear mass/volume density residual closes below 1e-7 kg/m3",
+     "blocked pressure increases monotonically with temperature",
+     "linear and nonlinear final pressures agree within 15 percent",
+     "relief flow increases monotonically with heat duty",
+     "preliminary equivalent diameter increases monotonically with heat duty",
+     "native SafetyValve opening sequence matches NeqSim 3.16.0",
+     "native SafetyValve reseat pressure equals configured blowdown",
+     "blocked inventory is positive",
+     "illustrative set pressure is crossed within the heating interval",
+     "time to set decreases with increasing heat duty"
+    ],
+    "key_results": {
+     "base_density_kg_m3": 570.006377876671,
+     "base_compressibility_per_pa": 2.1655529052373874e-09,
+     "base_expansivity_per_k": 0.001976120843848179,
+     "base_heat_capacity_j_kg_k": 2171.313809970754,
+     "original_linear_final_pressure_bara": 760.0625287602811,
+     "representative_steel_linear_pressure_bara": 749.2057763957351,
+     "nonlinear_final_pressure_bara": 711.3865520752067,
+     "linear_to_nonlinear_difference_percent": 5.32,
+     "fifty_kw_relief_flow_kg_s": 0.0648,
+     "fifty_kw_equivalent_diameter_mm": 1.1689,
+     "fifty_kw_time_to_set_s": 6.644
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 6,
+    "total_retained_figures": 6,
+    "purposes": [
+     "blocked-liquid calculation-to-decision workflow overview",
+     "NeqSim density, compressibility, and expansivity temperature sensitivity",
+     "constant-property and nonlinear NeqSim pressure-temperature comparison",
+     "heat-duty relief-flow and preliminary diameter sensitivity",
+     "native SafetyValve opening and blowdown sequence",
+     "steel expansion and pipe-wall-compliance sensitivity map"
+    ],
+    "visual_inspection": "Passed after final execution: all six figures have readable titles, explicit units, legends or color scales, accessible colors, correct trends, and nearby interpretation, with no clipping, overlap, stale values, or misleading scales.",
+    "numerical_refresh": "The original notebook had no figures. All six visuals were generated from the validated NeqSim 3.16.0 execution."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 7,
+    "unique_inline_expressions": 43,
+    "inline_expression_occurrences": 58,
+    "renderer": "Fresh-environment Jupyter/Colab-compatible LaTeX source audit with matplotlib mathtext visual preview",
+    "visual_inspection": "Fractions, partial derivatives, subscripts, dotted rates, square roots, Greek symbols, superscripts, and units rendered correctly. Delimiters are balanced and all LaTeX commands use single backslashes."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "maximum_code_line_length": 76,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "external_links_checked": true
+   },
+   "summary": "Expanded the seven-cell API 521 note into a self-contained blocked-liquid thermal-expansion and relief-screening tutorial. It preserves both original calculations while adding current NeqSim thermodynamic derivatives, nonlinear mass/volume closure, heat-duty relief demand, native Stream and SafetyValve operation, scenario sensitivities, retained outputs, six inspected figures, troubleshooting, limitations, exercises, and authoritative references."
+  },
+  {
+   "path": "notebooks/standards/norsokP0002.ipynb",
+   "verified_date": "2026-07-28",
+   "verified_at_utc": "2026-07-28T01:06:00Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-norsok-p002-20260728-0249 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260728T005320Z-f98378b0d6a5",
+    "verified_public_pypi_wheels": 49,
+    "manifest_created_at_utc": "2026-07-28T00:53:20Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and toolchain verification passed."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 18 code cells sequentially from an empty in-process Python namespace using the fresh bootstrap environment. Stored tables and six PNG figures; zero error outputs and zero stderr.",
+   "code_cells": 18,
+   "substantive_code_cells": 18,
+   "markdown_cells": 80,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/standards/norsokP0002.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 60,
+    "preserved_cells": 60,
+    "pre_existing_markdown_notes": 58,
+    "preserved_markdown_notes": 58,
+    "pre_existing_substantive_examples": 0,
+    "preserved_substantive_examples": 0,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "repairs": "Preserved every original standards note and heading. Replaced the obsolete NeqSim 2.5.35 installation pin with a conditional current public-PyPI setup and filled the original empty code cell with final engineering assertions. No original cell, note, figure, example, or intended topic was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos wet-gas fluid construction",
+    "classic cubic-EOS mixing rule and multiphase checking",
+    "connected Stream and ThrottlingValve calculation",
+    "three-phase separator gas, oil, and water outlets",
+    "compressor pressure and isentropic-efficiency specification",
+    "aftercooler temperature and duty calculation",
+    "ProcessSystem sequential execution",
+    "density, viscosity, actual volume, mass-flow, and phase retrieval",
+    "independent flow-rate and export-pressure scenario execution"
+   ],
+   "practical_application": "Screens a 2.5 MSm3/day wet-gas facility from 70 bara through a 45-bara inlet valve and three-phase separator, then compresses gas to 100 bara and cools it to 35 degC. NeqSim results drive design-pressure, gas-line, flare-momentum, separator-capacity, energy, and 12-case production/export-pressure evaluations.",
+   "engineering_validation": {
+    "assertions_passed": 11,
+    "assertions_failed": 0,
+    "checks": [
+     "feed composition sums to 100 mol",
+     "three-phase process mass residual is below 1e-5 relative",
+     "compressor power is positive",
+     "aftercooler duty is negative under the NeqSim sign convention",
+     "the separator removes a finite water stream",
+     "screened design pressure exceeds maximum operating pressure",
+     "a gas-line candidate meets velocity and pressure-loss screens",
+     "a flare diameter meets the retained rho-v-squared screen",
+     "the separator screening diameter is finite",
+     "compressor power rises monotonically with flow",
+     "compressor power rises monotonically with export pressure",
+     "valid nbformat JSON and sequential execution",
+     "all 60 original cells and all 58 original notes are preserved",
+     "readable code, catalog target, equations, and figures verified"
+    ],
+    "key_results": {
+     "feed_mass_flow_kg_per_h": 85805.45225582078,
+     "compressor_power_mw": 3.011030495764755,
+     "cooler_duty_mw": -3.8442747781564055,
+     "compressor_discharge_temperature_c": 93.19685152699782,
+     "relative_process_mass_residual": 2.158717486366976e-06,
+     "screened_design_pressure_barg": 107.40062375,
+     "candidate_gas_line_internal_diameter_m": 0.2,
+     "candidate_flare_internal_diameter_m": 0.25,
+     "screened_separator_internal_diameter_m": 1.47829
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 6,
+    "total_retained_figures": 6,
+    "purposes": [
+     "piecewise design-pressure screening envelope",
+     "NeqSim process and design-screening workflow",
+     "gas-line velocity and pressure-drop diameter comparison",
+     "flare-header rho-v-squared diameter screen",
+     "separator gas-capacity and liquid-holdup sensitivity",
+     "compressor power and discharge-temperature scenario results"
+    ],
+    "inspection_result": "Passed visual inspection for titles, labels, SI units, legends, accessible colors, scales, overlap, and clipping."
+   },
+   "equations": {
+    "expressions_verified": 33,
+    "source_validation": "Balanced dollar delimiters, standalone display blocks, single-backslash commands, and no obsolete delimiters.",
+    "rendering_validation": "All expressions rendered with Matplotlib MathText using the fresh Jupyter-compatible validation environment and were visually inspected for fractions, subscripts, superscripts, Greek symbols, and units."
+   },
+   "code_readability": {
+    "maximum_line_length": 77,
+    "semicolon_chains": 0,
+    "inline_compound_bodies": 0,
+    "result": "passed after complete clean re-execution"
+   },
+   "catalog": {
+    "path": "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+    "target_link_count": 1,
+    "section": "NORSOK standards"
+   },
+   "summary": "Converted a standards-note placeholder into an executable P-002 early-design tutorial while preserving all original material. Added a realistic NeqSim process, design basis, hydraulics, flare, separator, energy, sensitivity, decision, troubleshooting, limitations, exercises, and authoritative references."
+  },
+  {
+   "path": "notebooks/standards/technicalsafetyP0001.ipynb",
+   "verified_date": "2026-07-26",
+   "verified_at_utc": "2026-07-26T17:12:25Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "environment_resolution": {
+    "mode": "verified-snapshot-fallback",
+    "bootstrap": "scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-technical-safety-1851 --neqsim-version latest --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260726T141645Z-e2a34d314199",
+    "verified_public_pypi_wheels": 51,
+    "manifest_created_at_utc": "2026-07-26T14:16:45Z",
+    "integrity": "Complete public-PyPI wheel inventory, size, SHA-256, runtime, platform, and requested-toolchain verification passed before offline installation into a fresh environment."
+   },
+   "execution_status": "passed",
+   "execution_method": "Executed all 21 code cells sequentially from a clean state with execution counts 1 through 21, zero error outputs, and zero stored stderr streams.",
+   "code_cells": 21,
+   "substantive_code_cells": 21,
+   "markdown_cells": 24,
+   "publication": {
+    "branch": "master",
+    "mode": "direct atomic connector-backed fast-forward commit",
+    "commit": "the commit containing this ledger entry",
+    "files": [
+     "notebooks/standards/technicalsafetyP0001.ipynb",
+     "notebooks/examples_of_NeqSim_in_Colab.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   },
+   "preservation": {
+    "pre_existing_cells": 4,
+    "preserved_cells": 4,
+    "pre_existing_substantive_examples": 1,
+    "preserved_substantive_examples": 1,
+    "pre_existing_figures": 0,
+    "preserved_figures": 0,
+    "repairs": "Preserved the original Colab badge, installation cell, NORSOK S-001 literature link, and introductory technical-safety text. Repaired the obsolete neqsim==2.5.35 setup to a conditional public-PyPI installation and corrected the catalog label from P-001 to S-001. No existing example, cell, link, or figure was removed."
+   },
+   "neqsim_capabilities_demonstrated": [
+    "SystemSrkEos composition, classic mixing rule, phase initialization, and physical properties",
+    "Stream construction for a composable high-pressure process state",
+    "native S001SecondaryPressureProtectionCriteria positive and negative evidence screens",
+    "VesselDepressurization geometry, carbon-steel material, discharge orifice, flare backpressure, and target pressure",
+    "ENERGY_BALANCE with TRANSIENT_WALL heat transfer and automatic external HTC",
+    "native API_POOL fire preset and wetted-surface configuration",
+    "independent BDV-bore scenarios with pressure, temperature, mass, wall, and flare-load histories"
+   ],
+   "practical_application": "A synthetic 80-bara high-pressure separator is screened from thermodynamic inventory and pressure hierarchy through S-001 evidence, 35-mm blowdown, 25–40-mm bore sensitivity, pool-fire response, flare-load capacity, metal-temperature screening, and an integrated decision dashboard.",
+   "engineering_validation": {
+    "assertions_passed": 20,
+    "assertions_failed": 0,
+    "checks": [
+     "composition sums to unity and initial state is single phase",
+     "all initial properties and transient histories are finite",
+     "alarm, trip, PSV, design, maximum-event, and test pressures are ordered",
+     "positive S-001 evidence case passes and deliberately weak case fails",
+     "base and pool-fire cases reach 7 bara",
+     "35-mm base case reaches the target within 900 s",
+     "contained inventory decreases monotonically",
+     "independent mass-discharge calculation closes below 1e-9 relative",
+     "target time decreases monotonically with BDV bore",
+     "peak flare load increases monotonically with BDV bore",
+     "pool fire raises maximum wall temperature relative to no-fire blowdown",
+     "all integrated screening gates pass under stated synthetic limits"
+    ],
+    "key_results": {
+     "initial_pressure_bara": 80,
+     "vessel_volume_m3": 41.88790204786391,
+     "initial_inventory_kg": 3306.342807657119,
+     "bdv_equivalent_bore_mm": 35,
+     "time_to_7_bara_s": 658,
+     "peak_flare_load_kg_s": 13.193892316264964,
+     "minimum_gas_temperature_deg_c": -23.83175481094628,
+     "minimum_wall_temperature_deg_c": 8.159739026067086,
+     "mass_discharged_kg": 3011.782851801141
+    }
+   },
+   "figures": {
+    "previous_figures": 0,
+    "previous_figures_refreshed": 0,
+    "new_figures": 6,
+    "total_retained_figures": 6,
+    "purposes": [
+     "technical-safety calculation-to-decision workflow overview",
+     "operating, alarm, trip, PSV, design, maximum-event, and test pressure hierarchy",
+     "base-case pressure, flare load, gas/wall temperature, and inventory histories",
+     "25–40-mm BDV pressure histories and speed-versus-flare-load trade-off",
+     "normal and API pool-fire pressure and wall-temperature comparison",
+     "integrated six-gate technical-safety screening dashboard"
+    ],
+    "visual_inspection": "Passed: all six executed figures have readable titles, SI-unit axes, legends, accessible colors, correct scales, and nearby interpretation, with no clipping, overlap, stale data, or misleading axes.",
+    "numerical_refresh": "The original notebook had no figures. All six visuals were generated from the validated NeqSim 3.16.0 execution."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 7,
+    "unique_inline_expressions": 16,
+    "inline_expression_occurrences": 18,
+    "renderer": "Jupyter/Colab-compatible MathJax SVG path",
+    "visual_inspection": "Pressure subscripts, sums, inequalities, derivatives, dotted mass and heat rates, fractions, square roots, Greek symbols, and units rendered correctly with balanced delimiters and single-backslash commands."
+   },
+   "notebook_quality": {
+    "valid_nbformat_json": true,
+    "maximum_code_line_length": 83,
+    "one_statement_per_line": true,
+    "semicolon_chains": 0,
+    "one_line_compound_bodies": 0,
+    "colab_badge_valid": true,
+    "public_pypi_setup_cell": true,
+    "hidden_local_dependencies": false,
+    "external_links_checked": true
+   },
+   "summary": "Expanded a four-cell standards note into a self-contained NORSOK S-001 technical-safety tutorial using current NeqSim thermodynamics, native secondary-pressure-protection screening, transient vessel blowdown, fire and bore sensitivities, traceable engineering checks, retained outputs, six inspected figures, troubleshooting, limitations, exercises, and authoritative references."
+  },
+  {
+   "path": "notebooks/material/elemental_sulfur.ipynb",
+   "verified_date": "2026-08-02",
+   "verified_at_utc": "2026-08-02T14:15:40Z",
+   "neqsim_version": "3.16.0",
+   "python_version": "3.12.13",
+   "java_version": "OpenJDK 17.0.19",
+   "execution_status": "passed",
+   "environment_resolution": {
+    "mode": "online-new-snapshot",
+    "bootstrap": "python scripts/bootstrap_neqsim_validation_env.py --venv /tmp/neqsim-validation-elemental-sulfur-20260802 --neqsim-version latest --extra-package nbconvert --extra-package ipykernel --extra-package scipy --refresh",
+    "snapshot": "/workspace/.cache/neqsim-validation-wheelhouse/schema-1/cpython-312-linux-x86_64/neqsim-3.16.0/20260802T140218Z-30b88e830499",
+    "verified_public_pypi_wheels": 66,
+    "manifest_created_at_utc": "2026-08-02T14:02:18Z",
+    "integrity": "The complete public-PyPI wheel inventory, file sizes, SHA-256 hashes, Python runtime, Linux platform, and requested notebook toolchain passed verification."
+   },
+   "cell_counts": {
+    "code": 13,
+    "markdown": 30,
+    "total": 43
+   },
+   "preservation": {
+    "original_cells": 36,
+    "original_cells_preserved": 36,
+    "original_code_cells": 10,
+    "original_code_cells_preserved": 10,
+    "pre_existing_examples": 7,
+    "pre_existing_examples_preserved": 7,
+    "pre_existing_figures": 3,
+    "pre_existing_figures_preserved": 3,
+    "pre_existing_figures_numerically_refreshed": 3,
+    "details": "Preserved every original cell and all seven substantive examples: the reference solid-sulfur flash, temperature sensitivity, H2S/O2 reaction assessment, broad species screen, hydrocarbon phase envelope with sulfur contours, isenthalpy overlay, and oxygen-to-sulfur mass calculation. The two former Reaktoro examples retain their chemical intent as auditable stoichiometric and species-screening calculations without replacing the Colab runtime."
+   },
+   "repairs": [
+    "replaced the NeqSim 2.5.35 pin, deprecated jNeqSim and thermoTools imports, wildcard imports, and compressed code with current NeqSim 3.16.0 gateway classes and teaching-quality Python",
+    "removed the notebook-installed Miniconda and platform-specific Reaktoro runtime replacement while retaining both original chemistry learning objectives in self-contained public-PyPI-compatible calculations",
+    "normalized and documented the sour-gas composition and used a reproducible trace-S8 assay",
+    "corrected selective oxidation and Claus reaction equations and fixed the undefined molar-mass variable and double-counting in the oxygen-to-S8 calculation",
+    "replaced the stale post-envelope sulfur mutation and 40,000-flash plotting loops with consistent hydrocarbon-envelope, sulfur-grid, and enthalpy-grid calculations",
+    "expanded the phase-map domain after visual inspection so the calculated hydrocarbon envelope is visible and repaired clipped axes and color scales before the final full rerun",
+    "replaced expired literature URLs and a moved NeqSim page with current stable documentation targets"
+   ],
+   "neqsim_capabilities": [
+    "SystemSrkEos construction with classic mixing rule, multiphase checking, trace S8, and explicit solid-phase checking",
+    "ThermodynamicOperations TP solid flashes, ordinary TP flashes, property initialization, and PT phase-envelope calculation",
+    "phase-type, phase-fraction, phase-mass, total-mass, and enthalpy retrieval",
+    "named Stream, Heater, ThrottlingValve, and ProcessSystem composition",
+    "heater-duty, isenthalpic pressure-reduction, outlet-state, mass-closure, and deposition-risk sensitivity retrieval"
+   ],
+   "practical_application": "A reusable 10,000 kg/h sour-gas pressure station builds a fresh SRK fluid and Stream-Heater-ThrottlingValve-ProcessSystem graph, varies the preheater target from 20 to 120 degrees C, runs each process, retrieves valve outlet temperature, pressure, heater duty, and mass flow, evaluates post-valve S8 stability with a solid flash, checks finite values and exact mass closure, and quantifies the energy-versus-deposition trade-off.",
+   "figures": {
+    "previous_figures_preserved": 3,
+    "previous_figures_numerically_refreshed": 3,
+    "new_figures": 2,
+    "total_retained_figures": 5,
+    "purposes": [
+     "refreshed solid-sulfur mass fraction versus temperature at 70 bara",
+     "refreshed hydrocarbon dew and bubble envelope with equilibrium solid-sulfur contours",
+     "refreshed solid-sulfur map with NeqSim specific-enthalpy contours",
+     "new Stream-Heater-ThrottlingValve process workflow overview",
+     "new preheater-duty and post-valve sulfur-deposition sensitivity"
+    ],
+    "visual_inspection": "Passed after the final complete execution. All five retained PNG outputs were extracted and inspected at original resolution for descriptive titles, readable labels, explicit units, legends or color scale, accessible colors, correct scales and trends, clipping, overlap, and consistency with retained result tables and nearby interpretation. The first map domain omitted the hydrocarbon envelope and the first enthalpy map clipped labels and its color scale; both defects were corrected and every cell was rerun before publication."
+   },
+   "equation_rendering": {
+    "status": "passed",
+    "display_equations": 10,
+    "inline_expressions": 25,
+    "source_check": "Balanced inline delimiters, standalone display delimiters with surrounding blank lines, single-backslash commands, and absence of obsolete or doubled delimiters passed.",
+    "visual_preview": "All ten display equations rendered through a Jupyter-compatible MathText path and were visually inspected for fractions, subscripts, reaction arrows, approximate equality, and molar-mass notation. Jupyter nbconvert also produced a complete HTML/MathJax document with retained outputs."
+   },
+   "key_checks": [
+    "valid nbformat 4.5 JSON with 13 code and 30 Markdown cells",
+    "13/13 code cells executed sequentially from cleared outputs with counts 1 through 13, zero exceptions, zero error outputs, and zero stderr",
+    "all 36 original cells, ten original code cells, seven substantive examples, and three original figures were preserved",
+    "all three original figures were recomputed with the tested composition, NeqSim version, temperature-pressure grid, and supported API; two application figures were added",
+    "32/32 executed engineering assertion evaluations passed",
+    "the reference case at 10 degrees C and 70 bara predicted 14.570 ppm solid sulfur by mass and phase fractions closed to unity within 1e-8",
+    "the temperature sensitivity was finite and decreased from solid sulfur at low temperature to zero above the modeled dissolution boundary",
+    "the hydrocarbon phase envelope and both sulfur and enthalpy grids were finite and nonconstant",
+    "the corrected selective-oxidation balance conserved H, S, and O exactly and one kilogram O2 produced a 2.004 kg S8 upper bound",
+    "all six pressure-station scenarios reached 20 bara and closed mass with maximum relative residual 0.0",
+    "the 20 degrees C preheat case reached -6.4451 degrees C after the valve with 14.5766 ppm solid sulfur; the 120 degrees C target used 730.9586 kW and predicted zero solid sulfur at a 107.7083 degrees C valve outlet",
+    "maximum Python code-line length was 84 characters with no semicolons, wildcard imports, magics, or compressed one-line compound bodies",
+    "ten display equations and 25 inline expressions passed Colab-safe source and visual rendering inspection",
+    "all five figures passed final visual and numerical review",
+    "the Colab badge, catalog target, Reaktoro reference, and current NeqSim home, thermodynamic-model, thermodynamics-index, thermodynamic-operations, and process documentation links were checked"
+   ],
+   "results": {
+    "reference_temperature_c": 10,
+    "reference_pressure_bara": 70,
+    "reference_solid_sulfur_ppm_mass": 14.57,
+    "selective_s8_kg_per_kg_oxygen": 2.004,
+    "application_feed_kg_h": 10000,
+    "application_outlet_pressure_bara": 20,
+    "application_unheated_outlet_temperature_c": -6.4451,
+    "application_unheated_solid_sulfur_ppm_mass": 14.5766,
+    "application_120c_heater_duty_kw": 730.9586,
+    "application_120c_outlet_temperature_c": 107.7083,
+    "application_120c_solid_sulfur_ppm_mass": 0,
+    "application_maximum_relative_mass_residual": 0
+   },
+   "summary": "Modernized and expanded the elemental-sulfur notebook without removing any cell, example, or figure. The executed tutorial now connects corrected sulfur chemistry, current NeqSim S8 solid flashes, phase envelopes, enthalpy contours, deposition screening, and a reusable heater-valve mitigation process with conservation checks and five inspected figures.",
+   "documentation_impact": "The executed notebook is the user-facing sulfur-chemistry, solid-equilibrium, phase-map, and pressure-station mitigation documentation update. No NeqSim public API, default, or library implementation changed.",
+   "neqsim_defect_found": false,
+   "publication": {
+    "mode": "draft pull request",
+    "branch": "automation/repair-elemental-sulfur",
+    "files": [
+     "notebooks/material/elemental_sulfur.ipynb",
+     "notebooks/notebook_maintenance_ledger.json"
+    ]
+   }
+  }
+ ]
+}
