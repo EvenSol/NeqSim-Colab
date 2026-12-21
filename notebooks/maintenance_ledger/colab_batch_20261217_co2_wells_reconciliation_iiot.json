@@ -81,27 +81,30 @@
   },
   {
    "path": "notebooks/AI/NeqSim_and_Seeq.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T06:54:04Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-21",
+   "verified_at_utc": "2026-12-21T08:30:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 14 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the wall-clock runtime_s field of the live-model table (0.052 vs 0.036 s)",
-   "code_cells": 14,
-   "markdown_cells": 23,
-   "figures": 4,
-   "acceptance_checks": 18,
+   "execution_method": "daily notebook improvement run: latest PyPI neqsim 3.32.0; triage run of the old version passed (14 code cells, zero errors); rebuilt notebook executed top to bottom with nbconvert, zero errors, about 70 s; sandbox JVM stderr stripped from stored outputs",
+   "code_cells": 19,
+   "markdown_cells": 28,
+   "figures": 11,
+   "acceptance_checks": 28,
    "key_checks": [
-    "18/18 checks (timestamps, finiteness, mass residual < 1e-8, positive products, export T/P, residual growth, power and density rise with pressure, push completeness)",
-    "all 4 figures visually reviewed"
+    "28/28 engineering checks (envelope, design and replay mass closure < 1e-8, chart speed range and surge margin, gridded outage left as gap, stuck/spike/gap/wash/ramp conditions, qualified share, GCV range, meter vs model, efficiency back-calculation within 1 point of truth, ideal-gas formula within 3 points with ideal kappa and > 100 % with suction Cp/Cv, health index trend and wash recovery, CUSUM alarm before wash, power residual sign, scenario monotonicity, push completeness, live job skips wash and is idempotent)",
+    "all 11 figures visually reviewed"
    ],
-   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 18/18 checks passed, 4 figures; the runtime cell stored the `java -version` stderr line (which in this sandbox carried proxy/JVM options).",
-   "summary": "Meets the bar with small gaps (16 sections, 3 data figures + workflow schematic): Seeq search/pull/push contract with a local validation adapter, historian-driven three-stage NeqSim process, measured-vs-modelled power residual, bounded live model and scheduling, export-pressure sensitivity, 18 checks (mass closure 6e-14, monotone power/density, push completeness), deployment checklist, limitations, exercises, references. Only change: Java version read from the running JVM; outputs refreshed.",
+   "maintenance_action": "rebuilt into Parts A-K (daily improvement; search/pull/push adapter contract, multistage train and bounded live model kept as the core)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 18/18 checks passed, 4 figures; the runtime cell stored the `java -version` stderr line (which in this sandbox carried proxy/JVM options). Re-checked 2026-12-21 on 3.32.0: still ran cleanly (14 code cells, 4 figures, 18 checks) but thin: one compressor-power residual from a synthetic multiplier, no fluid/phase behaviour, no compressor chart, no data-quality conditions, and the plant and the monitoring model shared the global processTools process.",
+   "summary": "Parts A-K: A Seeq object model (signals, conditions, capsules, asset tree, SPy) and two-lane architecture diagram; B SRK envelope with separator stages and K-values; C 100 t/h three-stage separation + LP/MP/export compression train in its own ProcessSystem (newProcess), export compressor on a CompressorChart with setSolveSpeed, live-value PFD and map with surge/surge-control/stonewall and efficiency islands; D NeqSim plant simulator with fouling behind a LocalSeeqAdapter (irregular raw samples, stuck TT, 6 h outage, spikes, turndown, water wash) and raw vs gridded pull with maximum interpolation; E running/steady/stuck/spike/gap/bad/qualified conditions as Seeq-style capsule lanes; F 274-point historical replay with soft sensors (product split, meter cross-check, density, ISO 6976 GCV, HC dew point with retrograde note); G polytropic efficiency from measured discharge T via Compressor.solveEfficiency vs truth and ideal-gas formula, week on the map, health index; H power residual, CUSUM with reset, wash forecast, fuel and CO2 cost from NeqSim fuel-gas composition; I feed x export-pressure window (power, speed, surge-control) and 2nd-stage pressure optimisation; J signal/condition push payloads with metadata and asset paths, bounded idempotent live job across the wash; K 28 checks, summary, limitations, exercises.",
    "dropped": [
-    "subprocess `java -version` call in the runtime cell"
-   ]
+    "Estimated Compressor Efficiency historian tag (efficiency is now calculated from measured temperatures)",
+    "illustrative measured-power multiplier (replaced by a NeqSim plant simulator with fouling)",
+    "standalone export-pressure sensitivity line plot (replaced by the operating-window map)"
+   ],
+   "neqsim_notes": "3.32.0: processTools helpers share one global ProcessSystem, so clearProcess() for a second model silently empties the first; build each model with newProcess(name) and process=proc. Compressor.solveEfficiency(T2_K) returns the polytropic efficiency matching a measured discharge temperature (polytropic calc). Standard_ISO6976 returns 0 when the fluid contains water: use a water-free clone with init(0). CompressorChart.setCurves + setSolveSpeed ~20 ms extra per run; getSurgeFlowAtSpeed/getSurgeHeadAtSpeed give the surge point at a speed."
   },
   {
    "path": "notebooks/AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
