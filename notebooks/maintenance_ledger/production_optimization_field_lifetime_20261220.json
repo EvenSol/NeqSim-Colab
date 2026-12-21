@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "shard": "production-optimization-field-lifetime-20261220",
+  "updated_at": "2026-12-21T01:25:37Z",
+  "notebooks": [
+    {
+      "path": "notebooks/production/production_optimization_field_lifetime.ipynb",
+      "verified_date": "2026-12-21",
+      "execution_status": "passed",
+      "execution_method": "Fresh Python process using scripts/execute_notebook_inprocess.py with the installed NeqSim 3.32.0 distribution, Java 21, -Xmx1500m and -XX:ActiveProcessorCount=3. All cells ran in order. Retained outputs, removed obsolete kernel timing metadata and recorded the current Python version.",
+      "execution_seconds": 578,
+      "code_cells": 35,
+      "markdown_cells": 34,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.12.16",
+        "java": "21.0.13.1",
+        "jpype1": "1.6.0",
+        "numpy": "2.3.5",
+        "pandas": "3.1.2",
+        "scipy": "1.17.0",
+        "matplotlib": "3.10.8"
+      },
+      "capabilities_demonstrated": [
+        "SystemSrkEos with TBP cuts and a C10+ plus fraction (PVTlumpingModel, five lumped components): one characterization recombined to three formation fluids of GOR 60, 130 and 250 Sm3/Sm3; bubble points, formation volume factors, viscosities and liberation curves on Peneloux-corrected volumes",
+        "Tank reservoir per formation as an implicit material balance on NeqSim TP flashes (hydrocarbon moles and net water influx as state; rock, connate water and aquifer support), with fractional-flow water cut and free gas, water injection and gas injection",
+        "PipeBeggsAndBrills tubing and flowline-plus-riser models sampled into four-dimensional lift tables (1 836 pipe calculations in parallel threads), checked against direct calculations; SURF layout, hydrate temperature (hydrateFormationTemperature) and API RP 14E erosional velocity screen",
+        "A 48-unit ProcessSystem: topside chokes, HP/MP/LP ThreePhaseSeparator train, recompression, dehydration split, two-stage gas compression to a header, gas lift, export and injection, produced water and water injection pumps, three Recycle loops",
+        "Equipment sizing with NeqSim capacity constraints (separator K value and retention times, scrubber gas load factor, pump and exchanger autoSize), CompressorChartGenerator maps with solved speed, driver ratings, plant rating by feed scaling and capacities derived from utilizations",
+        "Life-of-field simulator coupling tanks, inflow (PI and Vogel), lift tables, gathering network, capacity-constrained allocation, gas and water balance, power, fuel, CO2 and discounted cash flow; verification of selected years with the full process model including compressor operating points on the maps",
+        "Optimization methods: nodal analysis, gas lift allocation, rate allocation by uniform cut-back, GOR and water cut ranking and linear programming (scipy HiGHS) with shadow prices, compared with NeqSim GasLiftNetworkOptimizer and ChokeAndGasLiftAllocationOptimizer; setpoint optimization on response surfaces of the process model with confirmation; HP pressure and gas export timing scenarios; Latin hypercube and response surface strategy optimization; debottlenecking from shadow prices against re-simulation",
+        "Rich gas export quality with Standard_ISO6976 and calcPTphaseEnvelope (cricondenbar against the pipeline operating path), and a calculation record with status CALCULATED_REVIEW_REQUIRED"
+      ],
+      "summary": "Version 1.0.1 sets all four scrubbers vertical before sizing, reads vessel orientation from NeqSim, and checks wet scrubber K values against gas load factors. The three horizontal production separators retain the high liquid level gas-area convention. See #609.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 17,
+        "acceptance_checks_passed": 33,
+        "acceptance_checks_total": 33,
+        "figure_review": "Reviewed all 17 saved plots and diagrams after execution.",
+        "html_mathjax_review": "Rendered using nbconvert HTML and checked both display equations as MathJax 3.2.2 SVG.",
+        "colab_execution": "Local in-process run. Google Colab and the package-install fallback were not exercised.",
+        "process_solutions_repeated": "The notebook mass-balance guard repeated 1 process solution(s) on this run. Issue #603 remains open."
+      },
+      "limitations": [
+        "Synthetic field, fluid, well and cost data.",
+        "Tank reservoirs with tank-average fractional flow: recovery factors of 52 to 58 % are higher than a grid model would give; injected gas mixes with the whole tank at once.",
+        "Steady-state hydraulics from lift tables (mean absolute error 2.9 bar for tubing and 1.5 bar for flowlines against direct calculations); no slugging or transient flow assurance.",
+        "Lift gas and free gas in the lift tables have the composition of the separator gas building block.",
+        "TEG dehydration is a water split; the LP let-down valve and heater are one unit with outlet temperature and pressure because a separate valve fails in a PH flash (issue 604).",
+        "Compressor anti-surge recycle power is estimated from the distance to surge, not solved; gas turbines are a constant efficiency.",
+        "Recycle tolerance 0.1 on the liquid return streams (export oil within 0.01 % of the 0.001 result in a test).",
+        "The daily allocation is myopic; NPV is before investment and tax, with single values for prices and discount rate.",
+        "NeqSim's SimpleReservoir is not used for the field life (issue 607); GasLiftNetworkOptimizer returns no lift gas for the kick-off wells of the lift gas example (issue 605)."
+      ],
+      "related_issues": [
+        603,
+        604,
+        605,
+        606,
+        607,
+        608,
+        609,
+        610
+      ]
+    }
+  ]
+}

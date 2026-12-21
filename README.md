@@ -9,6 +9,8 @@ Advanced notebooks use JPype directly or through the Python distribution. They c
 
 ## Featured notebooks
 
+* [Production optimization of an oil field over its lifetime](notebooks/production/production_optimization_field_lifetime.ipynb) – Version 1.0.1. One synthetic field from reservoir to export: three formations with a common fluid characterization and different GOR, tank reservoirs with water and gas injection, subsea wells and SURF with NeqSim lift tables, a fully sized 48-unit topside process with compressor maps, and a 25-year field simulator. Six optimization methods from gas lift allocation and linear-programme rate allocation to setpoint, strategy and debottlenecking studies, plus the start and quality of rich gas export. Runs on PyPI NeqSim; 35 executed code cells, 17 saved figures, 33 acceptance checks, and eight NeqSim findings filed as issues 603 to 610.
+
 * [Solving volume roots in cubic equations of state](notebooks/thermodynamics/CubicEOSVolumeRoots.ipynb) – Version 1.1.0. Follow liquid and vapour roots from the pressure equation to NeqSim’s reduced-density iteration, analytical fallback and TP flash. Includes PR and SRK spinodals, low-pressure precision and an interactive propane isotherm. The notebook builds one pinned NeqSim revision with Git and JDK 17 or later. For offline use set `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR` to the matching clean checkout and its built runtime JAR.
 
 * [DOE Big Hill atmospheric-to-vacuum sensitivity](notebooks/process/doe_big_hill_connected_vacuum_sensitivity.ipynb) – Carry one public DOE SPR Big Hill Sweet assay through a source-pinned fired heater, rigorous atmospheric column, and three-point connected vacuum reboiler-temperature screen. Retains conservation, MESH residual, product-ordering, stream-immutability, provenance, and rendered sensitivity evidence while explicitly avoiding plant-envelope or ASTM claims. Version 1.0.0.
@@ -78,3 +80,4 @@ Repository-wide notebook integrity is checked with `python scripts/check_noteboo
 ## Offshore process reports and professional flow diagrams
 
 [Offshore process simulation, professional reports and PFDs](notebooks/process/offshore_process_professional_report.ipynb) demonstrates a complete main processing train, two operating cases, a traceable Word report, all-stream tables, A3 PFDs and a presentation overview. Synthetic inputs and the dryer performance assumption are explicit.
+
