@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "shard": "production-optimization-field-lifetime-20261220",
-  "updated_at": "2026-12-20T00:00:00Z",
+  "updated_at": "2026-12-21T01:25:37Z",
   "notebooks": [
     {
       "path": "notebooks/production/production_optimization_field_lifetime.ipynb",
-      "verified_date": "2026-12-20",
+      "verified_date": "2026-12-21",
       "execution_status": "passed",
-      "execution_method": "Fresh kernel, jupyter nbconvert --to notebook --execute in a new virtual environment with neqsim installed from PyPI; MATPLOTLIBRC, JAVA_TOOL_OPTIONS and _JAVA_OPTIONS unset; all cells executed in order; outputs retained. The committed file is the direct output of that execution; no cell was edited afterwards.",
-      "execution_seconds": 351,
+      "execution_method": "Fresh Python process using scripts/execute_notebook_inprocess.py with the installed NeqSim 3.32.0 distribution, Java 21, -Xmx1500m and -XX:ActiveProcessorCount=3. All cells ran in order. Retained outputs, removed obsolete kernel timing metadata and recorded the current Python version.",
+      "execution_seconds": 578,
       "code_cells": 35,
       "markdown_cells": 34,
       "neqsim_version": "3.32.0 (PyPI)",
       "runtime_versions": {
         "neqsim": "3.32.0",
-        "python": "3.13.18",
+        "python": "3.12.16",
         "java": "21.0.13.1",
-        "jpype1": "1.8.1",
-        "numpy": "2.5.5",
+        "jpype1": "1.6.0",
+        "numpy": "2.3.5",
         "pandas": "3.1.2",
-        "scipy": "1.18.1",
-        "matplotlib": "3.11.2"
+        "scipy": "1.17.0",
+        "matplotlib": "3.10.8"
       },
       "capabilities_demonstrated": [
         "SystemSrkEos with TBP cuts and a C10+ plus fraction (PVTlumpingModel, five lumped components): one characterization recombined to three formation fluids of GOR 60, 130 and 250 Sm3/Sm3; bubble points, formation volume factors, viscosities and liberation curves on Peneloux-corrected volumes",
@@ -32,17 +32,17 @@
         "Optimization methods: nodal analysis, gas lift allocation, rate allocation by uniform cut-back, GOR and water cut ranking and linear programming (scipy HiGHS) with shadow prices, compared with NeqSim GasLiftNetworkOptimizer and ChokeAndGasLiftAllocationOptimizer; setpoint optimization on response surfaces of the process model with confirmation; HP pressure and gas export timing scenarios; Latin hypercube and response surface strategy optimization; debottlenecking from shadow prices against re-simulation",
         "Rich gas export quality with Standard_ISO6976 and calcPTphaseEnvelope (cricondenbar against the pipeline operating path), and a calculation record with status CALCULATED_REVIEW_REQUIRED"
       ],
-      "summary": "2026-12-20 new notebook: production optimization of a synthetic three-formation subsea oil field over 25 years, from fluid characterization through reservoirs, wells, SURF and a fully sized topside process to six optimization methods and the rich gas export phase. Linked from the suggested learning paths and sections 8.4 and 13.2 of the examples catalog and from the README featured list.",
+      "summary": "Version 1.0.1 sets all four scrubbers vertical before sizing, reads vessel orientation from NeqSim, and checks wet scrubber K values against gas load factors. The three horizontal production separators retain the high liquid level gas-area convention. See #609.",
       "validation": {
         "stored_errors": 0,
         "stored_stderr_outputs": 0,
         "figures": 17,
-        "acceptance_checks_passed": 31,
-        "acceptance_checks_total": 31,
-        "figure_review": "All 17 figures were inspected as PNG during development, and the field layout, compressor operating points and export panel again from the stored outputs of the first full execution. The final execution changed only the compressor map titles and one table format; the compressor map figure was inspected again from its stored outputs.",
-        "html_mathjax_review": "Not performed. The notebook has two display equations with $$ delimiters.",
-        "colab_execution": "Not executed in Google Colab; the pip-install branch of the setup cell was not exercised because neqsim was already installed. Run time was 351 s on four cores; a two-core Colab runtime will take longer.",
-        "process_solutions_repeated": "One of the process solutions in the final execution failed the overall mass balance check (1.3 %) and was solved again automatically (issue 603)."
+        "acceptance_checks_passed": 33,
+        "acceptance_checks_total": 33,
+        "figure_review": "Reviewed all 17 saved plots and diagrams after execution.",
+        "html_mathjax_review": "Rendered using nbconvert HTML and checked both display equations as MathJax 3.2.2 SVG.",
+        "colab_execution": "Local in-process run. Google Colab and the package-install fallback were not exercised.",
+        "process_solutions_repeated": "The notebook mass-balance guard repeated 1 process solution(s) on this run. Issue #603 remains open."
       },
       "limitations": [
         "Synthetic field, fluid, well and cost data.",
