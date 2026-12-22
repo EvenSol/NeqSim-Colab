@@ -40,5 +40,5 @@
   ],
   "schema_version": 3,
   "shards_glob": "maintenance_ledger/*.json",
-  "updated_at": "2026-12-20"
+  "updated_at": "2026-12-22"
 }
