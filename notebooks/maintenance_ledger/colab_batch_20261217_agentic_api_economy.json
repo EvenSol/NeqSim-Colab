@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-agentic-api-economy",
- "updated_at": "2026-12-17T08:02:00Z",
+ "updated_at": "2026-12-22T19:40:00Z",
  "notebooks": [
   {
    "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
@@ -30,24 +30,24 @@
   },
   {
    "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-22",
+   "verified_at_utc": "2026-12-22T19:40:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 34 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except wall-clock timing fields (optimizer seconds, per-step tool seconds)",
-   "code_cells": 34,
-   "markdown_cells": 32,
-   "figures": 14,
+   "execution_method": "daily notebook improvement run: latest PyPI neqsim 3.32.0, Python 3.13, OpenJDK 21; all 37 code cells executed top to bottom with nbconvert, zero errors; study results identical to 3.31.0 (56.7 / 47.3 / 36.6 t/h)",
+   "code_cells": 37,
+   "markdown_cells": 35,
+   "figures": 18,
    "acceptance_checks": 17,
    "key_checks": [
     "17/17 validation checks (protected host feeds, nominal/derated/margin feasibility, old recommendation rejected, holdout 96/96, pressure-decline replans at 0/3 bar, capacity falls or flagged, mass/component/enthalpy closure for 1992 simulations, fresh repeatability, replay verification, guarded tools, resource conservation)",
     "all 14 figures visually reviewed"
    ],
-   "maintenance_action": "verified, meets bar, not rebuilt (pinned NeqSim source build -> PyPI; fixed to run on 3.31.0: derated host-only reference and two checks updated)",
+   "maintenance_action": "daily improvement 2026-12-22: teaching and visuals added in place (3 code cells, 3 markdown cells); all earlier content kept",
    "status_before": "Old setup cloned equinor/neqsim at 5eb26eb and built it with mvnw (neqsim==3.20.0 pin). All classes it uses (incl. CompressorChartGenerator, CompressorOperatingPointResult, ProcessAutomation, Standard_ISO6976) exist in PyPI 3.31.0, so setup was switched to pip. On 3.31.0 it then FAILED in section 13: 'Even the protected host baseline is infeasible'. Cause (checked by running PyPI 3.20.0 side by side): a compressor chart generated at a design point now reproduces that point (30 t/h: 77.0 kJ/kg, 78 %, 1508 kW per train = m*h/eta); 3.20 returned 73.7 kJ/kg / 1447 kW at the same point. With ~4-5 % more power the 80 t/h host alone at 55 bara/30 C/50:50 needs 1257 kW in Compressor 1, 2 % above its derated 1232 kW, and shifting gas to train 2 violates the 10 % surge margin. This is a NeqSim correction, not a regression.",
-   "summary": "Meets the bar (29 numbered sections, 14 figures incl. flowsheet schematic, compressor maps, envelope, uncertainty, economics; 17 validation checks plus audits). Code fixes: fixed_setting_capacity returns the infeasible zero-discovery row instead of raising; the economic host-only reference under derating is re-planned on a small P/T/split grid (56.5 bara, 32 C, 50:50); the 'pressure-decline replans feasible' check became 'feasible at 0 and 3 bar' plus 'capacity falls or is flagged infeasible' because the 6-bar snapshot has no feasible host envelope (grid search found none). New results: 25.0 t/h at original settings (was 30.3), 56.7 t/h nominal optimum (was 60), 0 t/h derated original settings (was 6.1), 47.3 t/h derated maximum (was 52.6), 36.6 t/h 8 %-margin candidate with 96/96 holdout passes (was 42.9), NPV 277 MEUR (was 340). Release note added in section 02 and section 13.",
+   "summary": "Meets the bar (29 numbered sections, 14 figures incl. flowsheet schematic, compressor maps, envelope, uncertainty, economics; 17 validation checks plus audits). Code fixes: fixed_setting_capacity returns the infeasible zero-discovery row instead of raising; the economic host-only reference under derating is re-planned on a small P/T/split grid (56.5 bara, 32 C, 50:50); the 'pressure-decline replans feasible' check became 'feasible at 0 and 3 bar' plus 'capacity falls or is flagged infeasible' because the 6-bar snapshot has no feasible host envelope (grid search found none). New results: 25.0 t/h at original settings (was 30.3), 56.7 t/h nominal optimum (was 60), 0 t/h derated original settings (was 6.1), 47.3 t/h derated maximum (was 52.6), 36.6 t/h 8 %-margin candidate with 96/96 holdout passes (was 42.9), NPV 277 MEUR (was 340). Release note added in section 02 and section 13. 2026-12-22: added NeqSim toolbox table, SRK phase envelopes of the three feeds with cricondenbar/cricondentherm, isenthalpic PHflash choke paths and separator window plus liquid knock-out vs separator T/P/discovery rate; rebuilt compressor map with efficiency islands, labelled speed lines, surge, surge-control and stonewall lines and the solved 30 t/h reference point; new Section 16b with the solved operating points of six cases on both compressor maps and a constraint-margin dashboard (binding constraint boxed).",
    "dropped": [
     "git clone/mvnw build of NeqSim 5eb26eb, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route and neqsim==3.20.0 pin (no workflow references this notebook)",
     "check 'pressure-decline replans feasible' at 6 bar (encoded 3.20 compressor-chart behaviour; replaced, see summary)",
