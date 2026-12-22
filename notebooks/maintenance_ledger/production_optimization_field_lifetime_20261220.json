@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "shard": "production-optimization-field-lifetime-20261220",
-  "updated_at": "2026-12-21T01:25:37Z",
+  "updated_at": "2026-12-22T07:51:27Z",
   "notebooks": [
     {
       "path": "notebooks/production/production_optimization_field_lifetime.ipynb",
-      "verified_date": "2026-12-21",
+      "verified_date": "2026-12-22",
       "execution_status": "passed",
-      "execution_method": "Fresh Python process using scripts/execute_notebook_inprocess.py with the installed NeqSim 3.32.0 distribution, Java 21, -Xmx1500m and -XX:ActiveProcessorCount=3. All cells ran in order. Retained outputs, removed obsolete kernel timing metadata and recorded the current Python version.",
-      "execution_seconds": 578,
+      "execution_method": "Ran scripts/execute_notebook_inprocess.py in a fresh Python process with PyPI NeqSim 3.32.0 and Java 21 (-Xmx1500m, -XX:ActiveProcessorCount=3). All cells ran in order with stored outputs.",
+      "execution_seconds": 464,
       "code_cells": 35,
       "markdown_cells": 34,
       "neqsim_version": "3.32.0 (PyPI)",
@@ -18,7 +18,7 @@
         "java": "21.0.13.1",
         "jpype1": "1.6.0",
         "numpy": "2.3.5",
-        "pandas": "3.1.2",
+        "pandas": "2.2.3",
         "scipy": "1.17.0",
         "matplotlib": "3.10.8"
       },
@@ -32,7 +32,7 @@
         "Optimization methods: nodal analysis, gas lift allocation, rate allocation by uniform cut-back, GOR and water cut ranking and linear programming (scipy HiGHS) with shadow prices, compared with NeqSim GasLiftNetworkOptimizer and ChokeAndGasLiftAllocationOptimizer; setpoint optimization on response surfaces of the process model with confirmation; HP pressure and gas export timing scenarios; Latin hypercube and response surface strategy optimization; debottlenecking from shadow prices against re-simulation",
         "Rich gas export quality with Standard_ISO6976 and calcPTphaseEnvelope (cricondenbar against the pipeline operating path), and a calculation record with status CALCULATED_REVIEW_REQUIRED"
       ],
-      "summary": "Version 1.0.1 sets all four scrubbers vertical before sizing, reads vessel orientation from NeqSim, and checks wet scrubber K values against gas load factors. The three horizontal production separators retain the high liquid level gas-area convention. See #609.",
+      "summary": "Version 1.0.2 records failed mass-balance attempts before retrying. Section J reports the measured inlet and outlet rates of screened units with negligible discharge. The overall tolerance and retry limit are unchanged. See #603.",
       "validation": {
         "stored_errors": 0,
         "stored_stderr_outputs": 0,
@@ -42,7 +42,7 @@
         "figure_review": "Reviewed all 17 saved plots and diagrams after execution.",
         "html_mathjax_review": "Rendered using nbconvert HTML and checked both display equations as MathJax 3.2.2 SVG.",
         "colab_execution": "Local in-process run. Google Colab and the package-install fallback were not exercised.",
-        "process_solutions_repeated": "The notebook mass-balance guard repeated 1 process solution(s) on this run. Issue #603 remains open."
+        "process_solutions_repeated": "1 rejected attempt(s) in the released-runtime replay. See the section J record. General run-status diagnostics remain open in #603."
       },
       "limitations": [
         "Synthetic field, fluid, well and cost data.",
