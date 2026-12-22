@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "shard": "topside-utilization-lift-curves-20261222",
+ "updated_at": "2026-12-22T22:30:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/topside_utilization_and_eclipse_lift_curves.ipynb",
+   "verified_date": "2026-12-22",
+   "neqsim_version": "3.32.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "PyPI neqsim 3.32.0 in a fresh Python 3.13 virtual environment; all code cells executed top to bottom with nbclient, zero errors, stderr stripped (JVM option banner only)",
+   "code_cells": 31,
+   "markdown_cells": 32,
+   "figures": 13,
+   "acceptance_checks": 18,
+   "maintenance_action": "new notebook",
+   "summary": "Topside utilization and VFPPROD generation. The deck was read back with NeqSim's VfpDeckReader; it was not run in Eclipse or OPM Flow."
+  }
+ ]
+}
