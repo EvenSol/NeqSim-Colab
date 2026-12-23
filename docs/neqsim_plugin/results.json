@@ -1,0 +1,313 @@
+{
+ "server": {
+  "name": "neqsim",
+  "version": "1.0.0",
+  "title": "NeqSim"
+ },
+ "flash": {
+  "vapour_fraction": 0.9844387028511086,
+  "gas": {
+   "ethane": 0.08034495243163105,
+   "n-hexane": 0.01108073536897258,
+   "nitrogen": 0.010149227900924616,
+   "CO2": 0.020205123810228542,
+   "propane": 0.04909556655555165,
+   "methane": 0.8107131016549002,
+   "n-butane": 0.018411292277791307
+  },
+  "oil": {
+   "ethane": 0.05817762098551107,
+   "n-hexane": 0.5842504747349874,
+   "nitrogen": 0.0005595452737765258,
+   "CO2": 0.007023458537346503,
+   "propane": 0.10721626406519064,
+   "methane": 0.1222678163810314,
+   "n-butane": 0.12050482002215636
+  }
+ },
+ "envelope": {
+  "cricondenbar": {
+   "pressure_bara": 129.5324425713801,
+   "temperature_K": 281.2334182161701,
+   "temperature_C": 8.083418216170116
+  },
+  "cricondentherm": {
+   "pressure_bara": 61.506897009101905,
+   "temperature_K": 324.378478315802,
+   "temperature_C": 51.22847831580202
+  },
+  "criticalPoint": {
+   "pressure_bara": 96.31557102795563,
+   "temperature_K": 234.38871826941644,
+   "temperature_C": -38.76128173058353
+  }
+ },
+ "compression": [
+  {
+   "pressure_bara": 50,
+   "power_kW": 1059.2287333051515,
+   "outlet_C": 73.69538615827298,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 1055.0548549217872
+  },
+  {
+   "pressure_bara": 60,
+   "power_kW": 1466.3614380222284,
+   "outlet_C": 89.8136418970343,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 1459.0291217015322
+  },
+  {
+   "pressure_bara": 70,
+   "power_kW": 1823.7552637912893,
+   "outlet_C": 103.63989670303505,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 1812.8186398569483
+  },
+  {
+   "pressure_bara": 80,
+   "power_kW": 2143.756502673287,
+   "outlet_C": 115.75696355658425,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 2128.893440297567
+  },
+  {
+   "pressure_bara": 90,
+   "power_kW": 2434.558392245306,
+   "outlet_C": 126.54845420609553,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 2415.5378382444555
+  },
+  {
+   "pressure_bara": 100,
+   "power_kW": 2701.890024058631,
+   "outlet_C": 136.28075066573103,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 2678.5500988013932
+  },
+  {
+   "pressure_bara": 110,
+   "power_kW": 2949.921672425718,
+   "outlet_C": 145.14661293098078,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 2922.1541401884765
+  },
+  {
+   "pressure_bara": 120,
+   "power_kW": 3181.787278724039,
+   "outlet_C": 153.29016901425467,
+   "gas_kg_hr": 47606.31747485031,
+   "coolprop_kW": 3149.5261027150677
+  }
+ ],
+ "models": {
+  "compressor.power": {
+   "SRK": 2434.558392245306,
+   "PR": 2375.024162432503,
+   "GERG2008": 2415.5210053914925
+  },
+  "compressor.outletTemperature": {
+   "SRK": 126.54845420609553,
+   "PR": 126.20603422261661,
+   "GERG2008": 126.1504590793802
+  }
+ },
+ "pipeline": {
+  "arrival_C": 10.751245784937566,
+  "arrival_bara": 85.77886451363847,
+  "hydrate_from_km": 9.722992207505794,
+  "smallest_margin_C": -9.279678004346977,
+  "table": [
+   {
+    "km": 0.25,
+    "pressure_bara": 90.00000000000001,
+    "gas_C": 40.0,
+    "hydrate_C": 20.287589383118643
+   },
+   {
+    "km": 1.75,
+    "pressure_bara": 89.66140155508717,
+    "gas_C": 35.72281841869295,
+    "hydrate_C": 20.267749317132598
+   },
+   {
+    "km": 3.25,
+    "pressure_bara": 89.32617486371387,
+    "gas_C": 31.9443636717362,
+    "hydrate_C": 20.247981903153175
+   },
+   {
+    "km": 4.75,
+    "pressure_bara": 88.99411757779427,
+    "gas_C": 28.611210943295248,
+    "hydrate_C": 20.22827785169204
+   },
+   {
+    "km": 6.25,
+    "pressure_bara": 88.66493471294307,
+    "gas_C": 25.67279524983354,
+    "hydrate_C": 20.208622036622103
+   },
+   {
+    "km": 7.75,
+    "pressure_bara": 88.33829823961487,
+    "gas_C": 23.082592662048228,
+    "hydrate_C": 20.188996915034863
+   },
+   {
+    "km": 9.25,
+    "pressure_bara": 88.01387227059485,
+    "gas_C": 20.79862172930808,
+    "hydrate_C": 20.169383993163763
+   },
+   {
+    "km": 10.75,
+    "pressure_bara": 87.69132627815267,
+    "gas_C": 18.783500970330806,
+    "hydrate_C": 20.149764617166284
+   },
+   {
+    "km": 12.25,
+    "pressure_bara": 87.37034304226381,
+    "gas_C": 17.004240294035185,
+    "hydrate_C": 20.130120468934763
+   },
+   {
+    "km": 13.75,
+    "pressure_bara": 87.05062264574879,
+    "gas_C": 15.431891862043017,
+    "hydrate_C": 20.110433834625667
+   },
+   {
+    "km": 15.25,
+    "pressure_bara": 86.73188284674517,
+    "gas_C": 14.041142413135844,
+    "hydrate_C": 20.090687656301554
+   },
+   {
+    "km": 16.75,
+    "pressure_bara": 86.41385505675686,
+    "gas_C": 12.809895750405417,
+    "hydrate_C": 20.070865309098565
+   },
+   {
+    "km": 18.25,
+    "pressure_bara": 86.09627455520265,
+    "gas_C": 11.718873176467127,
+    "hydrate_C": 20.050950006240498
+   },
+   {
+    "km": 19.75,
+    "pressure_bara": 85.77886451363847,
+    "gas_C": 10.751245784937566,
+    "hydrate_C": 20.030923789284543
+   }
+  ]
+ },
+ "relief": {
+  "requiredArea_mm2": 728.83,
+  "requiredArea_in2": 1.1297,
+  "recommendedOrifice": "J",
+  "selectedArea_mm2": 830.32,
+  "selectedArea_in2": 1.287,
+  "massFlowCapacity_kg_s": 13.2
+ },
+ "dynamic": {
+  "highest_pressure_bara": 60.15679816268726,
+  "highest_level_percent": 52.484130859375,
+  "final_pressure_bara": 59.99953191826694,
+  "final_level_percent": 52.484130859375
+ },
+ "checks": [
+  {
+   "case": "Flash",
+   "quantity": "largest component balance error",
+   "neqsim": 2.220446049250313e-16,
+   "check": 0.0,
+   "tolerance": 1e-06,
+   "unit": "mole fraction",
+   "basis": "balance over both phases",
+   "passed": true
+  },
+  {
+   "case": "Phase envelope",
+   "quantity": "phases 1 °C inside the cricondentherm",
+   "neqsim": 2,
+   "check": 2,
+   "tolerance": 0,
+   "unit": "phases",
+   "basis": "separate flash",
+   "passed": true
+  },
+  {
+   "case": "Phase envelope",
+   "quantity": "phases 1 °C outside the cricondentherm",
+   "neqsim": 1,
+   "check": 1,
+   "tolerance": 0,
+   "unit": "phases",
+   "basis": "separate flash",
+   "passed": true
+  },
+  {
+   "case": "Compression",
+   "quantity": "power at 120 bara (largest difference in the sweep)",
+   "neqsim": 3181.787278724039,
+   "check": 3149.5261027150677,
+   "tolerance": 94.48578308145203,
+   "unit": "kW",
+   "basis": "CoolProp, limit 3 %",
+   "passed": true
+  },
+  {
+   "case": "Model comparison",
+   "quantity": "spread in compressor power",
+   "neqsim": 2.47,
+   "check": 0.0,
+   "tolerance": 5.0,
+   "unit": "%",
+   "basis": "SRK, PR and GERG-2008 agree",
+   "passed": true
+  },
+  {
+   "case": "Pipeline",
+   "quantity": "arrival temperature",
+   "neqsim": 10.751245784937566,
+   "check": 10.059790803282102,
+   "tolerance": 4.0,
+   "unit": "°C",
+   "basis": "heat balance by hand, no Joule-Thomson effect",
+   "passed": true
+  },
+  {
+   "case": "Relief valve",
+   "quantity": "required area",
+   "neqsim": 728.83,
+   "check": 729.6010108251776,
+   "tolerance": 14.592020216503553,
+   "unit": "mm²",
+   "basis": "critical flow equation by hand, limit 2 %",
+   "passed": true
+  },
+  {
+   "case": "Dynamic run",
+   "quantity": "separator pressure after 300 s",
+   "neqsim": 59.99953191826694,
+   "check": 60.0,
+   "tolerance": 0.1,
+   "unit": "bara",
+   "basis": "controller returns to its set point",
+   "passed": true
+  },
+  {
+   "case": "Dynamic run",
+   "quantity": "largest change before the disturbance",
+   "neqsim": 3.329555689646213e-05,
+   "check": 0.0,
+   "tolerance": 0.01,
+   "unit": "bara",
+   "basis": "steady start",
+   "passed": true
+  }
+ ]
+}

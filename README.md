@@ -76,6 +76,10 @@ Repository-wide notebook integrity is checked with `python scripts/check_noteboo
 
 
 
+## Calculations with the NeqSim plugin
+
+[What you can calculate with the NeqSim plugin](docs/neqsim_plugin/README.md) follows one gas from a flash to a dynamic run, with what to ask, checked results and figures. [The coverage list](docs/neqsim_plugin/coverage.md) shows which calculation types have been tested.
+
 ## Offshore process reports and professional flow diagrams
 
 [Offshore process simulation, professional reports and PFDs](notebooks/process/offshore_process_professional_report.ipynb) demonstrates a complete main processing train, two operating cases, a traceable Word report, all-stream tables, A3 PFDs and a presentation overview. Synthetic inputs and the dryer performance assumption are explicit.
