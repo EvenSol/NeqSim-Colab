@@ -78,7 +78,7 @@ Repository-wide notebook integrity is checked with `python scripts/check_noteboo
 
 ## Calculations with the NeqSim plugin
 
-[What you can calculate with the NeqSim plugin](docs/neqsim_plugin/README.md) follows one gas from a flash to a dynamic run, with what to ask, checked results and figures. [The coverage list](docs/neqsim_plugin/coverage.md) shows which calculation types have been tested.
+[The coverage list](docs/neqsim_plugin/coverage.md) shows which calculation types have been tested with the NeqSim plugin, what agreed and which issues were filed. Checked examples for plugin users belong in [equinor/neqsim-plugins](https://github.com/equinor/neqsim-plugins).
 
 ## Offshore process reports and professional flow diagrams
 

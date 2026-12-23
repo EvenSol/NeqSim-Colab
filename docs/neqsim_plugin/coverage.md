@@ -2,6 +2,8 @@
 
 This list keeps the continuous test task from repeating work. Each run takes the first two calculation types and the first community entry marked **next**, tests them, files issues for confirmed problems and updates this file. The order is from light to heavy. Issue numbers refer to EvenSol/NeqSim-Colab.
 
+"Gallery case" in the notes means the calculation gallery for plugin users, `docs/calculation-gallery/` in `equinor/neqsim-plugins`. It is prepared in the branch `docs/calculation-gallery` of `EvenSol/neqsim-plugins`.
+
 **Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet.
 
 | No. | Calculation type | Status | Last tested | Notes |
