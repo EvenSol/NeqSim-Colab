@@ -1,6 +1,6 @@
 # Calculation types tested with the NeqSim plugin
 
-This list keeps the continuous test task from repeating work. Each run takes the first types marked **next**, tests them, files issues for confirmed problems and updates this file. The order is from light to heavy. Issue numbers refer to EvenSol/NeqSim-Colab.
+This list keeps the continuous test task from repeating work. Each run takes the first two calculation types and the first community entry marked **next**, tests them, files issues for confirmed problems and updates this file. The order is from light to heavy. Issue numbers refer to EvenSol/NeqSim-Colab.
 
 **Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet.
 
@@ -55,6 +55,42 @@ This list keeps the continuous test task from repeating work. Each run takes the
 | 47 | Full field study: reservoir to export, with report | next | | Heavy |
 
 When nothing is marked **next**, start again with the oldest date and use another fluid, another range and the newest NeqSim release.
+
+## Community agents and skills
+
+The catalog has 84 community agents and 171 community skills. There are no usage figures, so this list has the agents closest to everyday oil and gas work and the skills that most other agents depend on. For each one, follow the agent's own instructions on an invented case and check four things:
+
+- the instructions can be followed, and every skill, file and link they need exists
+- the calculation runs with the NeqSim release the plugin uses
+- the numbers agree with NeqSim or a hand calculation
+- the result says what is a screening method and what is not checked
+
+Compare with the newest version in the community repositories before filing an issue. Name `EvenSol/neqsim-community-agents` or `EvenSol/neqsim-community-skills` as the target repository.
+
+| No. | Work | Agents | Status | Last tested | Notes |
+| --- | --- | --- | --- | --- | --- |
+| C1 | Routing a plain question to the right agent | `community-router-agent` | next | | Try 20 ordinary oil and gas questions and count correct first choices |
+| C2 | Fluid quality check and PVT review | `pvt-agent` | next | | `neqsim-fluid-quality-check` is used by 9 agents |
+| C3 | Line velocity, pressure drop and wall thickness | `piping-integrity-agent` | next | | Compare with types 21 and 24 |
+| C4 | Hydrate screening and MEG | `hydrate-screening-agent` | next | | Compare with types 8 and 9 |
+| C5 | Produced water and scale | `produced-water-scale-agent` | next | | Compare with type 11 |
+| C6 | Subsea cooldown | `subsea-cooldown-agent` | next | | Compare with type 27 |
+| C7 | Utilities and gas turbines | `utilities-screening-agent`, `gas-turbine-screening-agent` | next | | Compare with type 20 |
+| C8 | Energy use and emissions | `energy-emissions-agent` | next | | Compare with type 41 |
+| C9 | Gas export pipeline | `gas-export-pipeline-agent` | next | | Compare with type 24 |
+| C10 | Gas treatment and TEG | `gas-treatment-agent`, `teg-dehydration-agent` | next | | Compare with type 17 |
+| C11 | Compressor anti-surge | `compressor-antisurge-agent` | next | | Compare with type 22 |
+| C12 | CO2 transport | `ccs-transport-agent` | next | | Compare with type 28 |
+| C13 | Relief and depressurization | `process-safety-agent` | next | | Compare with types 27 and 30 |
+| C14 | Bottlenecks and production optimization | `debottlenecking-agent`, `production-optimization-agent` | next | | Compare with type 16 |
+| C15 | Economics: cost, NPV, uncertainty | `asset-economics-agent` | next | | `neqsim-asset-value-npv-screening` is used by 11 agents. Compare with type 36 |
+| C16 | Fluid characterization and E300 files | `fluid-characterization-agent`, `e300-fluid-agent` | next | | Compare with type 6 |
+| C17 | Lift curves and injectivity | `vfp-lift-curve-agent`, `near-well-injectivity-agent` | next | | Compare with type 34 |
+| C18 | Dynamic model preparation and control | `dynamic-process-preparation-agent`, `control-authority-agent` | next | | Compare with types 37 and 38 |
+| C19 | Subsea layout and illustrations | `surf-layout-design-agent`, `subsea-illustration-agent` | next | | Heavy. Look at the drawings |
+| C20 | Concept selection, reservoir to market | `concept-selection-agent`, `field-development-economics-agent` | next | | Heavy. Look at the report |
+
+Continue with the rest of the catalog when these are done. Leave out agents that need licensed software, such as OLGA.
 
 ## Runs
 
