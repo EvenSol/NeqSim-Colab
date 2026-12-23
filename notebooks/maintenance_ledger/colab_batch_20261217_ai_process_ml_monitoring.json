@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-ai-process-ml-monitoring",
- "updated_at": "2026-12-17T07:25:26Z",
+ "updated_at": "2026-12-23T07:07:37Z",
  "notebooks": [
   {
    "path": "notebooks/AI/Real_Time_process_monitoring_for_operational_safety_and_compliance.ipynb",
@@ -107,26 +107,26 @@
   },
   {
    "path": "notebooks/AI/agentic_neqsim_workflow_demo.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T07:25:26Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-23",
+   "verified_at_utc": "2026-12-23T07:07:37Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 26 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
-   "code_cells": 26,
-   "markdown_cells": 32,
-   "figures": 5,
-   "acceptance_checks": 26,
+   "execution_method": "old version run first on PyPI neqsim 3.32.0 (26 checks passed, results identical to 3.31.0); notebook then rebuilt from an nbformat build script and executed top to bottom with nbconvert on PyPI neqsim 3.32.0, Python 3.13, OpenJDK 21: all 40 code cells pass, zero errors, ~50 s; JVM option stderr stripped from stored outputs",
+   "code_cells": 40,
+   "markdown_cells": 48,
+   "figures": 13,
+   "acceptance_checks": 39,
    "key_checks": [
-    "26 assertions (run status, discovery counts, mass/component/compressor/cooler energy residuals < 1e-6, monotone power, envelope feasibility, malformed candidate rejected, optimizer feasible and replayed)",
-    "all 5 figures visually reviewed"
+    "39 named checks: the original 26 plus cricondenbar > 100 bara, interior liquid maximum on the 5 °C isotherm, non-monotonic sweep liquid, optimum inside the feasible window, guard-rail behaviour (API accepts 2000 bara, engineering guard rejects it; unknown/read-only/negative rejected by API), all map-aware runs succeed, Part I optimum violates the stonewall margin, map-aware agent feasible and replayed, agent within 2 % of best grid point and 3 % of best bisected NGL-boundary point",
+    "all 13 figures visually reviewed"
    ],
-   "maintenance_action": "verified, meets bar, not rebuilt (java -version subprocess replaced by the JVM java.version property)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: 26 named assertions, 5 figures; results identical to the stored run to 4-5 significant figures.",
-   "summary": "Meets the bar with small gaps (numbered sections, 5 figures): case-as-data, ProcessAutomation discovery, safe reads/writes, mass/component/energy audits, atomic evaluate trials, 2-D operating envelope, malformed-candidate rejection, native AgenticProcessOptimizer with replayable trajectory and independent final check, troubleshooting, exercises.",
+   "maintenance_action": "rebuilt as Parts A-K (daily rotation 2026-12-23)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.32.0 with 26 assertions and 5 basic figures (bar charts, coarse 5x4 heatmap); no phase envelope, no compressor map, generic bounds not discussed.",
+   "summary": "Parts A-K: case-as-data + SRK fluid; phase envelope with equilibrium liquid-rate map, cricondenbar/cricondentherm, process path and 5 °C retrograde isotherm; flowsheet drawn from solved streams; agent-loop diagram; discovery catalogue + generic vs engineering bounds; safe reads, result object, mass/component/energy audits + component split; 51-trial evaluate sweep; 441-run operating envelope; guard-rail battery on a sandbox (API vs engineering guard); native AgenticProcessOptimizer with replay; map-aware agent with speed-solved synthetic CompressorChart (surge/stonewall/efficiency islands), seawater cooler + chiller COP model, 504-run screen, bisected NGL boundary, two-variable optimizer with custom java.util.function.Function objective and map penalties; decision summary; governed JSON; 39 checks.",
    "dropped": [
-    "subprocess `java -version` call (JSON provenance now records the JVM java.version)"
+    "subprocess `java -version` call (JSON provenance records the JVM java.version)"
    ]
   }
  ],
