@@ -24,8 +24,8 @@ This list keeps the continuous test task from repeating work. Each run takes the
 | 14 | Model comparison | checked | 2026-12-23 | Gallery case 4 |
 | 15 | Multistage separation and stabilization, RVP and TVP | issue | 2026-12-23 | 646. Stage pressure optimization is next |
 | 16 | Optimization and closed-loop sweeps | issue | 2026-12-23 | 647. `runProcessLoop` agreed with the parametric study |
-| 17 | TEG dehydration | next | | A plugin library case exists |
-| 18 | Amine and CO2 removal | next | | |
+| 17 | TEG dehydration | checked | 2026-12-23 | Library case at 190, 200 and 230 °C reboiler and 100 and 150 t/h gas: 98.2, 98.5 and 99.3 wt% lean TEG and 81, 64 and 33 ppm water in the dry gas. Water balance closes within 0.7 kg/h of 112 kg/h. Not compared with measured dew points. Reboiler `[200, "C"]` is read as 200 K in 3.32.0 and still passes, fixed on master (529). Changed cases took 40 s (master) to 88 s (3.32.0) side by side, close to the 120 s client limit (621). Gallery candidate. **To file:** a negative feed rate is accepted, run as zero flow and passed. `solveTask` for dehydration always stops at the water content step with `MISSING_ANALYSIS` |
+| 18 | Amine and CO2 removal | issue | 2026-12-23 | 666: regenerator duty and water balance. 665: amine and membrane units through the process JSON. In Python the absorber balance is right. CO2 pressure over 4 M MDEA is within a factor of 1.5 of published data at 40 °C from loading 0.38 to 0.65, but 3 to 8 times too low below 0.2 (the data scatter there). MEA and regenerator temperatures not compared with data. **To file (enhancement):** the validated CO2 solubility and the rate-based absorber cannot be reached from the plugin |
 | 19 | Distillation, NGL recovery, turboexpander, LNG | next | | |
 | 20 | Heat exchangers, refrigeration, utilities, heat integration | ran | 2026-12-23 | Boiler and refrigeration agreed with hand checks |
 | 21 | Equipment sizing: separators, scrubbers, valves, exchangers | ran | 2026-12-23 | Separator velocity agreed. Two different lengths in one reply: 3.891 and 5.188 m |
@@ -73,7 +73,7 @@ Compare with the newest version in the community repositories before filing an i
 | --- | --- | --- | --- | --- | --- |
 | C1 | Routing a plain question to the right agent | `community-router-agent` | ran | 2026-12-23 | All agents named in the routing table exist. **To file (community agents):** 9 agents are missing from the table and from `coordinated_agents`: anp-regulatory, engineering-3d-illustration, flare-helideck-dispersion, jv-cost-control, onshore-pipeline-design, subsea-illustration, technology-qualification, well-design-study, well-planning-engineer. **To file (plugin):** `scripts/route.py` selected a suitable agent for 4 of 22 plain questions (suitable agents judged by the tester, with some core agents accepted after the first run). Words such as "compress", "export", "well" and "subsea" in `ROLES` of `orchestrate.py` choose a general study plan before the catalog is searched, so antisurge, gas turbine, relief, CCS pipeline and lift curve questions miss their specialist |
 | C2 | Fluid quality check and PVT review | `pvt-agent` | ran | 2026-12-23 | Agent and skill can be followed, both examples run and all 29 skill tests pass. Limits are stated clearly. **To file (community skills):** `FluidQualityChecker` keeps only the last of two names that differ in case, space, `-` or `_`. Methane 0.9, Methane 1.0 and CO2 0.1 add up to 2.0 but are reported as 1.0 and usable. It also accepts names NeqSim does not have, and CO2 together with carbon dioxide |
-| C3 | Line velocity, pressure drop and wall thickness | `piping-integrity-agent` | next | | Compare with types 21 and 24 |
+| C3 | Line velocity, pressure drop and wall thickness | `piping-integrity-agent` | ran | 2026-12-23 | All six required skills exist, tests pass, examples run. On a 12 inch gas line the erosional velocity, wall thickness and rho v2 agree with hand calculation, and the pressure drop is 4.76 bar against 4.97 bar with Beggs and Brill in NeqSim, which includes gas expansion. Limits are stated clearly. **To file (community skills):** the wall thickness skill uses the thin-wall formula without a warning when the wall is above one sixth of the diameter (17.4 mm on 60.3 mm) |
 | C4 | Hydrate screening and MEG | `hydrate-screening-agent` | next | | Compare with types 8 and 9 |
 | C5 | Produced water and scale | `produced-water-scale-agent` | next | | Compare with type 11 |
 | C6 | Subsea cooldown | `subsea-cooldown-agent` | next | | Compare with type 27 |
@@ -101,3 +101,4 @@ Continue with the rest of the catalog when these are done. Leave out agents that
 | 2026-12-23 | Broad first pass and gallery | 634 to 649 |
 | 2026-12-23 | 3, 5, C1 | 652, 653 |
 | 2026-12-23 | 6, 7, C2 | 659, 660 |
+| 2026-12-23 | 17, 18, C3 | 665, 666 |
