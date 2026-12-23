@@ -1,0 +1,30 @@
+{
+ "schema_version": 1,
+ "shard": "offshore-rich-gas-stable-oil-20261222",
+ "updated_at": "2026-12-22T20:57:15Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/offshore_rich_gas_and_stable_oil_process.ipynb",
+   "verified_date": "2026-12-22",
+   "verified_at_utc": "2026-12-22T20:57:15Z",
+   "neqsim_version": "3.32.0",
+   "python_version": "3.13",
+   "java_version": "openjdk 21",
+   "execution_status": "passed",
+   "execution_method": "PyPI neqsim 3.32.0, scripts/execute_notebook_inprocess.py, all 13 code cells, about 1300 s; not run on a source build of equinor/neqsim master (Maven Central unreachable in the validation session); two markdown sentences added after execution",
+   "code_cells": 13,
+   "figures": 7,
+   "acceptance_checks": 7,
+   "key_checks": [
+    "overall mass balance",
+    "oil TVP",
+    "gas cricondenbar",
+    "water dew point",
+    "CO2",
+    "regenerated TEG purity",
+    "enthalpy closure with multiphase check",
+    "seven result figures visually reviewed"
+   ]
+  }
+ ]
+}

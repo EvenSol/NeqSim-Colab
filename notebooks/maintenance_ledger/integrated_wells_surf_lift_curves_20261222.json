@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "shard": "integrated-wells-surf-lift-curves-20261222",
+  "updated_at": "2026-12-22T21:55:00Z",
+  "notebooks": [
+    {
+      "path": "notebooks/production/integrated_wells_surf_network_and_lift_curves.ipynb",
+      "verified_date": "2026-12-22",
+      "execution_status": "passed",
+      "execution_method": "Ran scripts/execute_notebook_inprocess.py in a fresh Python process with PyPI NeqSim 3.32.0 and Java 21 on two cores. All cells ran in order with stored outputs.",
+      "execution_seconds": 466,
+      "code_cells": 33,
+      "markdown_cells": 33,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "opm": "2026.10",
+        "opm-simulators": "2026.10",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "matplotlib": "3.11.2",
+        "plotly": "7.2.0"
+      },
+      "capabilities_demonstrated": [
+        "RecombinationFluidFactory surface-to-mole recombination of a live oil with water cut, GOR and lift gas, checked by mass balance",
+        "InflowPerformance composite inflow, PipeBeggsAndBrills lift curves by forward sampling and inversion, nodal analysis and a three-correlation comparison",
+        "VfpTableBuilder VFPPROD export for tubing (rate, THP, water cut, GOR, lift gas) and for flowline and trunk-riser branches, with the unstable branch stabilised, round trip and off-grid checks",
+        "LoopedPipeNetwork Newton-Raphson solution of eight wells, two templates, two PLEMs, crossover, two trunks and two risers with per-well fluids and thermal mixing; trunk outage, host pressure and choke scenarios",
+        "Hydrate margin (SRK-CPA) and API RP 14E velocity screen along the solved network",
+        "GatheringNetwork and HybridProductionModel on lift tables compared with the rigorous network, field performance curve and network-aware lift-gas allocation",
+        "OPM Flow three-compartment black-oil model with NeqSim PVT, tubing and branch tables and the extended network option, with table look-up verification",
+        "ReservoirStateProxy forecast from the simulator run, tested blind against a second OPM Flow run with gas lift",
+        "SURFCostEstimator screen and topside handover to a ProcessSystem"
+      ],
+      "summary": "2026-12-22 new notebook: integrated reservoir, well and SURF modelling with lift curves for reservoir simulators.",
+      "limitations": [
+        "Synthetic field, fluid and reservoir; Beggs and Brill hydraulics without calibration.",
+        "Steady-state network; simplified subcritical choke; lift gas enters at the tubing bottom.",
+        "The one-run reservoir proxy overstates the 12-year gas-lift gain (1.17 against 0.84 MSm3 in OPM Flow).",
+        "Trunk 2 outage stops on a pressure-enthalpy flash failure in NeqSim 3.32.0; the notebook studies trunk 1 instead."
+      ],
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 15,
+        "interactive_figures": 1,
+        "acceptance_checks_passed": 25,
+        "acceptance_checks_total": 25,
+        "figure_review": "Reviewed all 15 saved plots after execution."
+      }
+    }
+  ]
+}
