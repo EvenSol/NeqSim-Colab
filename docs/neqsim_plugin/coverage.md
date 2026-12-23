@@ -4,15 +4,15 @@ This list keeps the continuous test task from repeating work. Each run takes the
 
 "Gallery case" in the notes means the calculation gallery for plugin users, `docs/calculation-gallery/` in `equinor/neqsim-plugins`. It is prepared in the branch `docs/calculation-gallery` of `EvenSol/neqsim-plugins`.
 
-**Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet.
+**Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet. A note marked **To file** is a confirmed problem without an issue. A later run files it when it has fewer than two new issues.
 
 | No. | Calculation type | Status | Last tested | Notes |
 | --- | --- | --- | --- | --- |
 | 1 | TP flash, phase compositions | checked | 2026-12-23 | Gallery case 1 |
 | 2 | Phase envelope | checked | 2026-12-23 | Gallery case 2 |
-| 3 | Dew and bubble points, property tables | next | | The shipped examples have not been run with correct arguments |
+| 3 | Dew and bubble points, property tables | issue | 2026-12-23 | Property tables agree with CoolProp (density: GERG-2008 within 0.01 %, SRK 0.4 %, PR 3 % at 250 bara). Mixture dew and bubble points agree with TP flashes on both sides (SRK, PR). Units and wrong inputs handled. Bubble and dew pressure of a pure component is wrong for CPA and other models: 652. Dew point pressure gives only the lower branch and does not say so. Small: `points: 1` becomes 2, and a point at 0 bara is dropped without naming it |
 | 4 | Gas quality: ISO 6976, Wobbe index, water and hydrocarbon dew point, sales specifications | issue | 2026-12-23 | 647. Values not checked against ISO 6976 examples |
-| 5 | Pure component properties: CO2, water and steam, hydrogen, ammonia | next | | Compare with CoolProp |
+| 5 | Pure component properties: CO2, water and steam, hydrogen, ammonia | issue | 2026-12-23 | GERG-2008 density within 0.4 % of CoolProp. SRK and PR saturation pressures within 1 to 3 % (water with SRK 8.8 % low at 100 °C). Ammonia is refused by the server: 653. **To file:** viscosity of liquid water is wrong with GERG-2008, 0.010 cP against 0.369 at 350 K and 1 bara, 0.53 against 0.85 at 300 K, with the quality gate passed. The phase is typed LIQUID, so `PhysicalPropertyHandler` uses the oil model. SRK, PR and CPA are right |
 | 6 | Oil characterization from TBP and plus fraction | next | | |
 | 7 | PVT experiments: CME, CVD, differential liberation, separator test, swelling, viscosity | next | | CME ran. The reply has the misspelled key "Yf actor", gas Z and Bg above the bubble point, and separator test values without units |
 | 8 | Hydrate temperature and margin | checked | 2026-12-23 | Used in gallery case 5. Not compared with measured data |
@@ -67,11 +67,11 @@ The catalog has 84 community agents and 171 community skills. There are no usage
 - the numbers agree with NeqSim or a hand calculation
 - the result says what is a screening method and what is not checked
 
-Compare with the newest version in the community repositories before filing an issue. Name `EvenSol/neqsim-community-agents` or `EvenSol/neqsim-community-skills` as the target repository.
+Compare with the newest version in the community repositories before filing an issue. Name `equinor/neqsim-community-agents` or `equinor/neqsim-community-skills` as the target repository.
 
 | No. | Work | Agents | Status | Last tested | Notes |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Routing a plain question to the right agent | `community-router-agent` | next | | Try 20 ordinary oil and gas questions and count correct first choices |
+| C1 | Routing a plain question to the right agent | `community-router-agent` | ran | 2026-12-23 | All agents named in the routing table exist. **To file (community agents):** 9 agents are missing from the table and from `coordinated_agents`: anp-regulatory, engineering-3d-illustration, flare-helideck-dispersion, jv-cost-control, onshore-pipeline-design, subsea-illustration, technology-qualification, well-design-study, well-planning-engineer. **To file (plugin):** `scripts/route.py` selected a suitable agent for 4 of 22 plain questions (the suitable agents were listed by the tester before the run). Words such as "compress", "export", "well" and "subsea" in `ROLES` of `orchestrate.py` choose a general study plan before the catalog is searched, so antisurge, gas turbine, relief, CCS pipeline and lift curve questions miss their specialist |
 | C2 | Fluid quality check and PVT review | `pvt-agent` | next | | `neqsim-fluid-quality-check` is used by 9 agents |
 | C3 | Line velocity, pressure drop and wall thickness | `piping-integrity-agent` | next | | Compare with types 21 and 24 |
 | C4 | Hydrate screening and MEG | `hydrate-screening-agent` | next | | Compare with types 8 and 9 |
@@ -99,3 +99,4 @@ Continue with the rest of the catalog when these are done. Leave out agents that
 | Date | Types | Issues filed |
 | --- | --- | --- |
 | 2026-12-23 | Broad first pass and gallery | 634 to 649 |
+| 2026-12-23 | 3, 5, C1 | 652, 653 |
