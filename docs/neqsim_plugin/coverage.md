@@ -2,7 +2,7 @@
 
 This list keeps the continuous test task from repeating work. Each run takes the first two calculation types and the first community entry marked **next**, tests them, files issues for confirmed problems and updates this file. The order is from light to heavy. Issue numbers refer to EvenSol/NeqSim-Colab.
 
-"Gallery case" in the notes means the calculation gallery for plugin users, `docs/calculation-gallery/` in `equinor/neqsim-plugins`. It is prepared in the branch `docs/calculation-gallery` of `EvenSol/neqsim-plugins`.
+"Gallery case" in the notes means the calculation gallery for plugin users, `docs/calculation-gallery/` in `equinor/neqsim-plugins`. It was merged on 2026-12-23.
 
 **Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet. A note marked **To file** is a confirmed problem without an issue. A later run files it when it has fewer than two new issues.
 
@@ -12,9 +12,9 @@ This list keeps the continuous test task from repeating work. Each run takes the
 | 2 | Phase envelope | checked | 2026-12-23 | Gallery case 2 |
 | 3 | Dew and bubble points, property tables | issue | 2026-12-23 | Property tables agree with CoolProp (density: GERG-2008 within 0.01 %, SRK 0.4 %, PR 3 % at 250 bara). Mixture dew and bubble points agree with TP flashes on both sides (SRK, PR). Units and wrong inputs handled. Bubble and dew pressure of a pure component is wrong for CPA and other models: 652. Dew point pressure gives only the lower branch and does not say so. Small: `points: 1` becomes 2, and a point at 0 bara is dropped without naming it |
 | 4 | Gas quality: ISO 6976, Wobbe index, water and hydrocarbon dew point, sales specifications | issue | 2026-12-23 | 647. Values not checked against ISO 6976 examples |
-| 5 | Pure component properties: CO2, water and steam, hydrogen, ammonia | issue | 2026-12-23 | GERG-2008 density within 0.4 % of CoolProp. SRK and PR saturation pressures within 1 to 3 % (water with SRK 8.8 % low at 100 °C). Ammonia is refused by the server: 653. **To file:** viscosity of liquid water is wrong with GERG-2008, 0.010 cP against 0.369 at 350 K and 1 bara, 0.53 against 0.85 at 300 K, with the quality gate passed. The phase is typed LIQUID, so `PhysicalPropertyHandler` uses the oil model. SRK, PR and CPA are right |
-| 6 | Oil characterization from TBP and plus fraction | next | | |
-| 7 | PVT experiments: CME, CVD, differential liberation, separator test, swelling, viscosity | next | | CME ran. The reply has the misspelled key "Yf actor", gas Z and Bg above the bubble point, and separator test values without units |
+| 5 | Pure component properties: CO2, water and steam, hydrogen, ammonia | issue | 2026-12-23 | GERG-2008 density within 0.4 % of CoolProp. SRK and PR saturation pressures within 1 to 3 % (water with SRK 8.8 % low at 100 °C). Ammonia is refused by the server: 653. 660: viscosity of liquid water is wrong with GERG-2008, 0.010 cP against 0.369 at 350 K and 1 bara, 0.53 against 0.85 at 300 K, with the quality gate passed. The phase is typed LIQUID, so `PhysicalPropertyHandler` uses the oil model. SRK, PR and CPA are right |
+| 6 | Oil characterization from TBP and plus fraction | checked | 2026-12-23 | `characterizeFluid` with black, volatile and heavy oil, PR and SRK: amount and molar mass of the plus fraction are kept, and the E300 deck read back gives the same bubble point. The fit to GOR and bubble point works, and says so when it fails. Gas condensate fails in 3.32.0 but works on master (532). **To file:** 1 to 5 groups always fail with "Incomplete Pedersen split" (6 also without a C6 cut), although the text allows 1 to 40. Unknown keys such as `plusModel` are ignored without a warning. A plus density of 0.50 g/cm3 at 240 g/mol is accepted without a warning |
+| 7 | PVT experiments: CME, CVD, differential liberation, separator test, swelling, viscosity | issue | 2026-12-23 | CME, CVD, differential liberation, separator test and swelling agree with an independent flash-by-flash calculation to four digits. Wrong saturation points reported as passed: 659. Gallery case 8 is ready in branch `docs/gallery-pvt`. **To file (enhancement):** `runPVT` takes only database components, so an oil from `characterizeFluid` or an E300 deck cannot be tested. Small: the key "Yf actor", and density and Z of the liquid in the gas columns above the bubble point. Viscosity not compared with a reference |
 | 8 | Hydrate temperature and margin | checked | 2026-12-23 | Used in gallery case 5. Not compared with measured data |
 | 9 | Hydrate inhibitor dose: MEG and methanol | ran | 2026-12-23 | |
 | 10 | Wax, asphaltene, emulsion viscosity | ran | 2026-12-23 | |
@@ -72,7 +72,7 @@ Compare with the newest version in the community repositories before filing an i
 | No. | Work | Agents | Status | Last tested | Notes |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Routing a plain question to the right agent | `community-router-agent` | ran | 2026-12-23 | All agents named in the routing table exist. **To file (community agents):** 9 agents are missing from the table and from `coordinated_agents`: anp-regulatory, engineering-3d-illustration, flare-helideck-dispersion, jv-cost-control, onshore-pipeline-design, subsea-illustration, technology-qualification, well-design-study, well-planning-engineer. **To file (plugin):** `scripts/route.py` selected a suitable agent for 4 of 22 plain questions (suitable agents judged by the tester, with some core agents accepted after the first run). Words such as "compress", "export", "well" and "subsea" in `ROLES` of `orchestrate.py` choose a general study plan before the catalog is searched, so antisurge, gas turbine, relief, CCS pipeline and lift curve questions miss their specialist |
-| C2 | Fluid quality check and PVT review | `pvt-agent` | next | | `neqsim-fluid-quality-check` is used by 9 agents |
+| C2 | Fluid quality check and PVT review | `pvt-agent` | ran | 2026-12-23 | Agent and skill can be followed, both examples run and all 29 skill tests pass. Limits are stated clearly. **To file (community skills):** `FluidQualityChecker` keeps only the last of two names that differ in case, space, `-` or `_`. Methane 0.9, Methane 1.0 and CO2 0.1 add up to 2.0 but are reported as 1.0 and usable. It also accepts names NeqSim does not have, and CO2 together with carbon dioxide |
 | C3 | Line velocity, pressure drop and wall thickness | `piping-integrity-agent` | next | | Compare with types 21 and 24 |
 | C4 | Hydrate screening and MEG | `hydrate-screening-agent` | next | | Compare with types 8 and 9 |
 | C5 | Produced water and scale | `produced-water-scale-agent` | next | | Compare with type 11 |
@@ -100,3 +100,4 @@ Continue with the rest of the catalog when these are done. Leave out agents that
 | --- | --- | --- |
 | 2026-12-23 | Broad first pass and gallery | 634 to 649 |
 | 2026-12-23 | 3, 5, C1 | 652, 653 |
+| 2026-12-23 | 6, 7, C2 | 659, 660 |
