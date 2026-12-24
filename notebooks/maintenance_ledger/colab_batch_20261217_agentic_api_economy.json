@@ -1,32 +1,30 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-agentic-api-economy",
- "updated_at": "2026-12-22T19:40:00Z",
+ "updated_at": "2026-12-24T07:30:00Z",
  "notebooks": [
   {
    "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-24",
+   "verified_at_utc": "2026-12-24T07:30:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
-   "code_cells": 19,
-   "markdown_cells": 18,
-   "figures": 4,
-   "acceptance_checks": 17,
+   "execution_method": "daily-rotation run: latest PyPI neqsim 3.32.0; all 27 code cells executed top to bottom with nbconvert in a scratch folder, zero errors (~35 s); the recorded opt-in gpt-5.4 output of the RUN_LLM cell was transplanted unchanged from the previous version (cell source identical); JAVA_TOOL_OPTIONS stderr stripped",
+   "code_cells": 27,
+   "markdown_cells": 27,
+   "figures": 11,
+   "acceptance_checks": 21,
    "key_checks": [
-    "17/17 checks (all trials feasible, mass/energy closure, repeatability, efficiency sensitivity, pressure/curtailment invalidate old plan, hand work within 2 %, hand T2 within 6 K, shaft/electric/flow/cooling limits every cycle, suction and inlet-T trends)",
-    "all 4 figures visually reviewed"
+    "21/21 checks (previous 17 plus 4 compressor-map checks: proposals within map speed range, cycles 1 and 5 outside the surge control line, cycle 8 floor train flagged in surge, lower suction needs more head)",
+    "greedy allocator equals scipy linprog (HiGHS) optimum in 27 cases (max diff 1e-14 kg/s)",
+    "all 11 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (pinned NeqSim source build -> PyPI; hand compressor-work check, 4th figure, checks 9 -> 17; all content kept)",
-   "status_before": "Old setup cloned equinor/neqsim at c53327e and built it with mvnw on top of a neqsim==3.20.0 pin. Per the source-build rule every class it uses (SystemSrkEos, Stream, Splitter, Cooler, Compressor, Mixer, ProcessSystem, process.operations.continuous.ImprovementCycle) exists in PyPI neqsim 3.31.0, so the setup was switched to pip. With PyPI it ran cleanly and reproduced the stored flows within 0.001 kg/s (102.984 / 92.799 / 81.426 kg/s). Gaps: 3 figures and 9 named checks.",
-   "summary": "Section structure kept (goal and limits, three-train NeqSim station, initial solve, twelve-cycle living task, physics evidence, public agent/skill instructions, bounded tools, scripted and mock-SDK loops, optional live LLM, handoff). Added a real-gas hand check of compressor work (NeqSim Z and ideal-gas cp0; work within 0.3 %, discharge T within 3.5 K) with a new two-panel figure (hand vs NeqSim per train; specific work vs inlet T at 42/39 bara) and 8 new checks (hand work, hand T2, shaft ceiling, electric budget, flow envelope, cooling limit, suction-pressure and inlet-temperature trends). The recorded opt-in live gpt-5.4 output (27 Sep 2026) is retained in Section 8 and labelled as not regenerated; this re-execution's handoff reports live_language_model_executed=false.",
-   "dropped": [
-    "git clone/mvnw build of NeqSim c53327e, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route, neqsim==3.20.0 and openai==3.19.2 pins (no workflow references this notebook)",
-    "source-commit/class-location assertions (provenance now records the PyPI release and bundled-JAR SHA-256)"
-   ]
+   "maintenance_action": "teaching extension (Sections 2a, 2b, 3a, 3b, 4a, 5a, 5b and agent-loop picture added; agent tools, recorded LLM run and all original content kept)",
+   "status_before": "Ran clean on 3.32.0 with identical flows (102.984 / 92.799 / 81.426 kg/s), but only 4 figures, no thermodynamic background, no allocation theory and no compressor map.",
+   "summary": "Added: learning path + NeqSim toolbox table; 2a phase envelope with compression/aftercooling paths, SRK Z-factor curves and specific work vs suction pressure (+11 % work 42->39 bara); 2b PFD drawn from a solved NeqSim baseline; Section 3 two-panel capacity/cooling figure; 3a LP formulation (fractional knapsack) checked with scipy linprog, shadow price of power (0 at best case, 6.05 kg/s per MW at 39 bara/14 MW), load-sharing and electrical-budget waterfall; 3b capacity contour maps vs suction pressure x inlet temperature at 16/14 MW (162 capacity solves; goal contour at 41.4 bara; 125 C discharge limit hatched); 4a stale-plan violation bars and constraint-utilisation heat map over 12 cycles; 5a tornado sensitivity; 5b synthetic CompressorChart (setCurves, generateSurgeCurve, generateStoneWallCurve, setSolveSpeed, getOperatingPointResult) with speed lines, efficiency islands, surge/surge-control/stonewall and replay operating points: cycles 1/5 have 42-65 % surge margin, but cycle 8 puts train B on the 20 kg/s floor, which is in surge on the synthetic map (4.8 % recycle, ~158 kW); agent sequence diagram + agent candidates vs exhaustive sweep. scipy added to the setup requirements.",
+   "dropped": []
   },
   {
    "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
@@ -144,6 +142,31 @@
  "issues_commented": [],
  "skipped": [],
  "previous_entries": [
+  {
+   "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 19,
+   "markdown_cells": 18,
+   "figures": 4,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "17/17 checks (all trials feasible, mass/energy closure, repeatability, efficiency sensitivity, pressure/curtailment invalidate old plan, hand work within 2 %, hand T2 within 6 K, shaft/electric/flow/cooling limits every cycle, suction and inlet-T trends)",
+    "all 4 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (pinned NeqSim source build -> PyPI; hand compressor-work check, 4th figure, checks 9 -> 17; all content kept)",
+   "status_before": "Old setup cloned equinor/neqsim at c53327e and built it with mvnw on top of a neqsim==3.20.0 pin. Per the source-build rule every class it uses (SystemSrkEos, Stream, Splitter, Cooler, Compressor, Mixer, ProcessSystem, process.operations.continuous.ImprovementCycle) exists in PyPI neqsim 3.31.0, so the setup was switched to pip. With PyPI it ran cleanly and reproduced the stored flows within 0.001 kg/s (102.984 / 92.799 / 81.426 kg/s). Gaps: 3 figures and 9 named checks.",
+   "summary": "Section structure kept (goal and limits, three-train NeqSim station, initial solve, twelve-cycle living task, physics evidence, public agent/skill instructions, bounded tools, scripted and mock-SDK loops, optional live LLM, handoff). Added a real-gas hand check of compressor work (NeqSim Z and ideal-gas cp0; work within 0.3 %, discharge T within 3.5 K) with a new two-panel figure (hand vs NeqSim per train; specific work vs inlet T at 42/39 bara) and 8 new checks (hand work, hand T2, shaft ceiling, electric budget, flow envelope, cooling limit, suction-pressure and inlet-temperature trends). The recorded opt-in live gpt-5.4 output (27 Sep 2026) is retained in Section 8 and labelled as not regenerated; this re-execution's handoff reports live_language_model_executed=false.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim c53327e, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route, neqsim==3.20.0 and openai==3.19.2 pins (no workflow references this notebook)",
+    "source-commit/class-location assertions (provenance now records the PyPI release and bundled-JAR SHA-256)"
+   ]
+  },
   {
    "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
    "status": "validated",
