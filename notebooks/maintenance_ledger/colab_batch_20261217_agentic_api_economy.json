@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-agentic-api-economy",
- "updated_at": "2026-12-24T07:30:00Z",
+ "updated_at": "2026-12-25T07:10:00Z",
  "notebooks": [
   {
    "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
@@ -54,27 +54,25 @@
   },
   {
    "path": "notebooks/API/NeqSimPVTAPI.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-25",
+   "verified_at_utc": "2026-12-25T07:10:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the execution timestamp",
-   "code_cells": 24,
-   "markdown_cells": 25,
-   "figures": 8,
-   "acceptance_checks": 18,
+   "execution_method": "daily-rotation run: latest PyPI neqsim 3.32.0 (Python 3.13, OpenJDK 21); old version ran clean first (18/18 checks); rebuilt notebook executed top to bottom with nbconvert in a scratch folder, all 41 code cells, zero errors (~35 s); JAVA_TOOL_OPTIONS stderr stripped",
+   "code_cells": 41,
+   "markdown_cells": 46,
+   "figures": 18,
+   "acceptance_checks": 31,
    "key_checks": [
-    "18/18 checks (composition and phase closure, single-phase methane, Z plausible, three phases resolved, GERG coverage and agreement, GERG density monotone, CPA IFT, ideal-gas limit 0.5 %, methane SRK vs GERG 3 %, component balance 1e-8, density ordering, gas fraction vs T)",
-    "all 8 figures visually reviewed"
+    "31/31 checks (previous 18 plus 13: C7+ mole fraction preserved by characterisation, cricondenbar >= critical pressure, condensate dew-point / black oil bubble-point classification, CME Psat = SaturationPressure, retrograde liquid only below Pdew, CVD moles monotone and CVD drop-out <= CME, Rs and Bo fall below Pb, oil viscosity minimum at Pb, interior separator GOR optimum below DL Rsi, Example 5 sweep flagged two-phase, SRK/PR single-phase at 60 C and all EoS within 10 % of GERG, property maps physical + choke cools, hydrate T and water content trends)",
+    "all 18 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (install line unpinned from neqsim==3.16.0; cross-check section, dashboard, checks 13 -> 18; all content kept)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: six examples, 6 figures, 13 checks. Gaps: a fresh Colab would install neqsim==3.16.0; checks were closure/finite/trend only; no summary dashboard.",
-   "summary": "Six worked examples kept (pure methane, defined three-phase fluid, characterized condensate, SRK+GERG hybrid, GERG-2008 natural gas, CPA sweep). New 'Cross-checks against independent references': SRK methane vs ideal-gas density at standard conditions (+0.20 %), pure-methane SRK vs GERG-2008 at the three request points (-0.09..-0.36 %), component material balance z = sum beta*x (2e-14), with a new figure; a 2x2 summary dashboard; 5 new checks (ideal-gas limit, GERG agreement, material balance, phase-density ordering, gas fraction rising with T in SRK and CPA).",
-   "dropped": [
-    "neqsim==3.16.0 pin in the install cell"
-   ]
+   "maintenance_action": "teaching rebuild into 9 parts (all six original examples, helpers, cross-checks and gate kept)",
+   "status_before": "Ran clean on 3.32.0 with 18/18 checks, but only 8 small figures and no phase envelopes, plus-fraction characterisation, PVT lab experiments, EoS comparison or water/hydrate content; the Example 5 GERG sweep was forced single-phase without checking that the gas is two-phase at 25 C.",
+   "summary": "Parts 1-9: methane Z/density isotherms SRK vs GERG-2008 with error band; three-phase compositions + K-values; addPlusFraction/characterisePlusFraction for a gas condensate and black oil with Tc/Pc plots; phase envelopes of three fluids with critical point/cricondenbar/cricondentherm and McCain classification, condensate liquid-volume map (56x56 flashes); SaturationPressure (Pdew 337.8 bara at 100 C, Pb 182.9 bara at 90 C), ConstantMassExpansion + ConstantVolumeDepletion (max drop-out 23.7/22.5 %), DifferentialLiberation (Bo 1.415, Rsi 126), ViscositySim (min 0.34 mPa s at Pb), MultiStageSeparatorTest sweep (optimum 1st stage ~18 bara, GOR 98); Example 5 sweep shown to be two-phase at all 10 points (<0.5 vol % liquid); SRK/PR/SRK-Peneloux/UMR-PRU vs GERG-2008 at 60 C; SRK Z/density/viscosity/JT maps with PH-flash choke path crossing the dew line; CPA water content and hydrate curve (19.8 C at 100 bara); 2x3 dashboard.",
+   "dropped": []
   },
   {
    "path": "notebooks/API/NeqSimProcessAPI.ipynb",
@@ -672,6 +670,30 @@
    },
    "summary": "Expanded the eight-cell economy placeholder into an executed, self-contained field-development economics tutorial while preserving every original cell and the tax example. Added a realistic NeqSim process, native cost estimation, field-life decline, corrected tax algebra, discounted economics, sensitivities, engineering decisions, limitations, troubleshooting, exercises, and authoritative references.",
    "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/API/NeqSimPVTAPI.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the execution timestamp",
+   "code_cells": 24,
+   "markdown_cells": 25,
+   "figures": 8,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 checks (composition and phase closure, single-phase methane, Z plausible, three phases resolved, GERG coverage and agreement, GERG density monotone, CPA IFT, ideal-gas limit 0.5 %, methane SRK vs GERG 3 %, component balance 1e-8, density ordering, gas fraction vs T)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (install line unpinned from neqsim==3.16.0; cross-check section, dashboard, checks 13 -> 18; all content kept)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: six examples, 6 figures, 13 checks. Gaps: a fresh Colab would install neqsim==3.16.0; checks were closure/finite/trend only; no summary dashboard.",
+   "summary": "Six worked examples kept (pure methane, defined three-phase fluid, characterized condensate, SRK+GERG hybrid, GERG-2008 natural gas, CPA sweep). New 'Cross-checks against independent references': SRK methane vs ideal-gas density at standard conditions (+0.20 %), pure-methane SRK vs GERG-2008 at the three request points (-0.09..-0.36 %), component material balance z = sum beta*x (2e-14), with a new figure; a 2x2 summary dashboard; 5 new checks (ideal-gas limit, GERG agreement, material balance, phase-density ordering, gas fraction rising with T in SRK and CPA).",
+   "dropped": [
+    "neqsim==3.16.0 pin in the install cell"
+   ]
   }
  ]
 }
