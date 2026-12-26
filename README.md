@@ -76,6 +76,10 @@ Repository-wide notebook integrity is checked with `python scripts/check_noteboo
 
 
 
+## Calculations with the NeqSim plugin
+
+[The coverage list](docs/neqsim_plugin/coverage.md) shows which calculation types have been tested with the NeqSim plugin, what agreed and which issues were filed. Checked examples for plugin users belong in [equinor/neqsim-plugins](https://github.com/equinor/neqsim-plugins).
+
 ## Offshore process reports and professional flow diagrams
 
 [Offshore process simulation, professional reports and PFDs](notebooks/process/offshore_process_professional_report.ipynb) demonstrates a complete main processing train, two operating cases, a traceable Word report, all-stream tables, A3 PFDs and a presentation overview. Synthetic inputs and the dryer performance assumption are explicit.
