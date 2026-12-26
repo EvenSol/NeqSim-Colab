@@ -1,32 +1,30 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261217-agentic-api-economy",
- "updated_at": "2026-12-22T19:40:00Z",
+ "updated_at": "2026-12-26T08:30:00Z",
  "notebooks": [
   {
    "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-24",
+   "verified_at_utc": "2026-12-24T07:30:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
-   "code_cells": 19,
-   "markdown_cells": 18,
-   "figures": 4,
-   "acceptance_checks": 17,
+   "execution_method": "daily-rotation run: latest PyPI neqsim 3.32.0; all 27 code cells executed top to bottom with nbconvert in a scratch folder, zero errors (~35 s); the recorded opt-in gpt-5.4 output of the RUN_LLM cell was transplanted unchanged from the previous version (cell source identical); JAVA_TOOL_OPTIONS stderr stripped",
+   "code_cells": 27,
+   "markdown_cells": 27,
+   "figures": 11,
+   "acceptance_checks": 21,
    "key_checks": [
-    "17/17 checks (all trials feasible, mass/energy closure, repeatability, efficiency sensitivity, pressure/curtailment invalidate old plan, hand work within 2 %, hand T2 within 6 K, shaft/electric/flow/cooling limits every cycle, suction and inlet-T trends)",
-    "all 4 figures visually reviewed"
+    "21/21 checks (previous 17 plus 4 compressor-map checks: proposals within map speed range, cycles 1 and 5 outside the surge control line, cycle 8 floor train flagged in surge, lower suction needs more head)",
+    "greedy allocator equals scipy linprog (HiGHS) optimum in 27 cases (max diff 1e-14 kg/s)",
+    "all 11 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (pinned NeqSim source build -> PyPI; hand compressor-work check, 4th figure, checks 9 -> 17; all content kept)",
-   "status_before": "Old setup cloned equinor/neqsim at c53327e and built it with mvnw on top of a neqsim==3.20.0 pin. Per the source-build rule every class it uses (SystemSrkEos, Stream, Splitter, Cooler, Compressor, Mixer, ProcessSystem, process.operations.continuous.ImprovementCycle) exists in PyPI neqsim 3.31.0, so the setup was switched to pip. With PyPI it ran cleanly and reproduced the stored flows within 0.001 kg/s (102.984 / 92.799 / 81.426 kg/s). Gaps: 3 figures and 9 named checks.",
-   "summary": "Section structure kept (goal and limits, three-train NeqSim station, initial solve, twelve-cycle living task, physics evidence, public agent/skill instructions, bounded tools, scripted and mock-SDK loops, optional live LLM, handoff). Added a real-gas hand check of compressor work (NeqSim Z and ideal-gas cp0; work within 0.3 %, discharge T within 3.5 K) with a new two-panel figure (hand vs NeqSim per train; specific work vs inlet T at 42/39 bara) and 8 new checks (hand work, hand T2, shaft ceiling, electric budget, flow envelope, cooling limit, suction-pressure and inlet-temperature trends). The recorded opt-in live gpt-5.4 output (27 Sep 2026) is retained in Section 8 and labelled as not regenerated; this re-execution's handoff reports live_language_model_executed=false.",
-   "dropped": [
-    "git clone/mvnw build of NeqSim c53327e, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route, neqsim==3.20.0 and openai==3.19.2 pins (no workflow references this notebook)",
-    "source-commit/class-location assertions (provenance now records the PyPI release and bundled-JAR SHA-256)"
-   ]
+   "maintenance_action": "teaching extension (Sections 2a, 2b, 3a, 3b, 4a, 5a, 5b and agent-loop picture added; agent tools, recorded LLM run and all original content kept)",
+   "status_before": "Ran clean on 3.32.0 with identical flows (102.984 / 92.799 / 81.426 kg/s), but only 4 figures, no thermodynamic background, no allocation theory and no compressor map.",
+   "summary": "Added: learning path + NeqSim toolbox table; 2a phase envelope with compression/aftercooling paths, SRK Z-factor curves and specific work vs suction pressure (+11 % work 42->39 bara); 2b PFD drawn from a solved NeqSim baseline; Section 3 two-panel capacity/cooling figure; 3a LP formulation (fractional knapsack) checked with scipy linprog, shadow price of power (0 at best case, 6.05 kg/s per MW at 39 bara/14 MW), load-sharing and electrical-budget waterfall; 3b capacity contour maps vs suction pressure x inlet temperature at 16/14 MW (162 capacity solves; goal contour at 41.4 bara; 125 C discharge limit hatched); 4a stale-plan violation bars and constraint-utilisation heat map over 12 cycles; 5a tornado sensitivity; 5b synthetic CompressorChart (setCurves, generateSurgeCurve, generateStoneWallCurve, setSolveSpeed, getOperatingPointResult) with speed lines, efficiency islands, surge/surge-control/stonewall and replay operating points: cycles 1/5 have 42-65 % surge margin, but cycle 8 puts train B on the 20 kg/s floor, which is in surge on the synthetic map (4.8 % recycle, ~158 kW); agent sequence diagram + agent candidates vs exhaustive sweep. scipy added to the setup requirements.",
+   "dropped": []
   },
   {
    "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
@@ -56,48 +54,46 @@
   },
   {
    "path": "notebooks/API/NeqSimPVTAPI.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-25",
+   "verified_at_utc": "2026-12-25T07:10:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the execution timestamp",
-   "code_cells": 24,
-   "markdown_cells": 25,
-   "figures": 8,
-   "acceptance_checks": 18,
+   "execution_method": "daily-rotation run: latest PyPI neqsim 3.32.0 (Python 3.13, OpenJDK 21); old version ran clean first (18/18 checks); rebuilt notebook executed top to bottom with nbconvert in a scratch folder, all 41 code cells, zero errors (~35 s); JAVA_TOOL_OPTIONS stderr stripped",
+   "code_cells": 41,
+   "markdown_cells": 46,
+   "figures": 18,
+   "acceptance_checks": 31,
    "key_checks": [
-    "18/18 checks (composition and phase closure, single-phase methane, Z plausible, three phases resolved, GERG coverage and agreement, GERG density monotone, CPA IFT, ideal-gas limit 0.5 %, methane SRK vs GERG 3 %, component balance 1e-8, density ordering, gas fraction vs T)",
-    "all 8 figures visually reviewed"
+    "31/31 checks (previous 18 plus 13: C7+ mole fraction preserved by characterisation, cricondenbar >= critical pressure, condensate dew-point / black oil bubble-point classification, CME Psat = SaturationPressure, retrograde liquid only below Pdew, CVD moles monotone and CVD drop-out <= CME, Rs and Bo fall below Pb, oil viscosity minimum at Pb, interior separator GOR optimum below DL Rsi, Example 5 sweep flagged two-phase, SRK/PR single-phase at 60 C and all EoS within 10 % of GERG, property maps physical + choke cools, hydrate T and water content trends)",
+    "all 18 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (install line unpinned from neqsim==3.16.0; cross-check section, dashboard, checks 13 -> 18; all content kept)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: six examples, 6 figures, 13 checks. Gaps: a fresh Colab would install neqsim==3.16.0; checks were closure/finite/trend only; no summary dashboard.",
-   "summary": "Six worked examples kept (pure methane, defined three-phase fluid, characterized condensate, SRK+GERG hybrid, GERG-2008 natural gas, CPA sweep). New 'Cross-checks against independent references': SRK methane vs ideal-gas density at standard conditions (+0.20 %), pure-methane SRK vs GERG-2008 at the three request points (-0.09..-0.36 %), component material balance z = sum beta*x (2e-14), with a new figure; a 2x2 summary dashboard; 5 new checks (ideal-gas limit, GERG agreement, material balance, phase-density ordering, gas fraction rising with T in SRK and CPA).",
-   "dropped": [
-    "neqsim==3.16.0 pin in the install cell"
-   ]
+   "maintenance_action": "teaching rebuild into 9 parts (all six original examples, helpers, cross-checks and gate kept)",
+   "status_before": "Ran clean on 3.32.0 with 18/18 checks, but only 8 small figures and no phase envelopes, plus-fraction characterisation, PVT lab experiments, EoS comparison or water/hydrate content; the Example 5 GERG sweep was forced single-phase without checking that the gas is two-phase at 25 C.",
+   "summary": "Parts 1-9: methane Z/density isotherms SRK vs GERG-2008 with error band; three-phase compositions + K-values; addPlusFraction/characterisePlusFraction for a gas condensate and black oil with Tc/Pc plots; phase envelopes of three fluids with critical point/cricondenbar/cricondentherm and McCain classification, condensate liquid-volume map (56x56 flashes); SaturationPressure (Pdew 337.8 bara at 100 C, Pb 182.9 bara at 90 C), ConstantMassExpansion + ConstantVolumeDepletion (max drop-out 23.7/22.5 %), DifferentialLiberation (Bo 1.415, Rsi 126), ViscositySim (min 0.34 mPa s at Pb), MultiStageSeparatorTest sweep (optimum 1st stage ~18 bara, GOR 98); Example 5 sweep shown to be two-phase at all 10 points (<0.5 vol % liquid); SRK/PR/SRK-Peneloux/UMR-PRU vs GERG-2008 at 60 C; SRK Z/density/viscosity/JT maps with PH-flash choke path crossing the dew line; CPA water content and hydrate curve (19.8 C at 100 bara); 2x3 dashboard.",
+   "dropped": []
   },
   {
    "path": "notebooks/API/NeqSimProcessAPI.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T08:02:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-26",
+   "verified_at_utc": "2026-12-26T08:30:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 20 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
-   "code_cells": 20,
-   "markdown_cells": 26,
-   "figures": 5,
-   "acceptance_checks": 24,
+   "execution_method": "daily-rotation run: latest PyPI neqsim 3.32.0; old version ran clean first (identical results to 3.31); rebuilt notebook executed top to bottom with nbconvert in a scratch folder without --allow-errors, zero errors (~55 s); stderr (JVM option banner) stripped",
+   "code_cells": 30,
+   "markdown_cells": 35,
+   "figures": 13,
+   "acceptance_checks": 42,
    "key_checks": [
-    "24/24 checks (responses ok, invalid request rejected, TEG water removal/trends/mass closure, hydrate structure sII, sII-sI gap, controlling = warmer, P trend, 70-bara range, offshore products/mass closure/pressure path/export pressure, determinism, feasible selection)",
-    "all 5 figures visually reviewed"
+    "42/42 checks (v1 checks kept; new: error gallery, rejection >100x faster than solve, table vs bisection dew point, -18 C spec, purity/stage map monotonicity, water-content trends, stage power sum, power vs HP pressure, oil yield rate-independent, envelopes traced, map speed solve meets 140 bara, surge corner, speed vs HP pressure, v2 superset of v1, JSON-serializable)",
+    "all 13 figures visually reviewed"
    ],
-   "maintenance_action": "upgraded in place (hydt() -> sI/sII hydrate-formation flash, #429; hydrate section and figure; checks 18 -> 24; java version from JVM)",
-   "status_before": "Ran cleanly on PyPI neqsim 3.31.0, but used neqsim.thermo.hydt() on a gas with 3 % propane and 0.8 % n-butane: on 3.31 this is sI only (#429) and returned 10.8 C at 70 bara instead of 17.9 C (sII) - does not meet the bar per the campaign rule. Also stored `java -version` stderr. Otherwise 2 endpoints, sensitivities, facade, constrained selection, 4 figures incl. workflow schematic, 18 checks.",
-   "summary": "All endpoints and sections kept. TEG endpoint now returns the controlling hydrate temperature and structure from hydrateFormationTemperatureWithDiagnostics (17.93 C, sII at 70 bara). New section 'Hydrate equilibrium of the wet feed: why the structure matters' with an sI/sII curve 20-150 bara (gap 5.4-9.4 K) and figure; 6 new checks (structure sII, sII >= sI + 4 K, controlling = warmer structure, rises with pressure, 70-bara value 14-22 C, dried-gas dew point far below).",
+   "maintenance_action": "rebuilt as Parts 1-9 keeping both endpoints, facade, hydrate section and constrained selection",
+   "status_before": "Ran cleanly on PyPI neqsim 3.32.0 with 24/24 checks, but only 5 figures (two simple twin-axis lines and an imshow), thin theory and no compressor map.",
+   "summary": "Parts 1-9: process-API principles table; SCHEMAS table (unit/default/range) driving validation; workflow schematic with rejection path; CPA water-content charts; TEG design chart (wet feed, dry gas, dew point, spec, hydrate T), circulation trade-off with duty split, purity x circulation and stages x efficiency dew-point maps (85 calls), smoother sI/sII hydrate curve; live PFD from solved streams, phase envelopes of wellstream/HP oil/MP oil with stage points, product split, 63-scenario power and oil-yield contour maps; synthetic export-compressor map (setCurves + setSolveSpeed + getOperatingPointResult) with 20 API operating points by status; /offshore-process/v2 (schema 1.1, superset of v1), batch endpoint, error gallery + latency plot; 3-constraint selection (oil, power, map status) at 55 bara; 42 checks.",
    "dropped": [
     "neqsim.thermo.hydt() call",
     "subprocess `java -version` call"
@@ -144,6 +140,31 @@
  "issues_commented": [],
  "skipped": [],
  "previous_entries": [
+  {
+   "path": "notebooks/AI/continuous_agentic_compressor_live_task.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run in its own fresh venv after the PyPI setup conversion; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 19 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical",
+   "code_cells": 19,
+   "markdown_cells": 18,
+   "figures": 4,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "17/17 checks (all trials feasible, mass/energy closure, repeatability, efficiency sensitivity, pressure/curtailment invalidate old plan, hand work within 2 %, hand T2 within 6 K, shaft/electric/flow/cooling limits every cycle, suction and inlet-T trends)",
+    "all 4 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (pinned NeqSim source build -> PyPI; hand compressor-work check, 4th figure, checks 9 -> 17; all content kept)",
+   "status_before": "Old setup cloned equinor/neqsim at c53327e and built it with mvnw on top of a neqsim==3.20.0 pin. Per the source-build rule every class it uses (SystemSrkEos, Stream, Splitter, Cooler, Compressor, Mixer, ProcessSystem, process.operations.continuous.ImprovementCycle) exists in PyPI neqsim 3.31.0, so the setup was switched to pip. With PyPI it ran cleanly and reproduced the stored flows within 0.001 kg/s (102.984 / 92.799 / 81.426 kg/s). Gaps: 3 figures and 9 named checks.",
+   "summary": "Section structure kept (goal and limits, three-train NeqSim station, initial solve, twelve-cycle living task, physics evidence, public agent/skill instructions, bounded tools, scripted and mock-SDK loops, optional live LLM, handoff). Added a real-gas hand check of compressor work (NeqSim Z and ideal-gas cp0; work within 0.3 %, discharge T within 3.5 K) with a new two-panel figure (hand vs NeqSim per train; specific work vs inlet T at 42/39 bara) and 8 new checks (hand work, hand T2, shaft ceiling, electric budget, flow envelope, cooling limit, suction-pressure and inlet-temperature trends). The recorded opt-in live gpt-5.4 output (27 Sep 2026) is retained in Section 8 and labelled as not regenerated; this re-execution's handoff reports live_language_model_executed=false.",
+   "dropped": [
+    "git clone/mvnw build of NeqSim c53327e, NEQSIM_SOURCE_ROOT/NEQSIM_SOURCE_JAR route, neqsim==3.20.0 and openai==3.19.2 pins (no workflow references this notebook)",
+    "source-commit/class-location assertions (provenance now records the PyPI release and bundled-JAR SHA-256)"
+   ]
+  },
   {
    "path": "notebooks/AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
    "status": "validated",
@@ -649,6 +670,30 @@
    },
    "summary": "Expanded the eight-cell economy placeholder into an executed, self-contained field-development economics tutorial while preserving every original cell and the tax example. Added a realistic NeqSim process, native cost estimation, field-life decline, corrected tax algebra, discounted economics, sensitivities, engineering decisions, limitations, troubleshooting, exercises, and authoritative references.",
    "moved_from": "part-001.json"
+  },
+  {
+   "path": "notebooks/API/NeqSimPVTAPI.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T08:02:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the old version in its own fresh venv; latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (notebook copied to a scratch folder outside the repo); all 24 code cells executed top to bottom with nbconvert, zero errors; re-run once in a second brand-new venv (Python 3.13, PyPI neqsim 3.31.0, OpenJDK 21): all cells passed again and every numeric output was identical except the execution timestamp",
+   "code_cells": 24,
+   "markdown_cells": 25,
+   "figures": 8,
+   "acceptance_checks": 18,
+   "key_checks": [
+    "18/18 checks (composition and phase closure, single-phase methane, Z plausible, three phases resolved, GERG coverage and agreement, GERG density monotone, CPA IFT, ideal-gas limit 0.5 %, methane SRK vs GERG 3 %, component balance 1e-8, density ordering, gas fraction vs T)",
+    "all 8 figures visually reviewed"
+   ],
+   "maintenance_action": "upgraded in place (install line unpinned from neqsim==3.16.0; cross-check section, dashboard, checks 13 -> 18; all content kept)",
+   "status_before": "Ran cleanly on PyPI neqsim 3.31.0 in its own fresh venv: six examples, 6 figures, 13 checks. Gaps: a fresh Colab would install neqsim==3.16.0; checks were closure/finite/trend only; no summary dashboard.",
+   "summary": "Six worked examples kept (pure methane, defined three-phase fluid, characterized condensate, SRK+GERG hybrid, GERG-2008 natural gas, CPA sweep). New 'Cross-checks against independent references': SRK methane vs ideal-gas density at standard conditions (+0.20 %), pure-methane SRK vs GERG-2008 at the three request points (-0.09..-0.36 %), component material balance z = sum beta*x (2e-14), with a new figure; a 2x2 summary dashboard; 5 new checks (ideal-gas limit, GERG agreement, material balance, phase-density ordering, gas fraction rising with T in SRK and CPA).",
+   "dropped": [
+    "neqsim==3.16.0 pin in the install cell"
+   ]
   }
  ]
 }
