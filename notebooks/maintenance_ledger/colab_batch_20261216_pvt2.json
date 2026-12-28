@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-pvt2",
- "updated_at": "2026-12-27T07:30:00Z",
+ "updated_at": "2026-12-28T07:10:00Z",
  "notebooks": [
   {
    "path": "notebooks/PVT/PVTexperiments.ipynb",
@@ -213,20 +213,40 @@
   },
   {
    "path": "notebooks/PVT/eclipseFluidCharNeqSim.ipynb",
-   "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:00:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-28",
+   "verified_at_utc": "2026-12-28T07:10:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 18 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except the JVM option banner and stdout chunking",
-   "code_cells": 18,
-   "markdown_cells": 19,
-   "figures": 3,
-   "acceptance_checks": 16,
-   "maintenance_action": "verified only, no content changes",
-   "status_before": "passed on neqsim 3.31.0 (16 assertions, 3 figures)",
-   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs; learning objectives, an embedded E300-style deck read with readEclipseFluid, 12 teaching sections (component audit, base flash, staged depletion, surface-test separation, current vs frozen recombination, separator-pressure sensitivity) with 3 labelled multi-panel figures, 16 mass/composition/trend assertions, limitations, exercises and references. Gaps left: 3 instead of 4 figures, no schematic/dashboard, no Parts A-H labels. Stored outputs left unchanged."
+   "execution_method": "Rebuilt from a Python build script; executed top to bottom with jupyter nbconvert --execute (no --allow-errors) on PyPI neqsim 3.32.0 in Python 3.13; JVM option banner stripped from stored outputs; all 11 figures inspected as PNG.",
+   "code_cells": 24,
+   "markdown_cells": 23,
+   "figures": 11,
+   "acceptance_checks": 30,
+   "maintenance_action": "rebuilt as Parts A-K (daily improvement)",
+   "status_before": "verified only on 3.31.0 (18 code cells, 3 figures, 16 assertions); its synthetic composition with the deck's heavy-end Pc (22 bar for C36-C80) and volume shifts gave a fluid that was two-phase at 280 bara and split off a dense second liquid up to 600 bara, so the 'reservoir fluid' was never single phase.",
+   "summary": "Parts A-K: E300 keyword anatomy + deck-to-NeqSim diagram; parser audit (composition mole vs mass, Tc/Tb, omega/SSHIFT, BIC heatmap); deck QA against NeqSim's Pedersen TBP characterisation and Soreide densities, Pc and SSHIFT of C11+ corrected (spurious liquid-liquid split removed); volatile-oil phase envelope with liquid-volume quality lines and reservoir/separator states; SRK vs no-shift vs PR from the same deck; SaturationPressure/CME (Vrel, Y-function, co)/DL/MultiStageSeparatorTest dashboard; staged depletion with exact closure and composition plots; state-aware vs frozen-basis recombination; single- and two-stage separator optimisation map; toE300String round trip and setComposition for a second well; summary dashboard; 30 checks; ~15 s run.",
+   "key_checks": [
+    "Parser reproduces deck Pc, MW, ZI and kij",
+    "As-received deck two-phase above 350 bara (spurious heavy liquid)",
+    "Corrected Pc falls with molar mass",
+    "Corrected heavy liquids match Soreide density",
+    "Corrected deck single phase above Pb",
+    "Envelope bubble line matches SaturationPressure",
+    "Volume shift does not change Pb",
+    "CME/DL trends",
+    "Depletion component and mass closure",
+    "State-aware recombination exact, frozen basis error grows",
+    "Two-stage separation beats best single stage",
+    "E300 round trip exact",
+    "setComposition loads a second ZI"
+   ],
+   "neqsim_findings": [
+    "calcPTphaseEnvelope failed ('reached its pressure or point limit') for lean gas-cap compositions of this deck, and a TPflash on the same system object afterwards gave NaN Z; clone before tracing.",
+    "MultiStageSeparatorTest.optimizeFirstStageSeparator() also varies temperature (returned 15 bara, 20 C).",
+    "TPflash missed the spurious heavy-liquid phase at 1-2 pressures of the as-received deck (ill-conditioned fluid)."
+   ]
   }
  ],
  "issues_filed": [
