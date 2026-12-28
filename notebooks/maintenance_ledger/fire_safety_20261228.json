@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "shard": "fire-safety-20261228",
+  "updated_at": "2026-12-28",
+  "notebooks": [
+    {
+      "path": "notebooks/firesafety/00_fire_safety_overview.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 3 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 5,
+      "markdown_cells": 7,
+      "figures": 2,
+      "key_checks": [
+        "1 checks passed",
+        "Fire heat input against 43 200 A^0.82"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/01_introduction_to_fire_safety.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 11 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 14,
+      "markdown_cells": 17,
+      "figures": 3,
+      "key_checks": [
+        "9 checks passed",
+        "Fire preset flux equals the Stefan-Boltzmann hand calculation (cold wall)",
+        "Phase masses add up to the total inventory",
+        "Phase volumes fill the segment",
+        "Energy closure of the VU flash sequence"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/02_api521_fire_relief.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 45 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 16,
+      "markdown_cells": 19,
+      "figures": 6,
+      "key_checks": [
+        "15 checks passed",
+        "API 521 heat input, NeqSim against SI expression",
+        "Wetted area of a full vessel equals its total surface",
+        "Latent heat of propane at 15 bara",
+        "Latent heat of n-butane at 15 bara"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/03_pool_fire_radiation.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 17 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 12,
+      "markdown_cells": 15,
+      "figures": 5,
+      "key_checks": [
+        "13 checks passed",
+        "Latent heat of methane at the normal boiling point",
+        "Latent heat of propane at the normal boiling point",
+        "Latent heat of n-heptane at the normal boiling point",
+        "Largest deviation of the Burgess estimate from handbook burning rates"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/04_jet_fire_radiation.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 27 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 12,
+      "markdown_cells": 15,
+      "figures": 4,
+      "key_checks": [
+        "15 checks passed",
+        "HEM release model against PS flash, methane 100 bara",
+        "Critical flow of methane at 100 bara",
+        "Critical flow of methane at 200 bara",
+        "Critical flow of hydrogen at 100 bara"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/05_transient_equipment_heating.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 12 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 14,
+      "markdown_cells": 17,
+      "figures": 6,
+      "key_checks": [
+        "11 checks passed",
+        "Semi-infinite solid, surface rise at 60 s",
+        "Slab with convection, maximum profile error at 300 s",
+        "Radiating thin plate, maximum error",
+        "Energy balance of the slab test"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/06_passive_fire_protection.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 46 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 16,
+      "markdown_cells": 19,
+      "figures": 7,
+      "key_checks": [
+        "14 checks passed",
+        "Hydrocarbon curve after 60 min",
+        "Hydrocarbon curve after 5 min",
+        "Energy balance, fibre blanket",
+        "Energy balance, cementitious, 10 % water"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/07_blowdown_under_fire.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 150 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 15,
+      "markdown_cells": 19,
+      "figures": 8,
+      "key_checks": [
+        "14 checks passed",
+        "Nitrogen blowdown, pressure RMS deviation (lumped wall)",
+        "Nitrogen blowdown, pressure RMS deviation (1D wall)",
+        "Minimum gas temperature inside the measured range (1D wall)",
+        "Hydrocarbon blowdown S9, pressure RMS deviation"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/08_vessel_integrity.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 24 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 15,
+      "markdown_cells": 18,
+      "figures": 6,
+      "key_checks": [
+        "9 checks passed",
+        "NeqSim von Mises stress against theory",
+        "Thin-wall hoop stress against Lamé at r/δ = 20",
+        "Largest deviation of the table used here from EN 1993-1-2 factors",
+        "Implied failure temperatures lie in the range typical for tank ruptures"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/09_pipelines_piping_risers.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 26 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 14,
+      "markdown_cells": 17,
+      "figures": 4,
+      "key_checks": [
+        "8 checks passed",
+        "Ratio of the two criteria for the 4-inch pipe",
+        "Time to rupture grows with wall thickness",
+        "A larger orifice never gives a higher pressure at rupture",
+        "Isochoric pressure rise of liquid propane, SRK (known weakness of cubic equations)"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/10_psv_and_flare.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 27 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 13,
+      "markdown_cells": 16,
+      "figures": 7,
+      "key_checks": [
+        "13 checks passed",
+        "Energy balance, 14 mm valve",
+        "Energy balance, 26 mm valve",
+        "Energy balance, 55 mm valve",
+        "Reseat pressure of the NeqSim valve model"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/11_escalation_domino.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 13 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 11,
+      "markdown_cells": 13,
+      "figures": 6,
+      "key_checks": [
+        "6 checks passed",
+        "Coarse flame mesh against fine mesh at 12 m",
+        "NeqSim cascade equals an independent calculation for all thresholds",
+        "Escalation probability at 5 min",
+        "Escalation probability at 20 min"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/12_firewater_deluge.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 20 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 11,
+      "markdown_cells": 14,
+      "figures": 5,
+      "key_checks": [
+        "9 checks passed",
+        "Area demand",
+        "Water volume",
+        "Nozzle flow follows the square root of pressure",
+        "Delivered density meets the requirement at 4 barg"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/13_hydrogen_lng_co2.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 12 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 13,
+      "markdown_cells": 16,
+      "figures": 5,
+      "key_checks": [
+        "13 checks passed",
+        "GERG-2008, largest density error",
+        "GERG-2008, largest cp error",
+        "Span-Wagner in NeqSim, density of liquid CO₂",
+        "Leachman in NeqSim, density of hydrogen at 350 bara"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/14_integrated_plant_study.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 168 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 18,
+      "markdown_cells": 19,
+      "figures": 5,
+      "key_checks": [
+        "17 checks passed",
+        "Mass balance of the process model",
+        "Compressor power from enthalpies",
+        "Start level of V-101 equals the operating level",
+        "Highest stress at design pressure below design stress"
+      ]
+    },
+    {
+      "path": "notebooks/firesafety/15_uncertainty_sensitivity.ipynb",
+      "verified_date": "2026-12-28",
+      "neqsim_version": "3.32.0",
+      "python_version": "3.13.18",
+      "java_version": "OpenJDK 21",
+      "execution_status": "passed",
+      "execution_method": "nbclient in a new virtual environment where the notebook installed PyPI NeqSim 3.32.0 itself, 382 s on 2 CPU cores. Not run in a hosted Colab runtime.",
+      "code_cells": 14,
+      "markdown_cells": 17,
+      "figures": 5,
+      "key_checks": [
+        "8 checks passed",
+        "Time-step error of the time to rupture, 10 s against 2.5 s",
+        "Median from an independent sample",
+        "Median of the sample against the median inputs",
+        "Surrogate quality on unseen data"
+      ]
+    }
+  ]
+}
