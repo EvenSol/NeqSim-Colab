@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "shard": "reservoir-to-export-mineral-scale-20261227",
+  "updated_at": "2026-12-27T15:32:25Z",
+  "notebooks": [
+    {
+      "path": "notebooks/process/reservoir_to_export_mineral_scale.ipynb",
+      "verified_date": "2026-12-27",
+      "verified_at_utc": "2026-12-27T15:32:25Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel, jupyter nbconvert --execute with MATPLOTLIBRC unset; all cells executed in order; outputs retained. NEQSIM_SOURCE_ROOT pointed to a fresh shallow clone of equinor/neqsim master, built with the same Maven command as the setup cell. The apt-get and mvnw branches used in Colab were not executed.",
+      "execution_seconds": 191,
+      "code_cells": 19,
+      "markdown_cells": 24,
+      "neqsim_version": "equinor/neqsim master at e98aa30fe43469083dea64cc7a33d331bb796e20 (4.0.0-alpha.2 source build, shaded JAR SHA-256 80d097dfc3d9a5bbdf27494cd05c021b0bc1b0caffc44cdab1909f435019a4d0); bridge neqsim 3.32.0 from PyPI",
+      "runtime_versions": {
+        "neqsim": "3.32.0 bridge; Java classes from master e98aa30f",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "phreeqpython": "1.6.2"
+      },
+      "capabilities_demonstrated": [
+        "SimpleReservoir depletion of an oil and a gas-condensate reservoir with water injection and water production",
+        "ProcessSystem with three-stage separation, water entrainment, flash-gas recompression, export compression and three recycles",
+        "SystemPitzer reactive calcite saturation and precipitateScale at a matched CO2 fugacity",
+        "SystemElectrolyteCPAMM activities, barite precipitation and halite saturation",
+        "PHREEQC comparison with pitzer.dat through phreeqpython"
+      ],
+      "summary": "2026-12-27 new notebook: mineral scale from two reservoirs through separation and recompression, with Pitzer and electrolyte CPA-MM checked against PHREEQC.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 7,
+        "acceptance_checks_passed": 19,
+        "figure_review": "All seven figures inspected as PNG after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium with local MathJax 2.7.9: 47 expressions, no MathJax errors, no unrendered delimiters."
+      },
+      "limitations": [
+        "Synthetic fluids, water analyses, seawater breakthrough and entrainment.",
+        "Thermodynamic potential only: no kinetics, adhesion or inhibitor effect.",
+        "The Pitzer calcite brine replaces K, Mg, Ba and Sr by the same charge of Na because NeqSim lacks parameters; PHREEQC shows a change below 0.05 in saturation index for the year-0 formation water.",
+        "CPA-MM calcite uses an explicit carbonate balance because the reactive CPA-MM flash is not usable on this commit (NeqSim-Colab issue 887).",
+        "CPA-MM halite saturation is reached at about 9 to 14 % lower NaCl molality than in PHREEQC."
+      ]
+    }
+  ]
+}
