@@ -6,7 +6,7 @@ This list keeps the continuous test task from repeating work. Each run takes the
 
 **Status:** `checked` means the result agreed with an independent check. `issue` means a confirmed problem was filed. `ran` means it ran but was not checked. `next` means not tested yet. A note marked **To file** is a confirmed problem without an issue. A later run files it when it has fewer than two new issues.
 
-**Round 4** starts 2026-12-26, after all types were tested three times (round 2 started 2026-12-24, round 3 2026-12-25). It was complete 2026-12-26. **Round 5** was complete 2026-12-27. **Round 6** follows: take the types from the top again, the list has had one full pass; the next round starts from the oldest date, with another fluid and range than before. File the **To file** notes first when a run has fewer than two new issues.
+**Round 4** starts 2026-12-26, after all types were tested three times (round 2 started 2026-12-24, round 3 2026-12-25). It was complete 2026-12-26. **Round 5** was complete 2026-12-27. **Round 6** was complete 2026-12-29, with type 47 as its last row. **Round 7** follows: take the types from the top again, in the order of the oldest date, with another fluid and range than before. File the **To file** notes first when a run has fewer than two new issues.
 
 **New release.** Since plugin 0.1.17 (2026-12-26) the server is NeqSim 4.0.0-alpha.1. The Python package is still 3.32.0, so direct Python can differ from the tools. The examples of the closed issues that can be run (86 in Python, 44 with the tools) were run again on both versions. All give the right answer or a clear error on the new version. The examples for the community skills were not run again.
 
