@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-reservoir",
- "updated_at": "2026-12-16T04:20:00Z",
+ "updated_at": "2026-12-30T07:10:00Z",
  "notebooks": [
   {
    "path": "notebooks/reservoir/simplereservoir.ipynb",
@@ -132,20 +132,20 @@
   },
   {
    "path": "notebooks/PVT/pvt_workflow_from_lab_to_simulator.ipynb",
-   "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T04:20:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-30",
+   "verified_at_utc": "2026-12-30T07:10:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 27 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except measured run times, generation timestamps and timestamp-dependent file hashes",
-   "code_cells": 27,
-   "markdown_cells": 28,
-   "figures": 3,
-   "acceptance_checks": 29,
-   "maintenance_action": "verified only, no content changes",
-   "status_before": "passed on neqsim 3.31.0 (29 assertions, 3 figures)",
-   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs except generation timestamps and the file hashes that depend on them; learning outcomes, 16 sections from assay through characterisation, saturation pressure, CCE, DL, separator test, bounded viscosity regression, separator optimisation, PVT report, CSV, Eclipse black-oil include and E300 round trip, 3 labelled figures (5 panels), 29 physics and export checks, limitations, extensions and references. Gaps left: 3 figures and no schematic/dashboard figure, no Parts A-H labels, the 'deterministic hashes' of section 14 change between runs because the reports embed a timestamp. Stored outputs left unchanged."
+   "execution_method": "rebuilt and executed top to bottom with nbconvert on PyPI neqsim 3.32.0 in a fresh Python 3.13 virtual environment; zero errors, stderr stripped",
+   "code_cells": 37,
+   "markdown_cells": 41,
+   "figures": 14,
+   "acceptance_checks": 45,
+   "maintenance_action": "daily rebuild as Parts A-L",
+   "status_before": "passed on neqsim 3.32.0 (29 assertions, 3 figures; install cell pinned neqsim==3.16.0)",
+   "summary": "Rebuilt as Parts A-L: workflow diagram, assay mole/mass + TBP trend QC, pseudo-component Tc/Pc/omega + lumping convergence (Pb within 0.5 bar for 8-20 lumps), phase envelope with quality lines and test locations, CCE dashboard (Vr, Y-function, analytic vs dV/dP compressibility, cell density), DL dashboard with gas gravity/Z/liberated-gas composition and exact hand reproduction, DL vs separator with Moses vs Whitson-Torp conversion and stage-count study, RegressionParameter catalogue, objective profile + sensitivity, viscosity fit over the full pressure range, fine separator P-T map, PVTO branch plots parsed from the deck (Bg above Pb now the incipient-gas value instead of 1e-6), E300 density/bubble-point parity, content hashes that ignore timestamps, 45 checks and a summary dashboard. Install cell now plain %pip install neqsim."
   },
   {
    "path": "notebooks/reservoir/compositiongrad.ipynb",
