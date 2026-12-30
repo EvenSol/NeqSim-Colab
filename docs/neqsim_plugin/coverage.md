@@ -279,4 +279,4 @@ Continue with the rest of the catalog when these are done. Leave out agents that
 | 2026-12-30 | 33 | 1039, 1040; SOF3 zeroes both oil curves at the first row, and no saturation is validated |
 | 2026-12-30 | 34 | none; the Darcy index and commingled composition notes are both verified fixed |
 | 2026-12-30 | 35 | 1044; the network solves at 15 C while reporting density at the declared temperature |
-| 2026-12-30 | 36 | %s, %s; P10 and P90 are crossed between two economics classes, and the tornado opex row ignores its basis |
+| 2026-12-30 | 36 | 1045, 1046; P10 and P90 are crossed between two economics classes, and the tornado opex row ignores its basis |
