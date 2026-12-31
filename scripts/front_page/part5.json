@@ -102,6 +102,12 @@
     ],
     [
      "Advanced",
+     "fluidflow/severe_slugging_flowline_riser.ipynb",
+     "Severe slugging in multiphase flowlines and risers",
+     "Riser slugging cycles, minimum stable rate and remedies."
+    ],
+    [
+     "Advanced",
      "fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb",
      "Wellstream two- and three-phase flow: steady state, dynamics, hydrate and wax",
      "Steady and transient wellstream flow with hydrate and wax."
