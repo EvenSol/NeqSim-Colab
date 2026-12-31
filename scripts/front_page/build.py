@@ -214,6 +214,7 @@ def start_page():
         f"| **A process engineer** | {link('process/comparesimulations.ipynb', 'Build a process model')} | {link('process/unitOps.ipynb', 'Unit operations')} → {link('process/neqsim_process_safety_design.ipynb', 'process safety')} |",
         f"| **Interested in refining** | {link('refining/01_introduction_to_refining.ipynb', 'Introduction to refining')} | {link('refining/02_crude_distillation_column.ipynb', 'Crude distillation')} → {link('refining/04_product_quality_and_blending.ipynb', 'blending')} |",
         f"| **A field development engineer** | {link('fielddevelopment/npv.ipynb', 'Gas tie-back NPV')} | {link('well/wellcalcs.ipynb', 'Wells')} → {link('fielddevelopment/rich_gas_field_power_from_shore.ipynb', 'a full field study')} |",
+        f"| **Working with CO₂ storage** | {link('process/co2_chain_from_compression_to_pipeline.ipynb', 'CO₂ compression and pipeline')} | {link('reservoir/co2_injection_and_storage_neqsim_opm_flow.ipynb', 'CO₂ injection and storage with OPM Flow')} |",
     ])
     source = EXAMPLE
     cells = [
