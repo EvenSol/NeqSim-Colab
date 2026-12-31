@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "shard": "rich-gas-field-power-from-shore-20261231",
+  "updated_at": "2026-12-31T07:47:16Z",
+  "notebooks": [
+    {
+      "path": "notebooks/fielddevelopment/rich_gas_field_power_from_shore.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T07:47:16Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient with MATPLOTLIBRC unset; all cells executed in order; outputs retained. The pip install branch used in Colab was not executed.",
+      "execution_seconds": 22,
+      "code_cells": 21,
+      "markdown_cells": 20,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "TVflash tank model of a gas condensate reservoir with changing gas composition",
+        "PipeBeggsAndBrills for well tubing and a dense-phase export pipeline",
+        "Condensate stabilisation, flash gas recompression and export compression with two recycles, solved for thirteen production years",
+        "GasTurbineCatalog and GasTurbineUnit with part-load fuel, CO2 and exhaust heat",
+        "Phase envelopes of reservoir fluid and export gas",
+        "Long AC cable equations and an HVDC comparison written in Python, with public cable data",
+        "Cash flow with Norwegian petroleum tax and sensitivities"
+      ],
+      "summary": "2026-12-31 new notebook: an invented rich gas condensate field followed through its life, from reservoir and wells to export, comparing gas turbines with a power cable from shore on emissions and value.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 8,
+        "acceptance_checks_passed": 8,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium and inspected. The notebook contains no equations."
+      },
+      "limitations": [
+        "Field, costs and prices are invented.",
+        "SubseaPowerCable in NeqSim 3.32.0 overstates reactive power by a factor of three and leaves charging current out of the cable current, so the notebook solves the cable equations itself.",
+        "No water, hydrates, condensate banking or water influx; compressor efficiency is constant.",
+        "Fuel gas is not taken out of the export rate and there is no spare turbine."
+      ]
+    }
+  ]
+}
