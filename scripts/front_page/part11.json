@@ -1,0 +1,424 @@
+{
+ "sections": [
+  {
+   "title": "11.1 Power generation and electrification",
+   "intro": "Gas turbines, combined cycles, combustion and power from shore and wind.",
+   "items": [
+    [
+     "Beginner",
+     "power/electrical_engineering_fundamentals_oil_gas.ipynb",
+     "Electrical engineering fundamentals for oil and gas operations",
+     "Electrical basics: motors, transformers and load lists."
+    ],
+    [
+     "Beginner",
+     "power/gasturbinemodel.ipynb",
+     "The Brayton cycle and gas turbines",
+     "The thermodynamics of a gas turbine."
+    ],
+    [
+     "Intermediate",
+     "reactions/natural_gas_combustion_with_cantera.ipynb",
+     "Natural-gas combustion, burner devices, and NeqSim integration with Cantera",
+     "Combustion and burners with Cantera."
+    ],
+    [
+     "Intermediate",
+     "power/Gas_fired_power_plants.ipynb",
+     "Gas-fired power plants with NeqSim",
+     "Performance and CO2 of a gas-fired power plant."
+    ],
+    [
+     "Intermediate",
+     "power/combined_cycle_power_plant.ipynb",
+     "Natural-gas combined-cycle power plant with NeqSim",
+     "Gas turbine and steam cycle combined."
+    ],
+    [
+     "Intermediate",
+     "power/co2_capture_from_gas_fired_power_plant.ipynb",
+     "CO₂ capture from a gas-fired power plant",
+     "What CO2 capture costs a power plant in efficiency."
+    ],
+    [
+     "Advanced",
+     "process/CombinedCycle_GasTurbine.ipynb",
+     "Combined cycle gas turbine (CCGT) simulation with NeqSim process equipment",
+     "A detailed combined-cycle study."
+    ],
+    [
+     "Intermediate",
+     "power/gas_turbine_emissions_and_process_power.ipynb",
+     "Gas turbine emissions and process power",
+     "Fuel use and emissions of gas turbines."
+    ],
+    [
+     "Intermediate",
+     "process/weatherandprocess.ipynb",
+     "Weather-aware gas processing and power generation with NeqSim",
+     "How weather affects gas processing and power."
+    ],
+    [
+     "Intermediate",
+     "power/ncs_wind_battery_gas_electrification.ipynb",
+     "NCS wind, battery, and gas-turbine electrification with NeqSim",
+     "Wind, batteries and gas turbines offshore."
+    ],
+    [
+     "Advanced",
+     "power/process_coupled_offshore_electrification_study.ipynb",
+     "Process-coupled offshore electrification with NeqSim",
+     "Electrify an offshore process."
+    ],
+    [
+     "Intermediate",
+     "fielddevelopment/rich_gas_field_power_from_shore.ipynb",
+     "Rich gas field with power from shore",
+     "Gas turbines or a cable from shore."
+    ]
+   ]
+  },
+  {
+   "title": "11.2 Emissions",
+   "intro": "CO2 and hydrocarbon emissions from processing and the value chain.",
+   "items": [
+    [
+     "Intermediate",
+     "emissions/Hydrocarbon_emissions.ipynb",
+     "Hydrocarbon emissions from processing and transport",
+     "Where hydrocarbon emissions come from."
+    ],
+    [
+     "Intermediate",
+     "emissions/CO2emsissionsinthevaluechain.ipynb",
+     "CO₂ emissions across the natural-gas value chain with NeqSim",
+     "CO2 emissions across the gas value chain."
+    ],
+    [
+     "Intermediate",
+     "process/offshore_energy_and_heat_recovery.ipynb",
+     "Heat recovery on an offshore platform",
+     "Fuel and CO2 saved by heat recovery."
+    ],
+    [
+     "",
+     "https://colab.research.google.com/drive/1Iwja5bKiP-fC2tS9O97-06j5XhqE0lJK#scrollTo=TgILfzXSzDAP",
+     "CO2 emissions (scope 1, 2 and 3)",
+     "External notebook on scope 1, 2 and 3 emissions."
+    ],
+    [
+     "Advanced",
+     "power/neqsim_ecalc_integrated_energy_emissions.ipynb",
+     "Integrated NeqSim + eCalc field-life, compressor-map, and offshore-energy study",
+     "Energy and emissions over field life with eCalc."
+    ]
+   ]
+  },
+  {
+   "title": "11.3 CO2 capture, transport and storage (CCS)",
+   "intro": "From CO2 properties to capture, compression, pipelines, injection wells and storage.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/ThermodynamicandphysicalpropertiesofCO2.ipynb",
+     "Thermodynamic and physical properties of CO₂ with NeqSim",
+     "Properties of CO2."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/PhaseBEhaviourCO2.ipynb",
+     "CO₂ and CO₂–ethane phase behaviour",
+     "Phase behaviour of CO2 and CO2 with ethane."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/EOSCG_vs_GERG2008.ipynb",
+     "GERG-2008 and EOS-CG for natural-gas and CO₂-rich engineering",
+     "Compare two reference equations for CO2-rich gas."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/phaseenvelopesofCO2richmixtures.ipynb",
+     "CO₂-rich phase envelopes, solids, hydrates, and conditioning",
+     "Phase envelopes, solids and hydrates in CO2 mixtures."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/CO2richandwater.ipynb",
+     "Thermodynamics of CO2 rich gases and water",
+     "CO2 and water together."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/CO2alkonolamines.ipynb",
+     "CO₂ solubility, speciation, and MDEA gas treating",
+     "CO2 chemistry and treating with MDEA."
+    ],
+    [
+     "Intermediate",
+     "process/CO2_Amine_Absorption.ipynb",
+     "CO2 removal from natural gas with amine (MDEA)",
+     "Remove CO2 from gas with amine."
+    ],
+    [
+     "Intermediate",
+     "power/co2_capture_from_gas_fired_power_plant.ipynb",
+     "CO₂ capture from a gas-fired power plant",
+     "Capture CO2 from flue gas and compress it."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/CO2reactions.ipynb",
+     "CO₂ trace-acid formation, partitioning, and compression conditioning with NeqSim",
+     "Acids formed from CO2 impurities."
+    ],
+    [
+     "Intermediate",
+     "process/CO2_compression.ipynb",
+     "CO₂ compression, intercooling, and dense-phase pumping with NeqSim",
+     "Compress and pump CO2 to injection pressure."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/Co2_recompression.ipynb",
+     "CO₂ recompression and reactive-impurity screening",
+     "Compression with reactive impurities."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb",
+     "CO₂ low-temperature compression, relief, and depressurization",
+     "Low temperatures during CO2 relief."
+    ],
+    [
+     "Intermediate",
+     "process/CO2_Dehydration_Pipeline.ipynb",
+     "CO₂ dehydration for pipeline transport with NeqSim",
+     "Dry CO2 before pipeline transport."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/CO2pipeline.ipynb",
+     "Dense-phase CO₂ pipeline simulation",
+     "Design a dense-phase CO2 pipeline."
+    ],
+    [
+     "Intermediate",
+     "process/co2_chain_from_compression_to_pipeline.ipynb",
+     "CO₂ chain from compression to pipeline",
+     "CO2 from compression into the pipeline."
+    ],
+    [
+     "Intermediate",
+     "process/CO2_Depressurization.ipynb",
+     "CO₂ depressurization and blowdown",
+     "What happens when CO2 is depressurised."
+    ],
+    [
+     "Advanced",
+     "fluidflow/co2_decompression_fracture_arrest_paper.ipynb",
+     "Dense-phase CO₂ decompression and fracture-arrest fluid loading",
+     "Decompression and fracture arrest in CO2 pipelines."
+    ],
+    [
+     "Advanced",
+     "reservoir/co2_injection_interface_paper_3959.ipynb",
+     "Cold CO₂ injection and well interface loading",
+     "Cold CO2 injection and loads in the well."
+    ],
+    [
+     "Advanced",
+     "reservoir/co2_injection_well_integrity_paper_4509.ipynb",
+     "CO₂ injection well integrity companion",
+     "Integrity of CO2 injection wells."
+    ],
+    [
+     "Advanced",
+     "fielddevelopment/northern_lights/01_northern_lights_open_data_foundation.ipynb",
+     "01 - Northern Lights open-data foundation and NeqSim model basis",
+     "Open data and model basis for Northern Lights."
+    ]
+   ]
+  },
+  {
+   "title": "11.4 Hydrogen",
+   "intro": "Hydrogen properties, production, transport, liquefaction and storage.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/ThermodynamicsOfHydrogen.ipynb",
+     "Thermodynamic and physical properties of hydrogen",
+     "Properties of hydrogen and choice of model."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/productionOfHydrogen.ipynb",
+     "Hydrogen production by reforming, shift, cooling, separation, and compression",
+     "Make hydrogen by reforming."
+    ],
+    [
+     "Intermediate",
+     "hydrogen/transportOfHydrogen.ipynb",
+     "Hydrogen pipeline transport and compression with NeqSim",
+     "Transport and compress hydrogen."
+    ],
+    [
+     "Intermediate",
+     "hydrogen/liquefaction_of_hydrogen.ipynb",
+     "Liquefaction of hydrogen",
+     "Liquefy hydrogen."
+    ],
+    [
+     "Intermediate",
+     "reactions/Ammonia_Cracking_Hydrogen.ipynb",
+     "Ammonia cracking for hydrogen production",
+     "Get hydrogen by cracking ammonia."
+    ],
+    [
+     "Advanced",
+     "reservoir/hydrogen_brine_pore_network_paper_comparison.ipynb",
+     "Hydrogen–brine pore-network flow and paper comparison",
+     "Hydrogen and brine flow in rock pores."
+    ],
+    [
+     "Advanced",
+     "hydrogen/lithium_perovskite_hydrides_ase_neqsim.ipynb",
+     "Lithium perovskite hydrides: ASE, molecular DFT and NeqSim",
+     "Hydrogen storage in solids, from molecular modelling."
+    ]
+   ]
+  },
+  {
+   "title": "11.5 Ammonia",
+   "intro": "Ammonia as a chemical, a refrigerant, a hydrogen carrier and a fuel.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/ThermodynamicsOfAmmonia.ipynb",
+     "Thermodynamics of ammonia",
+     "Phase behaviour of ammonia."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/PhysicalPropertiesOfAmmonia.ipynb",
+     "Physical properties of ammonia",
+     "Physical properties of ammonia."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/Ammonia_Thermodynamics.ipynb",
+     "Thermodynamics and physical properties of ammonia (SRK vs CPA)",
+     "Compare two models for ammonia."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/water_ammonia_properties.ipynb",
+     "Water-ammonia thermodynamics and generator screening",
+     "Water-ammonia mixtures."
+    ],
+    [
+     "Intermediate",
+     "reactions/blue_ammonia_production.ipynb",
+     "Production of ammonia from natural gas",
+     "Make ammonia from natural gas with CO2 capture."
+    ],
+    [
+     "Beginner",
+     "process/ammonia_refrigeration.ipynb",
+     "Ammonia as a refrigerant",
+     "The ammonia refrigeration cycle."
+    ],
+    [
+     "Intermediate",
+     "power/ammonia_power_generation.ipynb",
+     "Power production from ammonia",
+     "Generate power from ammonia."
+    ]
+   ]
+  },
+  {
+   "title": "11.6 Methanol",
+   "intro": "Methanol properties and production from natural gas.",
+   "items": [
+    [
+     "Intermediate",
+     "thermodynamics/ThermodynamicsOfMethanol.ipynb",
+     "Thermodynamics of methanol",
+     "Methanol vapour pressure and heat of vaporisation."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/PhysicalPropertiesOfMethanol.ipynb",
+     "Physical properties of methanol",
+     "Density, viscosity and other properties of methanol."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/Methanol_Properties_PhaseBehaviour.ipynb",
+     "Methanol properties and phase behaviour",
+     "Methanol-water phase behaviour."
+    ],
+    [
+     "Intermediate",
+     "reactions/Methanol_Production.ipynb",
+     "Production of methanol",
+     "Make methanol from natural gas."
+    ]
+   ]
+  },
+  {
+   "title": "11.7 Bio-energy",
+   "intro": "Biogas, biomethane and sustainable aviation fuel.",
+   "items": [
+    [
+     "Intermediate",
+     "bioprocesses/bioandneqsim.ipynb",
+     "Food-waste anaerobic digestion and biomethane-to-grid with NeqSim",
+     "From food waste to grid-quality biomethane."
+    ],
+    [
+     "Advanced",
+     "bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
+     "Biomass to sustainable aviation fuel with NeqSim",
+     "Compare routes from biomass to aviation fuel."
+    ]
+   ]
+  },
+  {
+   "title": "11.8 Energy system modelling",
+   "intro": "Placing oil, gas and power in the wider energy system.",
+   "items": [
+    [
+     "Intermediate",
+     "energyopt/ThermalEnergyAndNeqSim.ipynb",
+     "Examples of NeqSim in Energy System Modelling",
+     "NeqSim in district heating and energy models."
+    ],
+    [
+     "Advanced",
+     "energyopt/PyPSA-Earth_Norway.ipynb",
+     "PyPSA-Earth example for Norway",
+     "Power-from-shore in a network model of Norway."
+    ],
+    [
+     "",
+     "https://oemof.org/",
+     "Energy system modelling",
+     "The oemof energy system modelling framework."
+    ],
+    [
+     "",
+     "https://tespy.readthedocs.io/en/main/index.html",
+     "Thermal Engineering Systems",
+     "The TESPy thermal engineering package."
+    ],
+    [
+     "",
+     "https://pypsa-eur.readthedocs.io/en/latest/",
+     "A Sector-Coupled Open Optimisation Model of the European Energy System",
+     "The PyPSA-Eur European energy system model."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "sections": [
+  {
+   "title": "9.1 Gas and oil pipelines and networks",
+   "intro": "Pipeline design, linepack, and optimization of gas and multiphase networks.",
+   "items": [
+    [
+     "Intermediate",
+     "fluidflow/gaspipeline.ipynb",
+     "Design of a gas pipeline",
+     "Size and check a 700 km gas pipeline."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/natural_gas_pipeline_linepack.ipynb",
+     "Natural-gas pipeline linepack and operational flexibility",
+     "How much gas a pipeline can store."
+    ],
+    [
+     "Advanced",
+     "fluidflow/onshore_pipeline_engineering_judgment.ipynb",
+     "Onshore pipeline engineering: wall thickness, class location, hydrotest and anchor forces",
+     "Wall thickness, class location and hydrotest."
+    ],
+    [
+     "Intermediate",
+     "process/PipeNetworkOptim.ipynb",
+     "Dry gas parallel-pipeline network optimization",
+     "Balance parallel gas pipelines."
+    ],
+    [
+     "Intermediate",
+     "process/MultiphaseOptim.ipynb",
+     "Multiphase network modeling and optimization",
+     "Optimise a two-branch multiphase network."
+    ],
+    [
+     "Advanced",
+     "fluidflow/asgard_transport_restart.ipynb",
+     "Åsgard Transport – depressurisation, mass transfer and restart",
+     "Depressurise and restart a large export line."
+    ],
+    [
+     "Advanced",
+     "fluidflow/asgard_transport_open_data_to_neqsim.ipynb",
+     "Åsgard Transport open route data to terrain-following NeqSim",
+     "Build a pipeline model from open route data."
+    ],
+    [
+     "Advanced",
+     "fluidflow/asgard_transport_dynamic_co2_tracing.ipynb",
+     "Dynamic CO₂ and flow tracing from Åsgard and Kristin to Kårstø",
+     "Trace CO2 through a pipeline system over time."
+    ],
+    [
+     "Intermediate",
+     "process/norwegian_ncs_gas_network_optimization.ipynb",
+     "Norwegian NCS rich/dry gas network optimization",
+     "Optimise the Norwegian gas network."
+    ]
+   ]
+  },
+  {
+   "title": "9.2 Gas and oil specifications",
+   "intro": "Heating value, Wobbe index, dew points and vapour pressure: the numbers in sales contracts.",
+   "items": [
+    [
+     "Beginner",
+     "gasquality/CalorificValueNaturalGas.ipynb",
+     "Calorific value and Wobbe index of natural gas (ISO 6976)",
+     "Heating value and Wobbe index by ISO 6976."
+    ],
+    [
+     "Beginner",
+     "gasquality/hydrocarbon_dew_point_of_natural_gas.ipynb",
+     "Hydrocarbon dew point",
+     "Hydrocarbon dew point and why it matters."
+    ],
+    [
+     "Intermediate",
+     "gasquality/gas_blending_quality_optimization.ipynb",
+     "Natural-gas blending and quality optimization",
+     "Blend gases to meet quality limits."
+    ],
+    [
+     "Intermediate",
+     "gasquality/oilqualityspecifications.ipynb",
+     "Oil quality specifications: assay characterization, API gravity, viscosity, vapor pressure, and stabilization",
+     "Oil quality: API gravity, viscosity and vapour pressure."
+    ],
+    [
+     "Intermediate",
+     "process/TVP_RVP_Study.ipynb",
+     "Oil vapour pressure: TVP, VPCR4, and RVP",
+     "Calculate and control oil vapour pressure."
+    ],
+    [
+     "Intermediate",
+     "valuechain/new_well_startup_oxygenates_in_export_oil.ipynb",
+     "Oxygenates and salt in export oil during a well start-up",
+     "Where well chemicals end up during a start-up."
+    ]
+   ]
+  },
+  {
+   "title": "9.3 Metering and allocation",
+   "intro": "Multiphase measurement and allocation of production back to wells and owners.",
+   "items": [
+    [
+     "Intermediate",
+     "process/MultiphaseflowMeasurement.ipynb",
+     "Multiphase-flow measurement: PVT characterization, validation and meter support",
+     "Check and support multiphase flow meters."
+    ],
+    [
+     "Intermediate",
+     "process/allocationoilandgas.ipynb",
+     "Allocation of oil and gas with a NeqSim process model",
+     "Allocate oil and gas back to wells."
+    ],
+    [
+     "Intermediate",
+     "process/allocationoilandgas2.ipynb",
+     "Production allocation of commingled oil and gas with native NeqSim allocation",
+     "Allocation with NeqSim's built-in functions."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "sections": [
+  {
+   "title": "2.1 Laws of thermodynamics and equations of state",
+   "intro": "Energy balances, entropy, and how equations of state describe real fluids.",
+   "items": [
+    [
+     "Intermediate",
+     "thermodynamics/LawsOfThermodynamics.ipynb",
+     "The laws of thermodynamics",
+     "State functions, energy balances, entropy and exergy, checked with NeqSim."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/EnergyBalance.ipynb",
+     "Energy balances for closed, open and transient systems",
+     "Energy balances for vessels, compressors and heat exchangers, including filling a tank."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/compare_eos.ipynb",
+     "Ideal gas versus real gas: comparing equations of state",
+     "Compare ideal gas, SRK, PR and GERG-2008 and see where they differ."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/EquationsOfState.ipynb",
+     "Equations of state in NeqSim: selection, calculation and validation",
+     "Choose an equation of state and check density, fugacity and water content."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/CubicEOSVolumeRoots.ipynb",
+     "Solving volume roots in cubic equations of state",
+     "How a flash picks liquid and vapour roots of a cubic equation."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/density_of_gas_using_SRK_EoS.ipynb",
+     "Density of a natural gas with the SRK equation of state, step by step",
+     "Calculate a natural-gas density with SRK by hand, step by step."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/density_of_gas.ipynb",
+     "Gas density, compressibility and inventory",
+     "Gas density, Z-factor, blending and how much gas a volume holds."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/saft_vr_mie_from_fundamental_models.ipynb",
+     "From fundamental interactions to SAFT-VR Mie parameters and NeqSim",
+     "Derive SAFT-VR Mie parameters from molecular calculations."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/saft_vr_mie_association_from_fundamental_models.ipynb",
+     "From molecular hydrogen bonds to SAFT-VR Mie association and NeqSim",
+     "Derive the water association model from hydrogen-bond calculations."
+    ]
+   ]
+  },
+  {
+   "title": "2.2 Phase equilibrium and flash calculations",
+   "intro": "When does a fluid split into gas, oil and water, and how much of each? Flash calculations and phase envelopes are the core NeqSim tools.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/PhaseEquilibrium.ipynb",
+     "Phase equilibrium: from vapour pressure to a separator train",
+     "From vapour pressure and P-x-y diagrams to a separator train."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/fugacityofC1C2andCo2.ipynb",
+     "Fugacity of methane, ethane and CO2",
+     "What fugacity is and how to calculate it from Z(P)."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/RachRice.ipynb",
+     "Flash calculations and the Rachford–Rice equation",
+     "Write a Rachford-Rice flash solver and check it against NeqSim."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/TPflashRachRice.ipynb",
+     "TP flash step by step",
+     "Stability test, K-values and Gibbs minimisation in a TP flash."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/Phase_envelopes_of_oil_and_gas.ipynb",
+     "Phase envelopes of oil and gas",
+     "Read phase envelopes: critical point, cricondenbar and fluid types."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/c1_co2_h2s_flash_test.ipynb",
+     "Methane–CO₂–H₂S phase behaviour: three phases and cold H₂S removal",
+     "Three-phase behaviour and cold removal of H2S from sour gas."
+    ]
+   ]
+  },
+  {
+   "title": "2.3 Thermodynamic and physical properties",
+   "intro": "Enthalpy, entropy, viscosity, thermal conductivity, surface tension and diffusion: the properties every design calculation needs.",
+   "items": [
+    [
+     "Intermediate",
+     "thermodynamics/ThermoPropertyCharts.ipynb",
+     "Thermodynamic property charts and connected process paths",
+     "Property charts and process paths such as compression and throttling."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/physiclaPropertyChart.ipynb",
+     "Natural-gas physical-property charts",
+     "Maps of gas density, viscosity, heat capacity and speed of sound."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/ethane_injection_sales_gas.ipynb",
+     "Ethane injection into sales gas",
+     "Effect of injecting ethane into sales gas on phase behaviour and pipe flow."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/ViscosityOfFluids.ipynb",
+     "Viscosity of fluids",
+     "Calculate gas, liquid and water viscosity and compare models."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/ThermalConductivityOfFluids.ipynb",
+     "Thermal conductivity of fluids",
+     "Thermal conductivity, model comparison and pressure and temperature effects."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/interfacialtension.ipynb",
+     "Interfacial tension",
+     "Surface tension between phases and how it vanishes with pressure."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/Interfacialadsorption.ipynb",
+     "Gas–solid adsorption",
+     "Adsorption isotherms on zeolite, reproduced by hand."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/diffusioncoefficients.ipynb",
+     "Molecular diffusion coefficients",
+     "Diffusion coefficients in gas and liquid with hand checks."
+    ]
+   ]
+  },
+  {
+   "title": "2.4 Water, salts, acids and trace components",
+   "intro": "Oil and gas are produced together with water. These notebooks cover water content, dissolved gases, salts and trace components such as H2S and mercury.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/water_dew_point_claculations.ipynb",
+     "Water in natural gas: water content, water dew point and dehydration",
+     "Water content, water dew point and dehydration of natural gas."
+    ],
+    [
+     "Beginner",
+     "thermodynamics/solubility_of_gases_in_water.ipynb",
+     "Solubility of gases in water",
+     "How much gas dissolves in water, for methane, nitrogen, CO2 and H2S."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/gas_solubility_in_water_and_brine_model_evaluation.ipynb",
+     "Gas solubility in water and brine: models against experimental data",
+     "Test gas solubility models in water and brine against experiments."
+    ],
+    [
+     "Beginner",
+     "test2.ipynb",
+     "CO2 solubility in water",
+     "How much CO2 dissolves in water at different pressures and temperatures."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/oxygensolubility.ipynb",
+     "Oxygen solubility in aqueous solutions",
+     "Dissolved oxygen in water for injection and corrosion studies."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/flash_with_salt_water.ipynb",
+     "Gas–oil–brine equilibrium and salt-water properties",
+     "Three-phase flash with salt and the properties of brine."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/H2Sdistribution.ipynb",
+     "H₂S distribution in oil and gas processing",
+     "Where H2S ends up in gas, oil and water."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/mercury_in_gas.ipynb",
+     "Mercury in natural gas",
+     "Mercury content, dew point and removal in natural gas."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/formicacid_calculation.ipynb",
+     "Acid partitioning between gas, oil and water",
+     "How formic and acetic acid split between gas, oil and water."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/freezing_in_LNG.ipynb",
+     "CO₂ freezing in LNG",
+     "When CO2 freezes out in LNG."
+    ],
+    [
+     "Advanced",
+     "PVT/water_in_mineral_lubricating_oils.ipynb",
+     "Water solubility in mineral lubricating oils",
+     "Water solubility in lubricating oils, models against data."
+    ]
+   ]
+  },
+  {
+   "title": "2.5 Cycles, exergy and chemical equilibrium",
+   "intro": "Thermodynamic cycles for power and refrigeration, exergy as a measure of useful energy, and reacting systems.",
+   "items": [
+    [
+     "Beginner",
+     "thermodynamics/ThermodynamicCycles.ipynb",
+     "Thermodynamic Cycles",
+     "Carnot, Brayton, Rankine and refrigeration cycles."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/ExergyAnalysis.ipynb",
+     "Exergy analysis",
+     "Find where a process destroys useful energy."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/ChemicalEquilibrium.ipynb",
+     "Chemical Equilibrium",
+     "Water-gas shift equilibrium by Gibbs energy minimisation."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/chemeq.ipynb",
+     "Chemical equilibrium basics (work in progress)",
+     "Pointer to a Reaktoro equilibrium tutorial (work in progress)."
+    ],
+    [
+     "Intermediate",
+     "reactions/GibbsReactor1.ipynb",
+     "Methane steam reforming with a Gibbs reactor",
+     "Steam reforming of methane with a Gibbs reactor."
+    ],
+    [
+     "Advanced",
+     "reactions/automatic_reaction_discovery_neqsim.ipynb",
+     "AutomaticReactionDiscovery to NeqSim",
+     "Take reaction kinetics from AutomaticReactionDiscovery into NeqSim."
+    ]
+   ]
+  },
+  {
+   "title": "2.6 Model parameters, databases and accuracy",
+   "intro": "Where NeqSim's parameters come from, how to override them, and how to check accuracy against experimental data.",
+   "items": [
+    [
+     "Intermediate",
+     "PVT/parameter_database.ipynb",
+     "Inside the NeqSim parameter database",
+     "Look inside the component database and what each parameter does."
+    ],
+    [
+     "Advanced",
+     "PVT/parameter_database2.ipynb",
+     "Controlled custom parameters and local model overlays",
+     "Use your own component and interaction parameters safely."
+    ],
+    [
+     "",
+     "https://github.com/equinor/neqsim-parameterfitting",
+     "Compare to experimental data and parameter fitting",
+     "External repository for fitting parameters to experimental data."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/thermoml_model_accuracy_and_parameter_tuning.ipynb",
+     "ThermoML model accuracy and parameter tuning with NeqSim",
+     "Check and tune model accuracy against ThermoML data."
+    ]
+   ]
+  }
+ ]
+}
