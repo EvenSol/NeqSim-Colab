@@ -5,7 +5,7 @@ on:
     paths:
       - notebooks/process/data_reconciliation_bayesian_digital_twin.ipynb
       - scripts/generate_data_reconciliation_bayesian_twin_notebook.py
-      - notebooks/examples_of_NeqSim_in_Colab.ipynb
+      - notebooks/full_catalog.ipynb
       - README.md
       - notebooks/maintenance_ledger/data_reconciliation_bayesian_twin_20260901.json
       - notebooks/notebook_maintenance_ledger.json

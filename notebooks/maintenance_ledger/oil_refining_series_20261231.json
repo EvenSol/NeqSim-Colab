@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "shard": "oil-refining-series-20261231",
+  "updated_at": "2026-12-31T08:20:13Z",
+  "notebooks": [
+    {
+      "path": "notebooks/refining/01_introduction_to_refining.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T08:20:13Z",
+      "execution_status": "passed",
+      "execution_method": "Virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient; all cells executed in order; outputs retained. The pip install line used in Colab was not executed.",
+      "code_cells": 4,
+      "markdown_cells": 9,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "python": "3.13.18",
+        "neqsim": "3.32.0",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "Bubble-point temperature flash",
+        "addTBPfraction pseudo-components",
+        "TP flash of a crude"
+      ],
+      "summary": "2026-12-31 new notebook: Introduction to refining: normal boiling points, a seven-cut crude and its vaporisation curve.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 2,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium. Not viewed in Colab."
+      },
+      "limitations": [
+        "Invented crude with seven cuts.",
+        "No thermal cracking."
+      ]
+    },
+    {
+      "path": "notebooks/refining/02_crude_distillation_column.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T08:20:13Z",
+      "execution_status": "passed",
+      "execution_method": "Virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient; all cells executed in order; outputs retained. The pip install line used in Colab was not executed.",
+      "code_cells": 5,
+      "markdown_cells": 9,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "python": "3.13.18",
+        "neqsim": "3.32.0",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "DistillationColumn with reboiler, condenser and liquid side draws"
+      ],
+      "summary": "2026-12-31 new notebook: Crude distillation: binary column study and a 12-tray crude column with side draws.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 4,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium. Not viewed in Colab."
+      },
+      "limitations": [
+        "Theoretical stages; a reboiler replaces stripping steam, so the bottom temperature is above the cracking limit.",
+        "No pump-arounds or side strippers."
+      ]
+    },
+    {
+      "path": "notebooks/refining/03_light_ends_and_lpg.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T08:20:13Z",
+      "execution_status": "passed",
+      "execution_method": "Virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient; all cells executed in order; outputs retained. The pip install line used in Colab was not executed.",
+      "code_cells": 5,
+      "markdown_cells": 9,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "python": "3.13.18",
+        "neqsim": "3.32.0",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "DistillationColumn reflux and boil-up specifications",
+        "Bubble-point flashes"
+      ],
+      "summary": "2026-12-31 new notebook: Debutanizer at constant overhead flow: purity against reboiler duty, Fenske check and naphtha vapour pressure.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 1,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium. Not viewed in Colab."
+      },
+      "limitations": [
+        "Synthetic seven-component feed.",
+        "Overhead is taken as vapour."
+      ]
+    },
+    {
+      "path": "notebooks/refining/04_product_quality_and_blending.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T08:20:13Z",
+      "execution_status": "passed",
+      "execution_method": "Virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient; all cells executed in order; outputs retained. The pip install line used in Colab was not executed.",
+      "code_cells": 6,
+      "markdown_cells": 10,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "python": "3.13.18",
+        "neqsim": "3.32.0",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "Standard_ASTM_D6377",
+        "RefineryLinearBlendOptimizer",
+        "Bubble-point pressure and liquid density"
+      ],
+      "summary": "2026-12-31 new notebook: Blend density, vapour pressure and sulfur, a constrained cheapest blend and the native linear blend optimizer.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 1,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium. Not viewed in Colab."
+      },
+      "limitations": [
+        "Sulfur and prices are supplied teaching numbers.",
+        "No octane, flash point or cold properties."
+      ]
+    },
+    {
+      "path": "notebooks/refining/05_hydrogen_sulfur_and_conversion.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T08:20:13Z",
+      "execution_status": "passed",
+      "execution_method": "Virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient; all cells executed in order; outputs retained. The pip install line used in Colab was not executed.",
+      "code_cells": 6,
+      "markdown_cells": 10,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "python": "3.13.18",
+        "neqsim": "3.32.0",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2",
+        "scipy": "1.18.1"
+      },
+      "capabilities_demonstrated": [
+        "GibbsReactor",
+        "RefineryHydrotreatingSulfurBalance",
+        "RefineryFccYieldBalance",
+        "Separator"
+      ],
+      "summary": "2026-12-31 new notebook: Steam reforming equilibrium, hydrotreater sulfur balance, hydrogen recovery and an FCC yield balance.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 3,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium. Not viewed in Colab."
+      },
+      "limitations": [
+        "Equilibrium reforming only.",
+        "Cracking yields and extra hydrogen use are assumptions.",
+        "SRK hydrogen solubility not checked against data."
+      ]
+    }
+  ]
+}

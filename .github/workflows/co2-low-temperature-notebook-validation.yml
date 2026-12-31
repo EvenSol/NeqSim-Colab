@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - notebooks/thermodynamics/CO2_low_temperature_compression_relief_and_depressurization.ipynb
-      - notebooks/examples_of_NeqSim_in_Colab.ipynb
+      - notebooks/full_catalog.ipynb
       - notebooks/maintenance_ledger/co2_low_temperature_20260813.json
       - notebooks/notebook_maintenance_ledger.json
       - .github/workflows/co2-low-temperature-notebook-validation.yml

@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - notebooks/fielddevelopment/northern_lights/**
-      - notebooks/examples_of_NeqSim_in_Colab.ipynb
+      - notebooks/full_catalog.ipynb
       - notebooks/maintenance_ledger/northern_lights_open_data_20260815.json
       - notebooks/notebook_maintenance_ledger.json
       - .github/workflows/northern-lights-open-data-notebook-validation.yml
