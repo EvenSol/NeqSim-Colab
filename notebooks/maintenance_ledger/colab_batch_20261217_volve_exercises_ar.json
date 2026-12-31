@@ -85,7 +85,7 @@
    ]
   },
   {
-   "path": "notebooks/excercise/Design_of_a_separation_process_in_HYSYS.ipynb",
+   "path": "notebooks/exercises/Design_of_a_separation_process_in_HYSYS.ipynb",
    "verified_date": "2026-12-17",
    "verified_at_utc": "2026-12-17T11:56:32Z",
    "neqsim_version": "3.31.0",
@@ -112,7 +112,7 @@
    ]
   },
   {
-   "path": "notebooks/excercise/Design_of_a_TEG_dehydration_process.ipynb",
+   "path": "notebooks/exercises/Design_of_a_TEG_dehydration_process.ipynb",
    "verified_date": "2026-12-17",
    "verified_at_utc": "2026-12-17T11:56:32Z",
    "neqsim_version": "3.31.0",
@@ -160,7 +160,7 @@
  ],
  "previous_entries": [
   {
-   "path": "notebooks/excercise/Design_of_a_TEG_dehydration_process.ipynb",
+   "path": "notebooks/exercises/Design_of_a_TEG_dehydration_process.ipynb",
    "verified_date": "2026-07-28",
    "verified_at_utc": "2026-07-28T05:06:57Z",
    "neqsim_version": "3.16.0",
@@ -184,7 +184,7 @@
     "mode": "direct atomic connector-backed fast-forward commit",
     "commit": "the commit containing this ledger entry",
     "files": [
-     "notebooks/excercise/Design_of_a_TEG_dehydration_process.ipynb",
+     "notebooks/exercises/Design_of_a_TEG_dehydration_process.ipynb",
      "notebooks/examples_of_NeqSim_in_Colab.ipynb",
      "notebooks/notebook_maintenance_ledger.json"
     ]
@@ -282,7 +282,7 @@
    "moved_from": "part-001.json"
   },
   {
-   "path": "notebooks/excercise/Design_of_a_separation_process_in_HYSYS.ipynb",
+   "path": "notebooks/exercises/Design_of_a_separation_process_in_HYSYS.ipynb",
    "verified_date": "2026-08-01",
    "verified_at_utc": "2026-08-01T08:25:04Z",
    "neqsim_version": "3.16.0",
@@ -391,7 +391,7 @@
     "mode": "draft pull request",
     "branch": "automation/repair-separation-design-exercise",
     "files": [
-     "notebooks/excercise/Design_of_a_separation_process_in_HYSYS.ipynb",
+     "notebooks/exercises/Design_of_a_separation_process_in_HYSYS.ipynb",
      "notebooks/notebook_maintenance_ledger.json"
     ]
    },
