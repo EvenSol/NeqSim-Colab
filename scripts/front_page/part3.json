@@ -1,0 +1,154 @@
+{
+ "sections": [
+  {
+   "title": "3.1 Heat and mass transfer",
+   "intro": "Heat transfer coefficients, mass transfer and non-equilibrium thermodynamics.",
+   "items": [
+    [
+     "Intermediate",
+     "thermodynamics/heatTransfer.ipynb",
+     "Heat transfer",
+     "Cool a gas in a heat exchanger and follow the energy balance."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/massTransfer.ipynb",
+     "Mass transfer",
+     "Diffusion and convective mass-transfer coefficients."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/Nonequilibriumthermodynamics.ipynb",
+     "Non-equilibrium thermodynamics",
+     "Entropy production and coupled fluxes."
+    ],
+    [
+     "",
+     "https://ht.readthedocs.io/",
+     "Engineering calculations using the Python heat transfer package",
+     "Documentation of the Python ht heat-transfer package."
+    ]
+   ]
+  },
+  {
+   "title": "3.2 Fluid mechanics and pipe flow",
+   "intro": "From single-phase pressure drop to transient multiphase flow in pipelines.",
+   "items": [
+    [
+     "Beginner",
+     "fluidflow/FluidMechanics.ipynb",
+     "Fluid mechanics",
+     "Reynolds number, pressure drop, static head and velocity limits."
+    ],
+    [
+     "Beginner",
+     "fluidflow/singlephaseflow.ipynb",
+     "Single phase pipe flow",
+     "Pressure and temperature along a 50 km gas line."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/pipeflow.ipynb",
+     "Pressure drop in gas pipelines",
+     "Pressure drop, capacity and line pack of a 700 km export pipeline."
+    ],
+    [
+     "Intermediate",
+     "process/fluidsandneqsim.ipynb",
+     "Calculation of flow in fittings, valves, orifice plates etc.",
+     "Flow through valves, pipes, fittings and orifices."
+    ],
+    [
+     "",
+     "https://fluids.readthedocs.io/",
+     "Engineering calculations using the Python Fluids package",
+     "Documentation of the Python fluids package."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/multiphaseflow.ipynb",
+     "Multi phase pipe flow",
+     "Three-phase pipe flow: holdup, flow regimes and pressure drop."
+    ],
+    [
+     "Advanced",
+     "fluidflow/pipeline_evaporation_and_gas_dissolution.ipynb",
+     "Finite-rate pipeline evaporation and gas dissolution",
+     "Evaporation of droplets and dissolution of gas bubbles in pipelines."
+    ],
+    [
+     "Advanced",
+     "process/transient_multiphase_flow_tutorial.ipynb",
+     "Transient multiphase flow with NeqSim's drift-flux and two-fluid models",
+     "Transient gas-condensate flow with drift-flux and two-fluid models."
+    ],
+    [
+     "Intermediate",
+     "process/water_hammer_simulation_tutorial.ipynb",
+     "Water hammer with NeqSim",
+     "Pressure surges when a valve closes."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/FIVcalc.ipynb",
+     "Flow induced vibrations (FIV)",
+     "Screen piping for flow-induced vibration."
+    ],
+    [
+     "Advanced",
+     "fluidflow/tonal_aeroacoustic_root_cause_gate.ipynb",
+     "Tonal valve and piping noise: evidence-gated PEPR workflow",
+     "Investigate tonal noise from valves and piping."
+    ]
+   ]
+  },
+  {
+   "title": "3.3 CFD and finite-element analysis with NeqSim properties",
+   "intro": "NeqSim supplies fluid properties and boundary conditions to OpenFOAM, FEniCSx and other field solvers.",
+   "items": [
+    [
+     "Advanced",
+     "fluidflow/neqsim_openfoam_cfd.ipynb",
+     "NeqSim + OpenFOAM CFD with inline flow graphics",
+     "Natural-gas CFD in OpenFOAM with NeqSim fluid properties."
+    ],
+    [
+     "Advanced",
+     "fluidflow/neqsim_cadquery_gmsh_openfoam_workflow.ipynb",
+     "Parametric CAD-to-CFD workflow with NeqSim, CadQuery, Gmsh, and OpenFOAM",
+     "From CAD model to mesh and CFD run with NeqSim properties."
+    ],
+    [
+     "Advanced",
+     "fluidflow/pid_datasheet_to_cad_cfd_neqsim.ipynb",
+     "P&ID and mechanical datasheet to CAD and CFD with NeqSim",
+     "From P&ID and datasheets to CAD and CFD."
+    ],
+    [
+     "Advanced",
+     "fluidflow/neqsim_openfoam_compressor_inlet_wet_gas.ipynb",
+     "Wet-gas centrifugal-compressor inlet with NeqSim and OpenFOAM",
+     "Liquid carried into a compressor inlet, studied with CFD."
+    ],
+    [
+     "Advanced",
+     "fluidflow/neqsim_openfoam_flashing_valve.ipynb",
+     "Liquid-valve bubble formation with NeqSim and OpenFOAM",
+     "Cavitation and flashing inside a liquid valve."
+    ],
+    [
+     "Advanced",
+     "fluidflow/finite_element_methods_oil_gas_neqsim.ipynb",
+     "Finite-element methods for oil & gas engineering with NeqSim",
+     "Finite-element methods for oil and gas problems."
+    ],
+    [
+     "Advanced",
+     "fluidflow/neqsim_fenicsx_fem_pipeline.ipynb",
+     "NeqSim + finite elements: local pipeline FEM",
+     "A local finite-element model of a pipeline with NeqSim boundaries."
+    ]
+   ]
+  }
+ ]
+}

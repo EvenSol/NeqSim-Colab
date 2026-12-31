@@ -24,7 +24,6 @@ BRANCH = "claude/dreamy-cori-ngsi95"
 REPO = "EvenSol/NeqSim-Colab"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/figures/front_page"
 START = "start_here_prototype.ipynb"
-PART1 = "catalog/part1_getting_started_prototype.ipynb"
 FULL = "examples_of_NeqSim_in_Colab.ipynb"
 
 
@@ -32,21 +31,63 @@ def colab(path, branch="master"):
     return f"https://colab.research.google.com/github/{REPO}/blob/{branch}/notebooks/{path}"
 
 
-# name, title, subtitle, colour
+# name, title, parts, colour; one card and one catalog page each
 CARDS = [
-    ("basics", "Getting started", "Part 1", "#2563eb"),
-    ("thermo", "Thermodynamics", "Parts 2-3", "#7c3aed"),
-    ("reservoir", "Reservoir", "Part 4", "#92400e"),
-    ("wells", "Wells & subsea", "Part 5", "#0f766e"),
-    ("equipment", "Equipment", "Part 6", "#c2410c"),
-    ("process", "Processing", "Part 7", "#b45309"),
-    ("dynamics", "Dynamics & control", "Part 8", "#4f46e5"),
-    ("transport", "Transport & sales", "Part 9", "#0369a1"),
-    ("safety", "Safety", "Part 10", "#b91c1c"),
-    ("energy", "Energy transition", "Part 11", "#15803d"),
-    ("digital", "Digital twins & AI", "Part 12", "#0e7490"),
-    ("field", "Field development", "Parts 13-14", "#475569"),
+    ("basics", "Getting started", [1], "#2563eb"),
+    ("thermo", "Thermodynamics", [2, 3], "#7c3aed"),
+    ("reservoir", "Reservoir", [4], "#92400e"),
+    ("wells", "Wells & subsea", [5], "#0f766e"),
+    ("equipment", "Equipment", [6], "#c2410c"),
+    ("process", "Processing", [7], "#b45309"),
+    ("dynamics", "Dynamics & control", [8], "#4f46e5"),
+    ("transport", "Transport & sales", [9], "#0369a1"),
+    ("safety", "Safety", [10], "#b91c1c"),
+    ("energy", "Energy transition", [11], "#15803d"),
+    ("digital", "Digital twins & AI", [12], "#0e7490"),
+    ("field", "Field development", [13, 14], "#475569"),
 ]
+
+PART_TITLES = {
+    1: "Getting started",
+    2: "Thermodynamic fundamentals",
+    3: "Heat transfer, mass transfer and fluid flow",
+    4: "Exploration, reservoir fluids and reservoirs",
+    5: "Wells, subsea and flow assurance",
+    6: "Process equipment",
+    7: "Process simulation and gas processing",
+    8: "Dynamic simulation, control and optimization",
+    9: "Transport, product quality, metering and sales",
+    10: "Safety, risk, materials and standards",
+    11: "Power, emissions and the energy transition",
+    12: "Operations, digital twins and AI",
+    13: "Field development and value chain studies",
+    14: "Exercises and course material",
+}
+
+PLANNED = [
+    "Material selection in gas processing",
+    "Machine learning and PVT",
+    "Process design basis, and process design in a field development scenario",
+    "Field development case 3 (sales gas and power from shore)",
+    "Field development case 4 (hydrogen production with power from shore or wind)",
+    "Offshore field and onshore NGL process",
+    "Energy Institute guideline for flow-induced vibration (FIV) control in production",
+    "NORSOK I-106 fiscal metering systems for hydrocarbon liquid and gas",
+    "ISO 13703 design and installation of piping systems on offshore production platforms",
+    "Monitoring of the cricondenbar of natural gas and of TEG dehydration processes",
+    "AI for anomaly detection, virtual measurements, self-adjusting control and leak prediction",
+]
+
+
+def subtitle(parts):
+    return f"Part {parts[0]}" if len(parts) == 1 else f"Parts {parts[0]}-{parts[-1]}"
+
+
+def page(name, parts):
+    numbers = "_".join(str(n) for n in parts)
+    stem = "getting_started" if name == "basics" else name
+    return f"catalog/part{numbers}_{stem}_prototype.ipynb"
+
 
 # start-page thumbnails: name, notebook, index of the saved figure, caption
 BEST = [
@@ -144,9 +185,9 @@ plt.show()'''
 
 def start_page():
     cards = []
-    for name, title, subtitle, _ in CARDS:
-        target = colab(PART1, BRANCH) if name == "basics" else colab(FULL)
-        cards.append(f"[![{title}, {subtitle}]({RAW}/card_{name}.png)]({target})")
+    for name, title, parts, _ in CARDS:
+        target = colab(page(name, parts), BRANCH)
+        cards.append(f"[![{title}, {subtitle(parts)}]({RAW}/card_{name}.png)]({target})")
     best = [f"[![{title}]({RAW}/thumb_{name}.png)]({colab(path)})<br>**{title}**<br>{level}"
             for name, path, _, title, level in BEST]
 
@@ -169,8 +210,7 @@ def start_page():
            "> Prototype of a new front page. The current page is the "
            f"[full catalog]({colab(FULL)})."),
         md("readers", "## Start here\n\n" + readers),
-        md("chain", "## Browse by topic\n\nFrom reservoir to market. Click a card. In this prototype only "
-           "**Getting started** has its new page; the other cards open the current catalog.\n\n"
+        md("chain", "## Browse by topic\n\nFrom reservoir to market. Click a card.\n\n"
            + grid(cards, 4)),
         md("best", "## Good first notebooks\n\n" + grid(best, 3)),
         md("try", "## Try it now\n\nPress ▶ on the cell below. The first run installs NeqSim. Double-click the cell to see the code."),
@@ -185,22 +225,55 @@ def start_page():
     write(START, cells, "NeqSim in Colab")
 
 
-def part_page():
-    data = json.loads((Path(__file__).parent / "part1.json").read_text(encoding="utf-8"))
-    mark = {"Beginner": "🟢 Beginner", "Intermediate": "🟡 Intermediate", "Advanced": "🔴 Advanced"}
-    cells = [md("title", badge(PART1) + f'\n\n<img src="{RAW}/card_basics.png" width="260" alt="Getting started">\n\n'
-                "# Part 1 · Getting started\n\n"
-                f"[← Start page]({colab(START, BRANCH)})\n\n"
-                "Start with the 🟢 notebooks. 🟡 assumes you can already make and flash a fluid; "
-                "🔴 combines many tools. The levels are a first proposal.")]
-    for number, section in enumerate(data["sections"], 1):
-        rows = ["| Level | Notebook | What you learn |", "|:---|:---|:---|"]
-        for level, path, title, summary in section["items"]:
-            if not (NB / path).is_file():
-                raise FileNotFoundError(path)
-            rows.append(f"| {mark[level]} | [{title}]({colab(path)}) | {summary} |")
-        cells.append(md(f"section{number}", f"## {section['title']}\n\n{section['intro']}\n\n" + "\n".join(rows)))
-    write(PART1, cells, "Part 1 - Getting started")
+def cell_text(text):
+    return text.replace("|", "\\|")
+
+
+def notebook_link(path):
+    if path.startswith("http"):
+        return path
+    if not (NB / path).is_file():
+        raise FileNotFoundError(path)
+    return colab(path)
+
+
+def catalog_page(index):
+    name, title, parts, _ = CARDS[index]
+    mark = {"Beginner": "🟢 Beginner", "Intermediate": "🟡 Intermediate",
+            "Advanced": "🔴 Advanced", "": "🔗 Resource"}
+
+    def other(card):
+        return colab(page(card[0], card[2]), BRANCH)
+
+    navigation = [f"[⌂ Start page]({colab(START, BRANCH)})"]
+    if index:
+        navigation.insert(0, f"[← {CARDS[index - 1][1]}]({other(CARDS[index - 1])})")
+    if index + 1 < len(CARDS):
+        navigation.append(f"[{CARDS[index + 1][1]} →]({other(CARDS[index + 1])})")
+    navigation = " · ".join(navigation)
+    path = page(name, parts)
+    cells = [md("title", badge(path)
+                + f'\n\n<img src="{RAW}/card_{name}.png" width="260" alt="{title}">\n\n'
+                f"# {title}\n\n{navigation}\n\n"
+                "🟢 Beginner · 🟡 assumes you can already make and flash a fluid · "
+                "🔴 combines many tools or goes deep · 🔗 outside this repository. "
+                "The levels are a first proposal.")]
+    for part in parts:
+        data = json.loads((Path(__file__).parent / f"part{part}.json").read_text(encoding="utf-8"))
+        cells.append(md(f"part{part}", f"# Part {part} · {PART_TITLES[part]}"))
+        for number, section in enumerate(data["sections"], 1):
+            rows = ["| Level | Notebook | What you learn |", "|:---|:---|:---|"]
+            for level, target, item, summary in section["items"]:
+                rows.append(f"| {mark[level]} | [{cell_text(item)}]({notebook_link(target)}) "
+                            f"| {cell_text(summary)} |")
+            intro = section["intro"] + "\n\n" if section["intro"] else ""
+            cells.append(md(f"part{part}-section{number}",
+                            f"## {section['title']}\n\n{intro}" + "\n".join(rows)))
+    if 14 in parts:
+        cells.append(md("planned", "## Planned topics\n\nNo notebook yet. Contributions are welcome.\n\n"
+                        + "\n".join(f"* {topic}" for topic in PLANNED)))
+    cells.append(md("foot", navigation))
+    write(path, cells, title)
 
 
 def write(name, cells, title):
@@ -222,9 +295,10 @@ def write(name, cells, title):
 
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
-    for card in CARDS:
-        draw_card(*card)
+    for name, title, parts, colour in CARDS:
+        draw_card(name, title, subtitle(parts), colour)
     for name, path, index, _, _ in BEST:
         thumbnail(name, path, index)
     start_page()
-    part_page()
+    for index in range(len(CARDS)):
+        catalog_page(index)

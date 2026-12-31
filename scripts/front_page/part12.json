@@ -1,0 +1,172 @@
+{
+ "sections": [
+  {
+   "title": "12.1 Operations and asset management",
+   "intro": "Commissioning, operation, maintenance and decommissioning of facilities.",
+   "items": [
+    [
+     "Intermediate",
+     "operations/operations_asset_management_with_neqsim.ipynb",
+     "Operations and asset management with NeqSim and Python",
+     "Maintenance, reliability and capacity over a plant's life."
+    ],
+    [
+     "Intermediate",
+     "operations/facility_lifecycle_commissioning_to_decommissioning.ipynb",
+     "Facility lifecycle from commissioning to decommissioning",
+     "From commissioning to decommissioning."
+    ],
+    [
+     "Intermediate",
+     "process/heat_exchanger_condition_monitoring.ipynb",
+     "Condition-based monitoring of heat exchangers with NeqSim",
+     "Detect fouling in heat exchangers from plant data."
+    ]
+   ]
+  },
+  {
+   "title": "12.2 Online simulation and digital twins",
+   "intro": "Running models against plant data, reconciling measurements and building digital twins.",
+   "items": [
+    [
+     "Intermediate",
+     "process/onlineprocesssimulation.ipynb",
+     "Online oil-stabilization simulation with NeqSim",
+     "Run a model against live inputs."
+    ],
+    [
+     "Advanced",
+     "process/online_process_simulation_demo1.ipynb",
+     "Implementing effective online process simulations",
+     "Strategies for online process simulation."
+    ],
+    [
+     "Intermediate",
+     "process/digital_twin_model_vs_measurement.ipynb",
+     "Digital twin model vs measurement",
+     "Build and monitor a compressor digital twin."
+    ],
+    [
+     "Advanced",
+     "process/data_reconciliation_bayesian_digital_twin.ipynb",
+     "Plant-data reconciliation and a Bayesian digital twin",
+     "Clean plant data and calibrate a model statistically."
+    ],
+    [
+     "Intermediate",
+     "AI/NeqSim_and_Seeq.ipynb",
+     "NeqSim and Data Analytics using Seeq",
+     "Use NeqSim with Seeq data."
+    ],
+    [
+     "Intermediate",
+     "AI/IoT_and_Industry4.0_with_NeqSim.ipynb",
+     "IoT and Industry 4.0 with NeqSim",
+     "Soft sensors and digital twins."
+    ],
+    [
+     "Intermediate",
+     "AI/Real_Time_process_monitoring_for_operational_safety_and_compliance.ipynb",
+     "Real-Time process monitoring for operational safety and compliance",
+     "Monitor a process for safety and compliance."
+    ],
+    [
+     "Advanced",
+     "advanced_analytics/neqsim_timeseriesanalysis_large_process.ipynb",
+     "NeqSim × Equinor TimeSeriesAnalysis: large-process analytics",
+     "System identification and control on a large plant."
+    ]
+   ]
+  },
+  {
+   "title": "12.3 Machine learning and surrogate models",
+   "intro": "Training machine-learning models on NeqSim results and using them inside process models.",
+   "items": [
+    [
+     "Intermediate",
+     "process/Machine_learning_and_process_simulation.ipynb",
+     "Machine learning and process simulation",
+     "Predict TEG plant results with machine learning."
+    ],
+    [
+     "Intermediate",
+     "process/heat_exchanger_ml_external_unit.ipynb",
+     "Machine-learning-driven heat exchanger unit operations",
+     "Use a machine-learned heat exchanger in a process."
+    ],
+    [
+     "Advanced",
+     "process/AIgasprocessing.ipynb",
+     "AI-assisted gas-processing simulation and design with NeqSim",
+     "AI-assisted simulation and design."
+    ],
+    [
+     "Advanced",
+     "process/advanced_ml_process_surrogates.ipynb",
+     "ML and surrogate modelling of process plants",
+     "Surrogate models of a whole plant."
+    ],
+    [
+     "Advanced",
+     "performance/tornadovm_gpu_property_batches.ipynb",
+     "NeqSim and TornadoVM: GPU property batches",
+     "Run property calculations on a GPU."
+    ]
+   ]
+  },
+  {
+   "title": "12.4 AI agents and NeqSim",
+   "intro": "Language-model agents that set up, run and check NeqSim calculations.",
+   "items": [
+    [
+     "Advanced",
+     "AI/agentic_neqsim_workflow_demo.ipynb",
+     "Agentic process simulation with NeqSim",
+     "Let an agent operate a process model safely."
+    ],
+    [
+     "Advanced",
+     "AI/continuous_agentic_compressor_live_task.ipynb",
+     "Continuous agentic compressor task",
+     "An agent working on a compressor study over time."
+    ],
+    [
+     "Advanced",
+     "AI/agentic_asset_team_tieback_and_debottlenecking.ipynb",
+     "The AI Asset Team: tie-back, debottlenecking and replanning",
+     "An agent team on a tie-back study."
+    ]
+   ]
+  },
+  {
+   "title": "12.5 NeqSim APIs and services",
+   "intro": "Exposing NeqSim calculations as web services.",
+   "items": [
+    [
+     "Intermediate",
+     "API/NeqSimPVTAPI.ipynb",
+     "NeqSim PVT API: from a TP flash to a full PVT lab report",
+     "A web service for PVT calculations."
+    ],
+    [
+     "Advanced",
+     "API/NeqSimProcessAPI.ipynb",
+     "NeqSim Process API: validated engineering calculation services",
+     "A web service for process calculations."
+    ],
+    [
+     "",
+     "https://github.com/EvenSol/NeqSim-Colab/tree/master/API/python",
+     "How to create an API using NeqSim and Python",
+     "Example of a Python API with NeqSim."
+    ],
+    [
+     "",
+     "https://github.com/EvenSol/NeqSim-Colab/tree/master/API/java",
+     "How to create an API using NeqSim and Java",
+     "Example of a Java API with NeqSim."
+    ]
+   ]
+  }
+ ]
+}

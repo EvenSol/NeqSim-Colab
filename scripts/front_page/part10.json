@@ -1,0 +1,262 @@
+{
+ "sections": [
+  {
+   "title": "10.1 Process safety",
+   "intro": "Blowdown, relief, emergency shutdown, HIPPS, HAZOP and consequence analysis.",
+   "items": [
+    [
+     "Intermediate",
+     "process/neqsim_process_safety_design.ipynb",
+     "Process safety design with NeqSim: relief, blowdown, fire and flare",
+     "Relief, blowdown, fire and flare calculations."
+    ],
+    [
+     "Intermediate",
+     "process/Vessel_Blowdown_API521.ipynb",
+     "Vessel blowdown and depressurization (API 521)",
+     "Depressurise a vessel and find the lowest temperature."
+    ],
+    [
+     "Intermediate",
+     "process/ESD_PSV_Process_Safety_Demo.ipynb",
+     "ESD, PSV, and controlled gas depressurization with NeqSim",
+     "Relief valves and emergency shutdown in action."
+    ],
+    [
+     "Beginner",
+     "process/ESD_Fire_Alarm_System_Tutorial.ipynb",
+     "Fire and gas detection, ESD voting, blowdown and flare response",
+     "Detectors, voting logic, blowdown and flare."
+    ],
+    [
+     "Beginner",
+     "process/Alarm_Handling_NeqSim.ipynb",
+     "Alarm handling, detector voting and gas-leak response",
+     "Alarm handling and gas leak response."
+    ],
+    [
+     "Intermediate",
+     "process/HIPPS_Safety_Simulations.ipynb",
+     "High Integrity Pressure Protection System (HIPPS) and process simulation",
+     "High-integrity pressure protection."
+    ],
+    [
+     "Beginner",
+     "process/hazop_workshop_with_neqsim.ipynb",
+     "Facilitator-ready HAZOP workshop with NeqSim",
+     "Learn to run a HAZOP with calculated consequences."
+    ],
+    [
+     "Intermediate",
+     "process/loss_of_containment_consequence_analysis.ipynb",
+     "Loss of containment: from a hole in the pipe to individual risk",
+     "From a leak to individual risk."
+    ],
+    [
+     "Intermediate",
+     "process/barrier_performance_and_esd_response_time.ipynb",
+     "Barrier performance and ESD response-time verification with NeqSim",
+     "Check that safety barriers act fast enough."
+    ],
+    [
+     "Intermediate",
+     "process/bowtie_lopa_sif_risk_analysis.ipynb",
+     "Bow-tie, LOPA, and safety-instrumented risk analysis with NeqSim",
+     "Bow-tie and layers of protection analysis."
+    ],
+    [
+     "Advanced",
+     "process/integrated_sil_esd_hipps_depressurization_study.ipynb",
+     "Integrated SIL, ESD, HIPPS, and depressurization safety study",
+     "A combined SIL, ESD, HIPPS and blowdown study."
+    ],
+    [
+     "Intermediate",
+     "process/dexpi_demo.ipynb",
+     "DEXPI standard: NeqSim to DEXPI XML and pyDEXPI",
+     "Export a model to the DEXPI P&ID standard."
+    ],
+    [
+     "Advanced",
+     "process/dexpi_safety_study_workflow.ipynb",
+     "DEXPI P&ID to safety-study workflow with NeqSim",
+     "From a DEXPI P&ID to a safety study."
+    ],
+    [
+     "Advanced",
+     "risk/neqsim_risk_framework_complete.ipynb",
+     "NeqSim risk framework: process risk, availability, LOPA and SIS",
+     "Process risk, availability and safety systems."
+    ]
+   ]
+  },
+  {
+   "title": "10.2 Release source terms and dispersion",
+   "intro": "Gas release rates from NeqSim feeding dispersion and CFD tools.",
+   "items": [
+    [
+     "Advanced",
+     "safety/neqsim_live_safety_source_terms.ipynb",
+     "Live safety source terms with NeqSim",
+     "Release rates from a running process model."
+    ],
+    [
+     "Advanced",
+     "safety/separator_release_openfoam_dispersion.ipynb",
+     "Separator gas release and OpenFOAM dispersion",
+     "Gas dispersion after a separator leak."
+    ]
+   ]
+  },
+  {
+   "title": "10.3 Materials and corrosion",
+   "intro": "CO2 corrosion, elemental sulfur and material integrity.",
+   "items": [
+    [
+     "Intermediate",
+     "material/corrosionandthermo.ipynb",
+     "CO₂ corrosion, inhibition, and pipeline integrity",
+     "CO2 corrosion, inhibition and pipeline integrity."
+    ],
+    [
+     "Intermediate",
+     "material/elemental_sulfur.ipynb",
+     "Elemental sulfur (S8) deposition in natural gas processing",
+     "When elemental sulfur deposits in gas systems."
+    ]
+   ]
+  },
+  {
+   "title": "10.4 Standards",
+   "intro": "NORSOK and API checks calculated with NeqSim.",
+   "items": [
+    [
+     "Intermediate",
+     "standards/norsokP0002.ipynb",
+     "NORSOK P-002 process-system design screening with NeqSim",
+     "Screen a design against NORSOK P-002."
+    ],
+    [
+     "Intermediate",
+     "standards/technicalsafetyP0001.ipynb",
+     "NORSOK S-001 technical-safety screening with NeqSim",
+     "Screen safety requirements from NORSOK S-001."
+    ],
+    [
+     "Intermediate",
+     "standards/API521_thermal_expansion.ipynb",
+     "API 521 blocked-liquid thermal-expansion and relief screening with NeqSim",
+     "Pressure build-up in trapped liquid (API 521)."
+    ],
+    [
+     "Intermediate",
+     "standards/standards_based_engineering_checks.ipynb",
+     "Standards-based gas-line and relief screening with NeqSim",
+     "Line and relief checks against standards."
+    ]
+   ]
+  },
+  {
+   "title": "10.5 Fire safety engineering",
+   "intro": "A connected series of 16 notebooks on fire loads, relief, blowdown, rupture and fire protection. Start with the overview. Educational and preliminary engineering use only, with no claim of compliance with any standard.",
+   "items": [
+    [
+     "Beginner",
+     "firesafety/00_fire_safety_overview.ipynb",
+     "00. Overview and learning path",
+     "Start here: the fire safety series and its learning path."
+    ],
+    [
+     "Beginner",
+     "firesafety/01_introduction_to_fire_safety.ipynb",
+     "01. Introduction to fire safety engineering with NeqSim",
+     "The basics of fire safety engineering."
+    ],
+    [
+     "Intermediate",
+     "firesafety/02_api521_fire_relief.ipynb",
+     "02. API 521 fire-case heat input and emergency relief",
+     "Heat input and relief sizing for a fire case."
+    ],
+    [
+     "Intermediate",
+     "firesafety/03_pool_fire_radiation.ipynb",
+     "03. Pool fire modelling and thermal radiation",
+     "Model pool fires and their radiation."
+    ],
+    [
+     "Intermediate",
+     "firesafety/04_jet_fire_radiation.ipynb",
+     "04. Jet fire modelling and thermal radiation",
+     "Model jet fires and their radiation."
+    ],
+    [
+     "Intermediate",
+     "firesafety/05_transient_equipment_heating.ipynb",
+     "05. Transient heating of process equipment exposed to fire",
+     "How equipment heats up in a fire."
+    ],
+    [
+     "Intermediate",
+     "firesafety/06_passive_fire_protection.ipynb",
+     "06. Passive fire protection and insulation thickness",
+     "Size passive fire protection."
+    ],
+    [
+     "Intermediate",
+     "firesafety/07_blowdown_under_fire.ipynb",
+     "07. Emergency depressurization and blowdown",
+     "Blowdown while exposed to fire."
+    ],
+    [
+     "Intermediate",
+     "firesafety/08_vessel_integrity.ipynb",
+     "08. Pressure vessel integrity during fire exposure",
+     "Whether a vessel survives a fire."
+    ],
+    [
+     "Intermediate",
+     "firesafety/09_pipelines_piping_risers.ipynb",
+     "09. Fire exposure of pipelines, piping and risers",
+     "Fire on pipelines, piping and risers."
+    ],
+    [
+     "Intermediate",
+     "firesafety/10_psv_and_flare.ipynb",
+     "10. Relief valve and flare system behaviour during fire",
+     "Relief valve and flare behaviour in a fire."
+    ],
+    [
+     "Intermediate",
+     "firesafety/11_escalation_domino.ipynb",
+     "11. Fire escalation and domino effects",
+     "How a fire spreads between equipment."
+    ],
+    [
+     "Intermediate",
+     "firesafety/12_firewater_deluge.ipynb",
+     "12. Firewater and deluge system performance",
+     "Performance of firewater and deluge."
+    ],
+    [
+     "Intermediate",
+     "firesafety/13_hydrogen_lng_co2.ipynb",
+     "13. Fire safety for hydrogen, LNG and CO₂ facilities",
+     "Fire safety for hydrogen, LNG and CO2."
+    ],
+    [
+     "Advanced",
+     "firesafety/14_integrated_plant_study.ipynb",
+     "14. Integrated dynamic fire study of a process plant",
+     "A full dynamic fire study of a plant."
+    ],
+    [
+     "Advanced",
+     "firesafety/15_uncertainty_sensitivity.ipynb",
+     "15. Uncertainty and sensitivity analysis",
+     "Uncertainty in fire calculations."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "sections": [
+  {
+   "title": "8.1 Dynamic process simulation",
+   "intro": "Transient behaviour of separators, compressors and complete systems.",
+   "items": [
+    [
+     "Beginner",
+     "process/singlecomponent.ipynb",
+     "Pure component operations",
+     "How a pure fluid such as propane behaves in process equipment."
+    ],
+    [
+     "Intermediate",
+     "process/singlecomponent_dyn.ipynb",
+     "Pure-component dynamic operations",
+     "Dynamic operation and blowdown with pure fluids."
+    ],
+    [
+     "Beginner",
+     "process/dynamicsimul.ipynb",
+     "Simulations of dynamic operation of a separator",
+     "Introduction to dynamic simulation and control."
+    ],
+    [
+     "Intermediate",
+     "process/dynsep.ipynb",
+     "Dynamic control of an oil and gas separator",
+     "Control the liquid level in a separator."
+    ],
+    [
+     "Intermediate",
+     "process/dynamiccompressor.ipynb",
+     "Compressor maps and dynamic operation",
+     "Compressor maps, anti-surge and dynamics."
+    ],
+    [
+     "Advanced",
+     "process/dynamiccompressor_dyn.ipynb",
+     "Dynamic compressor maps and anti-surge control",
+     "Anti-surge control of a compressor, step by step."
+    ],
+    [
+     "Advanced",
+     "process/dynamic_compressor_discharge_volume_control.ipynb",
+     "Dynamic compressor discharge volume and pressure control with NeqSim",
+     "Pressure control through the discharge volume."
+    ],
+    [
+     "Intermediate",
+     "process/Untitled50.ipynb",
+     "Compressor with a recycle (spillback) loop",
+     "Recycle loops and anti-surge recycle."
+    ],
+    [
+     "Advanced",
+     "process/dynamic_external_unit_operation.ipynb",
+     "Custom external unit operation in dynamic simulation",
+     "Connect a Python unit to a dynamic model."
+    ],
+    [
+     "Intermediate",
+     "process/processdynamicsimul.ipynb",
+     "From a steady-state plant model to a dynamic study of one section",
+     "Turn part of a steady model into a dynamic study."
+    ],
+    [
+     "Advanced",
+     "process/integrated_dynamic_surf_topside_control.ipynb",
+     "Integrated dynamic SURF–topside–control simulation",
+     "A coupled dynamic model from subsea to topside."
+    ]
+   ]
+  },
+  {
+   "title": "8.2 Process control",
+   "intro": "Feedback control, model predictive control and data-driven control.",
+   "items": [
+    [
+     "Beginner",
+     "process/process_control_with_neqsim.ipynb",
+     "Process control fundamentals with NeqSim",
+     "Step tests and PI controller tuning."
+    ],
+    [
+     "Intermediate",
+     "process/process_control_with_neqsim_v2.ipynb",
+     "Control structures with NeqSim",
+     "Feedforward, cascade and other control structures."
+    ],
+    [
+     "Intermediate",
+     "process/model_predictive_controller_examples.ipynb",
+     "Model predictive control (MPC) in oil and gas",
+     "What model predictive control does."
+    ],
+    [
+     "Advanced",
+     "process/data_driven_control_strategies.ipynb",
+     "Data-driven separator pressure control with NeqSim",
+     "Control a separator using data-driven methods."
+    ],
+    [
+     "Advanced",
+     "process/RL_Process_Control.ipynb",
+     "Safe deep reinforcement learning for separator control",
+     "Deep reinforcement learning with safety limits."
+    ],
+    [
+     "Advanced",
+     "process/reinforcement_learning_integration.ipynb",
+     "Reinforcement learning for process control with NeqSim",
+     "Reinforcement learning compared with PI control."
+    ]
+   ]
+  },
+  {
+   "title": "8.3 Process logic and automation",
+   "intro": "Alarms, interlocks, sequences and scripted access to process models.",
+   "items": [
+    [
+     "Intermediate",
+     "process/NeqSim_Process_Logic_Demo.ipynb",
+     "Process logic and safeguarding with NeqSim",
+     "Interlocks and voting logic for safeguarding."
+    ],
+    [
+     "Intermediate",
+     "process/ProcessLogicIntegrated.ipynb",
+     "Process alarms, interlocks and sequential logic around a NeqSim model",
+     "Alarms, interlocks and sequences."
+    ],
+    [
+     "Intermediate",
+     "process/process_automation_api_demo.ipynb",
+     "Operating a NeqSim process through the automation API",
+     "Operate a model through the automation API."
+    ]
+   ]
+  },
+  {
+   "title": "8.4 Capacity, bottlenecks and optimization",
+   "intro": "Finding the limiting equipment and maximizing production within constraints.",
+   "items": [
+    [
+     "Intermediate",
+     "process/capacity_and_bottleneck_analysis.ipynb",
+     "Capacity and bottleneck analysis",
+     "Find the equipment that limits production."
+    ],
+    [
+     "Intermediate",
+     "process/neqsim_compressor_capacity_bottleneck_optimization.ipynb",
+     "Compressor capacity, bottlenecks and throughput optimisation",
+     "Compressor limits and maximum throughput."
+    ],
+    [
+     "Advanced",
+     "process/topside_utilization_and_eclipse_lift_curves.ipynb",
+     "Topside capacity, equipment utilization and Eclipse lift curves",
+     "Utilisation of every unit, plus lift curves."
+    ],
+    [
+     "Intermediate",
+     "reservoir/optimizationofoilandgasproduction.ipynb",
+     "Optimization of a field producing from both gas and oil reservoir",
+     "Optimise a field with oil and gas reservoirs."
+    ],
+    [
+     "Advanced",
+     "production/production_optimization_field_lifetime.ipynb",
+     "Production optimization of an oil field over its lifetime",
+     "Optimise oil production over 25 years."
+    ],
+    [
+     "Advanced",
+     "process/closed_loop_process_optimization.ipynb",
+     "Closed-loop process optimization",
+     "Optimise setpoints with constraints."
+    ],
+    [
+     "Advanced",
+     "process/external_nonlinear_process_optimization.ipynb",
+     "External nonlinear process optimization with SciPy and CasADi/IPOPT",
+     "Use SciPy and IPOPT on a process model."
+    ]
+   ]
+  }
+ ]
+}

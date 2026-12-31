@@ -1,0 +1,58 @@
+{
+ "sections": [
+  {
+   "title": "14.1 Exercises",
+   "intro": "",
+   "items": [
+    [
+     "Beginner",
+     "excercise/Excercise_Phase_Behaviour_of_Reservoir_Fluids (1).ipynb",
+     "Exercise 1: Phase behaviour of reservoir fluids",
+     "Properties, flashes and reservoir fluid types."
+    ],
+    [
+     "Intermediate",
+     "excercise/Design_of_a_separation_process_in_HYSYS.ipynb",
+     "Exercise 2: Design of a gas-oil separation process",
+     "Design a three-stage separation process."
+    ],
+    [
+     "Intermediate",
+     "excercise/Design_of_a_TEG_dehydration_process.ipynb",
+     "Exercise 3: Design of a TEG dehydration process",
+     "Design a TEG dehydration process."
+    ],
+    [
+     "Intermediate",
+     "excercise/calculationofphaseenvelopes.ipynb",
+     "Exercise 4: Export-gas phase envelopes and hydrocarbon dew-point control",
+     "Phase envelopes and dew-point control."
+    ],
+    [
+     "Intermediate",
+     "gasvaluechain/GasProcessingChain.ipynb",
+     "Exercise 5: Gas processing and the gas value chain",
+     "Follow gas from wellhead to sales."
+    ]
+   ]
+  },
+  {
+   "title": "14.2 TEP4185 - Gas Process Technology",
+   "intro": "",
+   "items": [
+    [
+     "",
+     "https://colab.research.google.com/drive/1c6OY3O1xX8nmaU5JadF3CIjaj4CSYb1Q?usp=sharing",
+     "NeqSim Thermodynamics",
+     "Course notebook on NeqSim thermodynamics."
+    ],
+    [
+     "",
+     "https://colab.research.google.com/drive/1ngKz_Ry8PkJwENdNXIkZpO8PmARiqyGr?usp=sharing",
+     "Pandas + NeqSim — Data‑driven Thermodynamics",
+     "Course notebook on pandas with NeqSim."
+    ]
+   ]
+  }
+ ]
+}
