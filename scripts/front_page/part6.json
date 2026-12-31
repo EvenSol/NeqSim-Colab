@@ -117,6 +117,18 @@
      "process/pumps.ipynb",
      "Liquid pumping with NeqSim",
      "Pump power, curves and control."
+    ],
+    [
+     "Intermediate",
+     "process/export_compressor_3stage_antisurge.ipynb",
+     "Three-stage export compressor with anti-surge recycle",
+     "Three stages on one shaft at variable speed."
+    ],
+    [
+     "Intermediate",
+     "process/export_compressor_3stage_single_speed.ipynb",
+     "Three-stage export compressor at fixed speed",
+     "Control pressure by throttling when speed cannot change."
     ]
    ]
   },

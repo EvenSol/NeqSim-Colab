@@ -273,7 +273,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--catalog",
         type=Path,
-        default=Path("notebooks/examples_of_NeqSim_in_Colab.ipynb"),
+        default=Path("notebooks/full_catalog.ipynb"),
     )
     parser.add_argument("--require-main-source", action="store_true")
     parser.add_argument(

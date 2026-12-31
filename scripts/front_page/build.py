@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the front-page prototype: card images, the start page and one catalog page.
+"""Build the main page: card images, the start page and one catalog page per topic.
 
 Run from the repository root: python scripts/front_page/build.py
 The code cell of the start page keeps its outputs while its source is unchanged.
@@ -19,12 +19,11 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[2]
 NB = ROOT / "notebooks"
 FIG = ROOT / "figures" / "front_page"
-# Change BRANCH to "master" before this is merged.
-BRANCH = "claude/dreamy-cori-ngsi95"
+BRANCH = "master"  # the links and images on the pages point at this branch
 REPO = "EvenSol/NeqSim-Colab"
 RAW = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/figures/front_page"
-START = "start_here_prototype.ipynb"
-FULL = "examples_of_NeqSim_in_Colab.ipynb"
+START = "examples_of_NeqSim_in_Colab.ipynb"
+FULL = "full_catalog.ipynb"
 
 
 def colab(path, branch="master"):
@@ -34,17 +33,20 @@ def colab(path, branch="master"):
 # name, title, parts, colour; one card and one catalog page each
 CARDS = [
     ("basics", "Getting started", [1], "#2563eb"),
-    ("thermo", "Thermodynamics", [2, 3], "#7c3aed"),
+    ("thermo", "Thermodynamics", [2], "#7c3aed"),
+    ("flow", "Flow & heat", [3], "#9333ea"),
     ("reservoir", "Reservoir", [4], "#92400e"),
     ("wells", "Wells & subsea", [5], "#0f766e"),
     ("equipment", "Equipment", [6], "#c2410c"),
     ("process", "Processing", [7], "#b45309"),
+    ("refining", "Oil refining", [15], "#9f1239"),
     ("dynamics", "Dynamics & control", [8], "#4f46e5"),
     ("transport", "Transport & sales", [9], "#0369a1"),
     ("safety", "Safety", [10], "#b91c1c"),
     ("energy", "Energy transition", [11], "#15803d"),
     ("digital", "Digital twins & AI", [12], "#0e7490"),
-    ("field", "Field development", [13, 14], "#475569"),
+    ("field", "Field development", [13], "#475569"),
+    ("exercises", "Exercises", [14], "#3f6212"),
 ]
 
 PART_TITLES = {
@@ -62,6 +64,7 @@ PART_TITLES = {
     12: "Operations, digital twins and AI",
     13: "Field development and value chain studies",
     14: "Exercises and course material",
+    15: "Oil refining",
 }
 
 PLANNED = [
@@ -86,7 +89,7 @@ def subtitle(parts):
 def page(name, parts):
     numbers = "_".join(str(n) for n in parts)
     stem = "getting_started" if name == "basics" else name
-    return f"catalog/part{numbers}_{stem}_prototype.ipynb"
+    return f"catalog/part{numbers}_{stem}.ipynb"
 
 
 # start-page thumbnails: name, notebook, index of the saved figure, caption
@@ -183,6 +186,14 @@ plt.grid(alpha=0.3)
 plt.show()'''
 
 
+def notebook_link(path):
+    if path.startswith("http"):
+        return path
+    if not (NB / path).is_file():
+        raise FileNotFoundError(path)
+    return colab(path)
+
+
 def start_page():
     cards = []
     for name, title, parts, _ in CARDS:
@@ -192,7 +203,7 @@ def start_page():
             for name, path, _, title, level in BEST]
 
     def link(path, text):
-        return f"[{text}]({colab(path)})"
+        return f"[{text}]({notebook_link(path)})"
 
     readers = "\n".join([
         "| I am… | Start with | Then |",
@@ -200,6 +211,7 @@ def start_page():
         f"| **New to NeqSim** | {link('howtouseneqsim.ipynb', 'How to use NeqSim')} | {link('test/first_test_neqsim.ipynb', 'First steps')} → {link('process/Separators.ipynb', 'a separator')} |",
         f"| **A student** | {link('valuechain/complete_oil_and_gas_value_chain_with_neqsim.ipynb', 'The value chain')} | {link('thermodynamics/LawsOfThermodynamics.ipynb', 'Laws of thermodynamics')} → {link('excercise/calculationofphaseenvelopes.ipynb', 'an exercise')} |",
         f"| **A process engineer** | {link('process/comparesimulations.ipynb', 'Build a process model')} | {link('process/unitOps.ipynb', 'Unit operations')} → {link('process/neqsim_process_safety_design.ipynb', 'process safety')} |",
+        f"| **Interested in refining** | {link('refining/01_introduction_to_refining.ipynb', 'Introduction to refining')} | {link('refining/02_crude_distillation_column.ipynb', 'Crude distillation')} → {link('refining/04_product_quality_and_blending.ipynb', 'blending')} |",
         f"| **A field development engineer** | {link('fielddevelopment/npv.ipynb', 'Gas tie-back NPV')} | {link('well/wellcalcs.ipynb', 'Wells')} → {link('fielddevelopment/rich_gas_field_power_from_shore.ipynb', 'a full field study')} |",
     ])
     source = EXAMPLE
@@ -207,17 +219,17 @@ def start_page():
         md("title", badge(START) + "\n\n# NeqSim in Colab\n\n"
            "**Learn energy, oil and gas with Python.** Calculate fluids, equipment and whole processes "
            "in your browser, with nothing to install on your computer.\n\n"
-           "> Prototype of a new front page. The current page is the "
-           f"[full catalog]({colab(FULL)})."),
+           f"Looking for something specific? The [full catalog]({colab(FULL, BRANCH)}) lists every notebook "
+           "with a detailed description and suggested learning paths."),
         md("readers", "## Start here\n\n" + readers),
         md("chain", "## Browse by topic\n\nFrom reservoir to market. Click a card.\n\n"
-           + grid(cards, 4)),
+           + grid(cards, 5)),
         md("best", "## Good first notebooks\n\n" + grid(best, 3)),
         md("try", "## Try it now\n\nPress ▶ on the cell below. The first run installs NeqSim. Double-click the cell to see the code."),
         {"cell_type": "code", "id": "example", "metadata": {"cellView": "form"}, "execution_count": None,
          "outputs": [], "source": source.splitlines(True)},
         md("more", "## More\n\n"
-           f"[Full catalog]({colab(FULL)}) · [NeqSim home page](https://equinor.github.io/neqsimhome/) · "
+           f"[Full catalog]({colab(FULL, BRANCH)}) · [NeqSim home page](https://equinor.github.io/neqsimhome/) · "
            f"[Ask a question](https://github.com/{REPO}/discussions) · "
            f"[Report a problem](https://github.com/{REPO}/issues) · "
            f"[Contribute a notebook]({colab('template.ipynb')})"),
@@ -227,14 +239,6 @@ def start_page():
 
 def cell_text(text):
     return text.replace("|", "\\|")
-
-
-def notebook_link(path):
-    if path.startswith("http"):
-        return path
-    if not (NB / path).is_file():
-        raise FileNotFoundError(path)
-    return colab(path)
 
 
 def catalog_page(index):

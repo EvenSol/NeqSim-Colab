@@ -69,6 +69,12 @@
      "process/integrated_dynamic_surf_topside_control.ipynb",
      "Integrated dynamic SURF–topside–control simulation",
      "A coupled dynamic model from subsea to topside."
+    ],
+    [
+     "Advanced",
+     "process/export_compressor_3stage_dynamic_antisurge.ipynb",
+     "Dynamic anti-surge study of a three-stage compressor",
+     "Loss of feed gas and driver trip."
     ]
    ]
   },
@@ -183,6 +189,12 @@
      "process/external_nonlinear_process_optimization.ipynb",
      "External nonlinear process optimization with SciPy and CasADi/IPOPT",
      "Use SciPy and IPOPT on a process model."
+    ],
+    [
+     "Intermediate",
+     "process/gas_plant_utilization_production_optimization.ipynb",
+     "Gas plant utilization and maximum production",
+     "Find the highest rate within all equipment limits."
     ]
    ]
   }

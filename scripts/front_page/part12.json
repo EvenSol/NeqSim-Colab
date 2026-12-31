@@ -75,6 +75,12 @@
      "advanced_analytics/neqsim_timeseriesanalysis_large_process.ipynb",
      "NeqSim × Equinor TimeSeriesAnalysis: large-process analytics",
      "System identification and control on a large plant."
+    ],
+    [
+     "Intermediate",
+     "process/onlineprocesssimulation_instrumented.ipynb",
+     "Digital twin of an oil-stabilization plant",
+     "Run a model next to plant measurements."
     ]
    ]
   },
