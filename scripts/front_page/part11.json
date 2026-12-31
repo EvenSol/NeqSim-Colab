@@ -222,6 +222,12 @@
     ],
     [
      "Advanced",
+     "reservoir/co2_injection_and_storage_neqsim_opm_flow.ipynb",
+     "CO₂ injection and storage with NeqSim and OPM Flow",
+     "From compressor to stored CO₂: injectivity, fracturing, plume and trapping."
+    ],
+    [
+     "Advanced",
      "reservoir/co2_injection_interface_paper_3959.ipynb",
      "Cold CO₂ injection and well interface loading",
      "Cold CO2 injection and loads in the well."
