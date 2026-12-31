@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
  "shard": "colab-batch-20261216-pvt2",
- "updated_at": "2026-12-28T07:10:00Z",
+ "updated_at": "2026-12-31T07:15:00Z",
  "notebooks": [
   {
    "path": "notebooks/PVT/PVTexperiments.ipynb",
@@ -196,20 +196,20 @@
   },
   {
    "path": "notebooks/PVT/readEclipseFormat.ipynb",
-   "verified_date": "2026-12-16",
-   "verified_at_utc": "2026-12-16T22:00:00Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2026-12-31",
+   "verified_at_utc": "2026-12-31T07:15:00Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 17 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except the JVM option banner and stdout chunking",
-   "code_cells": 17,
-   "markdown_cells": 18,
-   "figures": 4,
-   "acceptance_checks": 28,
-   "maintenance_action": "verified only, no content changes",
-   "status_before": "passed on neqsim 3.31.0 (28 assertions, 4 figures)",
-   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs (apart from the JVM banner and stdout chunking); learning objectives, 14 sections each with a NeqSim step (deck import, pseudo-component audit, TP flash and closure, pressure and temperature sensitivity, XML round trip, high-pressure separator), 4 labelled figures including a workflow schematic, 28 assertions, troubleshooting, limitations and exercises. Gaps left: no Parts A-H labels and no summary dashboard. Stored outputs left unchanged."
+   "execution_method": "Rebuilt from a Python build script; executed top to bottom with jupyter nbconvert --execute (no --allow-errors) on PyPI neqsim 3.32.0 in Python 3.13; JVM option banner stripped from stored outputs; all 12 figures inspected as PNG.",
+   "code_cells": 29,
+   "markdown_cells": 25,
+   "figures": 12,
+   "acceptance_checks": 35,
+   "maintenance_action": "rebuilt as Parts A-J (daily improvement)",
+   "status_before": "verified only on 3.31.0 and ran clean on 3.32.0 (17 code cells, 4 figures, 21 assertions); no phase envelope, no deck writing, no multi-composition use, and a java -version subprocess that leaked the sandbox JVM options into stored output.",
+   "summary": "Parts A-J on the same embedded seven-lump SRK TEST deck: E300 format rules and keyword table, independent Python parser (lower-triangular BIC expanded), deck-map diagram keyword -> NeqSim object; readEclipseFluid/EclipseFluidReadWrite reader table and full property + kij audit (exact) with Tc/Pc/omega/SSHIFT vs MW panels and kij heat map; first flash, closure and K-values; phase envelope traced by TP-flash bisection (calcPTphaseEnvelope stops on this deck) with liquid drop-out contour map, deck-QA finding of a <1 ppm C36-C80-rich dense phase above the dew line (engineering dew line uses beta > 1e-5), 25 C CCE drop-out and T/P sensitivities; SSHIFT on/off densities, Peneloux c_i bars and kij x0/x1/x2 envelopes (clone shares kij -> fresh reads); setComposition with ZI-only files for lean/deck/rich zones and their envelopes; PR condensate characterised in NeqSim (TBP + plus fraction + lumping) written with toE300String and read back with readWithPrOmegaB (parity, envelope, exact TEST read -> write); XML round trip; HP separator split + separation factors; 3-stage ProcessSystem train with CGR and HP-pressure sweep; summary dashboard and 35-check validation gate."
   },
   {
    "path": "notebooks/PVT/eclipseFluidCharNeqSim.ipynb",
@@ -466,6 +466,23 @@
     "source_rule": "Inline equations use $...$ and display equations use standalone $$ delimiter lines; all LaTeX commands use one backslash.",
     "visual_inspection": "All four display equations and 13 inline expressions were rendered with MathJax to SVG and visually inspected with zero parser errors, raw delimiters, clipping, or malformed symbols."
    }
+  },
+  {
+   "path": "notebooks/PVT/readEclipseFormat.ipynb",
+   "verified_date": "2026-12-16",
+   "verified_at_utc": "2026-12-16T22:00:00Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run: unchanged notebook executed top to bottom with nbconvert on latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment (all 17 code cells, zero errors); re-executed in a second fresh virtual environment with identical text outputs except the JVM option banner and stdout chunking",
+   "code_cells": 17,
+   "markdown_cells": 18,
+   "figures": 4,
+   "acceptance_checks": 28,
+   "maintenance_action": "verified only, no content changes",
+   "status_before": "passed on neqsim 3.31.0 (28 assertions, 4 figures)",
+   "summary": "Meets the bar with small gaps, not rebuilt: runs cleanly on PyPI neqsim 3.31.0 in two fresh Python 3.13 venvs with identical text outputs (apart from the JVM banner and stdout chunking); learning objectives, 14 sections each with a NeqSim step (deck import, pseudo-component audit, TP flash and closure, pressure and temperature sensitivity, XML round trip, high-pressure separator), 4 labelled figures including a workflow schematic, 28 assertions, troubleshooting, limitations and exercises. Gaps left: no Parts A-H labels and no summary dashboard. Stored outputs left unchanged."
   }
  ],
  "previous_entries_note": "Entries moved from part-001.json (verified 2026-07-22..25 on neqsim 3.16.0) when this batch re-verified or rebuilt the notebooks."
