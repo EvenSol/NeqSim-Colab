@@ -6,25 +6,25 @@
    "items": [
     [
      "Beginner",
-     "excercise/Excercise_Phase_Behaviour_of_Reservoir_Fluids (1).ipynb",
+     "exercises/phase_behaviour_of_reservoir_fluids.ipynb",
      "Exercise 1: Phase behaviour of reservoir fluids",
      "Properties, flashes and reservoir fluid types."
     ],
     [
      "Intermediate",
-     "excercise/Design_of_a_separation_process_in_HYSYS.ipynb",
+     "exercises/Design_of_a_separation_process_in_HYSYS.ipynb",
      "Exercise 2: Design of a gas-oil separation process",
      "Design a three-stage separation process."
     ],
     [
      "Intermediate",
-     "excercise/Design_of_a_TEG_dehydration_process.ipynb",
+     "exercises/Design_of_a_TEG_dehydration_process.ipynb",
      "Exercise 3: Design of a TEG dehydration process",
      "Design a TEG dehydration process."
     ],
     [
      "Intermediate",
-     "excercise/calculationofphaseenvelopes.ipynb",
+     "exercises/calculationofphaseenvelopes.ipynb",
      "Exercise 4: Export-gas phase envelopes and hydrocarbon dew-point control",
      "Phase envelopes and dew-point control."
     ],

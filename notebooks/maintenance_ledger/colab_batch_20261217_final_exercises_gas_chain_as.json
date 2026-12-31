@@ -4,7 +4,7 @@
  "updated_at": "2026-12-17T12:31:42Z",
  "notebooks": [
   {
-   "path": "notebooks/excercise/calculationofphaseenvelopes.ipynb",
+   "path": "notebooks/exercises/calculationofphaseenvelopes.ipynb",
    "verified_date": "2026-12-17",
    "verified_at_utc": "2026-12-17T12:31:42Z",
    "neqsim_version": "3.31.0",
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "path": "notebooks/excercise/Excercise_Phase_Behaviour_of_Reservoir_Fluids (1).ipynb",
+   "path": "notebooks/exercises/phase_behaviour_of_reservoir_fluids.ipynb",
    "verified_date": "2026-12-17",
    "verified_at_utc": "2026-12-17T12:31:42Z",
    "neqsim_version": "3.31.0",
@@ -102,7 +102,7 @@
  "skipped": [],
  "previous_entries": [
   {
-   "path": "notebooks/excercise/calculationofphaseenvelopes.ipynb",
+   "path": "notebooks/exercises/calculationofphaseenvelopes.ipynb",
    "verified_date": "2026-07-27",
    "verified_at_utc": "2026-07-27T10:34:29Z",
    "neqsim_version": "3.16.0",
@@ -126,7 +126,7 @@
     "mode": "direct atomic connector-backed fast-forward commit",
     "commit": "the commit containing this ledger entry",
     "files": [
-     "notebooks/excercise/calculationofphaseenvelopes.ipynb",
+     "notebooks/exercises/calculationofphaseenvelopes.ipynb",
      "notebooks/examples_of_NeqSim_in_Colab.ipynb",
      "notebooks/notebook_maintenance_ledger.json"
     ]

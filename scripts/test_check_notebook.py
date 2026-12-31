@@ -50,6 +50,18 @@ class CheckNotebookTests(unittest.TestCase):
             validate_notebook(path, report)
             self.assertTrue(any("Boom: bad" in item for item in report.errors))
 
+    def test_math_delimiters_are_checked_in_text_cells_only(self):
+        in_code = notebook()
+        in_code["cells"][1]["source"] = ['re.search(r"time \\(s\\)", text)']
+        in_text = notebook(source="# Title\n\\(x^2\\)")
+        for value, expected in ((in_code, False), (in_text, True)):
+            with tempfile.TemporaryDirectory() as directory:
+                path = self.write_json(Path(directory), "test.ipynb", value)
+                report = Report()
+                validate_notebook(path, report)
+                found = any("math delimiters" in item for item in report.warnings)
+                self.assertEqual(found, expected)
+
     def test_invalid_utf8_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "test.ipynb"

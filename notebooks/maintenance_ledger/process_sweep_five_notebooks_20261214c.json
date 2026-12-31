@@ -189,7 +189,7 @@
       ]
     },
     {
-      "path": "notebooks/process/sepsioze.ipynb",
+      "path": "notebooks/process/separator_sizing.ipynb",
       "verified_date": "2026-12-14",
       "verified_at_utc": "2026-12-14T16:49:19Z",
       "neqsim_version": "3.31.0",

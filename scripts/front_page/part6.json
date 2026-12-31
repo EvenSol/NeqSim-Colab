@@ -24,7 +24,7 @@
     ],
     [
      "Intermediate",
-     "process/sepsioze.ipynb",
+     "process/separator_sizing.ipynb",
      "Separator sizing with NeqSim",
      "Size a separator and check its capacity."
     ]

@@ -4,7 +4,7 @@
  "updated_at": "2026-12-16T16:04:51Z",
  "notebooks": [
   {
-   "path": "notebooks/process/Untitled50.ipynb",
+   "path": "notebooks/process/compressor_recycle_loop.ipynb",
    "verified_date": "2026-12-16",
    "verified_at_utc": "2026-12-16T16:04:51Z",
    "neqsim_version": "3.31.0",

@@ -8,6 +8,7 @@ import base64
 import io
 import json
 from pathlib import Path
+from urllib.parse import quote
 
 import matplotlib
 
@@ -27,7 +28,7 @@ FULL = "full_catalog.ipynb"
 
 
 def colab(path, branch="master"):
-    return f"https://colab.research.google.com/github/{REPO}/blob/{branch}/notebooks/{path}"
+    return f"https://colab.research.google.com/github/{REPO}/blob/{branch}/notebooks/{quote(path)}"
 
 
 # name, title, parts, colour; one card and one catalog page each
@@ -209,7 +210,7 @@ def start_page():
         "| I am… | Start with | Then |",
         "|:---|:---|:---|",
         f"| **New to NeqSim** | {link('howtouseneqsim.ipynb', 'How to use NeqSim')} | {link('test/first_test_neqsim.ipynb', 'First steps')} → {link('process/Separators.ipynb', 'a separator')} |",
-        f"| **A student** | {link('valuechain/complete_oil_and_gas_value_chain_with_neqsim.ipynb', 'The value chain')} | {link('thermodynamics/LawsOfThermodynamics.ipynb', 'Laws of thermodynamics')} → {link('excercise/calculationofphaseenvelopes.ipynb', 'an exercise')} |",
+        f"| **A student** | {link('valuechain/complete_oil_and_gas_value_chain_with_neqsim.ipynb', 'The value chain')} | {link('thermodynamics/LawsOfThermodynamics.ipynb', 'Laws of thermodynamics')} → {link('exercises/calculationofphaseenvelopes.ipynb', 'an exercise')} |",
         f"| **A process engineer** | {link('process/comparesimulations.ipynb', 'Build a process model')} | {link('process/unitOps.ipynb', 'Unit operations')} → {link('process/neqsim_process_safety_design.ipynb', 'process safety')} |",
         f"| **Interested in refining** | {link('refining/01_introduction_to_refining.ipynb', 'Introduction to refining')} | {link('refining/02_crude_distillation_column.ipynb', 'Crude distillation')} → {link('refining/04_product_quality_and_blending.ipynb', 'blending')} |",
         f"| **A field development engineer** | {link('fielddevelopment/npv.ipynb', 'Gas tie-back NPV')} | {link('well/wellcalcs.ipynb', 'Wells')} → {link('fielddevelopment/rich_gas_field_power_from_shore.ipynb', 'a full field study')} |",
