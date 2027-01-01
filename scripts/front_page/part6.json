@@ -207,6 +207,12 @@
      "process/mechanical_design_to_3d_models.ipynb",
      "From process simulation to steel: mechanical design and 3D equipment models",
      "From simulation to vessel dimensions and 3D models."
+    ],
+    [
+     "Advanced",
+     "process/gas_gas_ejector_neqsim_cad_openfoam_mechanical_design.ipynb",
+     "Gas-gas ejector: NeqSim design, 3D CAD model, OpenFOAM CFD and mechanical design",
+     "Size an ejector, build its 3D model and improve it with CFD."
     ]
    ]
   }
