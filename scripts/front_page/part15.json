@@ -59,6 +59,12 @@
      "From assay to cuts, heat, CO₂ and refinery margin."
     ],
     [
+     "Advanced",
+     "process/doe_big_hill_connected_vacuum_sensitivity.ipynb",
+     "DOE Big Hill atmospheric-to-vacuum sensitivity",
+     "Follow a public crude assay through atmospheric distillation and screen vacuum reboiler temperature with balance and convergence checks."
+    ],
+    [
      "Intermediate",
      "process/distillationoilgas.ipynb",
      "Deethanizer design",
