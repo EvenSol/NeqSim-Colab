@@ -6,6 +6,8 @@ on:
       - "notebooks/**"
       - "scripts/check_notebook.py"
       - "scripts/test_check_notebook.py"
+      - "scripts/front_page/**"
+      - "scripts/test_front_page_build.py"
       - "scripts/notebook_integrity_baseline.json"
       - ".github/workflows/notebook-integrity.yml"
   push:
@@ -14,6 +16,8 @@ on:
       - "notebooks/**"
       - "scripts/check_notebook.py"
       - "scripts/test_check_notebook.py"
+      - "scripts/front_page/**"
+      - "scripts/test_front_page_build.py"
       - "scripts/notebook_integrity_baseline.json"
       - ".github/workflows/notebook-integrity.yml"
 
@@ -30,6 +34,8 @@ jobs:
           python-version: "3.12"
       - name: Unit tests
         run: python -m unittest discover -s scripts -p 'test_check_notebook.py'
+      - name: Front-page build tests
+        run: python -S -m unittest discover -s scripts -p 'test_front_page_build.py'
       - name: Repository notebook integrity
         run: >-
           python scripts/check_notebook.py --all --quiet-warnings

@@ -27,7 +27,7 @@ Some advanced notebooks use JPype directly and build the current [`equinor/neqsi
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) and start from the [notebook template](notebooks/template.ipynb). To list a new notebook, add one line to the right `scripts/front_page/part*.json`, run `python scripts/front_page/build.py`, and add it to the [full catalog](notebooks/full_catalog.ipynb).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and start from the [notebook template](notebooks/template.ipynb). To list a new notebook, add one line to the right `scripts/front_page/part*.json`, run `python scripts/front_page/build.py --pages-only`, and add it to the [full catalog](notebooks/full_catalog.ipynb). This mode uses the checked-in PNGs and only needs Python’s standard library. To regenerate cards or thumbnails after changing their inputs, run `python scripts/front_page/build.py` with Matplotlib and Pillow installed.
 
 Notebook integrity is checked with `python scripts/check_notebook.py --all`. New main-source notebooks must also pass `python scripts/check_notebook.py PATH --require-main-source` after clean execution.
 
