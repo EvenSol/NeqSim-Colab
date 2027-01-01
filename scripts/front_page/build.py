@@ -1,21 +1,16 @@
 #!/usr/bin/env python3
 """Build the main page: card images, the start page and one catalog page per topic.
 
-Run from the repository root: python scripts/front_page/build.py
+Run from the repository root: python scripts/front_page/build.py --pages-only
+Omit --pages-only to render the cards and thumbnails as well.
 The code cell of the start page keeps its outputs while its source is unchanged.
 """
+import argparse
 import base64
 import io
 import json
 from pathlib import Path
 from urllib.parse import quote
-
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
-from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 NB = ROOT / "notebooks"
@@ -105,6 +100,12 @@ BEST = [
 
 
 def draw_card(name, title, subtitle, colour):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+
     fig = plt.figure(figsize=(4, 2.2), dpi=110)
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 4)
@@ -120,6 +121,8 @@ def draw_card(name, title, subtitle, colour):
 
 
 def saved_figure(notebook, index):
+    from PIL import Image
+
     figures = [
         "".join(o["data"]["image/png"])
         for cell in json.loads((NB / notebook).read_text(encoding="utf-8"))["cells"]
@@ -130,6 +133,8 @@ def saved_figure(notebook, index):
 
 
 def thumbnail(name, notebook, index):
+    from PIL import ImageOps
+
     image = ImageOps.pad(saved_figure(notebook, index), (600, 400), color="white")
     image.save(FIG / f"thumb_{name}.png", optimize=True)
 
@@ -299,12 +304,28 @@ def write(name, cells, title):
     path.write_text(json.dumps(notebook, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
-    FIG.mkdir(parents=True, exist_ok=True)
-    for name, title, parts, colour in CARDS:
-        draw_card(name, title, subtitle(parts), colour)
-    for name, path, index, _, _ in BEST:
-        thumbnail(name, path, index)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--pages-only", action="store_true",
+                        help="rebuild the start and topic pages using existing PNGs")
+    args = parser.parse_args(argv)
+    if args.pages_only:
+        images = [f"card_{name}.png" for name, *_ in CARDS]
+        images += [f"thumb_{name}.png" for name, *_ in BEST]
+        missing = [name for name in images if not (FIG / name).is_file()]
+        if missing:
+            parser.error(f"missing front-page images: {', '.join(missing)}. "
+                         "Run without --pages-only to regenerate them.")
+    else:
+        FIG.mkdir(parents=True, exist_ok=True)
+        for name, title, parts, colour in CARDS:
+            draw_card(name, title, subtitle(parts), colour)
+        for name, path, index, _, _ in BEST:
+            thumbnail(name, path, index)
     start_page()
     for index in range(len(CARDS)):
         catalog_page(index)
+
+
+if __name__ == "__main__":
+    main()
