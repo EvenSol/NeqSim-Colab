@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "shard": "ncs-small-discoveries-area-screening-20270101",
+ "updated_at": "2027-01-01T21:30:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fielddevelopment/ncs_small_discoveries_area_screening_opm_flow_neqsim_agentic.ipynb",
+   "verified_date": "2027-01-01",
+   "neqsim_version": "3.32.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "PyPI neqsim 3.32.0, opm 2026.10 and opm-simulators 2026.10; all code cells executed top to bottom with nbclient in 6.1 minutes on 2 cores, zero errors, stderr stripped (JVM option banner only)",
+   "code_cells": 25,
+   "markdown_cells": 25,
+   "figures": 11,
+   "acceptance_checks": 28,
+   "maintenance_action": "new notebook",
+   "summary": "Synthetic portfolio of 90 discoveries and four hosts sized to the Norwegian Offshore Directorate Resource Report 2026 totals. 540 generated OPM Flow runs, NeqSim tie-back hydraulics, hydrate margins and host process checks, area schedule and evidence ledger. Uses the released NeqSim JAR, not a master source build. The NeqSim agents and skills are described and linked, not executed; no language model is called."
+  }
+ ]
+}
