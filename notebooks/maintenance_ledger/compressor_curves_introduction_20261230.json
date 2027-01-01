@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "shard": "compressor-curves-introduction-20261230",
+  "updated_at": "2026-12-30T09:54:27Z",
+  "notebooks": [
+    {
+      "path": "notebooks/process/compressor_curves_introduction.ipynb",
+      "verified_date": "2026-12-30",
+      "verified_at_utc": "2026-12-30T09:54:27Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient with MATPLOTLIBRC unset; all cells executed in order; outputs retained. The pip install branch used in Colab was not executed.",
+      "execution_seconds": 7,
+      "code_cells": 9,
+      "markdown_cells": 9,
+      "neqsim_version": "3.32.0 (PyPI). The same calculation cells gave the same results on equinor/neqsim master at 974d9428963f348f3213a40de6537266d5a85293 (4.0.0-alpha.2 source build).",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "Compressor with a five-speed performance map, surge and stone-wall curves",
+        "Discharge pressure at fixed speed, and speed solved for a discharge pressure with limits",
+        "Anti-surge control line and cooled recycle during turndown",
+        "Capacity limits from isSpeedSolveConverged for throughput and suction pressure"
+      ],
+      "summary": "2026-12-30 new beginner notebook: four compressor-map questions on one invented map, with a map lookup, an energy balance and a stepwise PS/PH path as checks.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 3,
+        "acceptance_checks_passed": 2,
+        "figure_review": "All three figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium with local MathJax 2.7.9: 3 expressions, no MathJax errors, no unrendered delimiters."
+      },
+      "limitations": [
+        "The compressor map and the gas are invented; the speed lines follow ideal fan laws.",
+        "The map is not corrected for gas composition or Mach number.",
+        "Recycled gas is assumed cooled to suction temperature; no recycle flowsheet is solved.",
+        "No mechanical losses, driver limits, intercooling or transients."
+      ]
+    }
+  ]
+}

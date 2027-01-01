@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "shard": "co2-injection-and-storage-neqsim-opm-flow-20261231",
+  "updated_at": "2026-12-31T10:58:45Z",
+  "notebooks": [
+    {
+      "path": "notebooks/reservoir/co2_injection_and_storage_neqsim_opm_flow.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T10:58:45Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh kernel through nbclient, all cells in order, outputs retained. NeqSim came from a separately built master checkout through NEQSIM_SOURCE_ROOT/JAR; the same Maven command was also run with JDK 17. The notebook was executed twice, with OPM Flow installed directly on Ubuntu 24.04 and inside the Ubuntu 24.04 chroot used on older images, with the same results. It was not executed in Google Colab.",
+      "execution_seconds": 118,
+      "code_cells": 27,
+      "markdown_cells": 29,
+      "neqsim_version": "4.0.0-alpha.2 (equinor/neqsim master 74142a66d9dde6e0af12c950025edf5dfd000915)",
+      "runtime_versions": {
+        "neqsim": "4.0.0-alpha.2",
+        "opm-flow": "2026.10",
+        "opm": "2026.10",
+        "python": "3.12",
+        "java": "21.0.13.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "SystemGERG2008Eos, cubic and CPA models for CO2 streams checked against SystemSpanWagnerEos",
+        "Compressor, Cooler, Separator and Pump train with PipeBeggsAndBrills pipeline and injection well",
+        "InjectionWellHydraulics used to generate an OPM Flow VFPINJ table",
+        "OPM Flow CO2STORE with DISGASW, VAPWAT, THERMAL and hysteresis in radial and 3-D models"
+      ],
+      "summary": "2026-12-31 new notebook: synthetic CO2 injection and storage chain from capture plant to 120-year trapping inventory with NeqSim and OPM Flow.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 10,
+        "acceptance_checks_passed": 10,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium with MathJax and inspected."
+      },
+      "limitations": [
+        "Synthetic rock, relative permeability, geology and fracture data.",
+        "OPM Flow CO2STORE represents pure CO2; impurities enter only through an equivalent volume.",
+        "One tubing temperature profile for the whole lift table; no salt precipitation or geomechanics.",
+        "Not executed in the Google Colab runtime."
+      ]
+    }
+  ]
+}

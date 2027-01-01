@@ -5,7 +5,7 @@ on:
   pull_request:
     paths:
       - notebooks/reservoir/seismic_to_rms_input_workflow.ipynb
-      - notebooks/examples_of_NeqSim_in_Colab.ipynb
+      - notebooks/full_catalog.ipynb
       - notebooks/maintenance_ledger/seismic_to_rms_inputs_20260901.json
       - notebooks/notebook_maintenance_ledger.json
       - scripts/generate_seismic_to_rms_notebook.py

@@ -1,7 +1,7 @@
 {
   "notebooks": [
     {
-      "code_cells": 34,
+      "code_cells": 37,
       "documentation_impact": {
         "assessment": "Document the move to the released NeqSim 3.31.0 package, the NuGet-only .NET setup, wrapper 0.4.1 with serialized handoff, the linear-program setpoint search and the new native-transient section.",
         "updated": [
@@ -42,9 +42,12 @@
           "Official timeseriesanalysis-py 0.4.1: 14-model, 1100-sample same-assembly parity, UnitIdentifier and LowPass; wrapper-serialized plant reloaded and replayed by the reference backend",
           "Native NeqSim transient: inlet valve, separator, gas and liquid valves and native level controller; 1800 samples at 5 s from runTransient",
           "TSA IdentifyLinear with delay estimation on the native pressure series; chronological 60/20/20 split; static reference; independent native step check of the gas-valve gain",
-          "Lambda-tuned PI on the identified model in a two-model PlantSimulator; same tuning in NeqSim ControllerDeviceBaseClass; sample-by-sample comparison for two tunings"
+          "Lambda-tuned PI on the identified model in a two-model PlantSimulator; same tuning in NeqSim ControllerDeviceBaseClass; sample-by-sample comparison for two tunings",
+          "SRK phase envelopes of feed and KO-1 gas with the Train A compression path",
+          "Three illustrative NeqSim CompressorChart stage maps; equal-feed, power-only and map-aware operating points; map-derived minimum feed and re-allocation replayed in full NeqSim",
+          "TSA FOPDT UnitModel step response vs analytical solution (gain, dead time, time constant)"
         ],
-        "engineering_checks_passed": 113,
+        "engineering_checks_passed": 122,
         "facility_feed_kg_s": 120.0,
         "facility_power_MW": 32.07955613307573,
         "facility_units": 67,
@@ -78,7 +81,7 @@
           "12 K utility stress can extrapolate beyond the identification domain; it is a numerical limit/recovery test",
           "New stabilization case is inspired by comparesimulations2; no reproduction of its petroleum assay or benchmark results",
           "JSON route choices are engineered alternatives, not arbitrary topology synthesis or proof of global optimality",
-          "Stable-oil and export-gas product-quality constraints, compressor maps, hydraulics and economics are outside this example",
+          "Stable-oil and export-gas product-quality constraints, hydraulics and economics are outside this example; compressor maps in Section 3.1 are illustrative, not vendor curves",
           "JSON alone does not determine TSA time constants; local projection uses explicitly assumed 10-90 s response times",
           "Material recycle is solved in NeqSim; TSA receives full-process local sensitivities without duplicating material edges",
           "Full-process identification is validated on synthetic low-noise data, not field measurements",
@@ -93,7 +96,7 @@
           "TSA-designed tuning is verified for two lambda values around 50 bara only"
         ],
         "physical_fault_detection_delay_windows": 0,
-        "static_figures": 23,
+        "static_figures": 26,
         "wrapper_backend_validated": true,
         "full_identified_outputs": 6,
         "full_connected_control_models": 11,
@@ -108,7 +111,11 @@
         "native_time_constant_s": 37.736,
         "native_held_out_rmse_bar": 0.1447201522596307,
         "native_held_out_nrmse": 0.018550171896531638,
-        "native_closed_loop_max_rmse_bar": 0.05321899743578864
+        "native_closed_loop_max_rmse_bar": 0.05321899743578864,
+        "map_train_feed_at_surge_kg_s": 14.302030377509768,
+        "map_power_only_min_surge_margin_pct": 6.4352119365136184,
+        "map_aware_min_surge_margin_pct": 9.99421923115047,
+        "map_constraint_power_penalty_kW": 0.3024001346503269
       },
       "execution": {
         "all_code_cells_executed_in_order": true,
@@ -127,7 +134,7 @@
         "package_hashes_verified": true
       },
       "execution_status": "passed",
-      "improvement_assessment": "With SciPy 1.18 the Section 12.3 SLSQP search on the affine TSA models stopped with a line-search failure at the optimal vertex; it is now solved as a linear program. No NeqSim defect found on release 3.31.0.",
+      "improvement_assessment": "Daily improvement 2027-01-01: ran clean on NeqSim 3.32.0 with results identical to 3.31.0 (facility power 32.080 MW, saving 50.8 kW). Added Section 2.1 (Train A path on the SRK phase envelope, KO-1 gas envelope, stage power and knockout liquid), Section 3.1 (illustrative CompressorChart maps for all three stages with speed lines, surge/control lines, stonewall and efficiency islands; power-only candidate puts Train E at 6.4 % surge margin; map-aware re-allocation with a 15.8 kg/s minimum feed reaches 10.0 % at a 0.3 kW cost) and Section 5.1 (annotated TSA FOPDT UnitModel step response). Palette applied to all default-coloured plots.",
       "integrity_validation": {
         "catalog_links": "Relative notebook path retained in README and examples catalog",
         "code_readability": "AST parsed; maximum code line length 100; 34 executed cells retain output",
@@ -148,10 +155,10 @@
         "topology": "Directed material multigraph with one recycle SCC; two allowed return destinations",
         "upstream_bug": "https://github.com/equinor/neqsim/issues/3728"
       },
-      "notebook_git_blob_sha1": "59c8f26a4cb510d5a4fa71d883667713833ee0ce",
-      "notebook_sha256": "5f071c968ba6795b788d90536066879d792f40268a6858fbb09ef098f55aba36",
+      "notebook_git_blob_sha1": "7622e3e977b0b2bc33574a1cef31812b03466643",
+      "notebook_sha256": "c28d7ff607211bee694642c4a69097a56ca1b3216c47f081e680b8c40db80ad5",
       "package_versions": {
-        "neqsim": "3.31.0",
+        "neqsim": "3.32.0",
         "JPype1": "1.8.1",
         "pythonnet": "3.2.1",
         "TimeSeriesAnalysis": "1.4.38",
@@ -168,10 +175,10 @@
       },
       "path": "notebooks/advanced_analytics/neqsim_timeseriesanalysis_large_process.ipynb",
       "previous_validation": {
-        "validation_date": "2026-09-29",
-        "notebook_git_blob_sha1": "f07cfb3fa58ea6b12a9ee9cdf601ee533767dff0",
-        "source_commit": "1165998ef6a4658ee7ee1bff05bde327c3801178",
-        "code_cells": 32
+        "validation_date": "2026-12-13",
+        "notebook_git_blob_sha1": "59c8f26a4cb510d5a4fa71d883667713833ee0ce",
+        "source_commit": "04861f7",
+        "code_cells": 34
       },
       "publication": {
         "base": "master",
@@ -179,16 +186,16 @@
         "merge_authorized": false,
         "mode": "feature branch"
       },
-      "python_version": "3.12.3",
+      "python_version": "3.13.18",
       "related_issues": [
         "https://github.com/equinor/neqsim/issues/3728"
       ],
       "status": "validated",
-      "validation_date": "2026-12-13",
+      "validation_date": "2027-01-01",
       "visual_validation": {
         "status": "passed",
-        "static_figures_inspected": 23,
-        "result": "All 23 saved figures reviewed as images for axes, units, legends and agreement with tables; the two new figures reviewed at full size. One legend partly overlaps a curve in figure 18 (unchanged from the previous revision).",
+        "static_figures_inspected": 26,
+        "result": "All 26 figures embedded; the three new figures (envelope path, compressor maps, FOPDT anatomy) reviewed as images for axes, units, legends and annotations.",
         "markdown_cells": 32,
         "display_equations": 11,
         "renderer": "Not rendered to HTML or PDF in this revision; equation source delimiters checked only"
@@ -225,10 +232,10 @@
         "native_acceptance": true,
         "historian_is_synthetic": true
       },
-      "neqsim_version": "3.31.0",
+      "neqsim_version": "3.32.0",
       "runtime_provenance": {
-        "neqsim": "PyPI neqsim 3.31.0, bundled neqsim-3.31.0.jar",
-        "neqsim_jar_sha256": "dc3ef39e00eb6b5cf743015f1ad7826205b36e7dbd4dce8409984930fda7a61c",
+        "neqsim": "PyPI neqsim 3.32.0, bundled neqsim-3.32.0.jar",
+        "neqsim_jar_sha256": "2c81591cf332bafdd21459e2398699986467769e398623d8b005273fd41de29c",
         "tsa_nuget_version": "1.4.38",
         "tsa_assembly_version": "1.4.38.0",
         "tsa_dll_sha256": "4a1294abf307dbc617b1426c8f24e92166f18d4e6fceb9e90a07818db32d7624",

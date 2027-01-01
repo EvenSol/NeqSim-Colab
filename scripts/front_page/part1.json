@@ -1,0 +1,25 @@
+{"sections": [
+ {"title": "1.1 Your first NeqSim calculations", "intro": "Create a fluid, read its properties and set up your own notebook.", "items": [
+  ["Beginner","howtouseneqsim.ipynb","How to use NeqSim","The NeqSim objects, units, equations of state and flash types, ending in a small flowsheet."],
+  ["Beginner","test/first_test_neqsim.ipynb","First steps with NeqSim","Vapour pressure, a T-x-y diagram, compressor power, a phase envelope and hydrates."],
+  ["Beginner","thermodynamics/modern_fluid_property_workflow.ipynb","Natural-gas fluid properties","Compare SRK, PR and GERG-2008 and use the properties in a valve and a pipeline."],
+  ["Intermediate","thermodynamics/readproperties.ipynb","Properties of a two-phase fluid","Read gas and liquid properties, compositions and K-values of a rich gas."],
+  ["Intermediate","thermodynamics/van_laar_acid_tp.ipynb","Acids in a CO₂ carrier","Model acid partitioning with a Van Laar liquid and SRK gas."],
+  ["Beginner","test/google_sheet_interaction.ipynb","NeqSim and spreadsheets","Drive NeqSim from a workbook or Google Sheet and write results back."],
+  ["Intermediate","emptytemplate.ipynb","Starter skeleton","An empty notebook structure with runnable placeholder examples to copy."],
+  ["Intermediate","template.ipynb","Contributor template","A complete worked example showing what a new notebook should contain."]]},
+ {"title": "1.2 The energy and oil and gas industry", "intro": "Why oil and gas matter in the energy system, with NeqSim putting numbers on the physical side.", "items": [
+  ["Beginner","gasvaluechain/useOfNaturalGas.ipynb","Use of natural gas","How gas is used, its history and outlook, and the energy and emissions behind it."],
+  ["Beginner","statistics/WorldStats.ipynb","World energy statistics","Turn energy statistics such as bcm into mass, energy and engineering scenarios."],
+  ["Beginner","statistics/worldOilandGasProduction.ipynb","World oil and gas production","Who produces how much, and what the volumes mean as energy and CO₂."],
+  ["Beginner","statistics/ProductionfromNorwegianContinentalShelf.ipynb","Norwegian shelf production","Production since 1970, the largest fields and decline rates."],
+  ["Intermediate","statistics/OilandGasPriceStatistics.ipynb","Oil and gas prices","Link price statistics to gas-processing economics."],
+  ["Intermediate","gasvaluechain/energystatistics.ipynb","World Energy Outlook and LNG","Energy scenarios, LNG properties, pipeline gas and compression."],
+  ["Beginner","statistics/CO2inatm.ipynb","CO₂ in the atmosphere","The measured CO₂ record, CO₂ phase behaviour and emissions from gas processing."],
+  ["Intermediate","statistics/CO2emissionsNorwegianContinentalShelf.ipynb","Norwegian shelf CO₂ emissions","Emission sources, intensity per barrel, CO₂ tax and electrification."],
+  ["Intermediate","gasvaluechain/EneregyTransition.ipynb","Gas in the energy transition","Scenarios to 2050, methane, hydrogen blends and CO₂ capture."]]},
+ {"title": "1.3 The value chain at a glance", "intro": "The whole chain from reservoir to market.", "items": [
+  ["Advanced","valuechain/complete_oil_and_gas_value_chain_with_neqsim.ipynb","The complete value chain","Eleven stages from reservoir to decisions, connected in one study."],
+  ["Intermediate","gasvaluechain/european_gas_sales_market_foundation.ipynb","How gas is sold to Europe","One gas day: energy settlement, metering, compression cost and cash."],
+  ["Intermediate","gasvaluechain/european_crude_oil_sales_foundation.ipynb","How crude oil is sold to Europe","A cargo from assay to invoice, shipping and refinery value."]]}
+]}

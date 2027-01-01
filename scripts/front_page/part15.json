@@ -1,0 +1,94 @@
+{
+ "sections": [
+  {
+   "title": "15.1 Learn refining with NeqSim",
+   "intro": "A connected series. Each notebook teaches one part of the refinery, shows the NeqSim calls and ends with exercises.",
+   "items": [
+    [
+     "Beginner",
+     "refining/01_introduction_to_refining.ipynb",
+     "1. Introduction: from crude oil to products",
+     "What a refinery does, why boiling point sorts crude, and how to describe a crude in NeqSim."
+    ],
+    [
+     "Intermediate",
+     "refining/02_crude_distillation_column.ipynb",
+     "2. The crude distillation column",
+     "Stages, reflux, product yields and furnace temperature."
+    ],
+    [
+     "Intermediate",
+     "refining/03_light_ends_and_lpg.ipynb",
+     "3. Light ends and LPG",
+     "Separate LPG from naphtha and see what purity costs in energy."
+    ],
+    [
+     "Intermediate",
+     "refining/04_product_quality_and_blending.ipynb",
+     "4. Product quality and blending",
+     "Density, vapour pressure and sulfur of blends, and how to find the cheapest one."
+    ],
+    [
+     "Intermediate",
+     "refining/05_hydrogen_sulfur_and_conversion.ipynb",
+     "5. Hydrogen, sulfur and conversion",
+     "Make hydrogen, estimate hydrotreater demand, and use yield data for cracking."
+    ]
+   ]
+  },
+  {
+   "title": "15.2 Go deeper",
+   "intro": "Detailed studies of crude characterisation and refinery units.",
+   "items": [
+    [
+     "Intermediate",
+     "PVT/oilassay.ipynb",
+     "Oil-assay cuts and pseudo-components",
+     "Turn a full crude assay into NeqSim components, with checks."
+    ],
+    [
+     "Intermediate",
+     "process/oilrefineries.ipynb",
+     "Crude preflash, atmospheric column and vacuum flash",
+     "Balances, a column with side products, and a vacuum flash."
+    ],
+    [
+     "Intermediate",
+     "process/neqsim_oil_refinery_simulation_foundation.ipynb",
+     "Oil-refinery front end",
+     "From assay to cuts, heat, CO₂ and refinery margin."
+    ],
+    [
+     "Advanced",
+     "process/doe_big_hill_connected_vacuum_sensitivity.ipynb",
+     "DOE Big Hill atmospheric-to-vacuum sensitivity",
+     "Follow a public crude assay through atmospheric distillation and screen vacuum reboiler temperature with balance and convergence checks."
+    ],
+    [
+     "Intermediate",
+     "process/distillationoilgas.ipynb",
+     "Deethanizer design",
+     "Shortcut and rigorous design of a distillation column."
+    ],
+    [
+     "Intermediate",
+     "process/TVP_RVP_Study.ipynb",
+     "Oil vapour pressure: TVP, VPCR4 and RVP",
+     "How the vapour pressure methods differ."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/productionOfHydrogen.ipynb",
+     "Hydrogen production",
+     "Reforming, shift, cooling and separation in more detail."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/CO2alkonolamines.ipynb",
+     "Amine treating chemistry",
+     "Acid gas in MDEA with electrolyte models."
+    ]
+   ]
+  }
+ ]
+}
