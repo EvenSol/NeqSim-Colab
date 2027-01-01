@@ -3,38 +3,38 @@
   "notebooks": [
     {
       "path": "notebooks/fluidflow/ethane_injection_sales_gas.ipynb",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "status": "validated",
       "execution_status": "passed",
-      "code_cells": 11,
-      "markdown_cells": 10,
-      "verified_date": "2026-12-14",
-      "verified_at_utc": "2026-12-14T16:25:28.424181Z",
-      "validation_date": "2026-12-14",
-      "notebook_sha256": "c72e08551d1cc0e642b141d1da9aa3de5d75765685e229e19ee0b8bfb894baca",
-      "notebook_git_blob_sha1": "dc55d467e807e52077c4fffcd5c1b6840d556b26",
-      "source_commit": "a693641196a803f6812c5595ff88076753bd70fe",
-      "source_jar_sha256": "96ae47562b097ab586ba1043c650665f4c68936f2fc1b5a725cb9a5c28ee6e47",
+      "code_cells": 23,
+      "markdown_cells": 23,
+      "verified_date": "2027-01-01",
+      "verified_at_utc": "2027-01-01T22:25:46.771731Z",
+      "validation_date": "2027-01-01",
+      "notebook_sha256": "2fdbefae26e550d666e9e37c3d9312ce87df834f101f7932d5821481589d2014",
+      "notebook_git_blob_sha1": "88e1af235336bb674f154ec7f6d764d72e80fdca",
+      "source_commit": "3f491226b1f48a80e609ea2634e553971c4aeaea",
+      "source_jar_sha256": "f31275ef97e43e0bbf5fb70282e7237afaae9fefe01706adcaf5a9cbffb5b745",
       "execution": {
-        "method": "Fresh isolated Python environment with local distributions and repository in-process IPython runner",
-        "python": "3.12.16",
-        "java": "17.0.21",
+        "method": "Fresh virtual environment and scripts/execute_notebook_inprocess.py; NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR point to a clean equinor/neqsim master checkout built with mvnw -Pserver package",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
         "jpype": "1.8.1",
+        "cadquery": "2.6.1",
+        "openfoam": "v2412 (conda-forge), ETHANE_OPENFOAM_PREFIX preinstalled",
         "all_code_cells_executed_in_order": true,
         "stored_error_count": 0,
         "stored_stderr_count": 0,
         "colab_bootstrap_tested": false,
-        "runtime": "Pinned master. Maven generated S8 compatibility sources and resources. All Java sources compiled with javac in batches using bootstrap class archives. Local JAR and Maven dependencies only at runtime. Verified Java class origins and SHA-256.",
-        "scope": "Local runProcess implementation and independent JSON replay, no network MCP transport or measured droplet data."
+        "runtime": "Pinned master 3f49122. Runner JAR neqsim-mcp-server-4.0.0-alpha.2-runner.jar. Verified Java class origins and SHA-256. About 320 s wall time, of which about 250 s is the OpenFOAM run.",
+        "scope": "Local runProcess implementation and JSON replay, direct NeqSim flashes, CadQuery solids, one OpenFOAM twoLiquidMixingFoam wedge case. No measured droplet or mixing data. The in-notebook Maven build, pip installs and micromamba OpenFOAM install were not exercised in this run."
       },
       "visual_validation": {
-        "renderer": "nbconvert HTML, MathJax 3.2.2 SVG, WeasyPrint",
-        "markdown_cells_inspected": 10,
-        "code_cells_inspected": 11,
-        "figures_inspected": 2,
-        "tables_inspected": 5,
-        "display_equations_inspected": 3,
-        "math_expressions_rendered": 9
+        "renderer": "nbconvert HTML produced without errors; the five stored figures were inspected as PNG. Equations were not reviewed in a MathJax browser render.",
+        "markdown_cells_inspected": 23,
+        "code_cells_inspected": 23,
+        "figures_inspected": 5,
+        "tables_inspected": 12
       },
       "checks": [
         "Component and enthalpy balances",
@@ -42,7 +42,18 @@
         "Dew and bubble envelopes and extrema",
         "20 to 160 sections",
         "Three injection rates",
-        "Diameter squared scaling"
+        "Diameter squared scaling",
+        "Adiabatic mixing line 40 to 70 bara: blend single phase at 70 bara, two-phase band narrows with pressure",
+        "PHflash cross-check against enthalpy bisection (4 of 105 points do not converge, issue 1144)",
+        "Quill hydraulics within expected velocity and Reynolds ranges",
+        "Film-model drop lifetime reproduces the d-squared closed form at rest",
+        "PipelineEvaporationStudy acceptance test fails as recorded (issue 1145)",
+        "CAD solids valid, single-solid parts, no overlaps, STEP round-trip volume",
+        "CFD mesh OK, flux-mean ethane fraction within 2 %, steady CoV profile"
+      ],
+      "known_issues": [
+        "https://github.com/EvenSol/NeqSim-Colab/issues/1144",
+        "https://github.com/EvenSol/NeqSim-Colab/issues/1145"
       ]
     }
   ]
