@@ -84,6 +84,12 @@
    "items": [
     [
      "Advanced",
+     "fielddevelopment/integrated_field_development_opm_flow_surf_topside.ipynb",
+     "Integrated field development: OPM Flow reservoir, NeqSim SURF network and topside process",
+     "Reservoir forecast, subsea network with two risers and the host process in one case."
+    ],
+    [
+     "Advanced",
      "production/production_optimization_field_lifetime.ipynb",
      "Production optimization of an oil field over its lifetime",
      "Optimise an oil field over its lifetime."
