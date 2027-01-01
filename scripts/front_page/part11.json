@@ -89,6 +89,12 @@
      "Where hydrocarbon emissions come from."
     ],
     [
+     "Advanced",
+     "emissions/flare_gas_recovery_and_methane_emissions.ipynb",
+     "Flare gas recovery and methane emissions",
+     "Stop routine flaring with a compressor or an ejector."
+    ],
+    [
      "Intermediate",
      "emissions/CO2emsissionsinthevaluechain.ipynb",
      "CO₂ emissions across the natural-gas value chain with NeqSim",
@@ -209,6 +215,12 @@
      "CO2 from compression into the pipeline."
     ],
     [
+     "Advanced",
+     "process/liquid_co2_shipping_chain.ipynb",
+     "Liquid CO₂ shipping: liquefaction, storage, impurities and dry ice",
+     "Ship liquid CO2 from capture plant to terminal."
+    ],
+    [
      "Intermediate",
      "process/CO2_Depressurization.ipynb",
      "CO₂ depressurization and blowdown",
@@ -267,6 +279,12 @@
      "hydrogen/transportOfHydrogen.ipynb",
      "Hydrogen pipeline transport and compression with NeqSim",
      "Transport and compress hydrogen."
+    ],
+    [
+     "Advanced",
+     "hydrogen/underground_hydrogen_storage_salt_caverns.ipynb",
+     "Underground hydrogen storage in salt caverns",
+     "Store hydrogen in a salt cavern."
     ],
     [
      "Intermediate",
