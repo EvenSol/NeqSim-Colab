@@ -1,0 +1,286 @@
+{
+ "sections": [
+  {
+   "title": "7.1 Building process models with NeqSim",
+   "intro": "Streams, process systems, reports, diagrams, custom unit operations and comparison with other simulators.",
+   "items": [
+    [
+     "Intermediate",
+     "process/comparesimulations.ipynb",
+     "Comparing process simulations with NeqSim",
+     "Compare NeqSim with other process simulators fairly."
+    ],
+    [
+     "Beginner",
+     "process/processreportsandunits.ipynb",
+     "Process reports, units and JSON – and how to check them",
+     "Get results, reports and JSON out of a process model."
+    ],
+    [
+     "Advanced",
+     "process/comparesimulations2.ipynb",
+     "Benchmarking and optimizing an offshore oil and gas process",
+     "Benchmark and optimise an offshore process."
+    ],
+    [
+     "Intermediate",
+     "process/demo_field_process_model.ipynb",
+     "Field process model with separation, recompression and gas injection",
+     "Separation, recompression and gas injection in one model."
+    ],
+    [
+     "Beginner",
+     "process/process_flow_diagram.ipynb",
+     "Process flow diagrams generated from a NeqSim model",
+     "Draw flow diagrams from a model."
+    ],
+    [
+     "Intermediate",
+     "process/ProcessModel_Diagrams_PFD_PID.ipynb",
+     "Multi-area process models: block diagram, PFD and P&ID",
+     "Block, flow and P&ID diagrams for a two-area plant."
+    ],
+    [
+     "Advanced",
+     "process/ProcessModel_Five_Area_PFD_PID_DEXPI.ipynb",
+     "Five-area process model: BFD, PFD, P&ID and DEXPI",
+     "A five-area plant with DEXPI export."
+    ],
+    [
+     "Intermediate",
+     "process/newunitoperation.ipynb",
+     "Writing your own unit operation for NeqSim in Python",
+     "Write your own unit operation in Python."
+    ],
+    [
+     "Intermediate",
+     "process/neqsimreaktoro.ipynb",
+     "NeqSim with third-party engineering libraries",
+     "Combine NeqSim with Reaktoro, CoolProp and others."
+    ],
+    [
+     "Advanced",
+     "process/automatedprocessdesign.ipynb",
+     "Automated process design with NeqSim",
+     "Search a design space automatically."
+    ],
+    [
+     "Advanced",
+     "process/offshore_process_professional_report.ipynb",
+     "Complete offshore main process: professional report and PFDs",
+     "An offshore process study with report and PFDs."
+    ]
+   ]
+  },
+  {
+   "title": "7.2 Offshore oil and gas processing",
+   "intro": "Oil stabilization, gas recompression and export: the main process on an offshore platform.",
+   "items": [
+    [
+     "Beginner",
+     "process/oilgasprocess1.ipynb",
+     "Oil Process",
+     "Build a complete offshore production process."
+    ],
+    [
+     "Intermediate",
+     "process/offshore_rich_gas_and_stable_oil_process.ipynb",
+     "Offshore processing to stable oil and rich gas",
+     "Make stable oil and rich gas from a gas condensate."
+    ],
+    [
+     "Intermediate",
+     "process/Simulationofanoilstabilizationprocess.ipynb",
+     "Multistage oil stabilization with NeqSim",
+     "Stabilise oil in several stages."
+    ],
+    [
+     "",
+     "https://colab.research.google.com/github/equinor/neqsimprocess/blob/master/example/oilstabilizationprocess.ipynb",
+     "Simulation of oil stabilization",
+     "External notebook on oil stabilisation."
+    ],
+    [
+     "Intermediate",
+     "process/topsideprocess.ipynb",
+     "Offshore topside gas-processing train screening with NeqSim",
+     "Screen an offshore gas-processing train."
+    ],
+    [
+     "Intermediate",
+     "process/reservoirGORprocesstuning.ipynb",
+     "Tuning a reservoir fluid to a process GOR with NeqSim",
+     "Tune a fluid to match a measured GOR."
+    ],
+    [
+     "Advanced",
+     "process/oil_and_gas_Process_with_ngl_stabilizer_and_tex_process.ipynb",
+     "Integrated oil stabilization, gas recompression, TEX, and NGL stabilization",
+     "Oil stabilisation with turbo-expander and NGL recovery."
+    ],
+    [
+     "Intermediate",
+     "process/exergyanalysisofoilprocess.ipynb",
+     "Exergy analysis of oil and gas processes",
+     "Exergy analysis of a whole offshore process."
+    ],
+    [
+     "Intermediate",
+     "process/offshore_energy_and_heat_recovery.ipynb",
+     "Where does all the energy go? Heat recovery on an offshore platform",
+     "Recover waste heat on a platform over field life."
+    ],
+    [
+     "Advanced",
+     "process/elemental_sulfur_stabilization_recompression.ipynb",
+     "Elemental sulfur in oil stabilization and gas recompression",
+     "Sulfur formation and deposition in a process."
+    ],
+    [
+     "Intermediate",
+     "process/producedwatertreatment.ipynb",
+     "Produced-water treatment with NeqSim",
+     "Treat produced water and estimate emissions."
+    ],
+    [
+     "Intermediate",
+     "process/reservoir_to_export_mineral_scale.ipynb",
+     "Mineral scale in an oil and gas process",
+     "Follow mineral scale through separation and compression."
+    ]
+   ]
+  },
+  {
+   "title": "7.3 Gas treatment: dehydration, glycol regeneration and NGL",
+   "intro": "Removing water and heavy hydrocarbons so gas can be transported and sold.",
+   "items": [
+    [
+     "Beginner",
+     "process/TEGdehydration.ipynb",
+     "Design of a TEG-dehydration process",
+     "Introduction to drying gas with TEG."
+    ],
+    [
+     "Intermediate",
+     "process/simulationTEG.ipynb",
+     "Simulation of a TEG dehydration process",
+     "Simulate a complete TEG plant."
+    ],
+    [
+     "Intermediate",
+     "process/TEGprocessSim2.ipynb",
+     "Interactive TEG dehydration process simulation",
+     "Run an offshore TEG plant with input sliders."
+    ],
+    [
+     "",
+     "https://colab.research.google.com/github/equinor/neqsimprocess/blob/master/example/TEGprocessHX.ipynb",
+     "Simulation of TEG dehydration process",
+     "External notebook on a TEG process."
+    ],
+    [
+     "Advanced",
+     "process/SimulationTEG_ML.ipynb",
+     "TEG dehydration simulation and machine learning",
+     "Train a surrogate model on TEG simulations."
+    ],
+    [
+     "Intermediate",
+     "process/MEGprocess.ipynb",
+     "MEG regeneration with reflux and heat recovery",
+     "Regenerate MEG and balance utilities."
+    ],
+    [
+     "Intermediate",
+     "process/MEGwaterprocess.ipynb",
+     "MEG hydrate inhibition and regeneration",
+     "Inhibit hydrates with MEG and regenerate it."
+    ],
+    [
+     "Intermediate",
+     "process/cemicalsconsumption.ipynb",
+     "Chemicals consumption (TEG, MEG, methanol)",
+     "Estimate losses of TEG, MEG and methanol."
+    ],
+    [
+     "Intermediate",
+     "process/NGLextractionprocess.ipynb",
+     "NGL extraction and fractionation with NeqSim",
+     "Recover and fractionate NGL."
+    ]
+   ]
+  },
+  {
+   "title": "7.4 Refrigeration, heat pumps and LNG",
+   "intro": "Mechanical refrigeration and how natural gas is liquefied, stored and shipped as LNG.",
+   "items": [
+    [
+     "Beginner",
+     "process/MechanicalCooling.ipynb",
+     "Propane mechanical refrigeration with NeqSim",
+     "How a propane refrigeration cycle works."
+    ],
+    [
+     "Intermediate",
+     "process/heatpumps.ipynb",
+     "Propane heat-pump performance and operating limits with NeqSim",
+     "Heat-pump efficiency and operating limits."
+    ],
+    [
+     "Intermediate",
+     "process/Ammonia_Refrigerant.ipynb",
+     "Ammonia compared with other refrigerants",
+     "Compare ammonia, propane and CO2 as refrigerants."
+    ],
+    [
+     "Beginner",
+     "LNG/LNGprocesses2.ipynb",
+     "LNG liquefaction processes: introduction",
+     "How natural gas is liquefied: the main process types."
+    ],
+    [
+     "Intermediate",
+     "process/LNG_Liquefaction_Processes.ipynb",
+     "LNG liquefaction with NeqSim",
+     "Liquefaction cycles and minimum work."
+    ],
+    [
+     "Advanced",
+     "process/LNG_Process_Benchmark_Comparison.ipynb",
+     "LNG process simulation and benchmark comparison",
+     "Compare four LNG processes on equal terms."
+    ],
+    [
+     "Intermediate",
+     "process/LNG_BoilOffGas_Management.ipynb",
+     "LNG boil-off gas management",
+     "Boil-off gas in LNG storage."
+    ],
+    [
+     "Intermediate",
+     "process/lngageing.ipynb",
+     "Ship transport and LNG (LNG ageing)",
+     "How LNG ages during ship transport."
+    ]
+   ]
+  },
+  {
+   "title": "7.5 Oil refining",
+   "intro": "Downstream processing of crude oil.",
+   "items": [
+    [
+     "Intermediate",
+     "process/neqsim_oil_refinery_simulation_foundation.ipynb",
+     "Oil-refinery front end with NeqSim",
+     "The front end of an oil refinery."
+    ],
+    [
+     "Intermediate",
+     "process/oilrefineries.ipynb",
+     "Crude-oil preflash and atmospheric flash-zone screening with NeqSim",
+     "Preflash and atmospheric flash of crude oil."
+    ]
+   ]
+  }
+ ]
+}

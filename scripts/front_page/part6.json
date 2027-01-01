@@ -1,0 +1,220 @@
+{
+ "sections": [
+  {
+   "title": "6.1 Separators",
+   "intro": "Gas-oil-water separation, the first step on every production facility.",
+   "items": [
+    [
+     "Beginner",
+     "process/unitOps.ipynb",
+     "Calculation of unit operations",
+     "Separators, valves, compressors, pumps and exchangers, one by one."
+    ],
+    [
+     "Beginner",
+     "process/Separators.ipynb",
+     "Three-phase production separators with NeqSim",
+     "How a three-phase separator works and how to size it."
+    ],
+    [
+     "Beginner",
+     "process/gas_oil_separation.ipynb",
+     "Design of a gas-liquid separator",
+     "From one flash to a separation train."
+    ],
+    [
+     "Intermediate",
+     "process/separator_sizing.ipynb",
+     "Separator sizing with NeqSim",
+     "Size a separator and check its capacity."
+    ]
+   ]
+  },
+  {
+   "title": "6.2 Heat exchangers and cooling",
+   "intro": "Heating and cooling of process streams, exchanger design and fouling.",
+   "items": [
+    [
+     "Beginner",
+     "process/heatexchangerDescription.ipynb",
+     "Heat Exchangers",
+     "Natural-gas cooling and shell-and-tube design basics."
+    ],
+    [
+     "Intermediate",
+     "process/heatexchanger.ipynb",
+     "Design of a shell and tube heat exchanger",
+     "Cooling curves, utility coolers and two-stream exchangers."
+    ],
+    [
+     "Advanced",
+     "process/heatexchangerdesign.ipynb",
+     "Heat exchanger design from duty to datasheet: dense-phase CO2 export cooler",
+     "Design a CO2 export cooler from duty to datasheet."
+    ],
+    [
+     "Intermediate",
+     "process/air_and_water_cooling.ipynb",
+     "Air and water cooling of process gas",
+     "Design air coolers and water coolers."
+    ],
+    [
+     "Advanced",
+     "process/fouling_thermal_hydraulic_preheater.ipynb",
+     "Fouling, heat recovery and pressure loss in a feed preheater",
+     "Fouling and pressure loss in a feed preheater."
+    ]
+   ]
+  },
+  {
+   "title": "6.3 Compressors, expanders and pumps",
+   "intro": "Rotating equipment: compressor curves and maps, surge, trains, expanders and pumps.",
+   "items": [
+    [
+     "Beginner",
+     "process/GasCompressors.ipynb",
+     "Gas compression with NeqSim",
+     "Compression work, efficiency and discharge temperature."
+    ],
+    [
+     "Beginner",
+     "process/compressor_curves_introduction.ipynb",
+     "Compressor curves: an introduction",
+     "Read a compressor performance map."
+    ],
+    [
+     "Intermediate",
+     "process/compressor_curves_and_compressor_calculations.ipynb",
+     "Compressor curves and operating-envelope calculations",
+     "Load a vendor map and calculate the operating point."
+    ],
+    [
+     "Advanced",
+     "process/centrifugal_compressor_sizing_production_optimization.ipynb",
+     "Centrifugal compressor sizing and production optimization",
+     "Size a compressor and optimise production."
+    ],
+    [
+     "Intermediate",
+     "process/GasCompressorTrain.ipynb",
+     "Natural-gas compressor trains with NeqSim",
+     "A multistage export compression train."
+    ],
+    [
+     "Advanced",
+     "process/compressor_surge_positive_slope_modelling.ipynb",
+     "Compressor surge and positive-slope performance modelling",
+     "Model compressor surge and recovery."
+    ],
+    [
+     "Intermediate",
+     "process/TurboExpanderCompressor_Example.ipynb",
+     "Turboexpander-compressors",
+     "Turbo-expander with compressor on one shaft."
+    ],
+    [
+     "Beginner",
+     "process/pumps.ipynb",
+     "Liquid pumping with NeqSim",
+     "Pump power, curves and control."
+    ],
+    [
+     "Intermediate",
+     "process/export_compressor_3stage_antisurge.ipynb",
+     "Three-stage export compressor with anti-surge recycle",
+     "Three stages on one shaft at variable speed."
+    ],
+    [
+     "Intermediate",
+     "process/export_compressor_3stage_single_speed.ipynb",
+     "Three-stage export compressor at fixed speed",
+     "Control pressure by throttling when speed cannot change."
+    ]
+   ]
+  },
+  {
+   "title": "6.4 Valves, manifolds and pipes",
+   "intro": "Pressure letdown, valve sizing and piping in the plant.",
+   "items": [
+    [
+     "Beginner",
+     "process/valves.ipynb",
+     "Control valves, throttling and flashing",
+     "Throttling, flashing and control valve sizing."
+    ],
+    [
+     "Beginner",
+     "process/valvesCvCg.ipynb",
+     "Valve flow coefficients Cv, Kv and Cg",
+     "What Cv, Kv and Cg mean and how to calculate them."
+    ],
+    [
+     "Intermediate",
+     "process/designvalves.ipynb",
+     "Design of process valves",
+     "Size a letdown valve and check for hydrates."
+    ],
+    [
+     "Intermediate",
+     "process/manifoldsandpipes.ipynb",
+     "Manifolds, flowlines and pipe networks",
+     "Wells, chokes, manifolds and pipe sizing."
+    ]
+   ]
+  },
+  {
+   "title": "6.5 Columns: absorption, adsorption and distillation",
+   "intro": "Mass transfer equipment used for gas treatment and fractionation.",
+   "items": [
+    [
+     "Intermediate",
+     "process/absorption.ipynb",
+     "Equilibrium-stage CO2 absorption into water",
+     "Absorb CO2 into water, stage by stage."
+    ],
+    [
+     "Advanced",
+     "process/adsorption.ipynb",
+     "CO₂ adsorption on zeolite 13X with NeqSim",
+     "CO2 adsorption and bed breakthrough."
+    ],
+    [
+     "Intermediate",
+     "process/distillationoilgas.ipynb",
+     "Deethanizer design with NeqSim",
+     "Design a column that removes ethane."
+    ],
+    [
+     "Advanced",
+     "process/gas_distillation_temperature_control.ipynb",
+     "Gas distillation: recovery, energy and temperature control",
+     "Gas distillation and temperature control."
+    ]
+   ]
+  },
+  {
+   "title": "6.6 Mechanical design, weight and 3D models",
+   "intro": "From process conditions to vessel sizes, weights and 3D equipment models.",
+   "items": [
+    [
+     "Intermediate",
+     "process/weightofoilprocess.ipynb",
+     "Process equipment weight screening with NeqSim",
+     "Estimate equipment weight for an offshore process."
+    ],
+    [
+     "Intermediate",
+     "process/mechanical_design_to_3d_models.ipynb",
+     "From process simulation to steel: mechanical design and 3D equipment models",
+     "From simulation to vessel dimensions and 3D models."
+    ],
+    [
+     "Advanced",
+     "process/gas_gas_ejector_neqsim_cad_openfoam_mechanical_design.ipynb",
+     "Gas-gas ejector: NeqSim design, 3D CAD model, OpenFOAM CFD and mechanical design",
+     "Size an ejector, build its 3D model and improve it with CFD."
+    ]
+   ]
+  }
+ ]
+}

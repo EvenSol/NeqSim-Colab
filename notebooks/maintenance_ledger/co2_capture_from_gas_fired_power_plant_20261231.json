@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "shard": "co2-capture-from-gas-fired-power-plant-20261231",
+  "updated_at": "2026-12-31T07:34:08Z",
+  "notebooks": [
+    {
+      "path": "notebooks/power/co2_capture_from_gas_fired_power_plant.ipynb",
+      "verified_date": "2026-12-31",
+      "verified_at_utc": "2026-12-31T07:34:08Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh virtual environment with neqsim 3.32.0 from PyPI; fresh kernel through nbclient with MATPLOTLIBRC unset; all cells executed in order; outputs retained. The pip install branch used in Colab was not executed.",
+      "execution_seconds": 25,
+      "code_cells": 21,
+      "markdown_cells": 20,
+      "neqsim_version": "3.32.0 (PyPI)",
+      "runtime_versions": {
+        "neqsim": "3.32.0",
+        "python": "3.13.18",
+        "java": "21.0.13.1",
+        "jpype1": "1.8.1",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "capabilities_demonstrated": [
+        "GasTurbine, HRSG and SteamTurbine in a combined cycle with steam extraction for the reboiler",
+        "Flue gas blower, cooling and water knockout with CPA",
+        "Five-stage wet CO2 compression with intercooling, liquefaction and pumping",
+        "SystemSpanWagnerEos for the CO2 pressure-enthalpy diagram and as a check on compression work",
+        "Staged MEA absorber and stripper models in Python, compared with a published Technology Centre Mongstad test"
+      ],
+      "summary": "2026-12-31 new notebook: post-combustion CO2 capture with 30 wt% MEA on an illustrative gas-fired combined-cycle power plant, with power loss, reboiler heat, CO2 compression and break-even CO2 price.",
+      "validation": {
+        "stored_errors": 0,
+        "stored_stderr_outputs": 0,
+        "figures": 8,
+        "acceptance_checks_passed": 6,
+        "figure_review": "All figures inspected after execution.",
+        "html_mathjax_review": "HTML export rendered in Chromium and inspected. The notebook contains no equations."
+      },
+      "limitations": [
+        "Power plant data and costs are illustrative.",
+        "NeqSim 3.32.0 electrolyte models do not include the MEA-CO2 reaction, so the CO2 equilibrium comes from the correlation of Xu (2011) for 30 wt% MEA.",
+        "The absorber section efficiency is fitted to one Mongstad test; the stripper overhead temperature is about 10 K above the measurement.",
+        "No solvent degradation, amine emissions, water wash, reclaiming or CO2 drying."
+      ]
+    }
+  ]
+}

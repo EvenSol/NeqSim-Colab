@@ -3,52 +3,90 @@
   "notebooks": [
     {
       "path": "notebooks/performance/tornadovm_gpu_property_batches.ipynb",
-      "execution_status": "passed",
-      "code_cells": 15,
+      "execution_status": "pending",
+      "code_cells": 21,
+      "last_updated": "2026-12-31",
       "last_validated": "2026-09-20",
-      "notebook_sha256": "bcf8ca999f8f4d498fc24ee068aa49da4c98c79fab63f71b487375f0c2fd1360",
-      "source_provenance": {
-        "NeqSim commit": "e946713a2e5393cc5932ac9fcf74d6ab561221df",
-        "NeqSim JAR SHA256": "6119a721f978ea5cddc1eecb6d3bdfaeca1b8d071915fed7efd8336eab2db1e7",
-        "Loaded class location": "file:/content/gpu-notebook-validation/neqsim-source/target/neqsim-3.21.0.jar",
-        "Java": "21.0.12",
-        "Python": "3.13.15",
-        "TornadoVM": "6.1.0 / CUDA / JDK21"
-      },
-      "execution": {
-        "method": "Fresh Colab A100 runtime; new isolated Python venv from verified public-PyPI wheel snapshot; repository in-process runner",
-        "result": "15/15 code cells in clean top-to-bottom execution; outputs retained; no stored exceptions or stderr",
-        "gpu": "NVIDIA A100-SXM4-40GB",
-        "precision": "FP64",
-        "gpu_jvm_forks": 3,
-        "cases_per_fork": 12,
-        "source_build": "Pinned current-master source built with Maven; actual class JAR location verified"
+      "notebook_sha256": "99249b9dba464767244f666b02f90942604806d25b8f8ff3999deb5241549b7b",
+      "historical_validated_notebook": {
+        "path": "notebooks/performance/tornadovm_gpu_property_batches.ipynb",
+        "execution_status": "passed",
+        "code_cells": 15,
+        "last_validated": "2026-09-20",
+        "notebook_sha256": "bcf8ca999f8f4d498fc24ee068aa49da4c98c79fab63f71b487375f0c2fd1360",
+        "source_provenance": {
+          "NeqSim commit": "e946713a2e5393cc5932ac9fcf74d6ab561221df",
+          "NeqSim JAR SHA256": "6119a721f978ea5cddc1eecb6d3bdfaeca1b8d071915fed7efd8336eab2db1e7",
+          "Loaded class location": "file:/content/gpu-notebook-validation/neqsim-source/target/neqsim-3.21.0.jar",
+          "Java": "21.0.12",
+          "Python": "3.13.15",
+          "TornadoVM": "6.1.0 / CUDA / JDK21"
+        },
+        "execution": {
+          "method": "Fresh Colab A100 runtime; new isolated Python venv from verified public-PyPI wheel snapshot; repository in-process runner",
+          "result": "15/15 code cells in clean top-to-bottom execution; outputs retained; no stored exceptions or stderr",
+          "gpu": "NVIDIA A100-SXM4-40GB",
+          "precision": "FP64",
+          "gpu_jvm_forks": 3,
+          "cases_per_fork": 12,
+          "source_build": "Pinned current-master source built with Maven; actual class JAR location verified"
+        },
+        "validation": {
+          "cpu_reference": "serial/parallel agreement, cubic root checks, temperature derivative finite difference",
+          "neqsim_reference": "nine 8-component gas states; Z and ln(phi) tolerance 1e-8",
+          "gpu": "all outputs compared with CPU; changed-input check; no CPU bailout; positive kernel counters",
+          "process": "48 registered native units, 12 independent trains, cold/changed-state CPU timings; relative mass closure 1e-8",
+          "repository_checker_unit_tests": "6 passed",
+          "repository_wide_integrity": "Pending draft PR CI; full notebook tree not materialized locally"
+        },
+        "visual_review": {
+          "renderer": "Native Google Colab rendering of the byte-verified executed notebook; full-resolution saved PNG inspection",
+          "coverage": "All markdown cells, equations, saved output tables and logs, and both figures",
+          "result": "passed"
+        },
+        "documentation_impact": [
+          "New notebook covers setup, source/provenance, SRK scope, benchmark and process implementation discussion.",
+          "README and examples catalog updated; dedicated ledger shard and root count updated."
+        ],
+        "issues": [
+          "https://github.com/equinor/neqsim/issues/2939",
+          "https://github.com/equinor/neqsim/issues/2937"
+        ],
+        "limitations": [
+          "Extracted gas-property GPU kernel; no full GPU flash or process execution.",
+          "Synthetic benchmark mixtures; NeqSim comparison limited to named gas states.",
+          "Measured hardware-specific crossover; process Amdahl scenarios explicitly hypothetical."
+        ]
       },
       "validation": {
-        "cpu_reference": "serial/parallel agreement, cubic root checks, temperature derivative finite difference",
-        "neqsim_reference": "nine 8-component gas states; Z and ln(phi) tolerance 1e-8",
-        "gpu": "all outputs compared with CPU; changed-input check; no CPU bailout; positive kernel counters",
-        "process": "48 registered native units, 12 independent trains, cold/changed-state CPU timings; relative mass closure 1e-8",
-        "repository_checker_unit_tests": "6 passed",
-        "repository_wide_integrity": "Pending draft PR CI; full notebook tree not materialized locally"
-      },
-      "visual_review": {
-        "renderer": "Native Google Colab rendering of the byte-verified executed notebook; full-resolution saved PNG inspection",
-        "coverage": "All markdown cells, equations, saved output tables and logs, and both figures",
-        "result": "passed"
+        "status": "DRAFT; GPU validation pending by explicit user approval. No new GPU timings.",
+        "historical_outputs_preserved": "15 historical executed code cells and all stored outputs retained unchanged; 6 new code cells have no outputs.",
+        "target_sdk": "TornadoVM 8.3.1 CUDA JDK21 Linux x86_64 (release archive SHA256 48ceb782bbdf057b461aa4a6ba085031340ae3bba67935c65830c4fe515da0c8; locally downloaded and verified).",
+        "java": "OpenJDK 21.0.13.1; SDK reports 8.3.1 commit 2eee6c2; ECJ 3.42.0 compiled old SRK and new resident/MathDx sources against official SDK.",
+        "cpu_checks": [
+          "ValidateCpu: 8/32/64 components, 257 states; derivative and root validation passed.",
+          "ResidentSrkBenchmark --cpu-only: changed-state/reference check passed.",
+          "MathDxNewtonBatch --cpu-only: known-step pivoted LU reference passed for both input states."
+        ],
+        "repository_checks": "Repository checker unit tests 7 passed, focused validate_notebook(require_main_source=True): 0 errors, 1 expected warning (6 new code cells unexecuted); all Python cells parse, source math checks passed.",
+        "execution": "CUDA device/driver absent in editing workspace. Existing original baseline remains pinned to the same historical NeqSim source for controlled comparison. No clean full run, GPU compilation/launch, new numerical GPU validation, or rendered output inspection; no readiness claim.",
+        "optional_mathdx": "CUDA 13.5 and matching MathDx Tile required; an unavailable optional experiment must be explicitly reported NOT RUN.",
+        "visual_review": "New equations checked in source; new rendered result inspection pending clean GPU run.",
+        "repository_wide_integrity": "Pending GitHub PR CI; full repository tree not materialized."
       },
       "documentation_impact": [
-        "New notebook covers setup, source/provenance, SRK scope, benchmark and process implementation discussion.",
-        "README and examples catalog updated; dedicated ledger shard and root count updated."
+        "Expanded original notebook with same-source version comparison, exact math, cross-plan buffer reuse and optional synthetic Newton solve.",
+        "Updated featured-notebook description and full catalog; existing part12 catalog entry and path remain valid."
       ],
       "issues": [
+        "https://github.com/equinor/neqsim/issues/4587",
         "https://github.com/equinor/neqsim/issues/2939",
         "https://github.com/equinor/neqsim/issues/2937"
       ],
       "limitations": [
-        "Extracted gas-property GPU kernel; no full GPU flash or process execution.",
-        "Synthetic benchmark mixtures; NeqSim comparison limited to named gas states.",
-        "Measured hardware-specific crossover; process Amdahl scenarios explicitly hypothetical."
+        "No new measured GPU results; CPU reference and source compilation only.",
+        "Pinned historical source is not current NeqSim-master qualification; full flash and process integration remain unimplemented; issue #4587 core campaign remains on hold.",
+        "CUDA MathDx test is a well-conditioned synthetic FP64 LU solve, not an actual NeqSim flash Jacobian; no optimized multi-threaded GPU/CPU solver comparison."
       ]
     }
   ]

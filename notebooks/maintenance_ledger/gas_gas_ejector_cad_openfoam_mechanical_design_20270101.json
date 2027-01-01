@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "shard": "gas-gas-ejector-cad-openfoam-mechanical-design-20270101",
+ "updated_at": "2027-01-01T20:17:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/process/gas_gas_ejector_neqsim_cad_openfoam_mechanical_design.ipynb",
+   "verified_date": "2027-01-01",
+   "verified_at_utc": "2027-01-01T20:17:00Z",
+   "execution_status": "passed",
+   "execution_method": "Fresh virtual environment with neqsim 3.32.0, cadquery 2.6.1, gmsh 4.15.0, pyvista and plotly from PyPI; OpenFOAM v2412 from conda-forge installed with micromamba into its own prefix and passed to the notebook through EJECTOR_OPENFOAM_PREFIX, so the notebook's own install branch (pip, apt and micromamba download) was not executed; fresh kernel through nbclient, all cells in order with CFD_EFFORT 1.0, outputs retained, one stderr stream removed (JVM option banner of the validation sandbox only). An identical earlier run gave the same entrainment ratios. Not run in Colab.",
+   "execution_seconds": 2584,
+   "code_cells": 27,
+   "markdown_cells": 21,
+   "neqsim_version": "3.32.0 (PyPI)",
+   "runtime_versions": {
+    "neqsim": "3.32.0",
+    "python": "3.13.18",
+    "cadquery": "2.6.1",
+    "gmsh": "4.15.0",
+    "openfoam": "v2412 (conda-forge)"
+   },
+   "capabilities_demonstrated": [
+    "Ejector unit operation and EjectorMechanicalDesign",
+    "PS and PH flashes with PR EoS for a real-gas nozzle isentrope, critical mass flux and condensation",
+    "Compressor for the equivalent booster power",
+    "CadQuery B-Rep assembly with STEP, STL and glTF export and an inline Plotly cut-away",
+    "Gmsh wedge mesh and OpenFOAM rhoCentralFoam (k-omega SST, local time stepping) with NeqSim-fitted gas properties",
+    "CFD design study, mesh comparison and back-pressure check fed back to NeqSim and the wall-thickness check"
+   ],
+   "summary": "2027-01-01 new notebook: gas-gas ejector from NeqSim process design through a parametric 3D model and OpenFOAM CFD to a mechanical design screening; CFD raises the entrainment ratio from 0.45 (36 mm mixing tube) to 0.53 (38 mm).",
+   "validation": {
+    "stored_errors": 0,
+    "stored_stderr_outputs": 0,
+    "figures": 10,
+    "acceptance_checks_passed": 8,
+    "figure_review": "All static figures inspected after execution; the two interactive Plotly views are stored as Plotly JSON and were not inspected as rendered.",
+    "html_mathjax_review": "Not done.",
+    "known_limits": "Coarse CFD (3 500-6 400 cells), two mesh levels only; finer-mesh run closes mass within 13 % of motive flow; cases near the back-pressure limit oscillate; flange ratings and allowable stress are nominal values to be confirmed against the code editions."
+   }
+  }
+ ]
+}

@@ -32,7 +32,7 @@ Before importing `neqsim`, a notebook must:
 4. assert that a main-only Java class was loaded from that JAR; and
 5. retain the provenance output in the executed notebook.
 
-For a modular source build, select the standalone `target/neqsim-<version>-shaded.jar` runtime. The thin distribution and module JARs are not standalone runtimes. A legacy build can use its single unclassified NeqSim runtime JAR. If more than one eligible runtime is present, use a clean build directory.
+For a modular source build loaded through JPype, select the standalone `target/neqsim-<version>-shaded.jar` runtime. The thin distribution and module JARs require dependencies. Legacy builds can use their single unclassified NeqSim runtime JAR. If more than one eligible runtime is present, use a clean build directory.
 
 For local clean validation, `NEQSIM_SOURCE_ROOT` and `NEQSIM_SOURCE_JAR` may point to the same checked-out commit and built artifact. They must not bypass the commit, hash, or class-location assertions.
 

@@ -1,0 +1,54 @@
+name: Open upstream pull requests
+
+# Opens pull requests in the equinor NeqSim repositories from finished fix/colab-* branches in
+# the EvenSol forks. See scripts/open_upstream_prs.py for the rules.
+#
+# Needs the repository secret UPSTREAM_PR_TOKEN: a classic GitHub token with only the scope
+# public_repo. To stop the job, disable this workflow or delete the token.
+# There is no pull_request trigger, so code from a pull request never runs with the token.
+
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+    inputs:
+      open:
+        description: Open the pull requests (otherwise only list them)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-upstream-prs
+
+jobs:
+  open:
+    if: github.repository == 'EvenSol/NeqSim-Colab' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s scripts -p 'test_open_upstream_prs.py'
+      - name: Open pull requests
+        env:
+          UPSTREAM_PR_TOKEN: ${{ secrets.UPSTREAM_PR_TOKEN }}
+          OPEN: ${{ github.event_name == 'schedule' || inputs.open }}
+        run: |
+          set -o pipefail
+          arguments=()
+          if [ "$OPEN" = "true" ]; then
+            if [ -z "$UPSTREAM_PR_TOKEN" ]; then
+              echo "The secret UPSTREAM_PR_TOKEN is not set yet. Nothing is opened." | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              arguments+=(--open)
+            fi
+          fi
+          python scripts/open_upstream_prs.py "${arguments[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

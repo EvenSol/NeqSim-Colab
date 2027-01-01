@@ -149,7 +149,13 @@ def validate_notebook(
         report.warn(f"{path}: no level-one Markdown title")
 
     all_source = "\n".join(source_text(cell) for cell in cells)
-    obsolete_math = [token for token in (r"\(", r"\)", r"\[", r"\]") if token in all_source]
+    # Only text cells hold equations; in code these tokens are regular expressions.
+    markdown_source = "\n".join(markdown)
+    obsolete_math = [
+        token
+        for token in (r"\(", r"\)", r"\[", r"\]")
+        if token in markdown_source
+    ]
     if obsolete_math:
         report.warn(
             f"{path}: review non-Colab-safe math delimiters "
@@ -273,7 +279,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--catalog",
         type=Path,
-        default=Path("notebooks/examples_of_NeqSim_in_Colab.ipynb"),
+        default=Path("notebooks/full_catalog.ipynb"),
     )
     parser.add_argument("--require-main-source", action="store_true")
     parser.add_argument(

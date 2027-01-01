@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "shard": "integrated-field-development-opm-surf-topside-20270101",
+  "updated_at": "2027-01-01T12:05:55Z",
+  "notebooks": [
+    {
+      "path": "notebooks/fielddevelopment/integrated_field_development_opm_flow_surf_topside.ipynb",
+      "verified_date": "2027-01-01",
+      "verified_at_utc": "2027-01-01T12:05:55Z",
+      "execution_status": "passed",
+      "execution_method": "Fresh process, scripts/execute_notebook_inprocess.py from an empty working directory; all cells executed in order; outputs retained; no stderr. NEQSIM_SOURCE_ROOT and NEQSIM_SOURCE_JAR pointed to equinor/neqsim master commit 47c15831c651e48d860d5e70cdf09531215df757 and the JAR built from it (the MCP server runner JAR, which contains the core classes); the in-notebook Maven build path was not exercised in this validation.",
+      "execution_seconds": 569,
+      "code_cells": 25,
+      "markdown_cells": 24,
+      "neqsim_version": "equinor/neqsim master 47c15831c651e48d860d5e70cdf09531215df757 (source-built JAR, SHA-256 f75f0194677eb2238ab9c519764758f74084407a3e3334b860507033971d9307); Python bridge neqsim 3.32.0",
+      "runtime_versions": {
+        "neqsim": "master@47c15831",
+        "neqsim_python_bridge": "3.32.0",
+        "opm": "2026.4",
+        "opm-simulators": "2026.10",
+        "java": "21.0.13.1",
+        "python": "3.13.18"
+      },
+      "capabilities_demonstrated": [
+        "Black-oil PVTO/PVDG tables from a NeqSim SRK fluid with a single-stage surface flash",
+        "OPM Flow (opm-simulators BlackOilSimulator) forecast with eight producers and voidage-replacement water injection, summary and restart reading",
+        "Recombination of simulator surface rates into compositional well streams, checked by flashing back to standard conditions",
+        "PipeBeggsAndBrills tubing check and a NeqSim lift curve fed back to OPM Flow as time-dependent pressure limits (damped iteration)",
+        "surf-study toolkit: FieldNetworkTopology over LoopedPipeNetwork with live WellFlow wells, two production risers, water-injection riser and umbilical; acceptance criteria, SURFCostEstimator screening cost",
+        "ProcessSystem.fromJsonAndRun: three-stage separation, recompression and export from a JSON definition, solved for nine years of the forecast",
+        "process-report process flow sheets and balance checks from the same JSON definition"
+      ],
+      "summary": "2027-01-01 new notebook: one synthetic oil and gas field from OPM Flow reservoir forecast through a generated and solved SURF network to a JSON-defined topside process; 21 acceptance checks.",
+      "limitations": [
+        "Synthetic fluid, rock, wells, routes, line sizes, host limits and criteria; screening level only.",
+        "One-way hand-offs except the tubing lift limit: no VFP tables or network balance inside OPM Flow; two SURF snapshots; SURF wells use a gas-type inflow index calibrated at the tree with open chokes.",
+        "On NeqSim master 47c15831 the SURF toolkit's layout check fails nine of 15 drawing sheets for this field size, so the toolkit validation reads FAIL / NOT_READY; the hydraulic results are unaffected.",
+        "The validation used a prebuilt JAR through NEQSIM_SOURCE_JAR; the Colab apt and Maven build path in the first cell was not run here."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+ "sections": [
+  {
+   "title": "5.1 Wells and production technology",
+   "intro": "Inflow, lift curves, nodal analysis, well chemistry and produced water.",
+   "items": [
+    [
+     "Intermediate",
+     "well/wellcalcs.ipynb",
+     "Gas-well inflow, vertical lift and nodal analysis",
+     "Well inflow, tubing pressure drop and operating point of a gas well."
+    ],
+    [
+     "Intermediate",
+     "well/well_nodal_analysis_and_eclipse_vfp.ipynb",
+     "Well nodal analysis and ECLIPSE VFPPROD lift curves",
+     "Nodal analysis and lift-curve tables for reservoir simulators."
+    ],
+    [
+     "Advanced",
+     "process/topside_utilization_and_eclipse_lift_curves.ipynb",
+     "Topside lift curves for reservoir simulators",
+     "Lift-curve tables for the platform itself."
+    ],
+    [
+     "Intermediate",
+     "well/oil_well_performance_nodal_analysis_and_gas_lift.ipynb",
+     "Oil-well performance: inflow, tubing flow, nodal analysis and gas lift",
+     "Oil-well inflow, tubing flow, depletion and gas lift."
+    ],
+    [
+     "Advanced",
+     "well/rock_derived_productivity_injectivity_opm_neqsim.ipynb",
+     "Rock-derived well productivity and injectivity with OPM Flow and NeqSim",
+     "Estimate well productivity from rock and test data."
+    ],
+    [
+     "Intermediate",
+     "production/production_technology.ipynb",
+     "Production technology: from reservoir inflow to stock-tank oil",
+     "From reservoir inflow to stock-tank oil."
+    ],
+    [
+     "Intermediate",
+     "production/well_chemistry_and_water_management.ipynb",
+     "Well chemistry and water management with NeqSim",
+     "Water content, condensation and well chemicals."
+    ],
+    [
+     "Intermediate",
+     "production/produced_water_sand_chemicals_management.ipynb",
+     "Produced-water, sand, and production-chemicals management",
+     "Handle produced water, sand and production chemicals."
+    ],
+    [
+     "Intermediate",
+     "production/sand_production_and_erosion_management.ipynb",
+     "Sand production and erosion management",
+     "Sand retention, erosion and sand handling."
+    ],
+    [
+     "Intermediate",
+     "well/gas_lift_nodal_analysis_and_allocation.ipynb",
+     "Gas lift: nodal analysis, performance curves and lift-gas allocation",
+     "Allocate limited lift gas between wells."
+    ],
+    [
+     "Advanced",
+     "well/integrated_wells_drilling_completion_lift_injection_intervention.ipynb",
+     "Integrated wells and production technology",
+     "Drilling, completion, lift and intervention for one well."
+    ]
+   ]
+  },
+  {
+   "title": "5.2 Multiphase flowlines and risers",
+   "intro": "Pressure drop, liquid holdup, slugging and minimum flow in wells, flowlines and risers.",
+   "items": [
+    [
+     "Intermediate",
+     "fluidflow/twophasepipeline.ipynb",
+     "Design of a multi-phase pipeline",
+     "Design a three-phase pipeline for arrival conditions."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/flixiblepipes.ipynb",
+     "Flexible multiphase flowlines and risers",
+     "Pressure and temperature in flexible flowlines and risers."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/minimum_flow_long_multiphase_flowline.ipynb",
+     "Minimum-flow analysis for a long oil–gas–water flowline",
+     "Find the lowest safe rate of a long multiphase line."
+    ],
+    [
+     "Advanced",
+     "fluidflow/two_fluid_transient_slug_flow.ipynb",
+     "Two-fluid transient, slug-flow, and S-riser modelling",
+     "Slug flow and riser transients with a two-fluid model."
+    ],
+    [
+     "Advanced",
+     "fluidflow/severe_slugging_flowline_riser.ipynb",
+     "Severe slugging in multiphase flowlines and risers",
+     "Riser slugging cycles, minimum stable rate and remedies."
+    ],
+    [
+     "Advanced",
+     "fluidflow/wellstream_steady_dynamic_multiphase_master.ipynb",
+     "Wellstream two- and three-phase flow: steady state, dynamics, hydrate and wax",
+     "Steady and transient wellstream flow with hydrate and wax."
+    ]
+   ]
+  },
+  {
+   "title": "5.3 Subsea production systems",
+   "intro": "Subsea equipment, subsea processing and SURF design.",
+   "items": [
+    [
+     "Beginner",
+     "subseaequipment/subseaequipment.ipynb",
+     "Subsea production equipment with NeqSim: from the tree to the host",
+     "The equipment from subsea tree to platform."
+    ],
+    [
+     "Beginner",
+     "subseaequipment/multiphase_reservoir_fluid_flow.ipynb",
+     "Multiphase flow of reservoir fluids with NeqSim",
+     "How reservoir fluids change on the way to the stock tank."
+    ],
+    [
+     "Intermediate",
+     "subseaequipment/subsea_process_simulation.ipynb",
+     "Subsea tie-back, boosting and separation",
+     "Tie-back hydraulics, hydrates, boosting and separation."
+    ],
+    [
+     "Intermediate",
+     "subseaequipment/subsea_tieback_flowline_design_study.ipynb",
+     "Subsea tie-back flowline design study",
+     "Design a 20 km gas-condensate tie-back."
+    ],
+    [
+     "Advanced",
+     "production/integrated_wells_surf_network_and_lift_curves.ipynb",
+     "Integrated reservoir, well and SURF modelling with lift curves for reservoir simulators",
+     "Couple reservoir, wells and subsea network."
+    ],
+    [
+     "Advanced",
+     "subseaequipment/high_pressure_subsea_separation_dense_gas_reinjection.ipynb",
+     "High-pressure subsea separation and dense-gas reinjection",
+     "Separate and reinject dense gas on the seabed."
+    ]
+   ]
+  },
+  {
+   "title": "5.4 Flow assurance: hydrates, wax, asphaltenes and scale",
+   "intro": "Solids that can block production, how to predict them with NeqSim, and how to prevent them.",
+   "items": [
+    [
+     "Intermediate",
+     "thermodynamics/thermodynamics_of_natural_gas_hydrates.ipynb",
+     "Thermodynamics of natural gas hydrates — CPA equilibrium, MEG and salt inhibition, and arrival-process screening",
+     "Hydrate structures, hydrate curves and inhibitors."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/MEG_injection_and_evaporation.ipynb",
+     "MEG injection and evaporation of water",
+     "Dose MEG and follow evaporation of water."
+    ],
+    [
+     "Intermediate",
+     "flowassurance/hydrate_mitigation_chemical_choice_4016.ipynb",
+     "Methanol, MEG and AA-LDHI hydrate management choices",
+     "Choose between methanol, MEG and low-dosage inhibitors."
+    ],
+    [
+     "Intermediate",
+     "process/masstransferMeOH.ipynb",
+     "Methanol injection for hydrate control: thermodynamics and mass transfer",
+     "How much methanol to inject and where it goes."
+    ],
+    [
+     "Intermediate",
+     "flowassurance/hydrate_wax_and_water_margin_screening.ipynb",
+     "Hydrate, wax, and water margin screening",
+     "Screen hydrate, wax and water margins."
+    ],
+    [
+     "Intermediate",
+     "flowassurance/co2_hydrate_nacl_meg_44bara.ipynb",
+     "CO₂ hydrate onset with dissolved salts and MEG",
+     "CO2 hydrate temperature with salt and MEG."
+    ],
+    [
+     "Intermediate",
+     "flowassurance/co2_hydrate_brines_and_drilling_fluids.ipynb",
+     "CO₂ hydrate calculations with NeqSim: brines, inhibitors and drilling-fluid examples",
+     "CO2 hydrates in brines and drilling fluids."
+    ],
+    [
+     "Intermediate",
+     "fluidflow/wax_formation_in_oil_and_gas_production.ipynb",
+     "Wax formation in oil and gas production",
+     "Predict when wax appears and how much."
+    ],
+    [
+     "Advanced",
+     "thermodynamics/thermodynamicsOfWax.ipynb",
+     "Thermodynamics of wax: appearance temperature, precipitation curve and model tuning",
+     "Wax solid-liquid equilibrium and model tuning."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/Asphaltene_Modeling_Tutorial.ipynb",
+     "Asphaltene screening and phase-behaviour modelling",
+     "Screen the risk of asphaltene deposition."
+    ],
+    [
+     "Intermediate",
+     "thermodynamics/ThermodynamicsOfMineralScale.ipynb",
+     "Mineral-scale thermodynamics and flowline control with NeqSim",
+     "Predict scale from water chemistry."
+    ],
+    [
+     "Intermediate",
+     "process/reservoir_to_export_mineral_scale.ipynb",
+     "Mineral scale in an oil and gas process: from two reservoirs to export gas",
+     "Follow mineral scale through a whole process."
+    ],
+    [
+     "Intermediate",
+     "process/topoflinecondensation.ipynb",
+     "Top-of-line condensation and MEG carry-over",
+     "Condensation at the top of a pipe and MEG carry-over."
+    ],
+    [
+     "Advanced",
+     "flowassurance/wellstream_shutdown_cooldown_to_openfoam_deadleg.ipynb",
+     "Dead-leg temperatures on a subsea structure: from STEP file and field data to a 3D answer",
+     "Cooldown of a subsea dead leg in 3D."
+    ],
+    [
+     "Advanced",
+     "flowassurance/hot_oil_commissioning_neqsim_ml.ipynb",
+     "Hot-oil commissioning of subsea jumpers with NeqSim and machine learning",
+     "Displace cold diesel with hot oil and screen restart."
+    ]
+   ]
+  }
+ ]
+}
