@@ -1,0 +1,42 @@
+{
+ "schema_version": 1,
+ "shard": "neqsim-openfoam-multiphase-two-fluid-coupling-20270102",
+ "updated_at": "2027-01-02T11:20:00Z",
+ "notebooks": [
+  {
+   "path": "notebooks/fluidflow/neqsim_openfoam_multiphase_two_fluid_coupling.ipynb",
+   "verified_date": "2027-01-02",
+   "verified_at_utc": "2027-01-02T11:20:00Z",
+   "execution_status": "passed",
+   "execution_method": "scripts/execute_notebook_inprocess.py in a fresh process, all cells in order with NEQSIM_CFD_EFFORT 1.0, outputs retained. NeqSim Java from equinor/neqsim master 72e465d8f2688329c0b25c27b1d8805046c2fd45: clean checkout passed through NEQSIM_SOURCE_ROOT and the MCP-server runner JAR built from that commit beforehand by the NeqSim plugin development runner (same Maven profile as the notebook) passed through NEQSIM_SOURCE_JAR (SHA-256 d2210da18deaf9af7c836dea58ec76cb14e99854c0ce43c0b1cb4a2a39ef58d2), so the notebook's own clone-and-build branch was not executed. OpenFOAM v2412 from conda-forge installed with micromamba into its own prefix and passed through NEQSIM_OPENFOAM_PREFIX, and the neqsim-cfd-coupling source at cda09fe passed through NEQSIM_CFD_COUPLING_SRC, so the notebook's install branches were not executed either. Not run in Colab.",
+   "execution_seconds": 547,
+   "code_cells": 17,
+   "markdown_cells": 23,
+   "neqsim_version": "equinor/neqsim master 72e465d8f2688329c0b25c27b1d8805046c2fd45",
+   "runtime_versions": {
+    "neqsim": "master 72e465d",
+    "python": "3.13.18",
+    "openfoam": "v2412 (conda-forge)",
+    "neqsim-cfd-coupling": "1.1.0 (cda09fe)"
+   },
+   "capabilities_demonstrated": [
+    "TwoFluidPipe and PipeBeggsAndBrills on a stratified gas-condensate line, with setLiquidHoldupMultiplier",
+    "SRK flash for phase properties and interfacial tension",
+    "OpenFoamPropertyTable.writeFrozenPhases (master only) and a frozen-property check",
+    "neqsim-cfd-coupling multiphase screening and VofOpenFoamCase for OpenFOAM interFoam",
+    "Stratified initial and inlet state from the 1-D solution, and a streamwise-periodic closure test",
+    "Flow-field figures from the solved OpenFOAM fields and feedback of the CFD holdup to the 1-D model"
+   ],
+   "summary": "2027-01-02 new notebook: two-way NeqSim-OpenFOAM coupling for stratified pipe flow. TwoFluidPipe holdup 0.280 and 7.4 Pa/m; periodic VOF runs give an equilibrium holdup of 0.164 and 11.3 Pa/m; with the resulting holdup multiplier 0.585 TwoFluidPipe gives 11.5 Pa/m. Illustrative only.",
+   "validation": {
+    "stored_errors": 0,
+    "stored_stderr_outputs": 0,
+    "figures": 6,
+    "acceptance_checks_passed": 15,
+    "figure_review": "Figures 1, 3 and 4 inspected after the final execution; figures 2, 5 and 6 inspected from an earlier short run and from the same plotting code in a stand-alone run of the same cases.",
+    "html_mathjax_review": "Not done.",
+    "known_limits": "One coarse mesh level (14 400 and 28 800 cells); k-omega SST without interface turbulence damping, which over-predicts interfacial shear; the 3 m pipe is still developing (holdup changes 5 % along the fitted part); synthetic fluid and geometry; property tables written for OpenFOAM Foundation 13 but not run in a solver. The holdup multiplier is not a calibration."
+   }
+  }
+ ]
+}

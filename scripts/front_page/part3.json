@@ -138,6 +138,12 @@
     ],
     [
      "Advanced",
+     "fluidflow/neqsim_openfoam_multiphase_two_fluid_coupling.ipynb",
+     "NeqSim and OpenFOAM for multiphase pipe flow: a two-way coupling example",
+     "A 1-D two-fluid pipe model starts a resolved CFD run and is tuned from it."
+    ],
+    [
+     "Advanced",
      "fluidflow/finite_element_methods_oil_gas_neqsim.ipynb",
      "Finite-element methods for oil & gas engineering with NeqSim",
      "Finite-element methods for oil and gas problems."
