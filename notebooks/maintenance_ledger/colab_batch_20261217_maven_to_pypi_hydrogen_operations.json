@@ -104,27 +104,27 @@
   },
   {
    "path": "notebooks/bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
-   "verified_date": "2026-12-17",
-   "verified_at_utc": "2026-12-17T03:46:04Z",
-   "neqsim_version": "3.31.0",
+   "verified_date": "2027-01-02",
+   "verified_at_utc": "2027-01-02T07:02:52Z",
+   "neqsim_version": "3.32.0",
    "python_version": "3.13.18",
    "java_version": "openjdk 21.0.13.1",
    "execution_status": "passed",
-   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 38 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
-   "code_cells": 38,
-   "markdown_cells": 43,
-   "figures": 10,
-   "acceptance_checks": 17,
+   "execution_method": "latest PyPI neqsim 3.32.0 in a fresh virtual environment; all 45 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr",
+   "code_cells": 45,
+   "markdown_cells": 73,
+   "figures": 18,
+   "acceptance_checks": 26,
    "key_checks": [
-    "all 17 stored validation/engineering checks pass",
-    "all 10 figures visually reviewed"
+    "all 26 stored validation/engineering checks pass",
+    "all 18 figures visually reviewed"
    ],
-   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; java version from the JVM)",
+   "maintenance_action": "daily improvement: rebuilt as Parts A-M; subprocess Java runner replaced by Python jneqsim helpers; new NeqSim analyses and restyled figures",
    "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (DynamicCapabilityReport, Standard_ASTM_D86/D4052/D445/D1322, Compressor, Cooler, Stream, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 38 code cells, 10 figures (route map, atomic ratios, ASF distribution, D86 curves, cross-route comparison, LCA, logistics, MSP, Monte Carlo, decision matrix), a 17-check validation table, learning outcomes, conclusions and extensions.",
-   "summary": "Meets the bar with a small gap (numbered sections 1-26 instead of Part letters): six SAF routes with mass/carbon/energy balances, NeqSim three-phase flashes of upgrading effluents, staged syngas compression, ASTM oil-quality standards, CORSIA LCA, logistics, TEA, uncertainty and MCDA. Changes: setup cell (PyPI neqsim, JAR located from the wheel for the section-8 Java runner, Java version via System.getProperty), source-register text and provenance row; outputs refreshed on 3.31.0 (oil-phase densities 4-8 kg/m3 lower, other values unchanged).",
+   "summary": "Parts A-M: route map with NeqSim touchpoints, Van Krevelen diagram with reaction vectors, Python-only NeqSim backend (identical results to the old Java runner), HEFA three-phase component split, 238-flash HP separator T-P design map, HEFA HP loop ProcessSystem (Cooler, ThreePhaseSeparator, recycle Compressor) with separator-temperature sweep, wet-syngas knock-out curves, 1-5 stage compression study, ASF alpha slate, ATJ SRK vs CPA ethanol partitioning, five-route effluent comparison, ASTM D86/D4052/D1322/D4737 against Jet A-1 windows, hybrid CO2/H2 compression power, consistent route colours across cross-route, LCA, logistics, cost, Monte Carlo violin and MCDA figures.",
    "dropped": [
-    "git clone/mvnw build of NeqSim master and the javac provenance probe",
-    "`java -version` subprocess call"
+    "Java source runner compiled and run with the java CLI",
+    "JAR location/SHA-256 probe via DynamicCapabilityReport"
    ]
   },
   {
@@ -567,6 +567,31 @@
    "known_upstream_issue": "https://github.com/equinor/neqsim/issues/2859",
    "issue_handling": "The notebook keeps the raw zero-rate-loss result visible, adds explicit saleable-product pressure/specification and no-bypass topology gates, and links the upstream issue.",
    "moved_from": "wells_operations_produced_water_20260806.json"
+  },
+  {
+   "path": "notebooks/bioprocesses/biomass_to_sustainable_aviation_fuel_with_neqsim.ipynb",
+   "verified_date": "2026-12-17",
+   "verified_at_utc": "2026-12-17T03:46:04Z",
+   "neqsim_version": "3.31.0",
+   "python_version": "3.13.18",
+   "java_version": "openjdk 21.0.13.1",
+   "execution_status": "passed",
+   "execution_method": "triage run of the current version in its own fresh throwaway venv on PyPI neqsim 3.31.0; after the setup/java edit latest PyPI neqsim 3.31.0 in a fresh Python 3.13 virtual environment; all 38 code cells executed top to bottom with nbconvert, zero errors, JVM option banner stripped from stderr; re-executed independently in a second fresh virtual environment (that one without ase/pyscf preinstalled, so the notebook's own install cell was exercised): every stored text output identical",
+   "code_cells": 38,
+   "markdown_cells": 43,
+   "figures": 10,
+   "acceptance_checks": 17,
+   "key_checks": [
+    "all 17 stored validation/engineering checks pass",
+    "all 10 figures visually reviewed"
+   ],
+   "maintenance_action": "verified, meets bar, not rebuilt (setup switched from NeqSim master source build to PyPI; java version from the JVM)",
+   "status_before": "Old version could not run in this sandbox or without Maven: its setup cloned equinor/neqsim and built it with mvnw (Maven Central unreachable here). Checked per the source-build rule: every NeqSim class and method it uses (DynamicCapabilityReport, Standard_ASTM_D86/D4052/D445/D1322, Compressor, Cooler, Stream, SystemSrkEos) exists and works in PyPI neqsim 3.31.0, so the setup was switched to `pip install neqsim`. With the PyPI setup it ran cleanly: 38 code cells, 10 figures (route map, atomic ratios, ASF distribution, D86 curves, cross-route comparison, LCA, logistics, MSP, Monte Carlo, decision matrix), a 17-check validation table, learning outcomes, conclusions and extensions.",
+   "summary": "Meets the bar with a small gap (numbered sections 1-26 instead of Part letters): six SAF routes with mass/carbon/energy balances, NeqSim three-phase flashes of upgrading effluents, staged syngas compression, ASTM oil-quality standards, CORSIA LCA, logistics, TEA, uncertainty and MCDA. Changes: setup cell (PyPI neqsim, JAR located from the wheel for the section-8 Java runner, Java version via System.getProperty), source-register text and provenance row; outputs refreshed on 3.31.0 (oil-phase densities 4-8 kg/m3 lower, other values unchanged).",
+   "dropped": [
+    "git clone/mvnw build of NeqSim master and the javac provenance probe",
+    "`java -version` subprocess call"
+   ]
   }
  ]
 }
