@@ -1,5 +1,5 @@
 {
-  "active_notebook_count": 420,
+  "active_notebook_count": 421,
   "retired_notebooks": [
     {
       "follow_up": "Replace with the planned NeqSim-master data-reconciliation and Bayesian digital-twin notebook.",
@@ -40,5 +40,5 @@
   ],
   "schema_version": 3,
   "shards_glob": "maintenance_ledger/*.json",
-  "updated_at": "2027-01-01T20:17:00Z"
+  "updated_at": "2027-01-02T11:20:00Z"
 }
